@@ -1,0 +1,139 @@
+---
+title: Los servidores SMTP de o2switch
+sidebar_label: SMTP o2switch
+description: Como o2switch asegura una buena entregabilidad de los correos con una solucion SMTP premium antispam y multi-IP
+image: /img/docs/guides/emails/TODO
+tags:
+  - guides
+  - email
+---
+# Los servidores SMTP de o2switch
+
+Cuando dispone de un espacio de **[alojamiento web](https://www.o2switch.fr/hebergement-illimite/)** o2switch,
+**prestamos especial atencion al encaminamiento de los mensajes destinados a sus interlocutores.**
+
+Con este fin, hemos implementado, desde hace mas de dos anos, una infraestructura especialmente dedicada al envio de sus
+correos. Era en efecto crucial para nosotros asegurar una tasa de entregabilidad maxima de sus envios de correos.
+
+La implementacion de esta infraestructura esta destinada a:
+  * **Prevenir los eventuales bloqueos** de nuestros servidores en listas negras independientes
+    ([RBL](http://fr.wikipedia.org/wiki/DNS_Black_Listing))
+  * Asegurarnos de que **un alojado no pueda enviar correo no deseado** (SPAM) involuntariamente *(tras, por
+    ejemplo, un hackeo de sitio web)* a un proveedor de correo remoto.
+  * **Asegurar una reputacion perfecta de nuestros servidores** de correo saliente, ante los diversos proveedores de
+    correo de Internet.
+
+## ¿Cual es el funcionamiento normal de un servidor de correo?
+
+En Internet, los servidores de correo son vigilados por diversas herramientas y organismos independientes para luchar contra el
+SPAM. Sin infraestructura especificamente dedicada al envio de mensajes salientes, no era posible asegurar un
+servicio fiable en los envios de correos.
+
+De hecho, la unica manera de bloquear el SPAM saliente era limitar el numero de envios por hora. Lo cual es
+imposible, por ejemplo, en el caso de una empresa con intercambios regulares con sus clientes. O, en el caso de una
+asociacion que quisiera enviar un boletin real y limpio.
+
+Si un correo es detectado como SPAM por un operador que lo recibe, este puede decidir denunciar al servidor
+de envio como fuente de SPAM. Todos los correos enviados son entonces rechazados por los servidores de sus interlocutores, incluso
+si son deseables y normales.
+
+Una deteccion de SPAM puede resultar de varios comportamientos:
+  * Un sitio web PHP es victima de un hackeo en el servidor que le aloja, y sirve de pasarela maliciosa para
+    enviar SPAM.
+  * Un alojado no respeta nuestras condiciones generales de venta, y envia correos a personas que nunca han
+    solicitado recibir mensajes comerciales. Las personas que reciben el mensaje declaran entonces este
+    como SPAM.
+  * Un alojado no respeta los estandares web en el envio de sus correos.
+
+## Concretamente, ¿que hacemos en o2switch?
+
+Cuando un correo es enviado desde un servidor de alojamiento web compartido o2switch, se reenvia automaticamente hacia
+una infraestructura dedicada al envio de correos salientes.
+
+Asi, cualquier inclusion en lista negra (blacklisting) del servidor web que aloja su sitio no tiene efecto en el encaminamiento
+de los mensajes salientes. La direccion IP del servidor que aloja su sitio web es invisible para el servidor de correo
+que recibe un correo saliente de nuestra infraestructura.
+
+
+:::warning
+Algunas pruebas en linea verifican la reputacion de la direccion IP del servidor de alojamiento web, y no la del
+servidor de correo que realmente envia los mensajes. Hay que prestar atencion a su fiabilidad.
+:::
+
+Asimismo, cualquier comportamiento litigioso en un servidor de alojamiento compartido queda sin consecuencia, ya que es ignorado.
+
+Esta infraestructura verificara que un correo es bien legitimo para ser encaminado, y bloqueara todo mensaje cuya
+clasificacion como correo no deseado no deje lugar a dudas.
+
+Utilizamos entonces potentes herramientas que van, **con total confidencialidad** *(ningun correo se conserva, ni
+se consulta humanamente, todo en respeto de la proteccion de la vida privada)*, a verificar la naturaleza del mensaje
+saliente. Estas herramientas verifican los encabezados de los mensajes, el formato, el asunto...
+
+Cuando se detecta un problema, se atribuye automaticamente una puntuacion al mensaje saliente.
+
+Cuantos mas problemas haya, mayor sera la puntuacion. Y, si la puntuacion es demasiado alta, el mensaje se
+bloquea por SPAM.
+
+Si un mensaje saliente es SPAM, no saldra de nuestros servidores. Como en el ejemplo a continuacion:
+
+<Image
+    src="/img/docs/guides/emails/spam.png"
+    title="Ejemplo de spam saliente bloqueado por o2switch para preservar la reputacion de las IP"
+    caption="Ejemplo de mensaje de spam bloqueado para no perjudicar la reputacion de las direcciones IP de envio"
+    alt="Captura de pantalla de la herramienta de proteccion antispam"
+/>
+
+Se ve claramente que mensajes de caracter pornografico intentan ser enviados desde nuestros servidores. Son
+detenidos, preservando la reputacion de nuestros servidores de correo asi como las eventuales personas destinatarias
+de estas acciones maliciosas.
+
+Este sistema no es sin embargo suficiente. Los servidores compartidos o2switch procesan mas de un millon de mensajes
+salientes por dia. Un numero importante de mensajes no debe partir de una misma fuente (direccion IP), al mismo momento.
+
+Muchos proveedores de acceso a internet (como Orange por ejemplo) bloquean envios demasiado rapidos, demasiado frecuentes,
+demasiado masivos con destino a sus servicios.
+
+Nuestra infraestructura de correo explota un centenar de direcciones IP en rotacion permanente. Asi, un correo saliente
+no tendra la misma IP de origen que otro enviado al mismo momento.
+
+Gracias a estos esfuerzos, nuestros servidores estan clasificados con buena reputacion en Internet. Puede verificarlo en cualquier momento
+en SenderBase, la mayor plataforma de verificacion del trafico de servidores de correo del mundo.
+
+[Enlace de verificacion SenderBase](https://talosintelligence.com/reputation_center/lookup?search=109.234.163.0%2F24)
+
+<Image
+    src="/img/docs/guides/emails/goodmail.png"
+    title="Los servidores salientes o2switch tienen una buena reputacion"
+    caption="Los servidores tienen una buena reputacion"
+    alt="Captura de pantalla de la herramienta SenderBase"
+/>
+
+
+## ¿Se puede ir mas lejos en la reputacion de los correos salientes?
+
+Es posible, ademas de esta infraestructura dedicada unica, autenticar los correos que envia desde
+nuestros servidores.
+
+Algunos proveedores solicitan en efecto que sus mensajes esten firmados para asegurarse de que el servidor que envia el correo
+es bien legitimo.
+
+De manera general, encontrara informacion complementaria aqui:
+[Autenticacion SPF y DKIM](/cpanel/emails/delivrabilite-spf-dkim)
+
+
+## ¡Quiero hacer prospeccion por correo!
+
+Ya sea un particular, una empresa, o cualquier otro organismo: enviar mensajes comerciales a un
+destinatario que no lo ha solicitado es contrario a nuestras condiciones generales de venta.
+
+**Por el contrario**, una empresa que mantiene una gestion de informacion, o comercial, con sus clientes que han
+**solicitado recibir un boletin** no supone problema. Lo mismo ocurre con todo foro, asociacion, sitio
+web que desee informar a sus miembros de sus novedades.
+
+Pongase en el lugar de una persona que recibe mensajes publicitarios no deseados. ¿Como va a reaccionar?
+  * Ignorara su mensaje.
+  * Eventualmente declarara como SPAM el mensaje ante su proveedor.
+  * A fuerza de recibir mensajes no deseados, la persona hara todo lo posible para hacer bloquear su nombre de dominio en
+    las listas negras de las que hablabamos al principio de este articulo.
+
+Concretamente y como puede ver, enviar un correo comercial no solicitado no es realmente juicioso.

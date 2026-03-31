@@ -1,0 +1,95 @@
+---
+title: ¿Cómo definir a o2switch como contacto técnico de un servicio OVH?
+sidebar_label: O2switch contacto técnico OVH
+description: En el marco de la oferta comercial de migración de sitio, puede definir a o2switch como contacto técnico en OVH
+hide_table_of_contents: true
+tags:
+  - questions
+---
+# Definir a o2switch como contacto técnico de un servicio OVH
+
+En el marco de la oferta comercial de [migración de sitio web](https://www.o2switch.fr/changer-hebergeur-web/) que
+ofrece o2switch, podemos solicitarle que establezca a o2switch como **contacto técnico**
+de un nombre de dominio o de un servicio de alojamiento contratado en OVH.
+
+Este procedimiento **otorga accesos técnicos a o2switch sobre un servicio que usted tiene en OVH**. Esto evita proporcionar
+sus códigos de OVH al soporte de o2switch y desactivar la doble autenticación de OVH, por ejemplo. En definitiva, es
+un procedimiento más seguro que evita compartir contraseñas.
+
+Del lado de o2switch, esto nos permite asistirle mejor en los siguientes casos:
+
+  * [cambiar los DNS de un nombre de dominio registrado en OVH](/nom-de-domaine/changer-dns/ovh), para por ejemplo hacerlo
+    apuntar hacia o2switch,
+  * realizar cambios en la zona DNS de un nombre de dominio registrado en OVH y con los DNS de OVH,
+  * en el caso de una migración de sitio web, esto nos permite recuperar los accesos FTP y de base de datos
+
+## Definir el contacto técnico de o2switch
+
+En primer lugar, conéctese a su cuenta OVH.
+
+Una vez conectado, haga clic en su identificador de cliente que se encuentra en la parte superior derecha. Luego haga clic en
+la sección `Gestión de contactos`.
+
+<Image
+    src="/img/docs/questions/ovh-contact-tech-1.png"
+    title="Conexión a la interfaz de OVH para gestionar los contactos técnicos"
+    caption="Conexión a la interfaz de OVH para gestionar los contactos técnicos"
+    alt="Captura de pantalla del panel de OVH para añadir a o2switch como contacto técnico"
+/>
+
+La página siguiente mostrará todos los servicios que tiene en OVH. Antes de definir a o2switch como
+contacto técnico en uno de sus servicios, debe prestar atención a la columna `Servicio`.
+
+En efecto, OVH separa los diferentes tipos de servicios, por lo que debe asegurarse de elegir la línea correcta con el servicio adecuado:
+  * `Compartido` si desea dar a o2switch los derechos de acceso a su alojamiento OVH. Esto nos permitirá
+    cambiar la contraseña FTP para recuperar sus datos.
+  * `Dominio` si desea dar a o2switch la posibilidad de cambiar los DNS de su nombre de dominio.
+  * Y si desea otorgar ambos tipos de derechos (gestión del alojamiento + gestión del dominio), entonces deberá
+    realizar la operación dos veces, en el servicio `Compartido` y `Dominio`
+
+Para otorgar los derechos técnicos a o2switch sobre uno de sus servicios, debe buscar la línea
+correspondiente, prestando atención al `Nombre del servicio` y al `Servicio`. Luego debe hacer clic en el icono 3 y
+después en `Modificar los contactos`.
+
+<Image
+    src="/img/docs/questions/ovh-contact-tech-2.png"
+    title="Página con la lista de servicios OVH para cambiar el contacto técnico de un servicio"
+    caption="Página con la lista de servicios OVH para cambiar el contacto técnico de un servicio"
+    alt="Captura de pantalla del panel de OVH para añadir a o2switch como contacto técnico"
+/>
+
+En la siguiente pantalla que aparece, debe poner el contacto `ya60018-ovh` como contacto técnico. `ya60018-ovh`
+corresponde a una cuenta gestionada por o2switch y utilizada durante las transferencias de sitios web o si necesita
+asistencia en una operación de cambio de DNS.
+
+<Image
+    src="/img/docs/questions/ovh-contact-tech-3.png"
+    title="Configuración del contacto ya60018-ovh de o2switch en OVH"
+    caption="Configuración del contacto ya60018-ovh de o2switch en OVH"
+    alt="Captura de pantalla del panel de OVH para añadir a o2switch como contacto técnico"
+/>
+
+
+Tras esto, OVH le enviará un correo electrónico con un enlace para validar el cambio de contacto técnico. Este correo
+también se enviará a o2switch para confirmación. Debe hacer clic en el enlace presente en el correo electrónico.
+
+<Image
+    src="/img/docs/questions/ovh-contact-tech-email-4.png"
+    title="Correo de confirmación del cambio de contacto técnico OVH"
+    caption="Correo de confirmación del cambio de contacto técnico OVH"
+    alt="Captura de pantalla del panel de OVH para añadir a o2switch como contacto técnico"
+/>
+
+Después de hacer clic en el enlace presente en el correo electrónico enviado por OVH, debe hacer clic en el icono de acción y luego en
+`Aceptar la solicitud`.
+
+<Image
+    src="/img/docs/questions/ovh-contact-tech-email-5.png"
+    title="Confirmación del cambio de contacto técnico"
+    caption="Confirmación del cambio de contacto técnico"
+    alt="Captura de pantalla del panel de OVH para añadir a o2switch como contacto técnico"
+/>
+
+Tras esto, es el turno de o2switch de validar por su parte. A tal efecto, en cuanto el trámite esté realizado de su
+lado, no dude en indicarlo contactando al soporte o respondiendo a la conversación en curso con el soporte
+relativa a la migración de su sitio web o cambio de DNS.

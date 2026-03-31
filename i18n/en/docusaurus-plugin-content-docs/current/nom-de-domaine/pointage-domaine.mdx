@@ -1,0 +1,130 @@
+---
+title: How to point a domain name to an o2switch hosting?
+sidebar_label: Domain Pointing
+description: Procedure to point a domain name to an o2switch web hosting
+image: /img/docs/nom-de-domaine/pointage-ip-manuel.png
+tags:
+  - domain name
+  - dns zone
+  - dns
+  - authcode
+---
+# How to point a domain to an o2switch account?
+
+If you have domains with another domain provider, you can use them on your
+**[web hosting](https://www.o2switch.fr/hebergement-illimite/)** o2switch account. This is called **pointing a domain
+to o2switch**.
+
+You have three options if you wish to use one of the domains you manage with another registrar:
+
+<Badge text="A" /> You can transfer the domain entirely, so that o2switch takes over complete management of the
+domain. Complete management means administrative and technical management. The domain changes registrar.
+
+<Badge text="B" /> You can keep the domain with the provider where it currently is and make a
+**DNS change** to point the domain to your o2switch web hosting. This is called a technical
+change in this case. The administrative part does not change.
+
+<Badge text="C" /> You can keep the DNS of your domain registrar and point the domain name
+manually to the IP address of your o2switch hosting. This method is not recommended but remains possible.
+
+After pointing the domain to o2switch, with one or another of these methods, the next step is to
+configure the domain on your hosting using the [configured domains](/cpanel/domaines/configuration-domaine) tool.
+
+## Complete Domain Transfer
+
+For a complete domain transfer, you need to start by [ordering the domain
+name](https://clients.o2switch.fr/acheter-nom-de-domaine) from your client area.
+
+The complete transfer operation is paid, as it also renews the domain for 1 year. You can do
+this before your domain expires: in that case, plan for 20-30 days before the domain expiration since the
+transfer is not immediate. Once the domain has expired, the transfer is no longer possible.
+
+Following this order, you will receive a `domain transfer` email. This email explains the domain transfer
+process and asks you for two things:
+  * the transfer code for your domain, also called authcode or eppcode. It is a kind of password associated with
+    your domain that allows us to take over its management.
+  * the unlocking of the domain name.
+
+If needed, we explain how to find this information at the following providers:
+
+  * [Get the transfer code at Bookmyname](/nom-de-domaine/code-transfert/bookmyname)
+  * [Get the transfer code at Gandi](/nom-de-domaine/code-transfert/gandi)
+  * [Get the transfer code at OVH](/nom-de-domaine/code-transfert/ovh)
+  * [Get the transfer code at Ionos/1&1](/nom-de-domaine/code-transfert/ionos-1and1)
+  * [Get the transfer code at Online](/nom-de-domaine/code-transfert/online)
+
+Once you have the transfer code, you can enter it in your o2switch client area to initiate the
+transfer.
+
+You can enter the transfer code by navigating to `Manage my services` then `Domain status`, then
+clicking on the `...` next to the domain to display the menu with available actions. One of the actions will be
+to initiate the domain transfer.
+
+Generally, a complete domain transfer takes between 5 and 7 days. Sometimes there is an email validation.
+
+After the 5 to 7 day period, if everything goes well, we will have taken over the domain management and the DNS will point
+to our hosting.
+
+During the complete domain transfer (5 to 7 days), the domain continues to point to your previous provider.
+It is only at the end of the transfer that the domain will point to your o2switch hosting. There is no
+"abrupt" cut of the domain during this transfer time.
+
+On your side, do not forget to configure the domain using the [configured
+domains](/cpanel/domaines/configuration-domaine) tool in cPanel. This is the tool that links your domain
+name to a directory, of your choice, on your hosting. You can do this operation before, during or
+after the domain transfer.
+
+## DNS Change
+
+The other method consists of keeping the domain with the provider where it is registered but changing the DNS associated
+with the domain. This will have the effect of pointing the entire domain to our hosting offers (including
+webmail and email).
+
+The DNS to set on the domain are the following:
+  * `ns1.o2switch.net`
+  * `ns2.o2switch.net`
+
+This DNS change is possible in the client interface of your domain provider. We explain in detail
+this operation for the following providers:
+
+  * [Change DNS servers when the domain is at Bookmyname](/nom-de-domaine/changer-dns/bookmyname)
+  * [Change DNS servers when the domain is at OVH](/nom-de-domaine/code-transfert/ovh)
+  * [Change DNS servers when the domain is at Ionos/1&1](/nom-de-domaine/code-transfert/ionos-1and1)
+  * [Change DNS servers when the domain is at Gandi](/nom-de-domaine/code-transfert/gandi)
+  * [Change DNS servers when the domain is at Online](/nom-de-domaine/code-transfert/online)
+
+About 24 hours later, the domain will point to our hosting offers.
+
+On your side, do not forget to configure the domain using the [additional
+domains](/cpanel/domaines/configuration-domaine) tool in cPanel. This is
+the tool that links your domain name to a directory, of your choice, on your hosting.
+You can do this operation before, during or after the domain transfer.
+
+## Manual Pointing with IP Address
+
+If you do not want to fully transfer your domain name, nor change the DNS servers (because you have
+other services that you do not want to modify), another method consists of manually pointing the
+domain to the IP address of the o2switch hosting server.
+
+This gives you the ability to precisely point only what you want to the o2switch hosting.
+
+To do this, you will need the IP address of your o2switch hosting. This IP address can be found
+in cPanel, in the menu displayed on the right side of the home page, in the `Shared IP Address` section.
+
+<Image
+    src="/img/docs/nom-de-domaine/pointage-ip-manuel.png"
+    title="How to find the IP address of your o2switch hosting"
+    caption="You can find the IP address of your o2switch hosting from cPanel"
+    alt="Screenshot of cPanel explaining how to retrieve the IP address"
+/>
+
+## DNS Change then Domain Transfer
+
+These methods are not incompatible with each other.
+
+In fact, it is recommended to do this in two steps:
+  1. first, perform the DNS change operation. This will have the effect of pointing the domain
+     to our hosting within 24 hours.
+  2. Then, perform the complete domain name transfer. The complete transfer takes 5 to 7 days but since the DNS
+     change was done beforehand, the domain already points to our hosting and the delay is mainly administrative. There
+     will be no cut of the domain or hosting service during this time.

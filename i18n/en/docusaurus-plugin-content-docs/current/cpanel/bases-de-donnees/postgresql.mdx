@@ -1,0 +1,46 @@
+---
+title: Create PostgreSQL databases
+sidebar_label: PostgreSQL
+description: "The PostgreSQL tool allows you to create PostgreSQL databases, users and manage permissions"
+image: /img/docs/tools/postgresql_databases.png
+tags:
+  - cpanel
+  - shared hosting
+  - unique offer
+  - scale'up offer
+  - postgresql
+  - phpPgAdmin
+  - databases
+---
+import ToolCard from '@site/src/components/ToolCard';
+import Image from '@site/src/components/Image';
+import CpanelIcon from '@site/src/components/CpanelIcon';
+import PreviewToolCard from '@site/src/components/PreviewToolCard';
+import YoutubeVideo from "@site/src/components/YoutubeVideo";
+
+# PostgreSQL Databases
+
+The **PostgreSQL databases** tool allows you to create PostgreSQL databases, users and manage user
+permissions on databases.
+
+cPanel allows fairly detailed control of users and permissions on databases.
+
+A database can be managed by several different users.
+Additionally, it is possible to control what types of permissions a user has on a database
+(select, insert, etc...).
+
+As a reminder, on your [cPanel hosting account](https://www.o2switch.fr/hebergement-illimite/) you can create
+as many databases as you wish, there are no limits.
+
+<PreviewToolCard tool='postgresql_databases' />
+
+:::danger
+It is likely that we will **stop offering PostgreSQL databases** (and phpPgAdmin) in the future. For
+several reasons:
+  * these databases are very little used/requested by our clients
+  * the offered version is old (9.6) and we do not have the ability to update it as it depends on cPanel
+  * cPanel does not wish to [offer/maintain a version different from the one provided by the OS used](https://support.cpanel.net/hc/en-us/articles/360052941573-Can-I-upgrade-PostgreSQL-on-my-server)
+  * but most importantly the cPanel editor plans to [remove PostgreSQL support](https://features.cpanel.net/c/63-sunset-support-for-postgresql)
+
+If cPanel removes PostgreSQL support, we will be forced to do the same.
+:::

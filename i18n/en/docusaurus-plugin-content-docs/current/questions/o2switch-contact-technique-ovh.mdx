@@ -1,0 +1,95 @@
+---
+title: How to set o2switch as the technical contact for an OVH service?
+sidebar_label: O2switch technical contact OVH
+description: As part of the commercial site migration offer, you can set o2switch as the technical contact at OVH
+hide_table_of_contents: true
+tags:
+  - questions
+---
+# Setting o2switch as the technical contact for an OVH service
+
+As part of the commercial [website migration](https://www.o2switch.fr/changer-hebergeur-web/) offer
+provided by o2switch, we may ask you to set o2switch as the **technical contact**
+for a domain name or a hosting service ordered at OVH.
+
+This procedure **gives o2switch technical access to a service you have at OVH**. This avoids having to provide
+your OVH credentials to o2switch support and disabling OVH two-factor authentication, for example. Ultimately, this is
+a more secure procedure that avoids password sharing.
+
+On the o2switch side, this allows us to better assist you in the following cases:
+
+  * [changing the DNS of a domain name registered at OVH](/nom-de-domaine/changer-dns/ovh), for example to point
+    it to o2switch,
+  * making changes to the DNS zone of a domain name registered at OVH with OVH DNS,
+  * in the case of a website migration, this allows us to retrieve FTP and database access
+
+## Setting the o2switch technical contact
+
+First, log in to your OVH account.
+
+Once logged in, click on your client identifier located at the top right. Then click on
+the `Contact Management` section.
+
+<Image
+    src="/img/docs/questions/ovh-contact-tech-1.png"
+    title="Logging in to the OVH interface to manage technical contacts"
+    caption="Logging in to the OVH interface to manage technical contacts"
+    alt="Screenshot of the OVH dashboard for adding o2switch as technical contact"
+/>
+
+The next page will display all the services you have at OVH. Before setting o2switch as
+the technical contact on one of your services, pay close attention to the `Service` column.
+
+Indeed, OVH separates the different types of services, so you need to make sure you choose the correct line with the right service:
+  * `Shared` if you want to give o2switch access rights to your OVH hosting. This will allow us to
+    change the FTP password to retrieve your data.
+  * `Domain` if you want to give o2switch the ability to change the DNS of your domain name.
+  * And if you want to grant both types of rights (hosting management + domain management), then you will need to
+    perform the operation twice, on the `Shared` service and the `Domain` service
+
+To grant technical rights to o2switch on one of your services, you need to find the correct
+corresponding line, paying attention to the `Service Name` and `Service`. Then click on the 3 icon and
+then on `Modify contacts`.
+
+<Image
+    src="/img/docs/questions/ovh-contact-tech-2.png"
+    title="Page with the list of OVH services to change the technical contact of a service"
+    caption="Page with the list of OVH services to change the technical contact of a service"
+    alt="Screenshot of the OVH dashboard for adding o2switch as technical contact"
+/>
+
+On the next screen that appears, you need to enter the contact `ya60018-ovh` as the technical contact. `ya60018-ovh`
+corresponds to an account managed by o2switch and used during website transfers or if you need
+assistance with a DNS change operation.
+
+<Image
+    src="/img/docs/questions/ovh-contact-tech-3.png"
+    title="Setting up the ya60018-ovh o2switch contact at OVH"
+    caption="Setting up the ya60018-ovh o2switch contact at OVH"
+    alt="Screenshot of the OVH dashboard for adding o2switch as technical contact"
+/>
+
+
+Following this, OVH will send you an email with a link to validate the technical contact change. This email will
+also be sent to o2switch for confirmation. You need to click on the link in the email.
+
+<Image
+    src="/img/docs/questions/ovh-contact-tech-email-4.png"
+    title="Confirmation email for the OVH technical contact change"
+    caption="Confirmation email for the OVH technical contact change"
+    alt="Screenshot of the OVH dashboard for adding o2switch as technical contact"
+/>
+
+After clicking the link in the email sent by OVH, you need to click on the action icon and then on
+`Accept the request`.
+
+<Image
+    src="/img/docs/questions/ovh-contact-tech-email-5.png"
+    title="Confirmation of the technical contact change"
+    caption="Confirmation of the technical contact change"
+    alt="Screenshot of the OVH dashboard for adding o2switch as technical contact"
+/>
+
+Following this, it is o2switch's turn to validate on their side. To that end, as soon as the process is completed on your
+side, do not hesitate to let us know by contacting support or by replying to the ongoing exchange with support
+regarding the migration of your website or DNS change.

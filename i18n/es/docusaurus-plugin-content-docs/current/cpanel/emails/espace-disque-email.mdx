@@ -1,0 +1,79 @@
+---
+title: Uso del espacio en disco para los correos
+sidebar_label: Espacio en disco Mail
+description: La herramienta Email Disk Usage permite controlar el espacio en disco consumido por las direcciones de correo y eliminar masivamente correos
+image: /img/docs/tools/email_disk_usage.png
+tags:
+  - cpanel
+  - alojamiento compartido
+  - oferta única
+  - oferta scale'up
+  - correos electrónicos
+---
+import ToolCard from '@site/src/components/ToolCard';
+import Image from '@site/src/components/Image';
+import CpanelIcon from '@site/src/components/CpanelIcon';
+import PreviewToolCard from '@site/src/components/PreviewToolCard';
+import YoutubeVideo from "@site/src/components/YoutubeVideo";
+
+# Control del uso de espacio en disco de los correos
+
+La herramienta **Email Disk Usage** permite controlar el nivel de espacio en disco consumido por las direcciones de correo creadas en
+el alojamiento.
+
+Aunque nuestros planes de alojamiento sean [ilimitados](https://www.o2switch.fr/hebergement-illimite/),
+se recomienda igualmente prestar atención al espacio en disco o al número de correos contenidos en un buzón
+para conservar el rendimiento de la cuenta de correo.
+
+Por ejemplo, una búsqueda en un buzón de correo con mucho historial será más lenta que una cuenta
+de correo con pocos mensajes.
+
+Esta herramienta permite verificar el espacio en disco consumido por las cuentas de correo y también permite hacer limpieza
+eliminando correos mediante filtros Dovecot.
+
+<PreviewToolCard tool='email_disk_usage' />
+
+## Verificación del espacio en disco
+
+Para verificar el tamaño de una cuenta de correo, basta con ir a la herramienta y seleccionar la dirección de correo a
+verificar en el menú desplegable.
+
+Se mostrará una tabla que listará todas las carpetas contenidas en la dirección de correo, seguido del número de mensajes y del
+espacio en disco consumido.
+
+<Image
+    src="/img/docs/cpanel/emails/controle-espace-disque-email.png"
+    title="Espacio en disco consumido por la dirección de correo"
+    caption="Control del espacio en disco consumido por la dirección de correo"
+    alt="Captura de pantalla de la herramienta que permite verificar el espacio en disco consumido por una dirección de correo"
+/>
+
+Para cada carpeta, es posible lanzar una eliminación masiva para hacer limpieza.
+
+## Eliminación masiva con filtros Dovecot
+
+Al hacer clic en **Manage** frente a una de las carpetas, es posible desplegar el menú que permite hacer
+limpieza.
+
+Este menú permite lanzar una eliminación masiva de mensajes utilizando filtros Dovecot. Los filtros ya están
+predefinidos, puede por ejemplo eliminar:
+  * los mensajes de más de 1 año
+  * los mensajes de más de 30 MB
+  * los mensajes ya leídos
+  * todos los mensajes
+
+<Image
+    src="/img/docs/cpanel/emails/email-suppression-massive.png"
+    title="Los filtros para eliminar masivamente correos"
+    caption="La herramienta para eliminar masivamente correos a partir de filtros Dovecot para hacer limpieza"
+    alt="Captura de pantalla de la herramienta que permite eliminar masivamente correos con filtros Dovecot"
+/>
+
+También es posible eliminar mensajes redactando su propio filtro, siguiendo [los filtros de búsqueda
+de Dovecot](https://doc.dovecot.org/main/core/man/doveadm-search-query.7.html).
+
+:::danger
+Atención, toda eliminación mediante esta herramienta es definitiva. No es posible volver atrás en la operación.
+
+Sea extremadamente prudente, sobre todo si utiliza filtros personalizados
+:::

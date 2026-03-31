@@ -1,0 +1,44 @@
+---
+title: ModSecurity
+sidebar_label: ModSecurity
+description: The tool ModSecurity permet d'activer ou non des sécurités complémentaires sur le serveur Web WAF.
+image: /img/docs/tools/modsecurity.png
+tags:
+  - cpanel
+  - shared hosting
+  - unique offer
+  - securite
+  - ModSecurity
+---
+
+# Fonctionnement de ModSecurity
+
+The tool **ModSecurity** allows you to radd une surcouche de security sur le serveur Web.
+
+Il est présent sur toutes les offres d'hosting Web [o2switch](https://www.o2switch.fr/).
+
+Cela allows you to bloquer certaines requêtes potentiellement malveillantes et donc améliore la security de votre hosting et de vos sites.
+
+Avec this tool, c'est assez simple, you can enable / désenable la surcouche de security pour vos domaines de manière distinct et en un clic.
+
+<PreviewToolCard tool='mod_security' />
+
+You can également manage this tool depuis the tool [Tiger Protect](/cpanel/o2switch/tiger-protect-waf) on your **cPanel**.
+
+## Quelles type d'erreur ModSecurity peut générer ?
+
+ModSecurity est assez puissant et allows you to filtrer beaucoup de choses.
+
+You can avoir différents codes d'erreur `HTTP` renvoyés par celui-ci :
+
+* `406 Not acceptable`
+* `403 Forbidden`
+* `429 Too many redirect`
+
+Si vous rencontrez l'une de ces erreurs et que vous ne savez d'où elle peut provenir, you can alors simplement essayer de désenable **ModSecurity** on your domaine.
+
+You can for example voir ce type d'erreur dans les logs du serveur Web depuis the tool [Erreurs](/cpanel/mesures/erreurs-apache) on your **cPanel**.
+
+Si l'erreur ne vient pas de là, vous pourrez le réenable à la volée.
+
+L'activation / désactivation est à effet immédiat.

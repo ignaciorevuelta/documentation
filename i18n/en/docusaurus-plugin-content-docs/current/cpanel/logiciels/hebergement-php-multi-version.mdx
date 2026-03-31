@@ -1,0 +1,181 @@
+---
+title: Sélectionner une version de PHP
+sidebar_label: PHP
+description: 'The tool sélectionner une version de PHP allows you to configure your environnement PHP : choix de la version, des modules chargés, php.ini'
+image: /img/docs/tools/lvephpsel.png
+tags:
+  - cpanel
+  - shared hosting
+  - unique offer
+  - scale'up offer
+  - php
+  - php.ini
+---
+
+# Sélectionner une version de PHP
+
+The tool **sélectionner une version de PHP** (select php version) allows you to modify l'environnement PHP de votre
+[shared hosting cPanel](https://www.o2switch.fr/hebergement-illimite/). Plusieurs configurations sont possibles :
+  * You can **changer la version de PHP**, vous avez le choix entre *PHP 4.4, PHP 5.1, PHP 5.2, PHP 5.3, PHP 5.4,
+PHP 5.5, PHP 5.6, PHP 7, PHP 7.1, PHP 7.2, PHP 7.3, PHP 7.4, PHP 8.0, PHP 8.1, PHP 8.2 et PHP 8.3*
+(mis à jour le 03/10/2024)
+  * You can **changer les modules PHP chargés**, you can enable des modules ou en désenable
+  * You can **changer la configuration du php.ini**, pour forcer l'affichage des erreurs ou augmenter la mémoire par
+script PHP for example
+
+L'offre d'o2switch hosting supporte également d'autres langages comme [NodeJS, Python et
+Ruby](/guides/langages-supportes-php-node-ruby-python).
+
+<PreviewToolCard tool='lvephpsel' />
+
+## Tutoriel vidéo
+
+In this video tutorial, we see how to changer l'environnement de PHP sur l'hosting space.
+
+<YoutubeVideo id='Ybbo2AL9xag' title="How to modify l'environnement et la version de PHP ?"/>
+
+## Modify l'environnement PHP
+
+The tool de sélection de version de PHP allows you to changer la version de PHP utilisé on your hosting, les modules
+PHP chargés et la configuration php.ini.
+
+### Version native de PHP
+
+La version dîte **native** de PHP est la version de PHP présente **by default** sur l'hosting.
+
+Cette version de PHP est susceptible **d'évoluer dans le temps**. À cet instant, la version native de PHP est **PHP 8.1**.
+Mais dans les mois à venir, la version native peut évoluer vers PHP 8.2 ou plus.
+
+La version native n'évolue pas fréquemment. Le rythme de changement est de 1 fois par an ou tous les 2 ans en fonction
+des préconisations de PHP et des évolutions dans le langage.
+
+Si vous avez besoin de rester bloqué sur une version précise de PHP, alors you need to choisir une version **non native**.
+You can décider de choisir **PHP 8.1 non natif** et ainsi, vous restez toujours sur cette version de PHP. La version
+de PHP activé sur l'hosting ne sera pas impacté par les mises à jour que réalise o2switch.
+
+Si vous souhaitez être en mesure de changer les modules PHP chargés et la configuration php.ini, il est nécessaire de
+basculer sur une version **non native**.
+
+In summary, la version native, c'est configuration by default de PHP de l'hosting. Si vous avez besoin de
+personnaliser PHP, you need to passer sur une version non native.
+
+### Changer la version de PHP
+
+By default, le sélecteur de PHP est situé sur la version **native**. Cela indique que ça utilise la configuration par
+défaut du serveur, que nous avons mis en place.
+
+Pour personnaliser PHP, you need to commencer par sélectionner une version non native, for example PHP 8.3, puis valider
+le choix by clicking on **Apply**.
+
+En validant ce choix, un tableau avec la liste des extensions possibles apparaît et un lien **Options** apparaît
+également.
+
+Certaines extensions sont cochées by default, il est recommandé de le laisser, ce sont les extensions de base, celles
+qui sont indispensables au bon fonctionnement de la plupart des scripts.
+
+<Image
+    src="/img/docs/cpanel/logiciels/php-selecteur-version.png"
+    alt="Screenshot de the tool allowing to sélectionner la version de PHP sur un o2switch hosting"
+    caption="Après avoir sélectionné une version non native de PHP, nous pouvons personnaliser l'environnement PHP"
+    title="Screenshot de the tool de sélection de version de PHP" />
+
+The tool de changement de version de PHP contient plusieurs zones intéressantes.
+
+<Badge text="A" type="danger" /> L'onglet **Extension** permet de charger/décharger des modules PHP.
+
+<Badge text="B" type="danger" />  L'onglet **Options** permet d'accéder à l'outil permettant de modifier certains
+réglages PHP. La partie **Options** allows you to modify le `php.ini`
+
+<Badge text="C" type="danger" />  Le bouton **Reset to default** permet de rétablir les réglages par défaut. En cas
+d'erreurs, ça allows you to revenir sur la configuration de base de l'hosting.
+
+<Badge text="D" type="danger" /> Dans le menu déroulant s'affiche la version de PHP courante / ou la version de PHP
+sélectionné dans le cadre d'un changement de version.
+
+À cet instant les versions suivantes de PHP sont proposées : PHP 4.4, PHP 5.1, PHP 5.2, PHP 5.3, PHP 5.4, PHP 5.5,
+PHP 5.6, PHP 7, PHP 7.1, PHP 7.2, PHP 7.3, PHP 7.4, PHP 8.0, PHP 8.1, PHP 8.2 et PHP 8.3 (mis à jour le 03/10/2024)
+
+<Badge text="E" type="danger" />  Le bouton **Apply** permet de valider les changements dans la version de PHP ou dans
+la liste des modules PHP chargés. Lorsque le bouton s'affiche, cela signifie qu'il y a un réglage en attente qui n'a pas
+été enregistré. Lorsque tout est enregistré, le bouton disparait.
+
+<Badge text="F" type="danger" />  Vous pouvez cocher/décocher des module PHP librement. Attention, cela peut avoir un
+impact sur vos sites internet, ne désactivez pas des modules sans savoir à quoi ils correspondent. Certains modules
+comme MySQL ou PDO sont nécessaires au fonctionnement de la majorité des sites internet.
+
+### Changer la configuration PHP php.ini
+
+Après avoir changé la version de PHP vers une version **non native**, you can cliquer sur l'onglet **Options**
+pour ouvrir the tool allowing to modify le php.ini.
+
+<Image
+    src="/img/docs/cpanel/logiciels/php-changer-phpini.png"
+    alt="Screenshot de the tool allowing to changer le php.ini de PHP sur un o2switch hosting"
+    caption="Après avoir sélectionné une version non native de PHP,nous pouvons changer le php.ini"
+    title="Screenshot de the tool allowing to changer le php.ini" />
+
+Les options de personnalisations du `php.ini` sont limitées, vous n'avez pas la possibilité de tout modify. Mais vous
+pouvez changer les options les plus courantes, for example (non exhaustif) :
+  * **display_errors** : permet l'affichage ou non des erreurs PHP (off by default)
+  * **max_execution_time** : temps d'exécution max d'un script PHP
+  * **memory_limit** : mémoire max allouée pour chaque processus PHP
+  * **post_max_size** et **upload_max_filesize** : permettent d'augmenter la taille des fichiers envoyés via PHP (upload
+    http)
+
+Ces modifications sont très rapides à être effectives, la prise en compte est quasi-immédiate. You can check très
+simplement si vos modifications sont prises en compte en plaçant à la racine de votre site un fichier `info.php` avec ce
+code :
+
+```php title="info.php"
+<?php
+phpinfo();
+```
+
+En vous rendant sur la page `info.php` avec un navigateur web, la configuration PHP s'displaya. Pensez à bien delete
+ce fichier info.php une fois vos tests terminés.
+
+## Usages avancés
+
+### Chemins vers les différentes versions des exécutables
+
+Plusieurs versions de PHP sont proposées, il est parfois nécessaire de connaitre le chemin vers les différentes
+versions des exécutables, notamment lorsque PHP est utilisé comme une commande CLI (for example dans une cron job).
+
+Pour un exemple d'utilisation, voir le  [tutoriel sur la modification du
+$PATH](/guides/langages-supportes-php-node-ruby-python)
+
+```bash title="Chemin vers les exécutables de PHP"
+/opt/alt/php44/usr/bin/php
+/opt/alt/php51/usr/bin/php
+/opt/alt/php52/usr/bin/php
+/opt/alt/php53/usr/bin/php
+/opt/alt/php54/usr/bin/php
+/opt/alt/php55/usr/bin/php
+/opt/alt/php56/usr/bin/php
+/opt/alt/php70/usr/bin/php
+/opt/alt/php71/usr/bin/php
+/opt/alt/php72/usr/bin/php
+/opt/alt/php73/usr/bin/php
+/opt/alt/php74/usr/bin/php
+/opt/alt/php80/usr/bin/php
+/opt/alt/php81/usr/bin/php
+/opt/alt/php82/usr/bin/php
+/opt/alt/php83/usr/bin/php
+```
+
+## Erreurs courantes
+
+Si vos modifications ne sont pas prises en comptes, ça vient généralement de l'une de ces trois raisons :
+  * vous avez mal validé votre version de PHP avec le bouton **Apply**. C'est très fréquent comme erreur, pensez à le
+    check même si cela paraît simple.
+  * vous avez des règles dans votre fichier `.htaccess` qui tente de redéfinir la version de PHP. Cela arrive souvent
+lorsqu'il y a une migration d'un hébergeur à l'autre. Chaque hébergeur à sa méthode pour traiter les versions et la
+configuration de PHP. Ce que vous avez dans votre fichier .htaccess (addHandler, addType etc...) peut causer des
+conflits avec votre hosting. Dans ce cas, you need to delete les lignes concernées ou mettre un # devant pour les
+neutraliser.
+  * vous avez un fichier `php.ini` à la racine de votre site. Cela entre en conflit avec le fonctionnement du sélecteur
+    de versions de PHP, you need to désenable ce php.ini en supprimant le fichier ou en le renommant.
+  * pour des versions de PHP inférieures à PHP 7, pensez à cocher le module **mysql** dans la liste des extensions, ce
+    dernier ne sera pas coché by default (car supprimé depuis PHP 7)
+
+

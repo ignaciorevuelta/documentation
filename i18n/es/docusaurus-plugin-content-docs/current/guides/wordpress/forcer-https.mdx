@@ -1,0 +1,119 @@
+---
+title: Forzar el uso de HTTPS en un sitio WordPress en o2switch con WPTiger
+sidebar_label: Forzar el HTTPS
+description: Este tutorial explica cómo forzar el uso de HTTPS en un sitio WordPress alojado en o2switch
+image: /img/docs/guides/wordpress/forcer-site-wordpress-https.png
+tags:
+  - guides
+  - wordpress
+  - softaculous
+---
+# ¿Cómo forzar el HTTPS en un sitio WordPress existente?
+
+En su **[alojamiento web](https://www.o2switch.fr/hebergement-illimite/) o2switch**, es posible **forzar
+el uso de HTTPS** en un sitio WordPress en pocos clics.
+
+Este procedimiento es habitualmente complejo ya que requiere revisar toda la base de datos del sitio
+para buscar las ocurrencias de la dirección del sitio en HTTP y reemplazarlas por la versión HTTPS. Esto con el fin de
+evitar [el problema de contenido mixto](https://developer.mozilla.org/fr/docs/Web/Security/Mixed_content).
+
+Afortunadamente, todo esto se simplifica con [la herramienta WPTiger](/cpanel/o2switch/wptiger/) que se encarga de todo por
+usted.
+
+Para forzar el uso de HTTPS en un sitio WordPress, hay que:
+
+<Badge text="1" /> [Conectarse a la interfaz de administración](/guides/cpanel/comment-se-connecter) del alojamiento
+
+<Badge text="2" /> Si aún no lo ha hecho, [genere gratuitamente un certificado
+SSL](/cpanel/securite/lets-encrypt-ssl-gratuit) con Let's Encrypt SSL que se encuentra en cPanel en la categoría
+`seguridad`
+
+<Badge text="3" /> Navegar a [la herramienta WPTiger](/cpanel/o2switch/wptiger/) y hacer clic en `Gestionar mi sitio`. La
+primera carga puede ser lenta, es normal, la herramienta debe detectar todos los sitios alojados y recuperar la
+información de cada sitio.
+
+<Badge text="4" /> Luego, hay que hacer clic en el botón `Forzar el sitio en HTTPS` en la sección de `Información
+técnica`
+
+<Badge text="5" /> En el 95% de los casos, el sitio debería funcionar en este momento. Si no es así, puede
+consultar la lista de cosas a verificar al final de la página.
+
+:::info[Contenido mixto]
+Este procedimiento permite corregir la mayoría de [los problemas de contenido
+mixto](https://developer.mozilla.org/fr/docs/Web/Security/Mixed_content).
+
+El contenido mixto corresponde a una página de un sitio web en la que no todos los recursos se cargan en
+HTTPS. El navegador web considera estos recursos como peligrosos y puede bloquearlos. Esto puede provocar errores
+de visualización o mostrar un candado HTTPS naranja en el navegador web.
+:::
+
+<Image
+    src="/img/docs/guides/wordpress/forcer-site-wordpress-https.png"
+    title="Forzar el uso de HTTPS en un sitio WordPress alojado en o2switch"
+    caption="Cómo forzar el HTTPS en un sitio WordPress alojado en o2switch con WPTiger"
+    alt="Captura de pantalla de la herramienta WPTiger que muestra cómo forzar el HTTPS"
+/>
+
+
+## Cambio no aplicado
+
+### Elementor
+
+Si utiliza Elementor, también debe realizar el cambio de dirección desde Elementor.
+
+En efecto, Elementor no almacena los datos de las páginas de la misma manera que WordPress. Desde el punto de vista de WPTiger,
+los datos gestionados por Elementor son ilegibles, por lo que no puede cambiar la dirección correctamente.
+
+Para solucionar esto, hay que utilizar la herramienta de cambio de dirección proporcionada por Elementor para corregir las
+ocurrencias restantes con la antigua dirección del sitio.
+
+El procedimiento se explica [en el sitio
+de Elementor](https://elementor.com/help/i-changed-the-url-of-my-website-and-elementor-does-not-work-anymore/). Hay que
+hacer lo indicado en la sección `Use Elementor tools to replace Elementor content`.
+
+Así que hay que ir a `Elementor` luego `Tools / Herramientas` y `Replace URL / Reemplazar URL`
+
+<Image
+    src="/img/docs/guides/wordpress/replace-elementor.png"
+    title="Cambiar la dirección de un sitio Elementor"
+    caption="Herramientas para cambiar la dirección de un sitio en Elementor"
+    alt="Captura de pantalla de la herramienta de cambio de dirección de sitio de Elementor"
+/>
+
+### Verifique el wp-config.php
+
+Si utiliza una extensión de seguridad en su sitio, como SecuPress, el cambio puede no realizarse
+correctamente.
+
+En ese caso, hay que verificar el archivo `wp-config.php` de su sitio y comprobar si la dirección del sitio está forzada
+en HTTP en lugar de HTTPS.
+
+Hay que verificar si este tipo de código está presente:
+
+```php title="Extracto del wp-config.php"
+define( 'WP_HOME', 'http://exemple.com' );
+define( 'WP_SITEURL', 'http://exemple.com' );
+```
+
+Si ve este tipo de código, con una referencia a una dirección en HTTP, puede modificarla a HTTPS.
+
+### Sistema de caché
+
+En WordPress, hay varios sistemas de caché que pueden estar activados y que actúan en diferentes capas:
+- las cachés HTTP que conservan páginas HTML en memoria
+- las cachés de objetos que conservan el resultado de operaciones pesadas o de consultas SQL en memoria
+
+Desafortunadamente, al forzar el HTTPS, esto equivale a cambiar la dirección del sitio (http a https) y las cachés pueden
+ser problemáticas en este caso.
+
+Si tiene un sistema de caché HTTP (Litespeed, WPRocket, W3 Total cache), recuerde vaciar la caché desde
+la administración de su sitio. O bien, puede eliminar manualmente la carpeta `wp-content/cache` si
+la carpeta existe.
+
+Si tiene un sistema de caché de objetos, que utiliza Redis, Memcached o APCu, entonces también hay que vaciarlo.
+Debería poder hacerlo desde la administración del sitio.
+
+Para Redis y Memcache, también puede vaciar la caché directamente desde su cPanel, en la gestión de
+herramientas hay una opción de `Purge`:
+- [Purga de Memcached en o2switch](/cpanel/o2switch/memcached#gestion-de-linstance-memcached)
+- [Purga de Redis en o2switch](/cpanel/o2switch/redis#gestion-de-linstance-redis)

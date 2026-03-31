@@ -1,0 +1,64 @@
+---
+title: Antivirus Imunify AV+
+sidebar_label: Antivirus Imunify
+description: La herramienta Antivirus Imunify AV+ es un software antivirus que escanea el alojamiento en busca de archivos maliciosos
+image: /img/docs/tools/imunify-antivirus.png
+tags:
+  - cpanel
+  - hébergement mutualisé
+  - offre unique
+  - antivirus
+  - sécurité
+  - imunify
+---
+
+# ImunifyAV+, el antivirus y limpiador de malware
+
+La herramienta Imunify ImunifyAV+ es un potente **software antivirus** y un **limpiador de malware**.
+
+La herramienta permite realizar un escaneo de todos los archivos de su alojamiento, con el fin de detectar posibles archivos
+maliciosos. La herramienta también es capaz de eliminar los archivos maliciosos o de intentar reparar los archivos
+infectados.
+
+<PreviewToolCard tool='imunify-antivirus' />
+
+## Iniciar un escaneo antivirus
+
+Para iniciar un escaneo antivirus de su alojamiento, puede hacer clic en el botón
+<Badge text="1" type="danger" />**iniciar el escaneo**.
+
+<Image
+    src="/img/docs/cpanel/securite/imunify-av-scan-antivirus.png"
+    alt="Captura de pantalla de la herramienta ImunifyAV+ que muestra cómo iniciar un escaneo antivirus"
+    caption="Se puede iniciar un escaneo antivirus desde la página principal de la herramienta ImunifyAV+"
+    title="Cómo iniciar un escaneo antivirus en el alojamiento"/>
+
+El escaneo revisará **todos los archivos** de su alojamiento. Esto puede llevar tiempo, potencialmente
+varias horas. La duración del escaneo dependerá de:
+  * la cantidad de archivos presentes en su alojamiento. Atención a las carpetas de caché que pueden contener
+    miles de archivos y ralentizar considerablemente la velocidad del escaneo.
+  * el tamaño de los archivos
+
+El resultado del escaneo se muestra en la tabla de resumen. Se mostrará la lista de archivos maliciosos encontrados.
+Para cada archivo malicioso, la herramienta:
+  * eliminará el archivo, si se trata de un archivo puramente malicioso
+  * corregirá el archivo, si se trata de un archivo legítimo que ha sido infectado
+
+En caso de falsos positivos, puede hacer clic en el icono <Badge type="danger" text="4" />
+<FAIcon icon="fa-solid fa-clock-rotate-left" size="1x" /> para **restaurar el archivo**
+y revertir la operación realizada por Imunify. Los archivos modificados por el antivirus se conservan como
+copia de seguridad durante 7 días.
+
+Cuando un archivo es corregido, es posible hacer clic en <Badge type="danger" text="3" />
+<FAIcon icon="fa-solid fa-eye" size="1x" /> para abrir el archivo
+y verificar manualmente que la corrección se ha realizado correctamente.
+
+## Historial de escaneos
+
+La pestaña Historial permite acceder al historial de escaneos realizados desde la herramienta.
+
+<Image
+    src="/img/docs/cpanel/securite/imunifyav-historique.png"
+    alt="Captura de pantalla de la herramienta ImunifyAV+ que muestra el historial de escaneos realizados desde la herramienta"
+    caption="Historial de escaneos y acciones realizadas por ImunifyAV+"
+    title="Historial de escaneos"/>

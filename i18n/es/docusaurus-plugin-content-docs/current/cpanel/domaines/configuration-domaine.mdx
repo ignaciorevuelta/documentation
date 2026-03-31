@@ -1,0 +1,82 @@
+---
+title: Configurar un nombre de dominio
+sidebar_label: Dominios configurados
+description: La herramienta dominios configurados permite añadir un nuevo nombre de dominio en el alojamiento. Permite alojar varios sitios en la misma cuenta.
+image: /img/docs/tools/domains.png
+tags:
+  - cpanel
+  - alojamiento compartido
+  - oferta única
+  - oferta scale'up
+  - dominios
+---
+import ToolCard from '@site/src/components/ToolCard';
+import Image from '@site/src/components/Image';
+import CpanelIcon from '@site/src/components/CpanelIcon';
+import PreviewToolCard from '@site/src/components/PreviewToolCard';
+import YoutubeVideo from "@site/src/components/YoutubeVideo";
+
+
+# Configurar un nombre de dominio
+
+La herramienta **dominios configurados** de cPanel permite asociar nombres de dominio adicionales en su espacio de alojamiento web.
+
+La herramienta permite **asociar un nombre de dominio a un directorio de su elección** de su espacio de alojamiento.
+
+La herramienta de dominios adicionales está adaptada para configurar nuevos nombres de dominio que corresponderán a
+nuevos proyectos, o sitios totalmente diferentes de lo que tiene actualmente en su alojamiento.
+
+En efecto, se creará una nueva carpeta en su alojamiento y deberá colocar los archivos de su nuevo sitio en esta carpeta.
+Esto será totalmente independiente de los otros sitios alojados.
+
+En resumen, es la herramienta a utilizar para **añadir un nuevo dominio** en su **alojamiento cPanel**. Esto
+permite alojar varios sitios web en la misma cuenta.
+
+No hay límite en el número de dominios que puede configurar, ya que nuestros planes de [alojamiento son
+ilimitados](https://www.o2switch.fr/hebergement-illimite/) a este respecto.
+
+<PreviewToolCard tool='domains' />
+
+## Añadir un nuevo dominio
+
+Para configurar un nombre de dominio adicional en su espacio, diríjase a la herramienta **dominios configurados**
+disponible en la categoría **Dominios** de su cuenta cPanel y complete los siguientes elementos:
+  * `Nombre del nuevo dominio`: su nombre de dominio sin los `www`, ni `http` delante
+  * `Subdominio`: puede dejarlo por defecto o especificar el login que desea para la cuenta FTP que se creará automáticamente para este dominio
+  * `Raíz de documentos`: el directorio que contendrá los archivos de su sitio web. Si planea alojar varios sitios web, lea nuestras recomendaciones para una estructura de carpetas multisitio ya que la configuración por defecto no es ideal.
+  * `Crear una cuenta FTP asociada a este dominio adicional`: marque esta casilla si desea crear una cuenta FTP secundaria, pero no es indispensable
+
+<Image
+    src="/img/docs/cpanel/domaines/configurer-domaine-supplementaire.png"
+    title="Añadir un dominio adicional en el alojamiento o2switch"
+    caption="Formulario de configuración de un nombre de dominio adicional en el alojamiento o2switch"
+    alt="Captura de pantalla de la herramienta de adición de dominio complementario en el alojamiento o2switch"
+/>
+
+La herramienta **dominios configurados** solo debe utilizarse para configurar nombres de dominio de primer nivel,
+de la forma `su-dominio.com`.
+
+Para configurar subdominios (es decir, direcciones de la forma `algo.su-sitio.fr`), hay que utilizar
+la [herramienta subdominios](/cpanel/domaines/configuration-sous-domaine) de cPanel.
+
+:::info
+Para que el dominio funcione correctamente, su nombre de dominio debe apuntar hacia nuestros servidores. Para ello, puede hacer un [cambio de DNS](/nom-de-domaine)
+:::
+
+## Modificar un dominio existente
+
+En una segunda parte de la herramienta, encontrará la lista de los dominios adicionales configurados en su espacio
+de alojamiento.
+
+Puede eliminar estos dominios adicionales (el sitio dejará de responder), añadir una redirección hacia un dominio
+remoto (con el enlace `gestionar`) o bien modificar la ruta del directorio que contiene los archivos de su sitio web
+(para cambiar su raíz y definir otro directorio en su lugar).
+
+<Image
+    src="/img/docs/cpanel/domaines/modifier-domaine.png"
+    title="Resumen de los nombres de dominio configurados en el alojamiento web"
+    caption="Herramienta en los dominios adicionales que permite cambiar el directorio de un sitio para definir uno nuevo en su lugar"
+    alt="Captura de pantalla de la herramienta de presentación de los nombres de dominio configurados en el alojamiento"
+/>
+
+

@@ -1,0 +1,58 @@
+---
+title: Recommended structure for hosting multiple sites
+sidebar_label: Site organization
+description: How to organize the hosting of multiple websites on a single o2switch hosting plan
+image: /img/docs/guides/webmastering/ajout-domaine-o2switch.png
+tags:
+  - guides
+  - webmastering
+  - https
+---
+# Recommended organization for hosting multiple websites
+
+You can **host multiple websites** on your web hosting space. There is no limit, the o2switch
+unique plan is a [multisite, multi-domain hosting](https://www.o2switch.fr/hebergement-illimite/).
+
+To host multiple sites on the same hosting plan, you just need to configure all the domains with
+the [Configured Domains tool](/cpanel/domaines/configuration-domaine)
+
+To avoid [duplicate content](https://support.google.com/webmasters/answer/66359?hl=fr) issues, we
+recommend following a certain structure.
+
+## Recommended configuration
+
+First of all, when possible, we recommend isolating sites on separate accounts. You can
+do this for free with the [sub-accounts creation tool](/cpanel/o2switch/univers-web-sous-comptes).
+
+However, if you need to host multiple sites on the same hosting, here is the folder structure that
+we recommend, which means having one folder per site directly at the root of your hosting:
+  * `public_html`: your main site, main-site.com
+  * `siteb.com`: your second site, siteb.com
+  * `sitec.fr`: your third site, sitec.fr
+  * `stuff`: your subdomain "stuff.sitec.com" for example
+
+This is normally the default configuration that cPanel offers when adding an additional domain.
+
+<Image
+    src="/img/docs/guides/webmastering/ajout-domaine-o2switch.png"
+    title="Recommended configuration for hosting multiple domains"
+    caption="Choosing the folder in which the website files will be stored in the cPanel configured domains tool"
+    alt="Screenshot of the recommended configuration in the Configured Domains tool"
+/>
+
+In addition to avoiding a duplicate content issue, this also prevents problems with the
+redirect rules in `.htaccess` files. When you have sites nested inside each other, the
+`.htaccess` rules of parent sites affect child sites. This causes many problems, sometimes difficult to
+find.
+
+## Reference domain
+
+When you order a hosting space, we assign you a reference address in the form
+`identifier.odns.fr`. This is a technical address, used to identify a hosting account.
+
+This temporary domain can also be a source of duplicate content if you are not careful. Indeed, this
+domain points to the "public_html" folder, the same folder as your main site.
+
+When your domain name points to your hosting space, remember to set up a redirect from the
+temporary domain "identifier.odns.fr" to "your-site.com" otherwise your site will be accessible from both addresses. You
+can do this with the cPanel [redirections](/cpanel/domaines/redirection-domaine) tool.

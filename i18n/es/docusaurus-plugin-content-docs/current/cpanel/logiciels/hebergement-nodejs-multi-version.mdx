@@ -1,0 +1,672 @@
+---
+title: Desplegar una aplicación NodeJS en un alojamiento o2switch
+sidebar_label: NodeJS
+description: La herramienta Setup NodeJS App le permite crear un entorno virtual NodeJS personalizado para desplegar una aplicación web NodeJS
+image: /img/docs/tools/lvenodejssel.png
+tags:
+  - cpanel
+  - alojamiento compartido
+  - oferta única
+  - oferta scale'up
+  - nodejs
+  - ghost
+  - npm
+---
+
+# Desplegar una aplicación NodeJS en un alojamiento o2switch
+
+La herramienta **Setup Node.js App** permite desplegar una aplicación web diseñada con **NodeJS**. La herramienta le permite
+crear un **proyecto NodeJS**, permite:
+  * Elegir la **versión de NodeJS** que usará su proyecto.\
+En este momento, las versiones 6, 8, 9, 10, 11, 12, 14, 16, 18, 20 y 22 de NodeJS están disponibles (actualizado el 03/10/2024)
+  * Hacer el vínculo entre uno de sus nombres de dominio y su aplicación.\
+En segundo plano, la herramienta utiliza [Phusion Passenger](https://www.phusionpassenger.com/docs/tutorials/what_is_passenger/) para hacer esto.
+  * **Instalar sus dependencias** desde la herramienta (que usará NPM para ello)
+  * Un **entorno NodeJS** será creado, con la versión de su elección. Un comando será proporcionado para entrar en este entorno y trabajar en SSH
+
+Para simplificar, es la herramienta a usar si desea **instalar una aplicación web diseñada con NodeJS en un alojamiento web o2switch**.
+
+La oferta de alojamiento es también un espacio de [alojamiento NodeJS](https://www.o2switch.fr/hebergement-illimite/),
+multi-versiones. La oferta o2switch soporta otros [lenguajes como PHP, Python y
+Ruby](/guides/langages-supportes-php-node-ruby-python).
+
+<PreviewToolCard tool='lvenodejssel' />
+
+## Diferencia entre frontend y backend
+
+Cuando se trata de desplegar aplicaciones que utilizan el lenguaje Javascript, a menudo hay confusiones entre
+la manera de desplegar una aplicación `frontend` y una aplicación `backend`.
+
+Una aplicación `frontend` será una aplicación donde el código Javascript se ejecuta del lado del cliente, en el navegador web.
+De manera más simple, corresponde a la maquetación, la disposición del sitio, el formato visual.
+
+Una aplicación `backend` es una aplicación en la que el código Javascript se ejecuta del lado del servidor (en
+el alojamiento o2switch), con un servidor `node`. En este caso, la aplicación Javascript servidor sirve para devolver
+respuestas HTTP.
+
+Una consecuencia de esta confusión entre `backend` y `frontend` es intentar desplegar una aplicación frontend
+con herramientas diseñadas para una aplicación backend (y viceversa).
+
+La confusión viene del hecho de que los ejecutables `node` y `npm` se usan tanto en proyectos `frontend` como
+en proyectos `backend`.
+
+Sin embargo, **no se usan de la misma manera**. Hay que diferenciar los dos usos, es decir:
+  * NodeJS ejecutado en el servidor, en el alojamiento o2switch, para poner a disposición una aplicación backend
+(una aplicación que devuelve respuestas HTTP)
+  * los comandos `node` y `npm` usados como herramientas independientes, que permiten instalar dependencias o
+generar los archivos de un proyecto frontend. Por ejemplo `npm install` y `npm run build`
+
+Otra explicación sobre esta confusión es que durante el desarrollo de una aplicación frontend, generalmente
+es costumbre lanzar un micro-servidor web NodeJS que permite desarrollar más rápidamente su aplicación.
+Por ejemplo con un comando como `npm start`, que lanzará un micro-servidor en `localhost:8000` por ejemplo.
+
+Cuando llega el momento de desplegar esta aplicación frontend en producción, no hay que hacer lo mismo que
+durante el desarrollo. Es decir, no se despliega con `npm start`.
+
+Generalmente, hay que generar archivos html/javascript/css que serán interpretables por un navegador web
+con el comando `npm run build`.
+
+Esto significa que, además de diferenciar las aplicaciones de tipo frontend/backend, también hay que diferenciar los
+procedimientos a usar:
+  * cuando desarrolla. En ese caso, es aceptable lanzar un micro-servidor web de desarrollo con
+`npm start` o similar.
+  * cuando se trata de poner en línea el sitio en modo producción. En el caso de una aplicación frontend,
+como React.js, hay un paso de construcción de los assets con `npm run build`.
+
+Finalmente, para resumir:
+  * si busca desplegar un proyecto diseñado con una **tecnología frontend, entonces no hay que usar esta herramienta
+NodeJS**. En su lugar, hay que mirar: [cómo usar los comandos node y npm del alojamiento](/guides/nodejs/utiliser-binaire-nodejs-npm-yarn).
+  * si busca desplegar un proyecto backend, con el código que se ejecuta en el servidor o2switch, que devuelve
+respuestas HTTP, entonces sí hay que usar la herramienta NodeJS. Atención sin embargo, en su proyecto backend,
+quizás tenga archivos frontend. En ese caso, hay que hacer bien la distinción entre los dos.
+
+:::info ¿Necesita desplegar una aplicación Frontend? ¿Por ejemplo React.js?
+Si necesita desplegar una aplicación Javascript frontend, que necesita comandos como `node` y `npm`
+en el proceso de puesta en línea entonces, no hay que usar esta herramienta NodeJS. En su lugar, puede mirar las
+páginas siguientes:
+
+[Cómo desplegar una aplicación ReactJS](/guides/nodejs/application-reactjs)
+:::
+
+:::info ¿Solo necesita los comandos ejecutables node y npm?
+Si solo necesita los ejecutables `node` y `npm`, por ejemplo para instalar las dependencias de un proyecto
+(que no es necesariamente un proyecto NodeJS completo), puede mirar:
+
+[¿Cómo usar los comandos node y npm en el alojamiento o2switch?](/guides/nodejs/utiliser-binaire-nodejs-npm-yarn)
+
+No es necesario crear un proyecto NodeJS con la herramienta **setup nodejs app** si solo necesita los ejecutables node y npm.
+:::
+
+## Herramienta Setup NodeJS App
+
+La herramienta **Setup NodeJS App** contiene tres páginas esenciales:
+  * La página de inicio de la herramienta listará las aplicaciones NodeJS que ya están desplegadas en el alojamiento
+  * La página de creación permitirá crear una nueva aplicación y entorno NodeJS
+  * Finalmente, está la página de edición y gestión de las aplicaciones NodeJS ya desplegadas
+
+### Lista de las aplicaciones NodeJS desplegadas
+
+En la página de inicio de la herramienta, encontrará la **lista de sus proyectos NodeJS** así como el botón de
+**creación de un nuevo proyecto NodeJS**.
+
+<Image
+    src="/img/docs/cpanel/logiciels/o2switch-nodejs-liste-projet.png"
+    alt="Captura de pantalla de los proyectos NodeJS creados en el alojamiento"
+    caption="Lista de los proyectos NodeJS desplegados en el alojamiento"
+    title="Captura de pantalla de la herramienta Setup NodeJS App con la lista de los proyectos creados" />
+
+<span className='badge badge--danger'>1</span> <FAIcon icon="fa-solid fa-plus" size="1x" /> El primer botón
+**Create Application** lanza el asistente de creación de un nuevo proyecto NodeJS (detallado más adelante)
+
+<span className='badge badge--danger'>2</span> La columna **App URI** indica en qué nombre de dominio / URL está desplegado
+el proyecto NodeJS
+
+<span className='badge badge--danger'>3</span> **App Root Directory** indica en qué carpeta se encuentran los archivos fuente
+NodeJS del proyecto. Es la carpeta que contiene el código de la aplicación
+
+<span className='badge badge--danger'>4</span> **Status** indica si el proyecto está iniciado o detenido. A diferencia de una
+aplicación PHP por ejemplo, un proyecto NodeJS debe ser iniciado y puede ser detenido
+
+<span className='badge badge--danger'>5</span> <FAIcon icon="fa-solid fa-stop" size="1x" /> es el botón para detener la aplicación
+
+<span className='badge badge--danger'>6</span> <FAIcon icon="fa-solid fa-refresh" size="1x" /> es el botón que permite reiniciar totalmente
+la aplicación
+
+<span className='badge badge--danger'>7</span> <FAIcon icon="fa-solid fa-edit" size="1x" /> es el botón que permite editar una aplicación,
+esto reabre el asistente de creación de una aplicación Node y permite cambiar las configuraciones
+
+<span className='badge badge--danger'>8</span> <FAIcon icon="fa-solid fa-trash" size="1x" /> es el botón que permite eliminar la aplicación
+
+### Añadir una nueva aplicación NodeJS
+
+La siguiente pantalla es el formulario de **creación de una aplicación NodeJS** que se muestra después de hacer clic en
+**Create Application**.
+
+<Image
+    src="/img/docs/cpanel/logiciels/creation-application-nodejs-o2switch.png"
+    alt="Captura de pantalla de la herramienta de despliegue de una aplicación NodeJS"
+    caption="Despliegue de una aplicación NodeJS con la herramienta Setup NodeJS App"
+    title="Despliegue de una aplicación NodeJS en un alojamiento o2switch" />
+
+  - **Create**: valida la creación de la aplicación, a usar después de haber completado el formulario.
+  - **Node.js version**: permite **elegir la versión de NodeJS** que usará su proyecto.\
+Tiene la opción entre las versiones 6, 8, 9, 10, 11, 12, 14, 16, 18, 20 y 22 (a la hora de redacción de esta página)
+  - **Application mode**: permite elegir entre el modo de desarrollo y el modo de producción. Llenará la
+variable `NODE_ENV`.
+  - **Application root**: se trata de la carpeta donde se encuentran los archivos fuente de su aplicación Node. Generalmente,
+se trata de una carpeta a crear en la raíz del alojamiento (recomendado). Esta carpeta no es necesariamente la misma carpeta
+que la carpeta a la que apuntará el nombre de dominio.
+  - **Application URL**: permite definir la URL de la aplicación, eligiendo el dominio en el que la aplicación
+responderá y el subdirectorio donde se instalará (puede estar vacío para una aplicación instalada directamente
+en el nombre de dominio)
+  - **Application startup file**: hay que definir el archivo `.js` que sirve para iniciar la aplicación. Este archivo debe estar
+presente en la carpeta definida en **Application Root**. A menudo se trata de un archivo `server.js`
+  - **Passenger log file**: se trata del archivo de log que creará
+[Phusion Passenger](https://www.phusionpassenger.com/docs/tutorials/what_is_passenger/), que es el motor de ejecución
+de NodeJS usado en el alojamiento. Útil para la depuración.
+  - **Add Variable** permite crear variables de entorno, puede pasar parámetros a su aplicación
+de esta manera
+
+:::info Application root y document root del nombre de dominio
+La carpeta `Application root` del proyecto NodeJS es la carpeta que contiene los archivos fuente de la aplicación NodeJS.
+Generalmente, se trata de una carpeta a crear en la raíz del alojamiento, es lo que se recomienda.
+
+No hay que confundir esta carpeta con el `document root` o la `raíz del documento` del nombre de dominio. Se trata
+de la carpeta a la que apunta el nombre de dominio. La aplicación NodeJS puede estar en una carpeta diferente de la del dominio.
+
+Ejemplo: la aplicación NodeJS se encuentra en `/mi-aplicacion-node` y el nombre de dominio asociado a esta aplicación
+puede apuntar a `/mi-dominio.tld`. En la raíz de la carpeta `/mi-dominio.tld`, la herramienta **setup nodejs app** creará
+un `.htaccess` que permite hacer el vínculo entre la aplicación NodeJS y el nombre de dominio. Los archivos fuente de la aplicación
+no necesitan estar en la carpeta del dominio, incluso hay que evitar esto (los archivos fuente podrían ser
+accesibles y descargables libremente cuando la aplicación está detenida)
+:::
+
+### Gestión de una aplicación NodeJS ya desplegada
+
+La siguiente pantalla de la aplicación es accesible haciendo clic en el botón en forma de lápiz visible en la página
+de inicio de la herramienta, esto permite **editar una aplicación existente**.
+
+<Image
+    src="/img/docs/cpanel/logiciels/creation-application-nodejs-o2switch.png"
+    alt="Captura de pantalla de la herramienta NodeJS mostrando cómo editar una aplicación existente"
+    caption="Formulario de edición de una aplicación NodeJS que ya está desplegada"
+    title="Edición de una aplicación NodeJS existente" />
+
+En orden, aquí está el detalle de cada opción:
+  - **Destroy** permite eliminar la aplicación
+  - **Save** permite guardar los cambios que haya efectuado
+  - **Source** el comando que empieza por `source` es muy importante. Si trabaja en SSH, hay que ejecutar este
+comando para **entrar en su entorno NodeJS**. Si no ejecuta este comando, no estará
+**en** su entorno NodeJS y por consiguiente los comandos como `node` o `npm` no serán encontrados.
+  - **Stop App** permite detener la aplicación
+  - **Restart** permite reiniciar la aplicación, útil si hace modificaciones en su aplicación, un reinicio
+será necesario
+  - **Node.js version** permite elegir/cambiar la versión de NodeJS que usa su proyecto
+  - **Application mode** permite pasar la aplicación a modo de desarrollo o modo de producción
+  - **Application root** corresponde a la ruta donde se encuentran los archivos fuente de su aplicación Node.
+Generalmente esto corresponde a una carpeta en la raíz de su alojamiento. Esta carpeta es a menudo diferente de
+la carpeta con la que puede estar asociado el nombre de dominio.
+  - **Application URL** permite elegir en qué URL responderá la aplicación
+  - **Application startup file** es el archivo, contenido en la carpeta definida por `Application root` que permite
+iniciar la aplicación. A menudo se trata de un archivo `server.js` o `index.js`
+  - **Passenger log file** es la ruta hacia el archivo de log que usará
+[Phusion Passenger](https://www.phusionpassenger.com/docs/tutorials/what_is_passenger/) que corresponde a la tecnología
+usada para proponer NodeJS en contexto compartido
+  - **Detected configuration files**: detecta los archivos de configuración en la raíz de su proyecto NodeJS
+(`package.json`) y ejecuta `npm` para instalar las dependencias
+  - **Add Variable** le permite pasar variables de entorno a su aplicación, para pasar la configuración
+por ejemplo
+
+## Ejemplo de despliegue: Ghost
+
+Para tomar un ejemplo concreto y mostrar cómo desplegar una aplicación NodeJS, vamos a instalar
+la aplicación [Ghost](https://ghost.org/) con la herramienta Setup NodeJS App.
+
+Seguiremos la [documentación oficial](https://ghost.org/docs/install/local/) de Ghost e instalaremos Ghost
+usando la utilidad `ghost-cli`
+
+### Creación del entorno virtual NodeJS
+
+Lo primero que hay que hacer es crear un entorno NodeJS para que podamos instalar `ghost-cli` y
+luego usarlo para instalar Ghost.
+
+Por esta razón, debemos crear un entorno NodeJS vacío, para tener acceso a los comandos NodeJS y NPM
+necesarios para instalar `ghost-cli`.
+
+Usaremos la versión 20 de NodeJS. A la hora de redacción de este artículo, Ghost no parece ser
+compatible con la versión 22, el proceso de instalación falla. Es probable que esto evolucione en el futuro,
+puede consultar las [versiones de NodeJS soportadas por Ghost en el sitio del editor](https://ghost.org/docs/faq/node-versions/).
+
+Comenzamos haciendo clic en **Create Application** para crear un nuevo proyecto NodeJS.
+
+<Image
+    src="/img/docs/cpanel/logiciels/nodejs-ghost-creation-app.png"
+    alt="Captura de pantalla de la herramienta NodeJS para la creación de una nueva aplicación"
+    caption="Creación de un entorno NodeJS 20 vacío para instalar Ghost-Cli"
+    title="Creación de un entorno virtual NodeJS" />
+
+En la página de creación de un nuevo proyecto NodeJS, completamos los siguientes elementos.
+
+<span className="badge badge--danger">1</span> Elegimos la versión 20 de NodeJS. Es la versión actualmente
+recomendada para Ghost.
+
+<span className="badge badge--danger">2</span> El **Application Root**, que corresponde a la carpeta donde
+se encontrarán los archivos de Ghost será una carpeta, creada en la raíz del alojamiento y llamada `ghost-backend`.
+
+<span className="badge badge--danger">3</span> La **Application URL** será `ghost.o2tuto.fr`, se trata del dominio que
+responderá con esta aplicación.
+
+:::warning Carpeta de la aplicación vs. carpeta vinculada al nombre de dominio
+En el caso de un despliegue de una aplicación NodeJS, Ruby o Python, se recomienda tener dos carpetas
+diferentes para:
+  * el lugar donde se encontrarán los archivos de la aplicación (Application Root)
+  * la carpeta en la que está configurado el nombre de dominio (aquí el dominio apunta a la carpeta `ghost.o2tuto.fr`)
+
+El vínculo entre el nombre de dominio y la aplicación lo hace cPanel, mediante reglas añadidas en un archivo `.htaccess`.
+
+**No coloque los archivos de su aplicación en la carpeta con la que el dominio está asociado.** Esto
+representa un riesgo, ya que cuando la aplicación está detenida, los archivos de su aplicación se volverán públicamente
+accesibles si la aplicación está desplegada en la misma carpeta que el nombre de dominio.
+:::
+
+<span className="badge badge--danger">4</span> Aprovechamos para definir un archivo de log de errores a través del ajuste
+**Passenger Log File**.
+
+<span className="badge badge--danger">5</span> Luego validamos haciendo clic en **Create**
+
+### Instalación de la utilidad Ghost-Cli
+
+Una vez creado el proyecto NodeJS, somos redirigidos a la página del proyecto y tenemos acceso a un comando que
+empieza por `source`.
+
+Este comando debe ejecutarse en SSH: se trata del comando que permite entrar en el entorno NodeJS del
+alojamiento.
+
+<Image
+    src="/img/docs/cpanel/logiciels/nodejs-ghost-commande-source.png"
+    alt="Captura de pantalla de la herramienta NodeJS con el comando source disponible"
+    caption="El proyecto NodeJS está creado, el entorno es accesible con el comando `source`"
+    title="El comando source del entorno virtual NodeJS está disponible" />
+
+Luego, hay que conectarse por SSH al alojamiento y copiar/pegar este comando `source` para entrar en
+el entorno virtual NodeJS creado por la herramienta.
+
+:::tip
+Es preferible conectarse por SSH con un verdadero [cliente SSH](/guides/webmastering/connexion-ssh) en lugar de con
+la [herramienta Terminal](/cpanel/outils-avances/terminal-ssh-web) integrada en cPanel.
+
+La herramienta Terminal es práctica para solucionar problemas, pero tiene restricciones adicionales en la memoria / número de
+procesos. No habrá este tipo de restricción al pasar por un cliente SSH convencional.
+
+Sin embargo, los comandos de instalación de dependencias como `npm` pueden ser consumidoras de recursos. No es raro
+tener errores `wasm memory`, `fork failed` o `out of memory` al pasar por la herramienta Terminal.
+:::
+
+Una vez presente en el entorno, hay que ejecutar el comando `npm install ghost-cli@latest -g` para instalar
+el ejecutable que permite instalar Ghost fácilmente.
+
+```bash title="Instalación de Ghost CLI"
+# No copie este comando, tome el proporcionado en cPanel en la herramienta NodeJS
+source /home/dojo2567/nodevenv/ghost-backend/20/bin/activate && cd /home/dojo2567/ghost-backend
+
+# Instalación de ghost-cli
+npm install ghost-cli@latest -g
+```
+
+<Image
+    src="/img/docs/cpanel/logiciels/nodejs-ghost-cli-source.png"
+    alt="Captura de pantalla de los comandos a ejecutar para instalar Ghost-cli"
+    caption="El primer comando permite entrar en el entorno NodeJS, el segundo permite instalar ghost-cli"
+    title="Comandos de instalación de ghost cli" />
+
+Después de ejecutar el comando que empieza por `source`, puede notar que el prompt cambia. Se
+nota rápidamente que estamos bien en el entorno NodeJS, la versión de Node aparece en el prompt.
+
+### Instalación y configuración de Ghost
+
+La utilidad de instalación de Ghost está ahora bien instalada, pero en un directorio que no está en el `$PATH`.
+
+Es decir, el comando ghost no es accesible directamente, por lo tanto hay que actualizar temporalmente el `$PATH`
+para usar el comando ghost sin tener que escribir la ruta absoluta hacia el comando.
+
+También hay que eliminar el contenido de la carpeta de la aplicación vacía creada: contiene el "hello world" instalado
+por la herramienta setup nodejs app. Una carpeta vacía es necesaria para la instalación de Ghost, de lo contrario `ghost-cli` rechaza
+la instalación.
+
+Luego, hay que instalar y configurar Ghost con `ghost-cli`.
+
+```bash title="Actualización del $PATH, limpieza e instalación y configuración de Ghost"
+# Atención, la ruta depende del nombre de su proyecto y de la versión de NodeJS
+# Hay que indicar la ruta de la carpeta que contiene el ejecutable de ghost-cli
+# Puede mirar en la carpeta "nodevenv" en la raíz del alojamiento.
+# Normalmente está en una carpeta de la siguiente forma:
+# /home/{IDENTIFICADOR}/nodevenv/{APPLICATION ROOT}/{VERSION NODE}/lib/lib/node_modules/ghost-cli/bin
+export PATH="$HOME/nodevenv/ghost-backend/20/lib/lib/node_modules/ghost-cli/bin/:$PATH"
+
+# Eliminamos los archivos por defecto creados, como el "Hello World" por la herramienta NodeJS
+rm -fr app.js node_modules public tmp
+
+# Instalamos ghost
+ghost install local --no-setup
+
+# Configuramos Ghost, recuerde reemplazar la dirección de su sitio en el comando
+ghost config --url https://ghost.o2tuto.fr --db sqlite3 --dbpath content/data/ghost.db --mail Direct
+```
+
+<Image
+    src="/img/docs/cpanel/logiciels/nodejs-installation-ghost.png"
+    alt="Captura de pantalla de los comandos a ejecutar para instalar y configurar Ghost en un alojamiento o2switch"
+    caption="Los comandos a ejecutar para instalar y luego configurar Ghost en el alojamiento o2switch"
+    title="Comandos para instalar y configurar Ghost a partir de ghost-cli" />
+
+
+Ghost está ahora instalado, pero aún no es funcional, ya que todavía no hemos hecho el vínculo con
+la herramienta NodeJS del alojamiento. Queda configurar el punto de entrada de la aplicación.
+
+Para hacer esto, basta con actualizar el **Application startup file**. Para una aplicación Ghost, el punto
+de entrada es el archivo `current/index.js`.
+
+<Image
+    src="/img/docs/cpanel/logiciels/nodejs-ghost-application-startup-file.png"
+    alt="Actualización de la ruta de entrada en la herramienta NodeJS del alojamiento"
+    caption="Actualización de la ruta de entrada, también llamada **Application Startup File** en la herramienta NodeJS del alojamiento web"
+    title="Actualización del punto de entrada en la herramienta NodeJS" />
+
+Ya está terminado, Ghost está instalado.
+
+Ahora, solo queda acceder por primera vez a la dirección donde Ghost ha sido instalado. Un mensaje
+"We'll be right back" se mostrará y esto es normal. En la primera visita, Ghost se inicializa y por lo tanto muestra este
+error temporalmente.
+
+<Image
+    src="/img/docs/cpanel/logiciels/nodejs-ghost-maintenance.png"
+    alt="Ghost se inicializa y muestra temporalmente un error"
+    caption="Ghost se inicializa y muestra temporalmente un error, es normal"
+    title="Inicialización de Ghost" />
+
+Después de este primer mensaje de error, puede completar la instalación accediendo a `/ghost` para mostrar el formulario
+de creación de la cuenta de administrador.
+
+<Image
+    src="/img/docs/cpanel/logiciels/nodejs-ghost-creation-compte.png"
+    alt="Creación de la cuenta de administrador"
+    caption="Al acceder a `/ghost` se puede crear la cuenta de administrador"
+    title="Creación de la cuenta de administrador en Ghost" />
+
+Ahora, puede usar Ghost y seguir el tutorial de integración.
+
+<Image
+    src="/img/docs/cpanel/logiciels/nodejs-ghost-onboarding.png"
+    alt="Ghost está instalado y es funcional"
+    caption="Ghost finalmente está instalado y funcional"
+    title="Ghost está instalado" />
+
+## Despliegue de una aplicación genérica
+
+
+El ejemplo de Ghost es un poco particular, ya que se instala con un ejecutable `ghost-cli`.
+
+En un proyecto que usted desarrolla, el proceso de instalación es generalmente diferente, ya que no tiene
+una utilidad como `ghost-cli`. El proceso se parece más a:
+  1. Envía los datos de su aplicación en una carpeta en la raíz de su alojamiento. Por FTP, con GIT o por SSH.
+  2. Crea el proyecto NodeJS con la herramienta **setup nodejs app** en cPanel:
+      * Habrá que elegir la versión de NodeJS a usar con la parte **NodeJS version**. La versión de Node a
+     elegir dependerá de su proyecto.
+      * También habrá que elegir en qué nombre de dominio/URL responderá la aplicación, con la parte **Application URL**
+      * El **Application root** corresponderá a la carpeta donde se encuentran los archivos fuente de la aplicación (creada anteriormente).
+      * El **Application startup file** corresponderá al archivo que inicia su aplicación (index.js, server.js, app.js)
+  3. Luego habrá que instalar las dependencias con NPM, ya sea con la interfaz gráfica que detecta el `package.json`,
+o en SSH o el terminal ejecutando el comando `source` y luego el comando `npm`
+  4. Finalmente, basta con iniciar la aplicación (después de haber configurado la aplicación si es necesario)
+
+## ¿Cómo se inicia una aplicación NodeJS?
+
+Una de las mayores dificultades en el uso de esta herramienta es entender cómo se inicia la aplicación
+que está desplegada.
+
+En efecto, si ha seguido una de las guías de instalación, nota que en ningún momento se ejecuta un comando
+`node server` que permite iniciar el servidor NodeJS.
+
+De la misma manera, no hemos mencionado el **puerto de escucha** de la aplicación. Generalmente, una aplicación
+Node escucha en el puerto 3000. ¿Qué pasa si este puerto ya está en uso? Después de todo, es posible si dos
+personas intentan iniciar una aplicación Node con la configuración por defecto.
+
+En realidad, es [Phusion Passenger](https://www.phusionpassenger.com/) quien se encarga de todo esto en segundo plano.
+No necesita preocuparse por [Phusion Passenger](https://www.phusionpassenger.com/) directamente, ya que
+la herramienta **Setup NodeJS App** hace las configuraciones por usted.
+
+Sin embargo, es interesante ver y entender cómo se inicia realmente la aplicación Node, esto
+evitará errores.
+
+Phusion Passenger es un servidor web de aplicaciones, es él quien será responsable de iniciar su proceso NodeJS.
+Hace de intermediario entre el servidor web, que trata las solicitudes HTTP y su aplicación.
+
+Es por esta razón que no hay que **iniciar su aplicación NodeJS manualmente**, usted mismo. Si inicia
+la aplicación usted mismo:
+  * va a vincular la aplicación con un puerto, por ejemplo el puerto 3000. Si el puerto ya está en uso, devolverá
+un error.
+  * el puerto 3000 no será accesible desde el exterior, ya que no es un puerto estándar autorizado en el cortafuegos
+del servidor.
+Por lo tanto es imposible usar http://midominio.tld:3000 por ejemplo
+  * no podrá hacer el vínculo entre su aplicación y un nombre de dominio, para por ejemplo hacer que
+cuando se vaya a "http://midominio.tld", sea la aplicación Node iniciada la que responda
+  * si su proceso NodeJS falla, no habrá nada para reiniciarlo
+
+Es el rol de Phusion Passenger hacer esto, va a:
+  * iniciar su aplicación y asegurarse de que no haya conflicto de uso con el puerto de escucha de
+la aplicación (ver más adelante para el detalle)
+  * reiniciar su aplicación si esta no responde
+  * hacer el vínculo entre su aplicación y un dominio de su alojamiento
+
+Respecto al puerto de escucha, cuando su aplicación se inicia, Phusion Passenger esperará una llamada a la función
+`listen()` de `http.Server`. Se engancha a ella de alguna manera.
+
+Si su aplicación nunca llama a `listen()`, esto terminará en error de timeout. Si esto sucede,
+dos casos son posibles:
+  * hay un problema con la aplicación porque nunca llama a `listen()`
+  * probablemente no busca iniciar una **aplicación web NodeJS** sino una aplicación que permite hacer
+otra cosa, como un bot por ejemplo. \
+En ese caso, puede usar la herramienta **setup nodejs app** para crear el entorno virtual Node, gestionar sus
+dependencias, pero no habrá que iniciar la aplicación desde la herramienta ya que está diseñada únicamente para una
+aplicación web. Habrá que iniciar su aplicación manualmente y prever un mecanismo de reinicio automático si el
+proceso muere (vía una [cron](/cpanel/outils-avances/tache-planifiee-cron) por ejemplo)
+
+En cuanto se hace la llamada a `listen()`, Phusion Passenger automáticamente hará que la aplicación no escuche
+en un puerto clásico, sino que forzará el uso de una `Socket Unix` en su lugar. Esto evitará todo conflicto de puerto
+ya en uso.
+
+En resumen, el parámetro que pasa a la función `listen()` de su aplicación es totalmente ignorado. Es
+como si ejecutara `listen(socketUnix)`.
+
+Después, es Phusion Passenger quien se encarga de usar esta `socket unix` y hacer el vínculo con el servidor web.
+
+Este mecanismo se llama `Reverse port binding` y está documentado aquí:
+[Reverse port binding in Node.js](https://www.phusionpassenger.com/library/indepth/nodejs/reverse_port_binding.html).
+
+Normalmente todo este proceso es gestionado automáticamente por Phusion Passenger, sin modificaciones necesarias en
+la aplicación, salvo en casos muy raros documentados en el enlace anterior (múltiples llamadas a `listen()` por ejemplo).
+
+Por ejemplo `Express.js`, `Hapi.js` pueden verse afectados por este problema. Para estos casos raros, hay que hacer 2-3
+modificaciones en la aplicación para ayudar a Phusion Passenger en su elección.
+
+## Usos avanzados
+
+### Despliegue en CLI
+
+Es posible desplegar íntegramente una aplicación NodeJS en línea de comandos. Esto está fuera del alcance de esta
+documentación, pero puede usar el comando `cloudlinux-selector` que está
+[documentado aquí](https://docs.cloudlinux.com/command-line_tools/#python-selector).
+
+Esto puede usarse durante un despliegue automático, vía GIT por ejemplo.
+
+### Acceso a los compiladores
+
+Por defecto, el acceso a los compiladores está bloqueado en los alojamientos, pero el desbloqueo puede solicitarse
+contactando al soporte técnico.
+
+El bloqueo del acceso a los compiladores puede generar errores durante la instalación de dependencias.
+
+Los mensajes de error contendrán referencias a: `gcc`, `make`, `g++`, `ld`, `node-gyp`
+
+El error indicará que algo no puede ser compilado o que el compilador no es ejecutable.
+
+``` title="Ejemplos de errores relacionados con el bloqueo de los compiladores"
+make [una larga serie de argumentos]
+gcc [una larga serie de argumentos]
+make: excepvp: gcc: Permissions denied
+make: *** [Makefile:247: autolink.o] Error 127
+make failed, exit code 2
+```
+
+Si ve este tipo de errores, contacte al soporte y solicite el acceso a los compiladores.
+
+### Rutas hacia las diferentes versiones de NodeJS
+
+Se ofrecen varias versiones de NodeJS, a veces es necesario conocer la ruta hacia las diferentes
+versiones de los ejecutables, especialmente cuando NodeJS se usa como un comando CLI, independiente de un proyecto web
+completo NodeJS.
+
+Para un ejemplo de uso, vea el [tutorial sobre la modificación del
+$PATH](/guides/langages-supportes-php-node-ruby-python).
+
+```bash title="Ruta hacia los ejecutables NodeJS"
+# También encontrará otros ejecutables como gyp, npm, npx
+/opt/alt/alt-nodejs6/root/usr/bin/node
+/opt/alt/alt-nodejs8/root/usr/bin/node
+/opt/alt/alt-nodejs10/root/usr/bin/node
+/opt/alt/alt-nodejs12/root/usr/bin/node
+/opt/alt/alt-nodejs14/root/usr/bin/node
+/opt/alt/alt-nodejs16/root/usr/bin/node
+/opt/alt/alt-nodejs18/root/usr/bin/node
+/opt/alt/alt-nodejs20/root/usr/bin/node
+/opt/alt/alt-nodejs22/root/usr/bin/node
+```
+
+## Errores comunes
+
+Aquí hay algunas soluciones o pistas de investigación para los errores comunes relacionados con el despliegue
+de aplicaciones NodeJS.
+
+### Modo Debug
+
+En caso de errores, la página de error que se muestra (en el navegador web) no contiene mucha información por
+defecto. Es posible activar el modo de depuración avanzado de Phusion Passenger, la página de error generada será mucho
+más completa, y también tiene la posibilidad de crear su archivo de log para los errores.
+
+Para ello, basta con añadir las siguientes líneas en el archivo .htaccess en la raíz del sitio web:
+
+```apacheconf title=".htaccess"
+PassengerAppEnv development
+PassengerFriendlyErrorPages on
+PassengerAppLogFile "/home/ruta_a_cambiar/error.log"
+```
+
+Los errores también se registran en la herramienta [errores](/cpanel/mesures/erreurs-apache) de cPanel.
+
+### Error de memoria o proceso Node/NPM
+
+La herramienta terminal en cPanel tiene algunas restricciones adicionales sobre el número de procesos que es posible
+ejecutar así como el uso de memoria, comparado con un [cliente SSH convencional](/guides/webmastering/connexion-ssh) como PuTTY.
+
+Por consiguiente, esto puede generar errores wasm memory, fork failed o out of memory como en la captura
+de pantalla a continuación.
+
+<Image
+    src="/img/docs/cpanel/logiciels/nodejs-erreurs-memoire-wasm.png"
+    alt="Ejemplo de error de memoria con el terminal de cPanel"
+    caption="Ejemplo de errores de memoria al usar la herramienta terminal"
+    title="Error de memoria NodeJS" />
+
+En ese caso, hay que intentar pasando por un cliente SSH clásico, como PuTTY. Con un cliente SSH clásico, hay
+menos restricciones en vigor.
+
+
+### La aplicación no se inicia - Timeout
+
+Si la aplicación no se inicia y termina en error timeout después de aproximadamente 90 segundos, esto significa que Passenger
+no puede iniciar su aplicación. Esto se explica con más detalle en la parte
+[¿Cómo inicia Passenger la aplicación?](#cómo-se-inicia-una-aplicación-nodejs-)
+
+Para simplificar, **Passenger espera y vigila la llamada a la función `listen()` de `http.Server`**.
+Va a **interceptarla**, para hacer el vínculo entre su aplicación y el servidor web.
+
+En el 90% de los casos, esto se desarrolla correctamente, sin configuración adicional necesaria. Pero Passenger puede tener
+dificultades para hacer esto si:
+  * su aplicación contiene múltiples llamadas diferentes a la función `listen()` de `http.Server`. En ese caso,
+Passenger no sabe a qué `listen()` debe engancharse. En ese caso, hay que hacer ajustes en
+la aplicación para ayudar a Passenger a hacer su elección.
+  * su aplicación no hace llamada a `listen()`. Generalmente esto significa que su aplicación no es una
+aplicación web NodeJS (es decir, no es un sitio). Por ejemplo, se trata de un bot. En ese caso,
+la aplicación no puede ser iniciada con Passenger y es uno de los raros casos donde la aplicación puede ser iniciada
+manualmente con el comando node. Habrá que prever un medio para reiniciar el proceso si es interrumpido.
+
+Para ayudar a Passenger a hacer su elección, hay que reemplazar el puerto en `listen()` por la palabra clave especial `passenger`
+o `/passenger` en el caso de `hapi.js`.
+
+A continuación, ejemplos ([extraídos de la documentación](https://www.phusionpassenger.com/library/indepth/nodejs/reverse_port_binding.html) de Passenger).
+
+```js title="Aplicación genérica con Passenger"
+// Reemplazar
+app.listen(3000);
+// Por
+app.listen('passenger');
+
+// o más genérico/dinámico
+// detectando si PhusionPassenger está activo
+if (typeof(PhusionPassenger) !== 'undefined') {
+    PhusionPassenger.configure({ autoInstall: false });
+}
+
+if (typeof(PhusionPassenger) !== 'undefined') {
+    app.listen('passenger');
+} else {
+    app.listen(3000);
+}
+```
+
+```js title="Aplicación Express.js con Passenger"
+if (typeof(PhusionPassenger) !== 'undefined') {
+    PhusionPassenger.configure({ autoInstall: false });
+}
+
+    var express = require('express');
+    var app = express();
+    app.get('/', function(req, res) {
+    var body = 'Hello World';
+    res.setHeader('Content-Type', 'text/plain');
+    res.setHeader('Content-Length', body.length);
+    res.end(body);
+});
+
+    if (typeof(PhusionPassenger) !== 'undefined') {
+    app.listen('passenger');
+} else {
+    app.listen(3000);
+}
+```
+
+```js title="Hapi.js con Passenger"
+if (typeof(PhusionPassenger) !== 'undefined') {
+    PhusionPassenger.configure({ autoInstall: false });
+}
+
+    var Hapi = require('hapi');
+    var server;
+
+    if (typeof(PhusionPassenger) !== 'undefined') {
+    // Requires Passenger >= 4.0.52!
+    server = new Hapi.Server('/passenger');
+} else {
+    server = new Hapi.Server('localhost', 3000);
+}
+
+    server.route({
+    method: 'GET',
+    path: '/hello',
+    handler: function (request, reply) {
+    reply('hello world');
+}
+});
+
+server.start();
+```

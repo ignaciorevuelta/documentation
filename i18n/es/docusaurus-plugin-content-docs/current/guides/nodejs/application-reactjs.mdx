@@ -1,0 +1,370 @@
+---
+title: Desplegar una aplicación react.js en un alojamiento web o2switch
+sidebar_label: Frontend React.js
+description: Este tutorial de o2switch explica cómo instalar una aplicación react.js en un alojamiento o2switch
+tags:
+  - guides
+  - nodejs
+  - reactjs
+---
+# Desplegar una aplicación react.js en un alojamiento web o2switch
+
+Esta guía explica **cómo desplegar una aplicación Frontend react.js** en un **[alojamiento web
+o2switch](https://www.o2switch.fr/hebergement-illimite/)**
+
+Las aplicaciones Frontend desarrolladas con React.js son compatibles con los alojamientos o2switch. Sin embargo,
+cuando llega el momento de desplegar la aplicación, a menudo hay confusiones, por ejemplo entre una
+aplicación tipo `frontend`, `backend` y la [herramienta nodeJS](/cpanel/logiciels/hebergement-nodejs-multi-version) que se
+ofrece en el alojamiento. Esta guía pretende aclarar estos puntos de confusión mostrando cómo desplegar una
+aplicación react.js puramente frontend.
+
+Vamos a ver cómo instalar una de las aplicaciones listadas en la [página de
+ejemplos](https://reactjs.org/community/examples.html) del sitio de reactJS:
+[Yog9/SnapShot](https://github.com/Yog9/SnapShot) una galería de imágenes. Parece ser la aplicación
+más completa visualmente en los ejemplos propuestos.
+
+Esta guía complementa las [recomendaciones de despliegue de
+React.js](https://create-react-app.dev/docs/deployment/).
+
+## Frontend, backend, la herramienta nodeJS
+
+Antes de empezar a desplegar la aplicación react.js en el alojamiento web o2switch, es necesario aclarar el
+funcionamiento de la [herramienta Setup nodeJS App](/cpanel/logiciels/hebergement-nodejs-multi-version) del alojamiento.
+
+La herramienta nodeJS del alojamiento permite **crear un entorno nodeJS** en el alojamiento o2switch, con el objetivo de
+desplegar una aplicación de tipo Backend. La herramienta permite:
+  * elegir la versión de nodeJS que será utilizada por el proyecto backend,
+  * ayudar a la instalación de dependencias con `npm`,
+  * hacer el enlace entre la aplicación nodeJS backend y un nombre de dominio definido en el alojamiento
+
+Hay que distinguir entre este tipo de aplicación, `Backend`, donde el código Javascript se ejecuta del lado del servidor con
+tecnologías `Frontend` como React.js donde el código se ejecuta del lado del cliente, en el navegador web.
+
+La confusión viene del hecho de que herramientas como React.js también utilizan comandos como `node` y `npm`.
+Sin embargo, los comandos no se utilizan de la misma manera que para una aplicación backend, los usos son
+diferentes.
+
+
+Aquí hay una tabla resumen de los usos. Lo que hay que recordar es que no hay que usar la herramienta nodeJS en cPanel
+si busca desplegar un proyecto puramente frontend, hay que en su lugar [usar los comandos node y npm
+directamente](/guides/nodejs/utiliser-binaire-nodejs-npm-yarn).
+
+<table>
+    <thead>
+        <tr>
+            <th>Ejecución</th>
+            <th>Ejemplos</th>
+            <th>Herramientas a utilizar</th>
+            <th>Procedimiento de despliegue</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Backend<br/>El código JS se ejecuta del lado del servidor	</td>
+            <td>ExpressJS, socket.IO, sails.js	</td>
+            <td>[Herramienta Setup NodeJS en cPanel](/cpanel/logiciels/hebergement-nodejs-multi-version)</td>
+            <td>
+                <ol>
+                    <li>Crear un entorno nodeJS con la herramienta nodeJS en cPanel. Asociar un dominio del
+                    alojamiento con la aplicación, definir el punto de entrada de la aplicación</li>
+                    <li>Instalar las dependencias con NPM</li>
+                    <li>Si es necesario, configurar la aplicación (definición de bases de datos etc...)</li>
+                    <li>Reiniciar la aplicación del servidor. El código JS se ejecuta bien del lado del servidor y devuelve
+                    respuestas HTTP al navegador web. El frontend puede hacerse manualmente (vanilla) o puede
+                    también utilizar tecnologías como react.js. Si el frontend utiliza una tecnología
+                    como react.js, habrá que además seguir el procedimiento de despliegue frontend.</li>
+                </ol>
+            </td>
+        </tr>
+        <tr>
+            <td>Frontend<br/>El código JS se ejecuta en el navegador web</td>
+            <td>React.js, Angular, Vue.js</td>
+            <td>Los comandos [CLI Node y NPM](/guides/nodejs/utiliser-binaire-nodejs-npm-yarn)</td>
+            <td>
+                Esto puede depender del Framework, pero generalmente hay que:
+                <ol>
+                    <li>Subir los archivos del proyecto al alojamiento</li>
+                    <li>[Usar el truco CLI node/npm](/guides/nodejs/utiliser-binaire-nodejs-npm-yarn) para tener
+                    acceso a los comandos node y npm en el alojamiento</li>
+                    <li>Lanzar la etapa de `build` para construir los archivos del proyecto. Esto permite tener
+                    archivos html/javascript/css directamente utilizables</li>
+                    <li>Colocar estos archivos construidos previamente en la carpeta que está vinculada al
+                    dominio en el alojamiento</li>
+                    <li>Configurar un .htaccess para tener el routing de la aplicación que redirige hacia el
+                    index.html</li>
+                </ol>
+            </td>
+        </tr>
+    </tbody>
+</table>
+
+## Acceso SSH al alojamiento web
+
+Lo primero que hay que hacer es desbloquear su acceso SSH al alojamiento o2switch.
+
+Si utiliza un software como PuTTy o un cliente SSH instalado en su ordenador, hay que empezar por poner en
+**lista blanca** la dirección IP que se va a conectar en SSH al alojamiento.
+
+Puede hacer esto con la [herramienta autorización SSH](/cpanel/outils/exception-parefeu) del
+alojamiento.
+
+
+<Image
+    src="/img/docs/guides/nodejs/o2switch-ssh-liste-blanche-firewall.png"
+    title="Añadir la dirección IP en lista blanca"
+    caption="Creación de una excepción en el cortafuegos para acceder al alojamiento en SSH"
+    alt="Captura de pantalla de la herramienta de autorización SSH de o2switch"
+/>
+
+Si no, también puede conectarse en SSH a su alojamiento directamente usando la [herramienta Terminal en
+cPanel](/cpanel/outils-avances/terminal-ssh-web). En este caso, no es necesario configurar una lista
+blanca, se utiliza directamente desde un navegador web **estando conectado en cPanel**.
+
+<Image
+    src="/img/docs/guides/nodejs/terminal-o2switch.png"
+    title="Herramienta Terminal para conectarse en SSH al alojamiento desde un navegador web"
+    caption="Un acceso shell sin cliente SSH desde cPanel"
+    alt="Captura de pantalla de la herramienta Terminal para acceder en SSH al alojamiento desde un navegador web"
+/>
+
+## Hacer accesibles los comandos node y npm
+
+Por defecto, los comandos `node` y `npm` no son accesibles en el alojamiento. Si simplemente escribe el comando
+`node` o `npm`, obtendrá un error del tipo `command not found`.
+
+Los ejecutables para `node` y `npm` están sin embargo bien instalados en el alojamiento pero es necesario hacer una
+manipulación adicional para hacerlos accesibles. Hay que modificar el `PATH` del alojamiento.
+
+Para simplificar, el `PATH` corresponde a una lista de carpetas en la que el sistema buscará los comandos que
+son accesibles en ejecución directa (es decir sin tener que escribir la ruta completa hacia el archivo ejecutable).
+
+Esto no se hace por defecto en o2switch ya que ofrecemos varias versiones de nodeJS simultáneamente, así que hay
+este pequeño paso adicional que configurar para elegir qué versión desea utilizar.
+
+El procedimiento se explica en detalle en la página:
+[¿Cómo usar los comandos node, npm y yarn en el alojamiento o2switch?](/guides/nodejs/utiliser-binaire-nodejs-npm-yarn)
+
+En resumen, hay que modificar el archivo `.bashrc` que se encuentra en la raíz de su alojamiento y añadir la
+siguiente línea:
+
+```bash title="Hacer accesibles los comandos node y npm"
+export PATH="$PATH:/opt/alt/alt-nodejs22/root/usr/bin/"
+```
+
+Puede constatar que en la ruta que se añade al `PATH`, está definida la versión de nodeJS. En este
+momento, las versiones 6, 8, 9, 10, 11, 12, 14, 16, 18, 20 y 22 de NodeJS están disponibles (actualizado el 03/10/2024)
+
+Puede editar este archivo `.bashrc` de varias maneras diferentes:
+  * directamente en SSH con `vi` si está cómodo con este método,
+  * descargando, modificando y volviendo a subir el archivo en FTP, con un software como Filezilla
+  * con la [herramienta gestor de archivos](/cpanel/fichiers/gestionnaire-fichiers-web) de cPanel (habrá
+    que activar la visualización de archivos ocultos en las preferencias)
+
+Si desea un `one-liner` para lanzar directamente en su cliente SSH o con la herramienta Terminal, puede
+usar el siguiente comando:
+
+```bash title="One liner para hacer accesibles los comandos node y npm"
+cat << EOF >> ~/.bashrc
+export PATH="\$PATH:/opt/alt/alt-nodejs20/root/usr/bin/"
+EOF
+source ~/.bashrc
+```
+
+Después de hacer las modificaciones en el archivo `.bashrc`, es necesario lanzar el siguiente comando para
+forzar que se tome en cuenta: `source ~/.bashrc`. O si no, puede desconectarse y reconectarse en SSH, eso
+también funciona.
+
+### Recuperación de las fuentes con GIT
+
+Ahora, hay que recuperar las fuentes de su proyecto y enviarlas a su alojamiento. Es posible hacer
+esto de varias maneras diferentes pero el enfoque moderno es trabajar con `git` directamente.
+
+Hay que conectarse en SSH y lanzar un comando `git clone` para recuperar los archivos del proyecto, en una
+carpeta del alojamiento o2switch.
+
+```bash title="Recuperar los archivos fuente con GIT"
+cd ~
+git clone https://github.com/Yog9/SnapShot.git
+```
+
+El resultado de la ejecución debería parecerse a algo como esto:
+
+```
+[o2demo@raclette ~]$ git clone https://github.com/Yog9/SnapShot.git
+Clonage dans 'SnapShot'...
+remote: Enumerating objects: 297, done.
+remote: Counting objects: 100% (139/139), done.
+remote: Compressing objects: 100% (46/46), done.
+remote: Total 297 (delta 110), reused 93 (delta 93), pack-reused 158
+Réception d'objets: 100% (297/297), 3.42 Mio | 5.28 Mio/s, fait.
+Résolution des deltas: 100% (146/146), fait.
+
+[o2demo@raclette ~]$ ls SnapShot/
+CONTRIBUTING.md  package.json  public  README.md  snapscout.png  src  yarn.lock
+```
+
+Si no desea trabajar con `git`, también puede enviar los archivos de otra manera:
+  * en FTP, con un software como Filezilla, en una carpeta de su alojamiento
+  * enviando un archivo comprimido con el gestor de archivos y luego extrayéndolo con el gestor
+
+
+### Build de la aplicación
+
+Antes de lanzar el proceso de `build` de la aplicación, es necesario modificar ligeramente el archivo
+`package.json` que se encuentra en la raíz del proyecto para reemplazar la dirección en la que está instalado el proyecto. Si no
+hace esto, corre el riesgo de quedarse con una página en blanco al final del despliegue. Corresponde a la
+recomendación [building for relative paths](https://create-react-app.dev/docs/deployment/#building-for-relative-paths)
+de la guía de despliegue de React.js.
+
+```js title="package.json"
+# En package.json, hay que reemplazar la siguiente línea
+"homepage": "https://Yog9.github.io/SnapShot",
+# Por la siguiente línea
+"homepage":".",
+```
+
+Ahora, hay que instalar las dependencias de la aplicación con `npm install` y luego lanzar la etapa de construcción de
+los archivos de producción para la aplicación con `npm run build`.
+
+```bash
+# Hay que situarse en la carpeta que contiene los archivos de la aplicación
+cd SnapShot
+
+# Hay que instalar las dependencias
+npm install
+
+# Hay que generar los archivos finales del proyecto
+npm run build
+```
+
+El resultado de la ejecución debería parecerse a algo como esto (atención, es verboso).
+
+``` title="Instalación de las dependencias con npm install"
+[o2demo@raclette SnapShot]$ npm install
+npm WARN deprecated axios@0.19.2: Critical security vulnerability fixed in v0.21.1. For more information, see https://github.com/axios/axios/pull/3410
+npm WARN deprecated babel-eslint@10.1.0: babel-eslint is now @babel/eslint-parser. This package will no longer receive updates.
+npm WARN deprecated eslint-loader@3.0.3: This loader has been deprecated. Please use eslint-webpack-plugin
+npm WARN deprecated html-webpack-plugin@4.0.0-beta.11: please switch to a stable version
+npm WARN deprecated fsevents@2.1.2: "Please update to latest v2.3 or v2.2"
+npm WARN deprecated urix@0.1.0: Please see https://github.com/lydell/urix#deprecated
+npm WARN deprecated source-map-resolve@0.5.3: See https://github.com/lydell/source-map-resolve#deprecated
+npm WARN deprecated chokidar@2.1.8: Chokidar 2 does not receive security updates since 2019. Upgrade to chokidar 3 with 15x fewer dependencies
+npm WARN deprecated @types/testing-library__dom@7.5.0: This is a stub types definition. testing-library__dom provides its own type definitions, so you do not need this installed.
+npm WARN deprecated resolve-url@0.2.1: https://github.com/lydell/resolve-url#deprecated
+npm WARN deprecated source-map-url@0.4.1: See https://github.com/lydell/source-map-url#deprecated
+npm WARN deprecated svgo@1.3.2: This SVGO version is no longer supported. Upgrade to v2.x.x.
+npm WARN deprecated request@2.88.2: request has been deprecated, see https://github.com/request/request/issues/3142
+npm WARN deprecated request-promise-native@1.0.9: request-promise-native has been deprecated because it extends the now deprecated request package, see https://github.com/request/request/issues/3142
+npm WARN deprecated fsevents@1.2.13: fsevents 1 will break on node v14+ and could be using insecure binaries. Upgrade to fsevents 2.
+npm WARN deprecated uuid@3.4.0: Please upgrade  to version 7 or higher.  Older versions may use Math.random() in certain circumstances, which is known to be problematic.  See https://v8.dev/blog/math-random for details.
+npm WARN deprecated querystring@0.2.0: The querystring API is considered Legacy. new code should use the URLSearchParams API instead.
+npm WARN deprecated @hapi/joi@15.1.1: Switch to 'npm install joi'
+npm WARN deprecated sane@4.1.0: some dependency vulnerabilities fixed, support for node < 10 dropped, and newer ECMAScript syntax/features added
+npm WARN deprecated har-validator@5.1.5: this library is no longer supported
+npm WARN deprecated flatten@1.0.3: flatten is deprecated in favor of utility frameworks such as lodash.
+npm WARN deprecated @hapi/bourne@1.3.2: This version has been deprecated and is no longer supported or maintained
+npm WARN deprecated @hapi/topo@3.1.6: This version has been deprecated and is no longer supported or maintained
+npm WARN deprecated @hapi/address@2.1.4: Moved to 'npm install @sideway/address'
+npm WARN deprecated @hapi/hoek@8.5.1: This version has been deprecated and is no longer supported or maintained
+npm WARN deprecated left-pad@1.3.0: use String.prototype.padStart()
+npm WARN deprecated core-js@2.6.12: core-js@<3.4 is no longer maintained and not recommended for usage due to the number of issues. Because of the V8 engine whims, feature detection in old core-js versions could cause a slowdown up to 100x even if nothing is polyfilled. Please, upgrade your dependencies to the actual version of core-js.
+
+added 1667 packages from 788 contributors and audited 1672 packages in 56.438s
+
+99 packages are looking for funding
+  run `npm fund` for details
+
+found 48 vulnerabilities (2 low, 32 moderate, 13 high, 1 critical)
+  run `npm audit fix` to fix them, or `npm audit` for details
+```
+
+``` title="Generación de los archivos finales con npm run build"
+[o2demo@raclette SnapShot]$ npm run build
+
+> snapshot@0.1.0 build /home/o2demo/SnapShot
+> react-scripts build
+
+Creating an optimized production build...
+Compiled successfully.
+
+File sizes after gzip:
+
+  53.29 KB  build/static/js/2.90ab2d3b.chunk.js
+  1.92 KB   build/static/js/main.79abf28b.chunk.js
+  1.13 KB   build/static/css/main.ec41352a.chunk.css
+  780 B     build/static/js/runtime-main.54f9bf49.js
+
+The project was built assuming it is hosted at /SnapShot/.
+You can control this with the homepage field in your package.json.
+
+The build folder is ready to be deployed.
+
+Find out more about deployment here:
+
+  bit.ly/CRA-deploy
+```
+
+Ahora, debería tener los archivos finales del frontend en la carpeta `build` que se ha creado en la raíz de
+su proyecto.
+
+## Configuración del dominio y routing
+
+Ahora, hay que mover los archivos que están contenidos en el directorio `build` (generado en la etapa anterior) a
+la carpeta que está vinculada con el nombre de dominio.
+
+Si no sabe con qué carpeta está vinculado su nombre de dominio, puede encontrarlo en la [herramienta Dominios
+Configurados](/cpanel/domaines/configuration-domaine) del alojamiento, mirando en la tabla resumen, es
+la `Raíz del documento`.
+
+<Image
+    src="/img/docs/guides/nodejs/o2switch-trouver-dossier-site.png"
+    title="Encontrar la carpeta de alojamiento vinculada a un sitio web"
+    caption="Encontrar la carpeta vinculada a un sitio web gracias a las herramientas dominios adicionales y subdominio"
+    alt="Encontrar la carpeta de alojamiento vinculada a un sitio web"
+/>
+
+Los siguientes comandos permiten:
+  * copiar los archivos al lugar correcto, en la carpeta asociada con el dominio
+  * configurar un .htaccess para corregir los problemas de routing
+
+```bash title="Despliegue"
+# Copiamos los archivos finales del directorio build hacia el directorio con el que está asociado el nombre de dominio
+# El comando yes permite aceptar la sobreescritura de archivos en caso de duplicados
+# En este ejemplo, el dominio está vinculado con public_html
+cp -vaR ~/SnapShot/build/* ~/public_html/
+
+# Luego hay que crear un archivo .htaccess para que las URL del tipo /algo sean interpretadas por el archivo index.html
+cat << EOF > ~/public_html/.htaccess
+Options -MultiViews
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^ index.html [QSA,L]
+EOF
+```
+
+Ahora, puede probar, la aplicación debería mostrarse correctamente.
+
+<Image
+    src="/img/docs/guides/nodejs/exemple-reactjs-o2switch.png"
+    title="La aplicación react.js ha sido instalada en el alojamiento web o2switch"
+    caption="La aplicación frontend react.js ha sido desplegada en el alojamiento o2switch"
+    alt="La aplicación react.js ha sido instalada en el alojamiento web o2switch"
+/>
+
+## Error de memoria Node/NPM
+
+La herramienta terminal en cPanel tiene algunas restricciones adicionales sobre el número de procesos que es posible
+lanzar así como el uso de memoria, comparado con un cliente SSH convencional como PuTTy.
+
+Por consiguiente, esto puede generar errores `wasm memory`, `fork failed` o `out of memory` como en la captura
+de pantalla a continuación.
+
+<Image
+    src="/img/docs/guides/nodejs/o2switch_wasm_memory_error.png"
+    title="Error wasm out of memory"
+    caption="Este error está vinculado a las restricciones adicionales de la herramienta Terminal"
+    alt="Error wasm out of memory"
+/>
+
+En este caso, hay que intentar pasando por un cliente SSH clásico, [como Putty](/guides/webmastering/connexion-ssh).
+Con un cliente SSH clásico, hay menos restricciones en vigor.

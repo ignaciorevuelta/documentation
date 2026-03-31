@@ -1,0 +1,64 @@
+---
+title: Antivirus Imunify AV+
+sidebar_label: Antivirus Imunify
+description: The tool Antivirus Imunify AV+ est un logiciel antivirus qui scanne l'hosting à la recherche de fichiers malveillants
+image: /img/docs/tools/imunify-antivirus.png
+tags:
+  - cpanel
+  - shared hosting
+  - unique offer
+  - antivirus
+  - security
+  - imunify
+---
+
+# ImunifyAV+, l'antivirus et nettoyeur de malware 
+
+The tool Imunify ImunifyAV+ est  un puissant **logiciel antivirus** et un **nettoyeur de malware**.
+
+The tool allows you to faire un scan de tous les fichiers de votre hosting, afin de détecter les potentiels fichiers 
+malveillants. The tool est également capable de delete les fichiers malveillants ou de tenter de réparer les fichiers
+infectés. 
+
+<PreviewToolCard tool='imunify-antivirus' />
+
+## Lancer un scan antivirus 
+
+Pour lancer un scan antivirus de votre hosting, you can cliquer sur le bouton 
+<Badge text="1" type="danger" />**débuter le scan**.
+
+<Image
+    src="/img/docs/cpanel/securite/imunify-av-scan-antivirus.png"
+    alt="Screenshot de the tool ImunifyAV+ montrant how to lancer un scan antivirus"
+    caption="On peut lancer un scan antivirus depuis la home page de the tool ImunifyAV+"
+    title="How to lancer un scan antivirus sur l'hosting"/>
+
+Le scan va passer en revue **tous les fichiers** de votre hosting. Cela peut prendre du temps, potentiellement
+quelques heures. La durée du scan va dépendre : 
+  * du nombre de fichiers présent on your hosting. Warning aux dossiers de cache qui peuvent contenir des
+    milliers de fichiers et ralentir fortement la vitesse de scan !
+  * de la taille des fichiers
+
+Le résultat du scan s'affiche dans le summary table. La liste des fichiers malveillants trouvés sera affiché.
+Pour chaque fichiers malveillant, the tool va  :
+  * soit delete le fichier, s'il s'agit d'un fichier qui est purement malveilant 
+  * soit corriger le fichier, s'il s'agit d'un fichier légitime qui a été infecté 
+
+En cas de faux positifs, you can cliquer sur l'icone <Badge type="danger" text="4" /> 
+<FAIcon icon="fa-solid fa-clock-rotate-left" size="1x" /> pour **restaurer le fichier**
+et revenir en arrière sur l'opération effectuée par Imunify. Les fichiers modifiés par l'antivirus sont conservés en 
+backup pendant 7 jours.
+
+Lorsqu'un fichier est corrigé, it is possible to cliquer sur <Badge type="danger" text="3" /> 
+<FAIcon icon="fa-solid fa-eye" size="1x" /> pour ouvrir le fichier
+et check manuellement que la correction a bien été réalisée. 
+
+## Historique des scans 
+
+L'onglet Historique permet d'accéder à l'historique des scans réalisées depuis the tool. 
+
+<Image
+    src="/img/docs/cpanel/securite/imunifyav-historique.png"
+    alt="Screenshot de the tool ImunifyAV+ affichant l'historique des scans réalisées depuis the tool"
+    caption="Historique des scans et des actions réalisées par ImunifyAV+"
+    title="Historique des scans "/>

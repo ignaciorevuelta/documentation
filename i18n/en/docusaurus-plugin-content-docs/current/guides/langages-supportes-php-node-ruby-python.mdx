@@ -1,0 +1,201 @@
+---
+title: What programming languages are supported on o2switch web hosting?
+sidebar_label: Languages
+description: o2switch web hosting supports multiple versions of PHP, Node.js, Python, and Ruby
+tags:
+  - guides
+---
+# What Programming Languages are Supported?
+
+On an o2switch **[web hosting](https://www.o2switch.fr/hebergement-illimite/)** plan, several languages /
+runtimes are supported:
+  * **PHP Hosting**. You have **full control of the PHP environment**, the php.ini, and the PHP version from
+    the [select a PHP version](/cpanel/logiciels/hebergement-php-multi-version) tool
+
+    <ToolCard tool="lvephpsel" />
+
+  * **Ruby Hosting**. You can **deploy a Ruby web application** with the [Setup Ruby
+    App tool](/cpanel/logiciels/hebergement-ruby-multi-version). The tool allows you to create a virtual environment in which
+    you can **choose your Ruby version** and install your dependencies with **gem** and **bundler**
+
+    <ToolCard tool="lverubysel" />
+
+  * **Node.js Hosting**. You can install a Node.js web application with the [Setup Node.js
+    App tool](/cpanel/logiciels/hebergement-nodejs-multi-version). You can create your virtual Node.js environment and
+    **choose the Node.js version** to use, as well as **install dependencies with npm**
+
+    <ToolCard tool="lvenodejssel" />
+
+  * **Python Hosting**. You can deploy a Python web application with the [Setup Python
+    App tool](/cpanel/logiciels/hebergement-python-multi-version). A virtual Python environment will be created, you will have
+    control over the **Python version to use** and you can use **pip** to manage dependencies
+
+    <ToolCard tool="lvepythonsel" />
+
+## Summary Table
+
+| Language | Dependency Management | Available Versions | Description |
+|---|---|---|---|
+| Node.js<br/>[Setup Nodejs App](/cpanel/logiciels/hebergement-nodejs-multi-version) | [npm, yarn, bun](/guides/nodejs/utiliser-binaire-nodejs-npm-yarn) | 6, 8, 9, 10, 11, 12, 14, 16, 18, 20, 22  | Allows you to deploy a Node.js web application. Creates a virtual environment. Usable via SSH |
+| Python<br/>[Setup Python App](/cpanel/logiciels/hebergement-python-multi-version) | pip | 2.7, 3.3, 3.4, 3.5, 3.6, 3.7, 3.8, 3.9, 3.10, 3.11, 3.12 | Allows you to install a Python web application. Creates a virtual Python environment. Usable via SSH. PIP installed. |
+| Ruby<br/>[Setup Ruby App](/cpanel/logiciels/hebergement-ruby-multi-version) | gem, bundler | 1.8, 1.9, 2.0, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 3.0, 3.1, 3.2, 3.3 | Allows you to install a Ruby web application. Creates a Ruby environment. Gem installed. |
+| PHP<br/>[Select a PHP version](/cpanel/logiciels/hebergement-php-multi-version) | [composer](/guides/php/installer-composer) | all versions from 4.4 to 8.3 inclusive | Allows you to choose the PHP version to use, the loaded modules, and the php.ini configuration |
+
+## Path to Different Executable Versions
+
+If you need to use Node.js, Python, or Ruby commands with a specific version, you will find
+the locations of the different executables below.
+
+All versions listed here should be installed by default on all hosting plans. If you get an
+error or a version is missing, don't hesitate to contact support (updated 08/12/2023)
+
+### Node.js Versions
+
+On the o2switch hosting plan, all stable versions of Node.js are available, from **Node.js 6 to Node.js
+22 inclusive** (Updated: 04/20/25).
+
+```bash title="Path to different Node.js executable versions"
+# In the node directory, you will also find other executables such as
+# gyp, npm, npx
+/opt/alt/alt-nodejs6/root/usr/bin/node
+/opt/alt/alt-nodejs8/root/usr/bin/node
+/opt/alt/alt-nodejs10/root/usr/bin/node
+/opt/alt/alt-nodejs12/root/usr/bin/node
+/opt/alt/alt-nodejs14/root/usr/bin/node
+/opt/alt/alt-nodejs16/root/usr/bin/node
+/opt/alt/alt-nodejs18/root/usr/bin/node
+/opt/alt/alt-nodejs20/root/usr/bin/node
+/opt/alt/alt-nodejs22/root/usr/bin/node
+```
+
+### Python Versions
+
+On the o2switch plan, all Python versions, from **Python 2.7 to Python 3.13 are installed**.
+(Updated: 04/20/25)
+
+```bash title="Path to different Python executable versions"
+# In the Python directory, you will also find other executables such as
+# pip, pydoc, pyjwt
+/opt/alt/python27/bin/python2
+/opt/alt/python33/bin/python3
+/opt/alt/python34/bin/python3
+/opt/alt/python35/bin/python3
+/opt/alt/python36/bin/python3
+/opt/alt/python37/bin/python3
+/opt/alt/python38/bin/python3
+/opt/alt/python39/bin/python3
+/opt/alt/python310/bin/python3
+/opt/alt/python311/bin/python3
+/opt/alt/python312/bin/python3
+/opt/alt/python313/bin/python3
+```
+
+### Ruby Versions
+
+On the o2switch web hosting plan, all Ruby versions, from **Ruby 1.8 to Ruby 3.3** are available.
+(Updated: 04/20/25)
+
+```bash title="Path to different Ruby executable versions"
+# In the Ruby directory, you will also find other executables such as
+# bundle, bundler, erc, gem, rake, rdoc
+/opt/alt/ruby18/bin/ruby
+/opt/alt/ruby19/bin/ruby
+/opt/alt/ruby20/bin/ruby
+/opt/alt/ruby21/bin/ruby
+/opt/alt/ruby22/bin/ruby
+/opt/alt/ruby23/bin/ruby
+/opt/alt/ruby24/bin/ruby
+/opt/alt/ruby25/bin/ruby
+/opt/alt/ruby26/bin/ruby
+/opt/alt/ruby27/bin/ruby
+/opt/alt/ruby30/bin/ruby
+/opt/alt/ruby31/bin/ruby
+/opt/alt/ruby32/bin/ruby
+/opt/alt/ruby33/bin/ruby
+```
+
+### PHP Versions
+
+On the o2switch hosting plan, all PHP versions, from **PHP 4.4 to PHP 8.3** are installed.
+(Updated: 04/20/25)
+
+```bash title="Path to different PHP executable versions"
+/opt/alt/php44/usr/bin/php
+/opt/alt/php51/usr/bin/php
+/opt/alt/php52/usr/bin/php
+/opt/alt/php53/usr/bin/php
+/opt/alt/php54/usr/bin/php
+/opt/alt/php55/usr/bin/php
+/opt/alt/php56/usr/bin/php
+/opt/alt/php70/usr/bin/php
+/opt/alt/php71/usr/bin/php
+/opt/alt/php72/usr/bin/php
+/opt/alt/php73/usr/bin/php
+/opt/alt/php74/usr/bin/php
+/opt/alt/php80/usr/bin/php
+/opt/alt/php81/usr/bin/php
+/opt/alt/php82/usr/bin/php
+/opt/alt/php83/usr/bin/php
+```
+
+## How to Add an Executable to Your $PATH?
+
+Concretely, how do you use all the paths provided above? In summary, you can:
+
+  * either use the full path to one of these executables. So type
+    `/opt/alt/php82/usr/bin/php` each time, for example.
+  * or add it to your `$PATH`. This is what allows you to use `php` instead of `/opt/alt/php82/usr/bin/php`
+    for example
+
+You can refer to [how to use the Node.js executable](/guides/nodejs/utiliser-binaire-nodejs-npm-yarn) for an
+example of integration into the `$PATH`.
+
+The `$PATH` is an environment variable that contains a list of directories, separated by `:`, in which
+executable files are located. By modifying the `$PATH` you can add additional directories, to make
+more commands accessible without having to type their full paths.
+
+There are several ways to add a path as priority in the `$PATH`.
+
+You can do it temporarily; it will remain active in your current SSH / Terminal session, like this:
+
+```bash title="Modifying the $PATH"
+# Note: it's the path to the **directory** containing the executable that needs to be specified!
+# So /opt/alt/php82/usr/bin/
+# And not /opt/alt/php82/usr/bin/php
+export PATH="/opt/alt/php82/usr/bin/:$PATH"
+php -v
+
+# Same for other commands, it doesn't only work with PHP
+export PATH="/opt/alt/ruby31/bin/:$PATH"
+ruby -v
+
+export PATH="/opt/alt/python311/bin/:$PATH"
+python --version
+
+export PATH="/opt/alt/alt-nodejs20/root/usr/bin/:$PATH"
+node -v
+
+# It's possible to add multiple paths at once to the PATH
+# For example, to choose a specific version of Node AND Python
+# Paths must be separated by a :
+export PATH="/opt/alt/alt-nodejs20/root/usr/bin/:/opt/alt/python311/bin/:$PATH"
+node -v
+python -v
+```
+
+You can also add this line to the `.bashrc` file located at the root of your hosting. This
+will be executed each time your shell starts, making the addition permanent.
+
+```bash title="Persistent $PATH modification via .bashrc"
+# .bashrc
+
+# Source global definitions
+if [ -f /etc/bashrc ]; then
+	. /etc/bashrc
+fi
+
+# User specific aliases and functions
+
+# Below, the line to add
+export PATH="/opt/alt/alt-nodejs20/root/usr/bin/:$PATH"
+```

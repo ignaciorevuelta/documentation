@@ -1,0 +1,93 @@
+---
+title: Filter de messagerie global
+sidebar_label: Filter Email global
+description: The tool filters de messagerie global permet d'ajouter un filter de message qui sera appliquée on theensemble des email addresses de l'hosting.
+image: /img/docs/tools/global_email_filters.png
+tags:
+  - cpanel
+  - shared hosting
+  - unique offer
+  - scale'up offer
+  - emails
+  - email filter
+---
+import ToolCard from '@site/src/components/ToolCard';
+import Image from '@site/src/components/Image';
+import CpanelIcon from '@site/src/components/CpanelIcon';
+import PreviewToolCard from '@site/src/components/PreviewToolCard';
+import YoutubeVideo from "@site/src/components/YoutubeVideo";
+
+# Filtres de messagerie global à l'hosting
+
+The tool **email filters globaux** de l'[hosting space](https://www.o2switch.fr/hebergement-entreprise/)
+permet d'add des filtres pour tous les messages entrants pour l'ensemble des comptes mails créés sur
+un hosting account.
+
+Les filtres allow you to trier les emails entrants en fonctions de certains critères, for example, you can :
+  * déplacer un message dans un sous-dossier en fonction d'un mot clé dans le sujet
+  * delete tous les messages possédant un certain mot clé dans le corps du message
+  * trier vos messages par rapport à l'adresse de la personne vous contactant
+
+<PreviewToolCard tool='global_email_filters' />
+
+## Tutoriel vidéo
+
+In this video tutorial, we see how to it is possible to create des filtres email depuis cPanel et ses deux
+management toolss des filtres.
+
+<YoutubeVideo id='P5oGQR8aCQ4' title="How to create des filtres emails ?"/>
+
+## Ajout d'un filtre global de messagerie
+
+La home page de the tool liste les email filterss existants.
+
+<Image
+    src="/img/docs/cpanel/emails/filtre-email-global.png"
+    title="Filtre email global à l'hosting"
+    caption="Liste des filtres emails global à l'hosting"
+    alt="Screenshot de the tool de email filters global à l'hosting"
+/>
+
+Sur la page avec la liste des email filters, plusieurs éléments sont importants :
+  * l'ordre des filtres à une importance, les filtres sont exécuté du haut vers le bas.\
+You can use les flèches pour réorganiser les filtres.
+  * you can tester vos email filterss. Pour cela, créez votre filtre puis copiez/collez la source complète d'un email reçu (qui devrait déclencher le filtre) puis collez le dans la rubrique **test de filtre**. \
+The tool vous indiquera quels filtres se déclenchent pour ce mail. Si vous créez des filtres de suppression, alors pensez également à tester l'inverse : que le filtre n'agit pas sur un email sur lequel vous ne voulez pas d'action.
+  * you can create un filtre by clicking on **create un filtre**
+  * ou modify des filtres existants / les delete
+
+Pour add un filtre global, il suffit d'aller dans the tool **email filters globaux** puis cliquer
+sur **create un filtre**.
+
+<Image
+    src="/img/docs/cpanel/emails/creation-filtre-email-global.png"
+    title="Création d'un filtre email global"
+    caption="Création d'un filtre email global agissant sur toutes les email addresses de l'hosting"
+    alt="Screenshot de the tool de création de filtre global de messagerie"
+/>
+
+
+Un email filter est constitué :
+  * d'un nom, afin de ne repérer plus facilement si vous disposez de plusieurs filtres
+  * d'une liste de règles. Si vous avez plusieurs règles, les règles peuvent fonctionner en logique `ET` (règle1 ET règle2) et `OU` (règle1 OU règle2)
+  * d'une action pour les messages qui déclenchent la suite de règles
+    * rejeter le message
+    * rediriger le message vers une email address
+    * échec avec message : comme le rejet, mais en émettant un message d'erreur
+    * arrêter les règles de traitements : dans le cas ou vous avez plusieurs filtres différents pour stopper l'exécution des filtres suivants
+    * déplacer dans un dossier : pour trier le message dans un sous-dossier.
+    * transmettre à un programme : allows you to passer l'email à un script qui le traitera then (pipe mail)
+
+Pour en savoir plus sur la création de filtre, qui est un sujet à part entière, you can consulter ce
+guide : [How to create des email filterss ?](/guides/emails/creer-filtre-email)
+
+:::warning
+Warning avec l'action **déplacer dans un dossier** de the tool de filtre global de messagerie.
+
+Si vous utilisez cette option, tous les messages correspondants seront triés dans **le dossier de l'email address système**.
+
+For example, si vous essayez de create un filtre antispam, alors tous les messages de spams arriveront dans 1 seul dossier, celui de l'adresse système.
+Et **pas le dossier spam de l'adresse contacté**.
+:::
+
+

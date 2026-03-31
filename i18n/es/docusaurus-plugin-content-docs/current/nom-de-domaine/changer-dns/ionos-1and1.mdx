@@ -1,0 +1,68 @@
+---
+title: Cambiar los servidores DNS de un nombre de dominio en Ionos (ex 1&1)
+sidebar_label: Ionos - 1&1
+description: Este tutorial explica cómo cambiar los servidores DNS de un nombre de dominio gestionado en Ionos (1&1)
+image: /img/docs/nom-de-domaine/changer-dns/changer-dns-1and1-o2switch-4.png
+tags:
+  - nombre de dominio
+  - dns
+  - ionos
+---
+# Modificar los servidores DNS en Ionos / 1&1
+
+Esta guía explica cómo configurar los servidores DNS de o2switch en un nombre de dominio que está reservado en Ionos (ex
+1&1). Esto permite apuntar un dominio hacia el **[alojamiento
+web](https://www.o2switch.fr/hebergement-illimite/)** o2switch.
+
+Primero, conéctese a su interfaz de cliente 1&1. Puede hacerlo en [esta
+página](https://login.ionos.fr/).
+
+<Badge text="1" /> Una vez conectado, debería llegar a la página visible a continuación. En esta página, haga clic en
+`Dominios & SSL`. Si la página mostrada es diferente, entonces hay que hacer clic en el botón ``Menú`` situado arriba a la izquierda.
+
+<Image
+    src="/img/docs/nom-de-domaine/changer-dns/changer-dns-1and1-1.png"
+    title="Gestión de dominios"
+    caption="Ir a la categoría « Dominios & SSL »"
+    alt="Captura de pantalla de la interfaz de IONOS"
+/>
+
+<Badge text="2" /> A continuación, se abrirá una página que le proporcionará una lista de todos sus dominios. Solo tiene que hacer clic
+en el botón de acción ``...`` junto al dominio a transferir, y luego en ``Servidor de nombres``.
+
+<Image
+    src="/img/docs/nom-de-domaine/changer-dns/changer-serveur-dns-1and1-2.png"
+    title="Gestión de dominios"
+    caption="Gestión de dominios en IONOS"
+    alt="Captura de pantalla de la interfaz de IONOS"
+/>
+
+<Badge text="3" /> Luego, hay que hacer clic en el botón `Usar servidores de nombres personalizados`.
+
+<Image
+    src="/img/docs/nom-de-domaine/changer-dns/modifier-serveur-dns-1and1-3.png"
+    title="Modificar los servidores DNS"
+    caption="Modificación de los parámetros DNS en IONOS"
+    alt="Captura de pantalla de la interfaz de IONOS"
+/>
+
+<Badge text="4" /> En la siguiente pantalla, hay que rellenar el formulario con:
+  * Servidor de nombres 1: ``ns1.o2switch.net``;
+  * Servidor de nombres 2: ``ns2.o2switch.net``;
+  * Luego validarlo haciendo clic en el botón `Guardar`.
+
+Un mensaje ``El servidor de nombres se ha modificado con éxito`` aparecerá después de hacer clic en ``Guardar``.
+
+<Image
+    src="/img/docs/nom-de-domaine/changer-dns/changer-dns-1and1-o2switch-4.png"
+    title="Modificar los servidores DNS"
+    caption="Modificación de los servidores DNS en IONOS para instalar los de o2switch"
+    alt="Captura de pantalla de la interfaz de IONOS"
+/>
+
+Hay que esperar aproximadamente 24h antes de que este cambio de DNS sea efectivo y visible.
+
+Durante este tiempo, los visitantes de su sitio web llegarán ya sea a su antiguo proveedor o a su
+espacio o2switch de manera aleatoria. Si su sitio está instalado en "ambos lados", ningún corte será visible.
+
+Puede seguir la propagación de los DNS con una herramienta como [What's my DNS](https://www.whatsmydns.net/).

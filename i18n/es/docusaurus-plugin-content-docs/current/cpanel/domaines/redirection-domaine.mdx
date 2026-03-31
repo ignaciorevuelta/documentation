@@ -1,0 +1,66 @@
+---
+title: Redirecciones web
+sidebar_label: Redirecciones web
+description: La herramienta de redirección permite crear redirecciones de una página hacia otra en un sitio web o de un dominio hacia otro.
+image: /img/docs/tools/redirects.png
+tags:
+  - cpanel
+  - alojamiento compartido
+  - oferta única
+  - oferta scale'up
+  - dominios
+  - redirección
+---
+import ToolCard from '@site/src/components/ToolCard';
+import Image from '@site/src/components/Image';
+import CpanelIcon from '@site/src/components/CpanelIcon';
+import PreviewToolCard from '@site/src/components/PreviewToolCard';
+import YoutubeVideo from "@site/src/components/YoutubeVideo";
+
+
+# Redirecciones web
+
+La herramienta **redirecciones** de cPanel permite añadir redirecciones de un nombre de dominio o de una página hacia otro dominio o, más específicamente, una de sus páginas.
+
+La herramienta de redirecciones de cPanel puede ser útil para redirigir varios dominios hacia un dominio canónico y evitar así el contenido duplicado.
+
+La herramienta también puede utilizarse para redirigir páginas antiguas de un sitio web (páginas eliminadas) hacia sus páginas equivalentes, esto permite evitar tener demasiados errores 404 en su sitio.
+
+<PreviewToolCard tool='redirects' />
+
+## Presentación en vídeo
+
+En este tutorial en vídeo, descubrimos la herramienta de redirecciones de cPanel.
+
+<YoutubeVideo id='WVqwhJjVjLI' title="¿Cómo crear redirecciones de dominios?"/>
+
+## Crear una redirección simple
+
+Para crear una **redirección web**, hay que empezar por navegar a la herramienta **redirección** visible en la
+categoría de los **dominios**.
+
+A continuación aparece un formulario de creación de redirecciones, estos son los campos que aparecen y que se solicitan:
+  * `Tipo`: dos opciones posibles, 301 para una redirección permanente (cambio de dirección definitivo por ejemplo) y 302 para temporal
+  * `http://(www.)?`: define el dominio que deberá ser redirigido. Por defecto, son todos los dominios configurados en el alojamiento, lo que raramente es deseado, es mejor seleccionar el dominio que desea redirigir
+  * `/`: la casilla vacía después del `/` debe rellenarse si desea redirigir solo una página en particular del dominio.
+Esto representa lo que hay en la segunda parte de la URL.
+Si solo desea redirigir la página ejemplo.com/pagina entonces deberá seleccionar el dominio ejemplo.com y rellenar pagina en la casilla vacía después del `/`
+  * `Redirige hacia`: la página o el dominio de destino, la dirección debe empezar por `http://` o `https://`
+  * `Redirección www`: indica qué versión del dominio de origen debe redirigir. ¿Es el dominio con www (`www.ejemplo.com`) o sin www delante (`ejemplo.com`), o ambos (por defecto, `ejemplo.com` y `www.ejemplo.com`)?
+  * `Redirección genérica`: Permite redirigir hacia la página equivalente del nuevo dominio. Por ejemplo `ejemplo.com/pagina` redirigirá hacia `dominioDestino.tld/pagina`.
+
+<Image
+    src="/img/docs/cpanel/domaines/creer-redirection-web.png"
+    title="Cómo crear una redirección web"
+    caption="Ejemplo de redirección de un dominio hacia otro, incluyendo todas las páginas secundarias"
+    alt="Captura de pantalla de la herramienta de redirección web mostrando un ejemplo de redirección de dominio"
+/>
+
+Las redirecciones creadas aparecen en una tabla resumen:
+
+<Image
+    src="/img/docs/cpanel/domaines/recapitulatif-redirections.png"
+    title="Tabla resumen con las redirecciones creadas"
+    caption="Todas las redirecciones creadas se muestran en una tabla resumen"
+    alt="Captura de pantalla de la herramienta de redirección mostrando un resumen de las redirecciones creadas"
+/>

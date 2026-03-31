@@ -1,0 +1,318 @@
+---
+title: "Tiger Protect: reglas de seguridad web"
+sidebar_label: Tiger Protect
+description: La herramienta TigerProtect te permite personalizar las reglas de seguridad activadas en el alojamiento o2switch.
+image: /img/docs/tools/o2switch-tiger-protect.png
+tags:
+  - cpanel
+  - alojamiento compartido
+  - oferta única
+  - servidores gestionados
+  - tiger protect
+  - seguridad
+  - waf
+---
+
+# Tiger Protect: reglas de seguridad web
+
+La herramienta **Tiger Protect** te permite **personalizar las reglas de seguridad** que están activas en la parte web
+de tu espacio de alojamiento.
+
+Estas medidas de seguridad actúan directamente a nivel del servidor web, es decir, donde es más eficaz y consume
+la menor cantidad de recursos posible.
+
+Las solicitudes son controladas antes de llegar a tus páginas por servidores "WAF". TigerProtect se convierte en un verdadero
+escudo para proteger tus proyectos.
+
+La herramienta no es un "simple" WAF como podría ser ModSecurity, por ejemplo. La mayoría de las reglas propuestas
+son reglas exclusivas de o2switch y son el fruto de varios años de investigación y ajuste.
+
+Estas reglas se ofrecen desde hace varios años, pero la posibilidad de personalizarlas desde una herramienta en
+cPanel es reciente.
+
+<PreviewToolCard tool='o2switch-tiger-protect' />
+
+## Resumen de las reglas de seguridad
+
+A continuación se muestra una tabla resumen de las reglas de seguridad propuestas.
+
+| **Descripción** | **Recomendación** | **Acciones** |
+| --------------- | ------------------ | ----------- |
+| Reglas de seguridad por defecto de o2switch | <span className="badge badge--success">Recomendado</span> | Activar, desactivar  |
+| Bloquea los accesos automatizados (robots, fuerza bruta) en las páginas de administración habituales de los sitios web | <span className="badge badge--success">Recomendado</span> | Desafío complejo, Desafío simple |
+| Bloquea el acceso a archivos utilizados en el desarrollo de sitios web. Por ejemplo `.git` | <span className="badge badge--success">Recomendado</span> | Bloquear todo (403) |
+| Bloquea el acceso directo a archivos .php | <span className="badge badge--warning">Contexto</span> | Bloquear todo (403) |
+| Activa el modo "Estoy siendo atacado". Verifica que todas las solicitudes se realizan desde un navegador web real | <span className="badge badge--warning">Temporal</span> | Desafío complejo, Desafío simple |
+| Bloquea el acceso al archivo xmlrpc.php de WordPress | <span className="badge badge--success">Recomendado</span> | Bloquear todo (403) |
+| Permite limitar el número de accesos por IP y por minuto a /wp-login y /wp-admin | <span className="badge badge--warning">Contexto</span> | 5req/min, 20req/min, 40req/min |
+| Bloquea el acceso directo a archivos .php sensibles de WordPress | <span className="badge badge--success">Recomendado</span> | Bloquear todo (403) |
+| Permite bloquear o establecer un límite de tasa para los robots SEO | <span className="badge badge--success">Recomendado</span> | Bloquear todo (403), 5req/min, 20 req/min, 40req/min  |
+| Bloquear los robots maliciosos o sospechosos  | <span className="badge badge--success">Recomendado</span> | Bloquear todo (403), Bloquear POST, Bloquear GET  |
+| Bloquear los robots que se hacen pasar por Google | <span className="badge badge--success">Recomendado</span> | Bloquear todo (403), Bloquear POST, Bloquear GET  |
+| Bloquear las solicitudes provenientes de la red Tor | <span className="badge badge--success">Recomendado</span> | Bloquear todo (403), Bloquear POST, Bloquear GET  |
+| Bloquear las solicitudes provenientes de direcciones IP consideradas maliciosas | <span className="badge badge--success">Recomendado</span> | Bloquear todo (403), Bloquear POST, Bloquear GET  |
+
+## Reglas de seguridad
+
+Las reglas de seguridad en TigerProtect están organizadas en varias categorías. Cada categoría dispone de una o
+varias reglas de seguridad.
+
+<Image
+    src="/img/docs/cpanel/o2switch/tiger-protect-regles-securite.png"
+    alt="Captura de pantalla de las reglas de seguridad del WAF Tiger Protect de o2switch"
+    caption="La herramienta TigerProtect contiene varias reglas de seguridad organizadas en categorías"
+    title="Las reglas de seguridad del WAF Tiger Protect" />
+
+Para cada medida de seguridad, es posible elegir una **acción**. La acción corresponde a lo que se hará cuando la regla
+de seguridad se active. Cada regla de seguridad tiene sus particularidades, es posible por ejemplo:
+  * Bloquear todo (403)
+  * Bloquear solo las solicitudes de tipo GET o POST
+  * Establecer un límite de tasa (para limitar el número máximo de conexiones por IP)
+  * Verificar que la solicitud proviene de un navegador web real, mediante un desafío (Proof of work)
+
+<Image
+    src="/img/docs/cpanel/o2switch/tiger-protect-action-regle.png"
+    alt="Captura de pantalla de las acciones posibles para la regla del modo atacado"
+    caption="Ejemplo de acciones posibles para el modo Estoy siendo atacado"
+    title="Modo estoy siendo atacado" />
+
+Las reglas de seguridad se activan instantáneamente, el tiempo de aplicación es muy corto (unos segundos) y
+es compatible con herramientas como [ipXtender](/cpanel/o2switch/ipxtender-hebergement-multi-ips),
+[xtremCache](http://localhost:3000/cpanel/o2switch/xtremcache-varnish) o [litespeed](http://localhost:3000/cpanel/o2switch/litespeed-cache-webadc).
+
+### Reglas de seguridad genéricas
+
+Las reglas genéricas son las reglas de seguridad que pueden activarse en cualquier tipo de sitio web.
+Estas reglas no están especialmente diseñadas para un tipo de sitio particular, por ejemplo un sitio creado con WordPress.
+
+#### Seguridad por defecto de o2switch
+
+La regla de seguridad **por defecto** corresponde a todas las reglas de seguridad implementadas nativamente por
+o2switch. Estas reglas están activadas por defecto para todos los nombres de dominio alojados.
+
+Si esta regla no causa ningún problema particular, se recomienda **dejarla activa**.
+
+La regla de seguridad **por defecto** puede cambiar regularmente, siendo actualizada en función de los ataques o
+escaneos detectados por nuestros equipos. La regla **por defecto** corresponde en realidad a un gran número de sub-reglas.
+
+A continuación un ejemplo de las sub-reglas que pueden ser utilizadas por esta regla **por defecto**.
+  * bloqueos de direcciones IP consideradas maliciosas en recursos sensibles. Ejemplo: una IP con
+mala reputación tendrá denegado el acceso a una página `/wp-login.php` de un sitio web.
+  * controles de navegador web. Si una solicitud se realiza con un User-Agent que corresponde al de un verdadero
+navegador web, el servidor puede verificar que se trata de un navegador real enviando un
+desafío (Proof of work) a resolver. Esto permite bloquear robots que se hacen pasar por navegadores web reales.
+  * controles sobre la validez de un User-Agent. Por ejemplo, un robot que se hace pasar por Google-Bot puede ser
+bloqueado si el acceso se realiza desde una dirección IP que no pertenece a la red de Google.
+  * bloqueos o limitación de tasa de robots con mala reputación o que se utilizan en herramientas de escaneo /
+descarga de sitios web.
+  * las solicitudes HTTP son analizadas para ver si corresponden a patrones de ataques conocidos, por ejemplo para
+bloquear intentos de inyecciones SQL burdas a través de parámetros pasados en la URL.
+  * bloqueo del acceso a archivos PHP que no deberían ser accesibles directamente, por ejemplo, en WordPress,
+la mayoría de los archivos de la carpeta `wp-includes` no deben ser accesibles públicamente.
+  * bloqueo del acceso a archivos PHP que no deberían existir. Siguiendo con el ejemplo de WordPress, esto va a
+bloquear el intento de acceso a un archivo que no debería existir / no es nativo de WordPress, por ejemplo un shell
+en `wp-includes`.
+
+#### Control del navegador en las páginas de administración habituales
+
+Esta regla de seguridad permite verificar que los accesos realizados a las páginas de administración
+(ejemplo: `/wp-admin`, `/administrator`) se realizan desde navegadores web reales y no desde robots automatizados.
+
+Para ello, el servidor devolverá un desafío que el navegador web que origina la solicitud deberá resolver.
+Este desafío puede ser superado fácilmente por un navegador web real, pero bloqueará un robot convencional que no
+espera este tipo de respuesta.
+
+El desafío se basa en el principio de **proof of work**. Es decir, el servidor pide al navegador web que
+calcule el resultado de una operación y verificará la respuesta antes de dejar pasar la solicitud.
+
+#### Bloquear el acceso a archivos de desarrollo
+
+Esta regla de seguridad permite bloquear el acceso a archivos que normalmente no deberían ser accesibles ni
+estar publicados.
+
+Esto corresponde a archivos de desarrollo, por ejemplo el archivo `.env` de un sitio web que puede
+contener secretos. Otro ejemplo de bloqueo concierne a los archivos que terminan en `.sql` para bloquear la
+descarga de un archivo de respaldo de base de datos que podría encontrarse en la raíz de un sitio y haber sido olvidado.
+
+#### Bloquear el acceso directo a archivos `.php`
+
+Esta regla permite bloquear todos los accesos directos a archivos que terminan en `.php`. Esta regla de seguridad
+no es compatible con todos los sitios web, por lo que debe activarse con precaución y en función del tipo de sitio que tengas.
+
+Esta regla de seguridad puede activarse si tu sitio utiliza reglas de redirección, mediante un archivo
+`.htaccess` y estás seguro al 100% de que no hay llamadas legítimas hacia archivos `.php`.
+
+Por ejemplo, esta regla es **incompatible con WordPress** (consulta la regla **Bloquear archivos sensibles de
+WordPress** como alternativa).
+
+Esta regla debería ser compatible con un sitio que utilice el Framework Symfony, ya que este utiliza
+masivamente las reglas de redirección y es raro conservar llamadas directas a archivos `.php`.
+
+#### Modo "Estoy siendo atacado"
+
+Esta regla de seguridad puede activarse cuando tu sitio está siendo atacado masivamente por accesos automatizados
+o robots. Esta medida de seguridad verificará que el acceso se realiza desde un navegador web real, enviando un
+desafío (simple o complejo) que solo un navegador web real puede resolver.
+
+Esto se basa en el principio de **proof of work**. El servidor web pedirá al navegador que realice un cálculo y
+devuelva la respuesta antes de autorizar el acceso al sitio web. Esto bloqueará todos los robots o sistemas
+automatizados que no esperan este tipo de respuesta.
+
+Hay algunas excepciones en los robots bloqueados. Por ejemplo, el robot de Google está en lista blanca, no será
+bloqueado cuando esta medida de seguridad esté activada.
+
+Se recomienda activar esta seguridad únicamente cuando el sitio está siendo atacado. No se debe dejar esta seguridad
+activa 24/7 ya que puede ser molesto para los visitantes que verán una página de seguridad en su primer acceso al
+sitio web.
+
+### Reglas de seguridad WordPress
+
+#### Controlar las solicitudes hacia `xmlrpc.php`
+
+Esta regla permite bloquear el acceso directo al archivo `xmlrpc.php` de WordPress.
+
+Este archivo sirve para exponer una API para WordPress. Este archivo se utiliza cada vez menos legítimamente en
+WordPress pero sigue siendo un vector de ataque importante. Si tu sitio no utiliza este archivo/API, se recomienda
+bloquear el acceso.
+
+Estas reglas de seguridad son específicas del CMS WordPress.
+
+#### Establecer un límite de tasa en /wp-admin y /wp-login.php
+
+Esta regla de seguridad permite activar un **límite de tasa** en las páginas `/wp-login.php` y `/wp-admin` de WordPress.
+Esto permite limitar los ataques de tipo fuerza bruta en direcciones IP que no serían bloqueadas por otras
+medidas de seguridad (por ejemplo si una dirección IP tiene muy buena reputación).
+
+La activación sistemática de esta seguridad no es necesariamente recomendada. Hay que evaluar según el contexto
+y probar que funciona bien con tu sitio web.
+
+Para evitar falsos positivos y bloqueos intempestivos, el archivo `admin-ajax.php` está excluido de esta seguridad, aunque
+esté presente en `wp-admin`.
+
+#### Bloquear el acceso directo a archivos .php sensibles de WordPress
+
+Esta regla de seguridad permite bloquear el acceso directo a los archivos `.php` sensibles de WordPress.
+
+Los archivos PHP considerados sensibles son aquellos para los cuales no debería haber accesos directos legítimos.
+Esta regla de seguridad es similar a la regla **bloquear el acceso a todos los archivos PHP** pero está especialmente diseñada
+para los sitios WordPress, con excepciones para evitar bloquear usos legítimos.
+
+Por ejemplo, esta regla de seguridad bloqueará el acceso a los archivos en `wp-includes`, `wp-content/uploads/*.php` pero
+no bloqueará el acceso a `wp-login.php` o `admin-ajax.php`.
+
+### Reglas de seguridad por reputación de robots
+
+Estas reglas de seguridad están relacionadas con los robots que pueden escanear tu sitio web. Son reglas
+que se basan en el `User-Agent` definido en cada solicitud.
+
+#### Controlar las solicitudes provenientes de robots SEO
+
+Esta regla permite bloquear totalmente o limitar el número de solicitudes realizadas por robots de SEO.
+
+Los robots de SEO como Majestic, Semrush, Ahrefs (y otros) pueden generar masivamente solicitudes hacia sitios
+web. Esto puede generar un consumo excesivo de recursos y por tanto dejar menos recursos para los visitantes reales,
+e incluso provocar fallos o errores.
+
+Con esta regla de seguridad, puedes decidir bloquear totalmente el acceso a estos robots, si consideras que
+no te aportan nada e incluso es negativo para tu sitio. O establecer un límite de tasa, por ejemplo autorizar 5
+solicitudes / minuto para estos robots hacia tu sitio web.
+
+#### Controlar las solicitudes provenientes de robots maliciosos o sospechosos
+
+Esta seguridad permite bloquear las solicitudes realizadas por robots considerados como maliciosos o sospechosos.
+
+Los robots maliciosos escanean los sitios web en busca de información o vulnerabilidades.
+
+Bloquear o limitar los accesos realizados desde estos robots maliciosos (o inútiles) permite proteger tu sitio
+web y ahorrar recursos que serán utilizados para responder a las visitas legítimas.
+
+#### Controlar las solicitudes provenientes de falsos robots Google Bot
+
+Esta seguridad permite bloquear los robots que se hacen pasar por el robot de Google.
+
+Muy a menudo, existen excepciones de seguridad en lo que respecta al robot de Google. Robots maliciosos
+han comprendido esto y usurpan el `User-Agent` del robot de Google con el fin de eludir ciertas medidas de seguridad.
+
+Esta regla de seguridad permite bloquear todos los accesos que son realizados por un software que imita el `User-Agent`
+de Google pero cuyo acceso se efectúa desde una dirección IP que no pertenece a Google.
+
+#### Controlar las solicitudes sin User-Agent
+
+Esta seguridad permite bloquear las solicitudes provenientes de software que no define un `User-Agent`.
+
+La mayoría de las solicitudes que se realizan sin `User-Agent` son solicitudes lanzadas por sistemas
+automatizados (robots), a menudo con fines maliciosos (o inútiles).
+
+Bloquear este tipo de solicitudes permite proteger tu sitio web y ahorrar recursos en tu alojamiento.
+
+### Reglas de seguridad por reputación de IP
+
+Estas reglas se basan en la dirección IP del visitante, su origen, su reputación.
+
+#### Bloquear el tráfico proveniente de direcciones IP de la red Tor
+
+Permite bloquear las solicitudes que provienen de un nodo de salida de la red Tor.
+
+Conectarse a la red Tor permite navegar por internet mejorando el anonimato. Es difícil, incluso imposible,
+rastrear el origen de una visita realizada desde la red Tor.
+En teoría es algo interesante, pero hay que constatar que la mayoría del tráfico web recibido desde Tor
+es malicioso. Por esta razón, puede ser una buena idea bloquear el tráfico proveniente de Tor.
+
+#### Bloquear el tráfico proveniente de direcciones IP con mala reputación
+
+Permite bloquear los accesos realizados desde direcciones IP con mala reputación.
+
+o2switch mantiene internamente una lista de direcciones IP con mala reputación. Esto se basa en nuestra experiencia
+y los ataques que nuestros sistemas de detección de intrusiones pueden detectar.
+Cuando un ataque es verificado y confirmado, la dirección IP origen del ataque se lista en una RBL interna.
+Si la dirección IP es origen de varios ataques, en varios servidores diferentes, se considera
+maliciosa.
+
+Bloquear las direcciones IP consideradas como maliciosas mejorará la seguridad de los sitios alojados y ahorrará
+recursos en tu alojamiento.
+
+### Reglas ModSecurity
+
+Hemos integrado ModSecurity en la herramienta TigerProtect. Se trata en realidad de otro tipo de protección, un WAF
+convencional, pero la opción ha sido añadida en TigerProtect para unificar este tipo de seguridad en el mismo lugar. Desde
+la herramienta TigerProtect puedes decidir activar o no ModSecurity por defecto.
+
+ModSecurity tiene un funcionamiento diferente al de TigerProtect. Este último va a analizar en profundidad las solicitudes
+realizadas y bloquear en función de patrones de ataque predefinidos. Las reglas utilizadas por ModSecurity se actualizan
+diariamente. O2switch utiliza las reglas ModSecurity comerciales de [malware.expert](https://malware.expert/).
+
+Si ModSecurity no causa problemas con tu sitio web, te recomendamos dejarlo activo.
+
+## ¿Qué hacer en caso de errores 403?
+
+Se han desplegado nuevas reglas de seguridad más restrictivas. El objetivo de estas reglas es bloquear, lo
+antes posible, los escaneos automatizados de sitios web, los accesos maliciosos y las activaciones de backdoor
+en sitios que ya estén comprometidos. Una gran parte de estas reglas apuntan a WordPress específicamente. Las
+nuevas reglas de seguridad se añaden a las reglas existentes.
+
+En lugar de funcionar con un modo de lista negra, es decir, bloquear una lista preestablecida de archivos/patrones
+de URL, la actualización de seguridad hace lo contrario.
+
+Para ilustrar esto, tomemos el ejemplo de WordPress y su carpeta `wp-admin`.
+
+En lugar de tener reglas que bloqueen wp-admin/archivo-malicioso.php manualmente, se hace lo contrario.
+
+Toda la carpeta wp-admin está bloqueada EXCEPTO lo que es necesario para el funcionamiento del sitio, es decir los archivos
+que deben permanecer accesibles públicamente (ejemplo `wp-admin/admin-ajax.php`).
+
+Un archivo no nativo de WordPress añadido en esta carpeta, o un archivo que no tiene razón de ser accesible
+públicamente, se encontrará bloqueado por defecto, mostrando el error 403 como se muestra a continuación.
+
+<Image
+    src="/img/docs/cpanel/o2switch/tiger-protect-403.png"
+    alt="Captura de pantalla de la página de error que se muestra cuando TigerProtect bloquea el acceso"
+    caption="La página de error que se muestra cuando TigerProtect bloquea algo"
+    title="El WAF Tiger Protect bloquea el acceso"/>
+
+Las listas de archivos han sido probadas exhaustivamente para evitar bloqueos que no serían legítimos.
+
+Sin embargo, si te encuentras en un caso particular, con algo que estaría bloqueado erróneamente, puedes:
+  * desactivar la regla "Reglas de seguridad por defecto de o2switch" en Tiger Protect, esto desactivará las reglas de
+seguridad más restrictivas
+  * contactar con el soporte indicando la URL / la página que está bloqueada, para que podamos analizar el caso y
+ajustar las reglas de seguridad

@@ -1,0 +1,770 @@
+---
+title: WP Tiger, the WordPress Toolbox
+sidebar_label: WPTiger
+description: WPTiger is a suite of tools to easily manage WordPress sites hosted on o2switch
+image: /img/docs/tools/o2switch-wp-tiger.png
+tags:
+  - cpanel
+  - shared hosting
+  - unique plan
+  - scale'up plan
+  - managed servers
+  - wptiger
+  - WordPress
+---
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+# WPTiger, the WordPress Toolbox
+
+WP Tiger offers a suite of tools to **easily manage your WordPress sites** from your
+[o2switch hosting](https://www.o2switch.fr/hebergement-illimite/).
+
+WP Tiger connects the power of your cPanel hosting with WordPress features, allowing you
+to simply manage your WordPress site.
+
+<PreviewToolCard tool='o2switch-wp-tiger' />
+
+## WPTiger Features
+
+WPTiger is a toolbox for easier WordPress site management. Here is an overview of what
+WPTiger can do:
+  * create a new WordPress site from scratch by choosing plugins to install and a theme
+  * create staging copies (clones) of existing WordPress sites
+  * quickly log into the WordPress administration panel without passwords, using a quick login link
+  * quickly access the database associated with the website using [phpMyAdmin](http://localhost:3000/cpanel/bases-de-donnees/phpmyadmin)
+  * properly force the site to HTTPS; the tool will change HTTP references in the database
+  * optimize and clean the site database to make it lighter
+  * update WordPress core, plugins, and themes
+  * help debug broken sites by providing a tool to intercept and help understand errors
+  * easily create/manage WordPress users
+  * install, update, activate/deactivate plugins
+  * downgrade (or upgrade) a plugin to a specific version
+  * verify the integrity of installed plugins and WordPress core
+  * install, update, activate/deactivate, downgrade themes
+  * enable security rules to harden WordPress
+  * create site backups
+  * list and analyze SQL queries made by the site when loading a page
+  * visualize the order and execution time of code (Flamegraph) to debug performance or loading time issues
+  * quickly enable a Redis object cache
+  * quickly enable the Litespeed server cache
+  * disable native WordPress crons and replace them with the hosting's cron system instead
+  * properly change the site URL (including database URL changes)
+  * clear the WordPress cache quickly in 1 click
+  * run a search/replace SQL query on WordPress database tables
+
+## Listing WordPress Sites
+
+The WPTiger homepage lists all WordPress sites detected on your web hosting.
+
+To detect WordPress sites, WPTiger lists all [domains](/cpanel/domaines/configuration-domaine) and
+[subdomains](/cpanel/domaines/configuration-sous-domaine) configured on your hosting, then checks if the
+site files correspond to WordPress.
+
+<Image
+    src="/img/docs/cpanel/o2switch/wptiger-accueil.png"
+    alt="Screenshot of the WPTiger homepage with the list of WordPress sites installed on the web hosting"
+    caption="The WPTiger homepage lists the WordPress sites detected on the hosting"
+    title="WPTiger homepage on o2switch hosting"/>
+
+The tool distinguishes **two types of WordPress installations**:
+
+<span className="badge badge--danger">1</span> **Production** sites: these correspond to the websites
+you have installed
+<span className="badge badge--danger">2</span> **Staging** sites: these correspond to staging copies,
+cloned sites created with WPTiger
+
+At the top of the WPTiger homepage, you have:
+
+<span className="badge badge--danger">3</span> A button to create a new WordPress site
+
+<span className="badge badge--danger">4</span> A search bar to quickly access a specific WordPress site.
+
+Then, for each detected WordPress site, you have **a block** containing:
+
+<span className="badge badge--danger">5</span> Information about the website, the folder in which the
+website is installed on the hosting. The folder link is clickable and leads to the
+[File Manager](/cpanel/fichiers/gestionnaire-fichiers-web).
+
+The number of installed plugins and a note about available updates.
+
+<span className="badge badge--danger">6</span> The link to the site management page. By clicking the
+**Manage site** button, you will be taken to a page with all management tools organized in different tabs.
+
+<span className="badge badge--danger">7</span> A **phpMyAdmin** link provides quick access to
+[phpMyAdmin](/cpanel/bases-de-donnees/phpmyadmin). The link will redirect you to the database management page
+for the WordPress site in phpMyAdmin.
+
+
+<span className="badge badge--danger">8</span> The **Administration** button allows you to quickly log into a
+WordPress administrator account. The login is done without a password; the tool connects you to the
+first administrator account it finds.
+
+<span className="badge badge--danger">9</span> The trash icon <FAIcon icon="fa-solid fa-trash" size="1x" /> allows you to delete the site.
+
+## Creating a New WordPress Site
+
+By clicking the **Create a WordPress site** button, the tool redirects you to the WordPress installation page.
+
+The WordPress installation is a 6-step process:
+  1. Select the type of site you want to create
+  2. Select the domain name on which to install WordPress
+  3. Define an administrator account
+  4. Name your site, give it a description
+  5. Choose plugins to install
+  6. Choose a theme
+
+
+
+<Tabs>
+    <TabItem value="step1" label="Step 1" default>
+        <Image
+            src="/img/docs/cpanel/o2switch/wptiger-installer-wordpress-1.png"
+            alt="Screenshot of step 1 of the WordPress installation"
+            caption="Choose your site type; this choice refines plugin/theme recommendations"
+            title="Step 1 of WordPress installation with WPTiger"/>
+    </TabItem>
+    <TabItem value="step2" label="Step 2">
+        <Image
+            src="/img/docs/cpanel/o2switch/wptiger-installer-wordpress-2.png"
+            alt="Screenshot of step 2 of the WordPress installation"
+            caption="Selecting the domain name on which to install WordPress"
+            title="Step 2 of WordPress installation with WPTiger"/>
+    </TabItem>
+    <TabItem value="step3" label="Step 3">
+        <Image
+            src="/img/docs/cpanel/o2switch/wptiger-installer-wordpress-3.png"
+            alt="Screenshot of step 3 of the WordPress installation"
+            caption="Creating the administrator account"
+            title="Step 3 of WordPress installation with WPTiger"/>
+    </TabItem>
+    <TabItem value="step4" label="Step 4">
+        <Image
+            src="/img/docs/cpanel/o2switch/wptiger-installer-wordpress-4.png"
+            alt="Screenshot of step 4 of the WordPress installation"
+            caption="Time to choose the tagline and description of your site"
+            title="Step 4 of WordPress installation with WPTiger"/>
+    </TabItem>
+    <TabItem value="step5" label="Step 5">
+        <Image
+            src="/img/docs/cpanel/o2switch/wptiger-installer-wordpress-5.png"
+            alt="Screenshot of step 5 of the WordPress installation"
+            caption="You can choose plugins to install right now"
+            title="Step 5 of WordPress installation with WPTiger"/>
+    </TabItem>
+    <TabItem value="step6" label="Step 6">
+        <Image
+            src="/img/docs/cpanel/o2switch/wptiger-installer-wordpress-6.png"
+            alt="Screenshot of step 6 of the WordPress installation"
+            caption="Choose a theme to install with your site or keep the default theme"
+            title="Step 6 of WordPress installation with WPTiger"/>
+    </TabItem>
+    <TabItem value="step7" label="Done">
+        <Image
+            src="/img/docs/cpanel/o2switch/wptiger-installer-wordpress-7.png"
+            alt="WordPress is installed"
+            caption="The WordPress installation is complete"
+            title="WordPress is installed successfully"/>
+    </TabItem>
+</Tabs>
+
+
+
+## Administering a WordPress Site
+
+By clicking the **Manage site** button, the tool redirects you to the management page for a WordPress site. On
+this page, you will find all tools organized in different tabs.
+
+Managing a WordPress instance is a page divided into several tabs:
+  * **Info**: the homepage of the WordPress instance management page. Displays site information.
+  * **Users**: tools to manage WordPress users on the site
+  * **Plugins**: the page to install/manage/delete/activate/deactivate WordPress plugins
+  * **Themes**: page to install/manage/delete/activate/deactivate WordPress themes
+  * **Security**: this page groups various security rules that can be enabled to harden the site
+  * **Staging**: the page to manage and create site staging copies
+  * **Performance**: groups tools to debug performance issues and enable different caching systems
+  * **Advanced Actions**: groups more advanced tools, such as changing the site URL
+
+### Site Information
+
+The homepage of the WordPress instance management tool, accessible after clicking **Manage site**,
+displays various information about WordPress and allows some quick actions.
+
+<Image
+    src="/img/docs/cpanel/o2switch/wptiger-info-wordpress.png"
+    alt="Screenshot of the WordPress instance management page showing site information"
+    caption="WordPress site information is displayed on the instance management homepage"
+    title="WPTiger information page for a WordPress site hosted on o2switch"/>
+
+<span className="badge badge--success">1</span> The **Back to homepage** button in the top right corner
+returns you to the list of all WordPress sites installed on the hosting.
+
+<span className="badge badge--success">2</span> The <FAIcon icon="fa-solid fa-refresh" size="1x" /> circular
+arrow button refreshes the site information.
+
+To speed up loading time, WPTiger uses a caching system. This button refreshes the
+data.
+
+<span className="badge badge--success">3</span> The **Debug** button launches a tool that will assist you in
+case of problems with the website.
+
+The **Debug** tool will force PHP error logging and force the activation of the WordPress error log.
+Then the tool will ask you to reproduce the behavior causing a problem on the site / reproduce the error.
+The tool will then check the collected logs, display them, and help you interpret them by suggesting solutions.
+
+<span className="badge badge--success">4</span> The **phpMyAdmin** button will redirect you to the phpMyAdmin page for
+managing the database of the relevant site. It opens the correct database directly in phpMyAdmin.
+
+<span className="badge badge--success">5</span> The **Administration** button will log you into an administrator
+account on the WordPress site, without a password. The tool connects you to the first administrator
+account it finds.
+
+<span className="badge badge--success">6</span> In the **Technical Information** section, the folder
+where the website is installed is displayed. The link is clickable and redirects to the hosting
+file manager.
+
+It also indicates whether the site is using HTTP or HTTPS.
+
+<span className="badge badge--success">7</span> The **Force site to HTTPS** button properly forces
+HTTPS in WordPress. The tool will cleanly change the site URL in the database (including posts and
+serialized data) then force a redirect to HTTPS by editing the `.htaccess` file.
+
+<span className="badge badge--success">8</span> In the **Database** section, the name of the database
+used by the site and the corresponding MySQL user are displayed.
+
+<span className="badge badge--success">9</span> The **Optimize database** button optimizes the database
+by running an `OPTIMIZE TABLE` SQL query on the site's tables. It is useful to run this after major changes
+to the database, such as massive data insertions or deletions.
+
+<span className="badge badge--success">10</span> The **WordPress Information** section displays the WordPress
+version, shows if an update is available, and the number of installed plugins / plugins to update.
+
+### Managing WordPress Users
+
+The **WordPress user management** page is accessible after clicking the **Users** tab on the
+site management page.
+
+This page allows you to create/delete/manage WordPress site users. It also allows you to quickly
+log into an account.
+
+<Image
+    src="/img/docs/cpanel/o2switch/wptiger-gestion-utilisateur.png"
+    alt="Screenshot of the WordPress user management page on WPTiger"
+    caption="WPTiger allows you to manage users of a WordPress site"
+    title="WordPress user management page in the WPTiger tool"/>
+
+<span className="badge badge--warning">1</span> The **search bar** allows you to search for a specific user
+to administer. This is particularly useful on e-commerce sites where it is not uncommon to have hundreds
+of user accounts.
+
+<span className="badge badge--warning">2</span> The **Select a role** dropdown menu allows you to filter the user
+list by Role. This is convenient for quickly finding all administrator accounts, for example.
+
+<span className="badge badge--warning">3</span> In user management, you can change a user's
+role by clicking the **Roles** dropdown menu. You can promote an account to administrator
+via this dropdown menu, or demote an existing account.
+
+<span className="badge badge--warning">4</span> The **New password** field allows you to change the password
+of a user account.
+
+<span className="badge badge--warning">5</span> The **Quick login** button allows you to quickly log into
+a WordPress user account without needing the password.
+
+<span className="badge badge--warning">6</span> The trash icon <FAIcon icon="fa-solid fa-trash" size="1x" />
+allows you to delete a user from the WordPress site.
+
+<span className="badge badge--warning">7</span> The **Create a WordPress account** button allows you to create a new
+user on the WordPress site. A form will appear asking for the username, email address, password, and
+role of the user to create.
+
+### Managing WordPress Plugins
+
+The **WordPress plugin management** page is accessible after clicking the **Plugins** tab on the
+site management page.
+
+This page allows you to create/delete/manage WordPress site plugins. It also allows you to update or
+roll back (downgrade) a plugin version.
+
+<Image
+    src="/img/docs/cpanel/o2switch/wptiger-gestion-extension.png"
+    alt="Screenshot of the WordPress plugin management page on WPTiger"
+    caption="WPTiger allows you to manage plugins installed on a WordPress site"
+    title="WordPress plugin management page in the WPTiger tool"/>
+
+
+<span className="badge badge--danger">A</span> The **Search for a plugin** field allows you to search for a specific plugin
+in the list of plugins installed on the website.
+
+<span className="badge badge--danger">C</span> The **checkbox** located below the plugin image allows you to activate
+or deactivate a WordPress plugin on the site.
+
+<span className="badge badge--danger">D</span> The **Version** selection menu and the button next to it allows
+you to update a WordPress plugin or roll back to a previous version of the plugin.
+
+It is possible to choose the exact plugin version. This can be useful when a plugin update
+causes problems and you need to roll back. This allows you to revert a plugin
+update quickly, without necessarily having to [restore a backup](/cpanel/fichiers/sauvegarde-jetbackup).
+
+<span className="badge badge--danger">E</span> The **Verify integrity** button will check the file signatures
+of the plugin against the signatures stored on the official repository.
+
+This allows you to detect if plugin files have been altered, deleted, or added.
+
+If you think your site has been hacked or you have doubts, this can be useful to verify.
+
+<span className="badge badge--danger">F</span> The trash icon <FAIcon icon="fa-solid fa-trash" size="1x" />
+allows you to completely delete a plugin from the site.
+
+<span className="badge badge--danger">B</span> The **Add plugins** button allows you to install a new
+WordPress plugin. After clicking the button, a popup appears with a tool to select
+a plugin from the plugins available on wordpress.org.
+
+<Image
+    src="/img/docs/cpanel/o2switch/wptiger-installer-extension-wp.png"
+    alt="Screenshot of the tool to search and select WordPress plugins to install"
+    caption="The tool to search for a WordPress plugin to install"
+    title="Tool to install a WordPress plugin on a site"/>
+
+:::info Paid plugins
+Some features will only work for plugins that are publicly available on
+WordPress.org, the official repository.
+
+For paid plugins, some information will not be publicly accessible. For example, the signatures
+to verify plugin integrity or the list of different versions. Therefore, there may be fewer
+features for paid plugins or plugins not available on the official repository.
+:::
+
+### Managing WordPress Themes
+
+The **WordPress theme management** page is accessible after clicking the **Themes** tab on the
+site management page.
+
+This page allows you to create/delete/manage WordPress site themes. It also allows you to update or
+roll back (downgrade) a theme version.
+
+<Image
+    src="/img/docs/cpanel/o2switch/wptiger-gestion-theme.png"
+    alt="Screenshot of the WordPress theme management page on WPTiger"
+    caption="WPTiger allows you to manage themes on a WordPress site"
+    title="WordPress theme management page in the WPTiger tool"/>
+
+<span className="badge badge--success">A</span> The **Search for a theme** field allows you to search for a specific theme
+in the list of themes installed on the website.
+
+
+<span className="badge badge--success">C</span> The **Version** selection menu and the button next to it allows
+you to update a WordPress theme or roll back to a previous version of the theme.
+
+This is useful when a theme update causes problems and introduces errors. It allows you to roll
+back the change without having to restore a backup.
+
+
+<span className="badge badge--success">D</span> The **Activate** button allows you to activate the theme on the site. Activating
+a theme means that the previously used theme will be deactivated.
+
+<span className="badge badge--success">E</span> The trash icon <FAIcon icon="fa-solid fa-trash" size="1x" />
+allows you to completely delete a theme from the site.
+
+<span className="badge badge--success">B</span> The **Add themes** button allows you to install a new
+WordPress theme. After clicking the button, a popup appears with a tool to select
+a theme from the themes available on wordpress.org.
+
+<Image
+    src="/img/docs/cpanel/o2switch/wptiger-theme-installer.png"
+    alt="Screenshot of the tool to search and select WordPress themes to install"
+    caption="The tool to search for a WordPress theme to install"
+    title="Tool to install a WordPress theme on a site"/>
+
+### Improving WordPress Security
+
+The **Security** page is accessible after clicking the **Security** tab on the site management page.
+
+This page allows you to enable additional security measures to harden WordPress. There are also tools
+to verify the integrity of all installed plugin files and the WordPress core.
+
+<Image
+    src="/img/docs/cpanel/o2switch/wptiger-securite.png"
+    alt="Screenshot of the tool to enable additional security measures on WordPress"
+    caption="The tool allows you to enable additional security measures to harden WordPress"
+    title="Security tool"/>
+
+The tool is divided into three sections.
+
+<span className="badge badge--warning">A</span> The **.htaccess rules** correspond to rules that will be added
+to the WordPress `.htaccess` file.
+  * *Disable file listing in directories without an index*: this option allows you to disable the "index of"
+file listing in web directories when the default display files (for example index.html, index.php)
+do not exist.\
+By enabling this option, you reduce the visibility of access to your files and this will help secure your
+sensitive data (database backups, personal files, email address lists, passwords, etc.)
+by disabling the file listing that appears when accessing a directory without an index.
+  * *Hide author IDs*: this option makes it harder for a hacker trying to
+find your password using your username.
+  * *Block access to the comments page for browsers without UserAgent or Referer*: Helps prevent
+spam and abuse on comments by blocking certain malformed requests or those made by bots.
+  * *Add Block Bad Queries security rules*: BBQ (Block Bad Queries) is a firewall that secures the site
+by adding security rules in the .htaccess to block certain common and known attacks, for example
+looking for a vulnerability in a plugin or theme that may not be up to date.
+  * *Block downloading of .sql files*: .sql files contain sensitive information that
+should not be accessible. Blocking their download helps prevent malicious attacks.
+  * *Block access to the error_log file containing PHP errors*: A PHP error can be a source of security
+vulnerability. By blocking access to the file that lists errors, you secure your website.
+  * *Block access to readme and license files*: These files located at the root of your site and/or plugins
+contain exploitable information (such as their version) and guide hackers to vulnerabilities they
+can exploit. Blocking this access therefore increases your security.
+  * *Block access to the xmlrpc.php file*: XML-RPC is a protocol for remotely connecting to WordPress.
+Its file can be exploited for malicious purposes and should be blocked if it is not used on the site.
+  * *Prevent PHP execution in the uploads folder*: Your uploads folder contains all downloaded
+media and various files created by certain plugins. This option prevents the execution of
+PHP files, meaning writing or downloading, in this folder which, by definition, is not intended for that.
+  * *Force redirect to the HTTPS version of the site*: Warning, before clicking this option, make sure to
+have generated an SSL certificate with the [Let's Encrypt](/cpanel/securite/lets-encrypt-ssl-gratuit) tool. Once you have
+generated your certificate, you can use this option so that when your site is accessed via HTTP,
+the user is automatically redirected to its HTTPS version.
+
+<span className="badge badge--warning">B</span> The **Snippet rules** are code snippets that will be applied
+via a WordPress plugin (extension). When you enable one or more of these options, a plugin called
+o2s-wp-tiger will be generated and will appear in the "Plugin Management" section. Below you will find
+explanations of the different options.
+
+  * *Force authentication on WordPress REST API calls*: The WordPress REST API allows
+data communication between your site and another site and/or application. Forcing authentication
+increases your security and prevents unwanted data communication.
+  * *Hide the WordPress version*: Knowing the current version of your WordPress guides a potential hacker
+in their search for vulnerabilities. Hiding this version strengthens your security by adding an extra difficulty
+for malicious people.
+  * *Disable WordPress XML-RPC*: An htaccess rule allows you to block the XML-RPC file, a protocol
+for remotely connecting to WordPress, which does not consume resources. Another method as a
+replacement or complement is to disable this protocol. Disabling it, rather than blocking it,
+will generate 404 or 403 errors that will consume resources.
+  * *Hide the login error message*: When you log into your site administration, WordPress
+tells you whether you made an error in your username or password, which gives a clue and
+makes the work of hackers easier. By enabling this option, in case of an error whether in the username or the
+password, nothing will be displayed.
+
+<span className="badge badge--warning">C</span> In the **Other actions** section you will find:
+  * **Verify WordPress core integrity**: allows you to verify that WordPress files have not been
+altered. Also allows you to check if files are missing or have been added.
+  * **Verify plugin integrity**: verify the integrity of installed WordPress plugins to detect
+modified plugins.
+  * **Change the configuration file salts**: Allows you to regenerate the salts in the WordPress configuration file
+
+### Backing Up a WordPress Site
+
+The WPTiger **backup** tool is accessible by clicking the **Backups** tab on the site management
+page.
+
+The tool allows you to create a site backup and send it to a remote server. This backup will be kept
+for a maximum of 220 days. You can download or restore the backup.
+
+<Image
+    src="/img/docs/cpanel/o2switch/wptiger-sauvegarde.png"
+    alt="Screenshot of the WPTiger WordPress site backup tool"
+    caption="The tool creates a backup and stores it on a remote server for 220 days"
+    title="Backup tool"/>
+
+Several actions are available in the backup tool:
+
+<span className="badge badge--danger">1</span> The **Restore** button restores the backup. The site on
+the hosting will be replaced by this backup.
+
+<span className="badge badge--danger">2</span> The **Download** button downloads a copy of the
+backup.
+
+The backup file format is simple: it is a `.tar.gz` archive of the website. The database
+backup is included in the archive as a `.sql` file.
+
+<span className="badge badge--danger">3</span> The trash icon <FAIcon icon="fa-solid fa-trash" size="1x" />
+deletes the backup.
+
+<span className="badge badge--danger">4</span> The **Create a backup** button starts the process of creating a
+new backup.
+
+Creating a backup is a 4-step process that can take time, depending on the site size
+and the number of files to back up.
+
+The last step in the process is sending to a remote server. The backup is not stored on your
+hosting.
+
+Only one backup can be run at a time. You must wait for a backup process to finish
+before starting a new one.
+
+### Creating a WordPress Staging Site
+
+The WPTiger **staging** tool is accessible by clicking the **Staging** tab on the site management
+page.
+
+This tool allows you to create a clone of the website on a technical address in the format: `something.wptiger.fr`
+
+If you need to make changes to your website but are not sure about the impact they
+may have on your site, you can create a staging copy and then test your changes on the
+cloned site. This way you don't risk damaging the main website.
+
+<Image
+    src="/img/docs/cpanel/o2switch/wptiger-preproduction.png"
+    alt="Screenshot of the WPTiger staging creation tool"
+    caption="The staging tool allows you to clone the site to a technical address"
+    title="Staging tool"/>
+
+<span className="badge badge--success">1</span> The **Change password** button allows you to change the password
+that protects access to the staging site.
+
+Since the staging site is a clone of the website, to prevent this clone address from being indexed in Google,
+password protection is added. This helps avoid duplicate content issues on Google.
+
+It also allows you to test features on the staging site privately.
+
+<span className="badge badge--success">2</span> The **Remove password** button removes the
+password protection from the staging site. Useful if you want to make the staging site visible / publicly accessible.
+
+<span className="badge badge--success">3</span> The **Push live** button publishes the staging site. The
+production site is replaced by the staging site, and then the staging site is deleted.
+
+The old production site will not be kept. It will be completely replaced by the staging site.
+
+<span className="badge badge--success">4</span> The **Create a staging site** button starts the staging
+creation process.
+
+This is a 4-step operation that clones the website. It can take time, depending on the volume of
+data to duplicate and the number of files.
+
+### Improving WordPress Performance
+
+The performance analysis and improvement tools are available by clicking the **Performance** tab on
+the WordPress site management page.
+
+This page groups several tools to analyze site performance, profile code, analyze
+SQL queries, and take action by enabling caching systems.
+
+<Image
+    src="/img/docs/cpanel/o2switch/wptiger-performance.png"
+    alt="Screenshot of the WPTiger performance page with different analysis tools"
+    caption="The WPTiger performance tab groups several tools to analyze WordPress site performance"
+    title="Performance monitoring tool"/>
+
+#### Flamegraph
+
+The first tool <span className="badge badge--warning">1</span> visible is a tool to create
+**Flamegraphs**. Flamegraphs were popularized by [Brendan Gregg](https://www.brendangregg.com/flamegraphs.html).
+
+A Flamegraph is a chart that visualizes call traces hierarchically so that the most
+frequently used execution paths are quickly identified.
+
+In summary, it helps understand what takes time in code execution, what a
+running PHP process is doing.
+
+<Image
+    src="/img/docs/cpanel/o2switch/wptiger-flamegraph.png"
+    alt="Example of a Flamegraph on WordPress execution"
+    caption="Example of a Flamegraph generated by the tool. You can see that out of the 580ms of processing, the render_block part took 114ms"
+    title="WordPress Flamegraph"/>
+
+#### SQL Query Analysis
+
+The second tool <span className="badge badge--warning">2</span> is the SQL query analysis when loading a
+page.
+
+If your homepage is slow to load and you suspect it may be related
+to SQL queries, you can use this tool to get the list of SQL queries made
+by WordPress when loading the homepage.
+
+You will get details for each SQL query, including execution time and the complete SQL query. You will also have
+a tool to replay SQL queries to better understand what they do / return. And another
+tool allows you to run a MySQL `EXPLAIN` to understand how MySQL processes the query and whether it is
+optimized.
+
+<Image
+    src="/img/docs/cpanel/o2switch/wptiger-performance-sql.png"
+    alt="Analysis of MySQL queries from a WordPress site with WPTiger"
+    caption="Results of MySQL query analysis for a WordPress page with WPTiger"
+    title="SQL query report"/>
+
+#### Performance Profile
+
+The **Performance Profile** tool <span className="badge badge--warning">3</span> generates a chart, with varying levels of detail,
+of the code execution path. It helps visually understand how the code is executed and see
+if a piece of code is called multiple times.
+
+<Image
+    src="/img/docs/cpanel/o2switch/wptiger-performance-path.png"
+    alt="Performance profile with WPTiger"
+    caption="Performance profile analysis result with WPTiger: this generates a chart showing the execution tree"
+    title="Performance profile"/>
+
+#### Object Cache
+
+The **Object Cache** tool <span className="badge badge--warning">4</span> allows you to enable and automatically install
+a Redis or Memcached object cache on the website.
+
+If you choose Redis, the tool will:
+  * Create a [private Redis instance](/cpanel/o2switch/redis) if not already done with the hosting Redis tool
+  * If you already have the Litespeed plugin installed, the tool will configure the Redis object cache in the plugin
+  * If the Litespeed plugin is not installed, the tool will install and configure the [Redis Cache Object](https://fr.wordpress.org/plugins/redis-cache/) WordPress plugin
+
+If you choose Memcached, the tool will:
+  * Create a [private Memcached instance](/cpanel/o2switch/memcached)
+  * Install and configure the Litespeed plugin for WordPress with the Memcached cache
+
+#### HTTP Cache
+
+The **HTTP Cache** tool <span className="badge badge--warning">5</span> will enable the
+[Litespeed server cache](/cpanel/o2switch/litespeed-cache-webadc) on your website.
+
+Then the tool will install and activate the [Litespeed](https://fr.wordpress.org/plugins/litespeed-cache/) plugin for
+WordPress. This is the plugin that controls how the cache server works with the website.
+
+#### Optimize CRON Tasks
+
+The **Optimize CRON tasks** tool <span className="badge badge--warning">6</span> will disable the native WordPress
+Cron system.
+
+Instead, the tool will configure the site's cron task triggering with the hosting's
+[cron tasks](/cpanel/outils-avances/tache-planifiee-cron) tool.
+
+#### Disable Pingback and Trackback
+
+Tools <span className="badge badge--warning">7</span> and <span className="badge badge--warning">8</span>
+disable pingbacks and trackbacks on WordPress.
+
+These are methods that allow you to alert other sites/blogs that you have linked to their content
+on your site.
+
+#### Transients
+
+The **Transients** tool <span className="badge badge--warning">9</span> allows you to clean up the site database
+by deleting WordPress **transients**.
+
+Transients are temporary data stored in the database. When this data
+is not regularly purged, it can unnecessarily weigh down your database.
+
+The tool gives you the choice to delete all transients or only the expired ones.
+
+#### Database Optimization
+
+The **Database Optimization** tool will run the `OPTIMIZE` SQL query on each table of your site.
+
+It is useful to run this after major changes to the database, such as massive data insertions or deletions.
+
+The OPTIMIZE query tells the SQL server to review the file used for storing your database,
+so that it is as efficient as possible.
+
+### Advanced Actions
+
+The **Advanced Actions** section is accessible by clicking the **Advanced Actions** tab on the management page
+of a WordPress instance in WPTiger.
+
+This section has various tools.
+
+<Image
+    src="/img/docs/cpanel/o2switch/wptiger-action-avancees.png"
+    alt="The advanced actions section of WPTiger"
+    caption="The advanced section of WPTiger has several tools"
+    title="Tools in the advanced section of WPTiger on o2switch hosting"/>
+
+#### Changing the Site URL
+
+The **Change site URL** tool <span className="badge badge--danger">A</span> allows you to properly change a
+WordPress site URL.
+
+For example, your website is under the name `example.fr` and you want to change it to `example.com`.
+
+The tool will make this change by performing several search and replace operations across the entire
+WordPress database, including serialized data.
+
+For all site content (posts, pages, etc.), the tool will perform a search/replace on the terms:
+`example.fr` => `www.example.com`
+
+This way, all site content is updated correctly, rather than just changing the setting in WordPress.
+
+#### SSL / HTTPS
+
+The **SSL / HTTPS** tool <span className="badge badge--danger">B</span> allows you to properly force the switch to **HTTPS** for a website.
+
+The behavior is similar to the URL change tool. The tool will perform several
+search/replace operations across the entire database (including serialized data, without
+corrupting them).
+
+The tool will search/replace the following:
+  * `http://www.example.fr` => `https://www.example.fr`
+  * `http://example.fr` => `https://example.fr`
+
+The tool will also modify the site's `.htaccess` file to force a redirect to the HTTPS version.
+
+This allows you to force HTTPS while greatly reducing mixed content issues.
+
+#### WordPress Cache
+
+The **WordPress Cache** tool <span className="badge badge--danger">C</span> clears WordPress transients and the object cache (if enabled) in
+1 click.
+
+#### Search/Replace
+
+The **Search and replace a value in the database** tool <span className="badge badge--danger">D</span>
+allows you to search for a value across the entire site database and replace it with another value of your choice.
+
+Behind the scenes, this is the tool used by the "change site URL" and "SSL/HTTPS" tools.
+
+The search and replacement also works on serialized data, without corrupting it.
+
+## Errors
+
+### Undetected WordPress Instance
+
+
+Currently, the detection of WordPress instances on the hosting is performed in an **optimized manner**.
+
+Specifically, *rather than scanning all files* and folders on the hosting (which takes
+time and generates IO on a hosting with thousands of files), the tool will:
+  - List all domains and subdomains configured on the hosting
+  - Create a list of all folders associated with these domains
+  - Create a list of all folders, with two levels of depth, contained in the previous folder list.
+So all folders (with a maximum depth of two levels) contained in the domains/subdomains configured on
+the hosting will be retrieved.
+  - With this extended folder list, the tool will check if the contained files correspond to a WordPress instance.
+  - To determine if it resembles a WordPress installation, the tool looks for three things: wp-settings.php, wp-admin, wp-includes
+
+This will **detect 99% of WordPress instances** on a hosting, but it is possible that in rare cases,
+some instances may not be detected:
+  * instances installed in "deep" subdirectories (sub-sub-subdirectory of a domain for example),
+  * or instances on the hosting without a domain/subdomain pointing to them
+
+### Corrupted Instance Error
+
+
+Sometimes, the following error message appears: "**An error has occurred, the WordPress instance appears to be corrupted.**"
+
+This error appears if:
+  * The WordPress instance is actually corrupted (for example, hacked), which concretely means that the
+**WordPress core is no longer functioning**.
+  * It can also be related to a configuration issue in the site's `wp-config.php` that causes a database
+connection problem.
+  * Still in the `wp-config.php`, PHP errors, warnings, or notices can cause the issue.
+(Example: [BOM-UTF8](https://fr.wikipedia.org/wiki/Indicateur_d%27ordre_des_octets) character, constants defined
+twice)
+  * If the tool **cannot retrieve certain information**, such as the site URL, the database used,
+etc. This can happen with highly customized WordPress installations that differ from a *standard* instance.
+  * WordPress **multisite** is enabled. For now, **the tool does not support WordPress multisite instances**.
+
+### Inconsistent Data
+
+The **detection** of a WordPress instance on the hosting and the retrieval of information about this
+instance is a **lengthy process**. We estimate it at 1 to 2 seconds per WordPress instance.
+
+To speed up tool loading (for example, when multiple instances are installed), a
+**caching mechanism** has been implemented. The first load will be slower than subsequent loads and
+refreshes.
+
+The **tool invalidates the cache intelligently** when changes are made through the tool. However,
+the tool **does not have visibility** into what has been done on WordPress "manually" by the user, so it is
+possible, in fairly rare cases, that the tool displays outdated information.
+
+Example:
+  * The tool is loaded for the first time; it detects a WordPress instance on version 5. Cache data is
+created to improve the tool's loading speed.
+  * The user updates WordPress to version 5.1 from the WordPress administration panel.
+  * A few moments later, the user returns to the tool. It will incorrectly display that WordPress is on
+version 5.
+  * The user updates the site settings via the tool, the cache will be purged, and the displayed information
+will be valid.
+
+You can **force cache clearing** by clicking the ![Refresh icon](/img/docs/cpanel/o2switch/wptiger/wptiger-refresh-icon.png) icon; this initiates a new detection of instances present on the hosting. This can be useful if WP Tiger cannot access one of your instances after manual debugging.

@@ -8,7 +8,7 @@ type CpanelIcon = {
 
 export default function CpanelIcon ({tool, title}: CpanelIcon) {
     const classname = 'icon-' + tool;
-    const titlename = title == '' ? 'Outils ' + tool : title;
+    const titlename = title == '' ? tool : title;
     return (
         <span title={titlename} className={clsx('spriteicon_img', classname)}></span>
     );

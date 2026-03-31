@@ -1,0 +1,490 @@
+---
+title: Autorización SSH - Lista blanca del cortafuegos
+sidebar_label: Excepción cortafuegos
+description: La herramienta autorización SSH le permite añadir direcciones IP o dominios a la lista blanca del cortafuegos del alojamiento
+image: /img/docs/tools/ssh-whitelist.png
+tags:
+  - cpanel
+  - hébergement mutualisé
+  - offre unique
+  - serveurs infogérés
+  - ssh
+  - parefeu
+  - firewall
+  - liste blanche
+  - sécurité
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+# Autorización SSH - Lista blanca del cortafuegos
+
+La herramienta **autorización SSH** le permite añadir una dirección IP o un nombre de dominio, de tipo dyndns, a la **lista
+blanca del cortafuegos del servidor** para el acceso SSH a su alojamiento.
+
+La herramienta también permite añadir excepciones para el uso de bases de datos MongoDB externas
+([Atlas](https://www.mongodb.com/cloud/atlas) por ejemplo).
+
+Esto le permite ser autónomo en su **acceso SSH** y ya no requiere el desbloqueo por parte del soporte
+como era el caso anteriormente.
+
+<PreviewToolCard tool='ssh-whitelist' />
+
+## ¿Cómo añadir una dirección IP a la lista blanca?
+
+En este momento, la herramienta permite añadir excepciones para:
+  * **SSH** *(puerto 22)* en conexiones entrantes *(desde una máquina externa hacia su alojamiento)* y salientes *(desde
+    su alojamiento hacia otra máquina)*,
+  * **MongoDB** *(puertos 27017, 27018, 27019)* en conexiones salientes, para que su alojamiento pueda
+    conectarse a una base de datos MongoDB externa como Atlas,
+  * **Puerto 8888** en conexiones salientes, esto es utilizado por CDiscount para sus API
+
+Tiene derecho a configurar **5 excepciones** en total. Una excepción para SSH *(conexión entrante + saliente)* se
+cuenta como una sola excepción.
+
+Para añadir una excepción, hay que hacer clic en el botón `Añadir una excepción`.
+
+Luego, hay que rellenar el formulario con su dirección IP *(o DNS)* eligiendo el tipo de excepción a
+configurar.
+
+<Image
+    src="/img/docs/cpanel/outils/o2switch-ssh-liste-blanche-firewall.png"
+    alt="Captura de pantalla de la herramienta de creación de una excepción en el cortafuegos"
+    caption="Formulario para añadir una dirección IP a la lista blanca para SSH"
+    title="Añadir una dirección IP a la lista blanca para SSH" />
+
+<Badge type="danger" text="1" /> Su dirección IP actual se muestra en la herramienta.
+
+<Badge type="danger" text="2" /> En el campo **Dirección IP o DNS**, hay que introducir su dirección IP o su
+dyndns. Para excepciones de **nombres de dominio** (o noip/dyndns), el dominio debe responder a nivel DNS y
+debe apuntar a una dirección IP, de lo contrario la herramienta devolverá un error.
+
+<Badge type="danger" text="3" /> En el campo **Puerto** hay que seleccionar el puerto a abrir para la excepción.
+**No es posible crear excepciones en el cortafuegos para puertos diferentes a los listados** en la herramienta,
+ni siquiera contactando al soporte.
+
+La única excepción a este respecto consiste en la inclusión en lista blanca de servicios ampliamente utilizados, como por ejemplo
+GitHub, Bitbucket. La mayoría de estos servicios ya deberían estar en lista blanca pero si no es el caso,
+puede contactar al soporte para ver si es posible añadirlo.
+
+La inclusión en lista blanca puede tardar unos segundos en ser efectiva. La herramienta devuelve el control cuando la excepción ha
+sido correctamente aplicada en el cortafuegos del servidor.
+
+## Gestión de las excepciones existentes
+
+Las excepciones que ya ha configurado están listadas en una tabla y tiene la posibilidad de eliminarlas
+*(por ejemplo para añadir nuevas en su lugar)*.
+
+<Image
+    src="/img/docs/cpanel/outils/o2switch-ssh-whitelist-parefeu.png"
+    alt="Captura de pantalla de la lista de excepciones del cortafuegos"
+    caption="Las direcciones en lista blanca están listadas en la herramienta"
+    title="Las direcciones en lista blanca" />
+
+Tenga en cuenta que las direcciones IP / dominios añadidos a la lista blanca por el soporte de o2switch antes de la creación de esta herramienta
+*(es decir, antes del 01/12/20)* no aparecen en la herramienta. Sin embargo, estas excepciones siguen existiendo y no han
+sido eliminadas.
+
+## Uso en un contexto CI/CD
+
+Es posible utilizar esta herramienta en **modo API**. Esto es particularmente útil en un contexto de CI/CD para
+**añadir dinámicamente a la lista blanca la dirección IP** de un runner de Github / Gitlab, con el fin de autorizarlo a conectarse al
+alojamiento por SSH.
+
+### Documentación de la micro API
+
+La herramienta proporciona una micro API con 3 endpoints diferentes.
+
+Desde el 02/05/2025, es posible utilizar **dos métodos de autenticación** para esta micro API:
+- con su usuario / contraseña de cPanel. Se trata del método histórico, que ya no se recomienda.
+- con un Token de API generado desde la [herramienta Crear un token de API de cPanel](/cpanel/securite/token-api-cpanel)
+
+El funcionamiento es ligeramente diferente según el método de autenticación utilizado.
+
+Recomendamos el método que utiliza un **Token de API** cPanel. El otro método se conserva para no romper
+CI/CD existentes.
+
+<Tabs>
+<TabItem value="apiToken" label="Autenticación con el Token de API" default>
+En primer lugar, hay que generar un Token de API para cPanel con la [herramienta Crear un token de API de
+cPanel](/cpanel/securite/token-api-cpanel).
+
+Suponiendo que las siguientes variables están declaradas previamente:
+```bash title="Variables a declarar previamente"
+SERVER="le-serveur.o2switch.net"
+LOGIN="toto1234"
+TOKEN='BAJFRPIOE3BMG4AQELTH0BSH6MOIZK23'
+```
+#### Listar las direcciones en lista blanca
+
+```bash title="Listar las direcciones IP ya en lista blanca"
+curl -sm 45 -H "Authorization: cpanel $LOGIN:$TOKEN" \
+  "https://$SERVER:2083/execute/SshWhitelist/list" | jq
+```
+
+```json title="Respuesta con las direcciones IP en lista blanca"
+{
+  "warnings": null,
+  "data": {
+    "count": 1,
+    "list": [
+      {
+        "port": 22,
+        "address": "52.234.46.118",
+        "updateDate": "02/05/2025",
+        "direction": "out"
+      },
+      {
+        "address": "52.234.46.118",
+        "updateDate": "02/05/2025",
+        "direction": "in",
+        "port": 22
+      }
+    ],
+    "ip": "10.20.0.20"
+  },
+  "errors": null,
+  "metadata": {},
+  "status": 1,
+  "messages": null
+}
+```
+
+#### Añadir una dirección IP a la lista blanca
+
+```bash title="Añadir una dirección IP a la lista blanca para SSH"
+IP="1.2.3.4"
+PORT=22
+curl -sm 45 -H "Authorization: cpanel $LOGIN:$TOKEN" \
+  "https://$SERVER:2083/execute/SshWhitelist/add?address=$IP&port=$PORT" | jq
+```
+
+```json title="Respuesta para la adición de una IP a la lista blanca"
+{
+  "errors": null,
+  "data": null,
+  "warnings": null,
+  "messages": [
+    "L'autorisation a été ajoutée avec succès."
+  ],
+  "status": 1,
+  "metadata": {}
+}
+```
+
+:::info[La llamada API es bloqueante]
+La llamada API que permite añadir una dirección IP a la lista blanca es pseudo-bloqueante.
+
+Concretamente, esto significa que la herramienta espera hasta 35 segundos para verificar si la dirección IP ha sido correctamente añadida y
+aplicada por el cortafuegos del servidor.
+
+Si la adición se confirma y el cortafuegos ha sido correctamente recargado con la nueva configuración, la herramienta responderá:
+`L'autorisation a été ajoutée avec succès.`
+
+Si la solicitud ha sido correctamente transmitida, pero después de 35 segundos no se puede confirmar que el cortafuegos haya aplicado
+la modificación, la herramienta responderá: `La modification a été enregistrée mais n'a pas été prise en compte.`
+
+Normalmente este último caso es muy raro y la mayoría de las solicitudes de lista blanca se procesan en aproximadamente 20 segundos.
+:::
+
+#### Eliminar una dirección IP de la lista blanca
+
+Hay que asegurarse de eliminar la excepción en las direcciones `in` y `out`, de lo contrario no se decrementa el contador
+de excepciones.
+
+```bash title="Eliminar una dirección IP de la lista blanca"
+IP="1.2.3.4"
+PORT=22
+DIR=in
+curl -sm 45 -H "Authorization: cpanel $LOGIN:$TOKEN" \
+  "https://$SERVER:2083/execute/SshWhitelist/remove?address=$IP&port=$PORT&direction=$DIR" | jq
+
+DIR=out
+curl -sm 45 -H "Authorization: cpanel $LOGIN:$TOKEN" \
+  "https://$SERVER:2083/execute/SshWhitelist/remove?address=$IP&port=$PORT&direction=$DIR" | jq
+```
+
+```json title="Respuesta para la eliminación de una dirección IP"
+{
+  "warnings": null,
+  "data": null,
+  "errors": null,
+  "metadata": {},
+  "status": 1,
+  "messages": [
+    "L'autorisation a été supprimée avec succès, elle sera effective d'ici quelques minutes (~5mins)."
+  ]
+}
+```
+
+#### Eliminar todas las IP de la lista blanca
+
+Para facilitar el uso en un contexto de CI/CD, se ofrece un atajo que permite eliminar todas las direcciones IP añadidas
+como excepción.
+
+```bash title="Eliminar todas las direcciones IP de la lista blanca"
+curl -sm 45 -H "Authorization: cpanel $LOGIN:$TOKEN" \
+  "https://$SERVER:2083/execute/SshWhitelist/remove_all" | jq
+```
+
+```json title="Respuesta para la eliminación de todas las excepciones"
+{
+  "metadata": {},
+  "status": 1,
+  "messages": [
+    "Toutes les autorisations ont été supprimées avec succès."
+  ],
+  "warnings": null,
+  "data": null,
+  "errors": null
+}
+```
+</TabItem>
+<TabItem value="login-password" label="Autenticación con cPanel (obsoleta)">
+
+:::warning[Método obsoleto]
+Atención, la autenticación con el usuario y la contraseña de cPanel está obsoleta. En su lugar, utilice
+el método de autenticación con el token de API de cPanel
+:::
+
+Suponiendo que las siguientes variables están declaradas previamente:
+```bash
+SERVER="le-serveur.o2switch.net"
+LOGIN="toto1234"
+# La contraseña debe estar codificada en URL, para hacer esto, tres opciones:
+# A) si "JQ" está instalado: printf %s 'la contraseña' | jq -sRr @uri
+# B) si PHP está instalado: php -r "echo urlencode('La contraseña');"
+# C) si le parece bien un sitio externo, atención a no añadir un salto de línea al final: https://www.urlencoder.org/fr/
+PASSWORD='La contraseña de cPanel'
+ENDPOINT='frontend/o2switch/o2switch-ssh-whitelist/index.live.php'
+```
+
+#### Listar las direcciones en lista blanca
+
+```bash
+curl -sX GET "https://$LOGIN:$PASSWORD@$SERVER:2083/$ENDPOINT?r=list" | jq
+```
+
+```json
+{
+  "success": true,
+  "data": {
+    "ip": "10.20.0.20",
+    "list": [
+      {
+        "address": "1.2.3.4",
+        "direction": "out",
+        "port": 22,
+        "updateDate": "21/08/2024"
+      },
+      {
+        "address": "1.2.3.4",
+        "direction": "in",
+        "port": 22,
+        "updateDate": "21/08/2024"
+      }
+    ],
+    "count": 1
+  }
+}
+```
+
+#### Añadir una dirección IP a la lista blanca
+
+```bash
+curl -sX POST -d 'whitelist[address]=3.3.3.3' -d 'whitelist[port]=22' "https://$LOGIN:$PASSWORD@$SERVER:2083/$ENDPOINT?r=add" | jq
+```
+
+```json
+{
+  "success": true,
+  "message": "L'autorisation a été ajoutée avec succès."
+}
+```
+
+#### Eliminar una dirección IP de la lista blanca
+
+Hay que asegurarse de eliminar la excepción en las direcciones `in` y `out`, de lo contrario no se decrementa el contador
+de excepciones.
+
+```bash
+curl -sX GET "https://$LOGIN:$PASSWORD@$SERVER:2083/$ENDPOINT?r=remove&address=1.2.3.4&direction=in&port=22" | jq
+```
+
+```json
+{
+  "success": true,
+  "message": "L'autorisation a été supprimée avec succès, elle sera effective d'ici quelques minutes (~5mins)."
+}
+```
+</TabItem>
+</Tabs>
+
+
+## Ejemplo de CI/CD con Github
+
+### Ejemplo de despliegue de Docusaurus
+
+Esta documentación utiliza Docusaurus y se despliega desde [Github con un workflow
+CI/CD](https://github.com/o2switchfr/documentation/tree/main/.github/workflows).
+
+Este workflow utiliza el nuevo método de autenticación con el token de API de cPanel.
+
+Las variables `CPANEL_USERNAME`, `CPANEL_API_TOKEN`, `CPANEL_SERVER` se declaran previamente en los secretos de Github.
+
+```yaml title="Extracto del despliegue automatizado de Docusaurus, desde Github, en un alojamiento o2switch"
+# https://github.com/o2switchfr/documentation/tree/main/.github/workflows
+name: Deploy & Index content
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    name: Build
+    uses: ./.github/workflows/build.yml
+
+  deploy:
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Download Build Artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: build
+          path: build
+
+      - name: Get runner's public IP
+        id: ip
+        uses: haythem/public-ip@v1.3
+
+      - name: Removing all whitelisted IP
+        run: |
+          curl -sm 45 -H'Authorization: cpanel ${{ secrets.CPANEL_USERNAME }}:${{ secrets.CPANEL_API_TOKEN }}' \
+          'https://${{ secrets.CPANEL_SERVER }}:2083/execute/SshWhitelist/remove_all'
+
+      - name: Whitelisting the runner IP
+        run: |
+          curl -sm 45 -H'Authorization: cpanel ${{ secrets.CPANEL_USERNAME }}:${{ secrets.CPANEL_API_TOKEN }}' \
+          'https://${{ secrets.CPANEL_SERVER }}:2083/execute/SshWhitelist/add?address=${{ steps.ip.outputs.ipv4 }}&port=22'
+
+      - name: Making sure the IP is whitelisted
+        run: |
+          curl -sm 45 -H'Authorization: cpanel ${{ secrets.CPANEL_USERNAME }}:${{ secrets.CPANEL_API_TOKEN }}' \
+          'https://${{ secrets.CPANEL_SERVER }}:2083/execute/SshWhitelist/list' | grep ${{ steps.ip.outputs.ipv4 }}
+
+      - name: Installing the SSH Key
+        run: |
+           eval $(ssh-agent -s)
+           mkdir -p ~/.ssh
+           chmod 700 ~/.ssh
+           echo "${{ secrets.SSH_KEY }}" > ~/.ssh/id_rsa
+           chmod 0400 ~/.ssh/id_rsa
+
+      - name: Sending data with RSYNC
+        run: |
+           rsync --timeout=60 -e "ssh -o StrictHostKeyChecking=no -i ~/.ssh/id_rsa" \
+           --exclude=".git" -av --delete build/ \
+           ${{ secrets.CPANEL_USERNAME }}@${{ secrets.CPANEL_SERVER }}:/home/${{ secrets.CPANEL_USERNAME }}/public_html
+
+      - name: Cleaning SSH keys
+        if: always()
+        run: rm -fr ~/.ssh
+
+      - name: Cleaning artifacts
+        uses: geekyeggo/delete-artifact@v5
+        if: always()
+        with:
+            name: build
+            failOnError: false
+
+      - name: Run DocSearch Scraper
+        uses: celsiusnarhwal/typesense-scraper@v2
+        with:
+          api-key: ${{ secrets.TYPESENSE_API_KEY }}
+          host: search.o2swit.ch
+          port: 443
+          protocol: https
+          config: typesense.config.json
+```
+
+### Ejemplo de despliegue de WordPress Bedrock
+
+Para un ejemplo de CI/CD con Github, puede consultar [este gist /
+discusión](https://gist.github.com/webaxones/54a9aee13bd9152e900ef30a0fcef3ed).
+
+Este Workflow (a fecha del 02/05/2025) utiliza el antiguo método de autenticación con el usuario / contraseña
+de cPanel.
+
+Para un uso de CI/CD, la idea es:
+- detectar dinámicamente la dirección IP del runner. En GitHub es posible utilizar una acción como
+  `haythem/public-ip@v1.3` o un servicio externo como [Ipify](https://www.ipify.org/)
+- recuperar la lista de todas las direcciones IP que ya están en lista blanca
+- asegurarse de que queda al menos un espacio para añadir una excepción
+- si no queda espacio, entonces hay que eliminar excepciones existentes
+- o para simplificar, se pueden eliminar primero todas las excepciones antes de añadir una nueva
+- añadir la dirección IP del runner a la lista blanca
+
+Para Github, suponiendo que las variables siguientes `REMOTE_USER`, `URL_ENCODED_PASSWORD`, `REMOTE_HOST` están
+declaradas en las variables secretas del proyecto, se puede utilizar algo similar a esto:
+
+```yaml
+# Extracto de https://gist.github.com/webaxones/54a9aee13bd9152e900ef30a0fcef3ed
+steps:
+  # Checkout del código desde GitHub
+  - uses: actions/checkout@v4
+
+  #
+  # Aquí sus otras acciones...
+  # Ejemplo: instalación de dependencias con npm / composer etc...
+  #
+
+  # Obtener la IP pública del runner de GitHub
+  - name: Get runner's public IP
+    id: ip
+    uses: haythem/public-ip@v1.3
+
+  # Añadir la IP del runner a la lista blanca SSH de o2Switch
+  - name: Whitelist IP on hosting & delete github old ones (o2switch)
+    shell: bash
+    run: |
+      ENDPOINT='frontend/o2switch/o2switch-ssh-whitelist/index.live.php'
+
+      echo "Get actual whitelisted IPs..."
+      RESPONSE=$(curl -sX GET "https://${{ secrets.REMOTE_USER }}:${{ secrets.URL_ENCODED_PASSWORD }}@${{ secrets.REMOTE_HOST }}:2083/$ENDPOINT?r=list")
+      echo "Response: $RESPONSE"
+      UNIQUE_IPS=$(echo "$RESPONSE" | jq -r '.data.list[] | .address' | sort -u)
+
+      for address in $UNIQUE_IPS; do
+        echo "Delete this github IP: $address (in & out)"
+        curl -sX GET "https://${{ secrets.REMOTE_USER }}:${{ secrets.URL_ENCODED_PASSWORD }}@${{ secrets.REMOTE_HOST }}:2083/$ENDPOINT?r=remove&address=$address&direction=in&port=22" | jq
+        sleep 3
+        curl -sX GET "https://${{ secrets.REMOTE_USER }}:${{ secrets.URL_ENCODED_PASSWORD }}@${{ secrets.REMOTE_HOST }}:2083/$ENDPOINT?r=remove&address=$address&direction=out&port=22" | jq
+        sleep 3
+      done
+      echo "All non-whitelisted IPs deleted!"
+
+      echo "Attempt to whitelist IP..."
+      curl -sX POST -d 'whitelist[address]=${{ steps.ip.outputs.ipv4 }}' -d 'whitelist[port]=22' "https://${{ secrets.REMOTE_USER }}:${{ secrets.URL_ENCODED_PASSWORD }}@${{ secrets.REMOTE_HOST }}:2083/$ENDPOINT?r=add" | jq
+
+  #
+  # Aquí el resto de sus acciones, por ejemplo el despliegue con Rsync
+  #
+```
+
+:::warning[Autenticación de dos factores]
+Si ha activado la [autenticación de dos factores](/cpanel/securite/authentification-mfa) en cPanel, entonces esta también es
+necesaria para las llamadas API.
+
+Cuando la autenticación de dos factores está activa, hay que pasar el código de un solo uso en las llamadas API.
+
+Encontrará más detalles en la siguiente página: [2FA with non-session-based authentication](https://api.docs.cpanel.net/guides/guide-to-api-authentication/guide-to-api-authentication-two-factor-authentication/#2fa-with-non-session-based-authentication)
+:::

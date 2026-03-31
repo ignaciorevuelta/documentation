@@ -1,0 +1,72 @@
+---
+title: Recuperar el código de transferencia de un nombre de dominio en OVH
+sidebar_label: OVH
+description: Este tutorial explica cómo recuperar el código de transferencia de un nombre de dominio gestionado en OVH
+image: /img/docs/nom-de-domaine/changer-dns/TODO
+tags:
+  - nombre de dominio
+  - authcode
+  - OVH
+---
+# Recuperar el código de transferencia en OVH
+
+Esta guía explica cómo **desbloquear** su nombre de dominio y recuperar el **código de transferencia** (authcode) cuando
+su nombre de dominio está reservado en OVH.
+
+El hecho de desbloquear el nombre de dominio y obtener el authcode permite transferir el nombre de dominio a otro
+registrador de dominio, por ejemplo [su alojamiento web o2switch](https://www.o2switch.fr).
+
+Si no sabe cómo funciona una transferencia de nombre de dominio, es decir, cómo transferir la gestión del
+dominio de un registrador a otro, lo explicamos con más detalle en la página [¿Cómo transferir un nombre de dominio?](/nom-de-domaine/transferer-un-domaine).
+
+## Procedimiento para recuperar el código de transferencia en OVH
+
+Primero, conéctese a la interfaz de OVH mediante [este enlace](https://www.ovh.com/auth/).
+
+<Badge text="1" /> Una vez conectado, se muestra la página de inicio. Desde esta página, hay que hacer clic en `Web Cloud`
+situado en el menú superior.
+
+Esto le redirigirá a una página diferente que presenta las herramientas relacionadas con los servicios web de
+OVH.
+
+<Badge text="2" /> A continuación, hay que hacer clic en `Nombres de dominio` para desplegar la lista de dominios que tiene
+en OVH.
+
+<Badge text="3" /> Luego hacer clic en el nombre de dominio que desea transferir.
+
+<Image
+    src="/img/docs/nom-de-domaine/code-transfert/recuperer-code-transfert-ovh-1.png"
+    title="Primer paso para desbloquear el dominio en OVH"
+    caption="Primer paso del procedimiento para recuperar el código de transferencia en OVH"
+    alt="Captura de pantalla de la interfaz de gestión de OVH para recuperar el código de transferencia"
+/>
+
+<Badge text="4" /> Desmarque la casilla para desactivar la `Protección contra transferencia`. Se muestra una nueva pantalla que
+pide confirmación, hay que validar para continuar.
+
+<Image
+    src="/img/docs/nom-de-domaine/code-transfert/recuperer-authcode-ovh-2.png"
+    title="Desactivar la protección de transferencias de dominio en OVH"
+    caption="Desbloquear el nombre de dominio en OVH"
+    alt="Captura de pantalla de la interfaz de gestión de OVH para desbloquear el nombre de dominio"
+/>
+
+<Badge text="5" /> Hay que **esperar unos minutos** y luego volver a esta página de gestión del nombre de
+dominio (`Web Cloud` > `Nombres de dominio` > Haga clic en su dominio).
+
+<Badge text="6" /> La visualización cambiará y aparecerá un enlace `AUTH/INFO`. Hay que hacer clic en `AUTH/INFO` y luego anotar
+el código de transferencia que se muestra en la siguiente ventana.
+
+<Image
+    src="/img/docs/nom-de-domaine/code-transfert/transfert-domaine-sortant-ovh-3.png"
+    title="Recuperación del código de transferencia en OVH"
+    caption="Recuperación del código de transferencia (authcode) en OVH"
+    alt="Captura de pantalla de la interfaz de gestión de OVH para recuperar el código de transferencia"
+/>
+
+
+Luego puede iniciar la transferencia del dominio desde su espacio cliente. Hay que ir a la sección `Gestionar mis
+servicios` y luego hacer clic en `Detalles` junto al servicio correspondiente. En la página `Detalles`, hay que hacer clic en
+`Iniciar la transferencia del dominio`.
+
+También puede comunicar el código de transferencia al soporte, que iniciará la transferencia del dominio.

@@ -1,0 +1,114 @@
+---
+title: Configurar una direccion de correo o2switch en Outlook 2016
+sidebar_label: Outlook 2016
+description: Este tutorial explica como configurar una direccion de correo o2switch en Outlook 2016
+image: /img/docs/guides/emails/client/outlook-2016-imap-ssl-1-o2switch.png
+tags:
+  - guides
+  - email
+  - outlook
+  - logiciel messagerie
+---
+
+# Configurar una direccion de correo en Outlook 2016
+
+Esta guia explica como configurar una direccion de correo, creada en su [alojamiento ilimitado
+o2switch](https://www.o2switch.fr/hebergement-illimite/), en el software de correo **Outlook 2016**. Esto le
+permite consultar y gestionar sus correos o2switch desde el software Outlook.
+
+:::warning[Fin de vida de Outlook 2016]
+Segun Microsoft, el soporte de Outlook 2016 (asi como Office 2019) terminara el 14 de Octubre de 2025. Por esta razon,
+le recomendamos pasar a una version mas reciente del software.
+
+O si eso no es posible, considerar una alternativa gratuita como
+[Thunderbird](/guides/emails/client/configurer-thunderbird)
+
+[Fuente - Microsoft](https://support.microsoft.com/en-us/office/end-of-support-for-office-2016-and-office-2019-818c68bc-d5e5-47e5-b52f-ddf636cf8e16)
+:::
+
+:::info[¿Tiene una version mas reciente de Outlook?]
+Si tiene una version mas reciente de Outlook, consulte la siguiente guia:
+[Outlook - Tutorial mas reciente](/guides/emails/client/configurer-outlook)
+:::
+
+## Tutorial en video
+
+En este tutorial en video, vemos como configurar **Outlook 2016** en IMAP SSL.
+
+<YoutubeVideo id='o8jEc7EYbjQ' title="¿Como configurar Outlook 2016 en IMAP SSL?"/>
+
+## Requisitos previos antes de la configuracion
+
+En primer lugar, encuentre el correo `Bienvenue chez o2switch`. Este correo contiene una seccion `Crear sus correos` que proporciona toda la configuracion de correo y en particular la direccion del servidor de la forma `algo.o2switch.net` que sera necesaria mas adelante.
+
+<Image
+    src="/img/docs/guides/emails/client/mail-bienvenue-configuracion.png"
+    title="El correo Bienvenue chez o2switch contiene toda la configuracion a usar para los correos"
+    caption="El correo bienvenue chez o2switch contiene la configuracion a utilizar"
+    alt="Captura de pantalla del correo enviado por o2switch al abrir una cuenta de alojamiento"
+/>
+
+## Configurar una cuenta de correo en Outlook 2016
+
+Lance su cliente de correo y vaya a la seccion para agregar una cuenta de correo. Esta seccion
+es accesible haciendo clic en `Archivo` y luego `Agregar una cuenta`.
+
+<Image
+    src="/img/docs/guides/emails/client/outlook-2016-ajouter-compte-1-o2switch.png"
+    title="Agregar una nueva cuenta de correo en Outlook 2016"
+    caption="Agregar una cuenta de correo en Outlook 2016"
+    alt="Captura de pantalla de Outlook 2016 al agregar una nueva cuenta de correo"
+/>
+
+Luego debe seleccionar una configuracion manual haciendo clic en `configuracion manual o tipos de servidores
+adicionales`. Luego, en la siguiente pantalla, debe seleccionar una cuenta de tipo `POP o IMAP`.
+
+<Image
+    src="/img/docs/guides/emails/client/outlook-2016-choix-type-compte-3bis-o2switch.png"
+    title="Configuracion manual de una direccion de correo en Outlook 2016"
+    caption="Eleccion de una configuracion manual en Outlook 2016"
+    alt="Captura de pantalla de Outlook 2016 para la configuracion manual de una cuenta de correo"
+/>
+
+En Outlook, estos son los parametros a indicar para una configuracion IMAP SSL:
+  * `Su nombre` : lo que desea que aparezca en los mensajes que envie
+  * `Direccion de correo` : direccion de correo completa *(y no solo la primera parte de la direccion)*
+  * `Tipo de cuenta` : IMAP
+  * `Servidor de correo entrante` : el nombre del servidor en el que se encuentra su alojamiento. Este nombre de servidor puede
+  encontrarse en el correo `Bienvenue chez o2switch`. El nombre del servidor debe tener la forma:
+  `algo.o2switch.net`
+  * `Servidor de correo saliente (SMTP)` : el nombre del servidor en el que se encuentra su alojamiento *(siempre de la
+    forma: `algo.o2switch.net`)*
+  * `Nombre de usuario` : su direccion de correo completa
+  * `Contrasena` : la contrasena de la direccion de correo. Puede regenerarla desde cPanel y la [herramienta cuenta de
+    correo](/cpanel/emails/adresse-email) si es necesario. Asegurese de que su contrasena es valida, de lo contrario perdera
+    tiempo con la configuracion.
+
+<Image
+    src="/img/docs/guides/emails/client/outlook-2016-imap-ssl-1-o2switch.png"
+    title="Configuracion de Outlook 2016 en IMAP SSL"
+    caption="Parametros para Outlook 2016 para una configuracion IMAP SSL"
+    alt="Captura de pantalla de Outlook 2016 con la configuracion IMAP SSL para o2switch"
+/>
+
+Luego debe ir a los `parametros adicionales` para hacer algunos ajustes:
+  * marcar la casilla `mi servidor saliente (SMTP) requiere autenticacion` y `utilizar los mismos parametros que mi
+    servidor de correo entrante` visible en la pestana `servidor saliente`
+  * asegurarse de que el puerto `993` esta definido para el servidor entrante, con un cifrado `ssl`. Para el servidor saliente,
+    es el puerto `465` con un cifrado `ssl`.
+
+<Image
+    src="/img/docs/guides/emails/client/outlook-2016-imap-ssl-smtp-2-o2switch.png"
+    title="Parametros adicionales de Outlook 2016"
+    caption="Parametros adicionales para la configuracion de Outlook 2016 en IMAP SSL"
+    alt="Captura de pantalla de los parametros adicionales de Outlook 2016"
+/>
+
+Puede validar todo, la configuracion ha terminado, si todo va bien, deberia ver la pantalla a continuacion.
+
+<Image
+    src="/img/docs/guides/emails/client/outlook-2016-config-succes-o2switch.png"
+    title="La configuracion ha terminado"
+    caption="Ventana indicando que la configuracion ha sido aceptada"
+    alt="Captura de pantalla del final de la configuracion de Outlook 2016"
+/>

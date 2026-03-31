@@ -1,0 +1,183 @@
+---
+title: How to install the Node.js application Etherpad on o2switch hosting?
+sidebar_label: Deploy Etherpad
+description: This o2switch tutorial explains how to install the Etherpad application on o2switch hosting with the Setup Node.js App tool.
+image: /img/docs/guides/nodejs/o2switch-nodejs-etherpad-1.png
+tags:
+  - guides
+  - nodejs
+---
+# How to Install the Node.js Application Etherpad?
+
+
+[Etherpad](https://etherpad.org/) is an online text editor that allows **multiple people to work on
+the same text simultaneously**. It is a collaborative work solution.
+
+The application is developed in Node.js. It is possible to **install Etherpad on an
+[o2switch web hosting](https://www.o2switch.fr/hebergement-illimite/)** with
+the [Setup Node.js App tool](/cpanel/logiciels/hebergement-nodejs-multi-version). This is the tool that creates a
+**virtual Node.js environment** and the tool used to deploy applications built with Node.js.
+
+Unfortunately, the installation of Etherpad is quite complicated because there are many path-related issues. You
+therefore need to use some workarounds, particularly symbolic links, to get it working. This guide explains everything from A to Z
+so you should be able to follow along easily.
+
+## Downloading Etherpad
+
+The first step is to **download the source files of the Etherpad application** and then place them in a
+folder at the root of the hosting.
+
+An archive with the source files can be found on the homepage of the [Etherpad](https://etherpad.org/) project.
+You need to get the `Linux/Mac` version.
+
+We will do this via [SSH](/guides/webmastering/connexion-ssh) (or with the help of the [cPanel Terminal
+tool](/cpanel/outils-avances/terminal-ssh-web) if you prefer).
+
+If you are not comfortable with SSH, you can also download the archive to your computer and [upload it via
+FTP](/guides/configuration-logiciel/) or with the [cPanel file
+manager](/cpanel/fichiers/gestionnaire-fichiers-web).
+
+We will place the application source files in a folder at the root of the hosting named
+`appEtherpad`.
+
+```bash title="Downloading Etherpad via SSH"
+# Navigate to your home directory
+cd
+
+# Download Etherpad. Get the link from the official website (may change regularly)
+wget https://github.com/ether/etherpad-lite/archive/1.8.0-beta.1.zip
+
+# Extract the data into a folder
+unzip 1.8.0-beta.1.zip
+
+# Rename the folder to appEtherpad
+mv etherpad-lite-1.8.0-beta.1/ appEtherpad
+```
+
+## Creating the Node.js Environment
+
+The next step is to **create our virtual Node.js environment** by creating the application in
+the [Setup Node.js App tool](/cpanel/logiciels/hebergement-nodejs-multi-version).
+
+This will **allow us to work in SSH** within the Node.js environment and also have access to the commands
+used to install project dependencies, such as `npm` for example.
+
+<Image
+    src="/img/docs/guides/nodejs/o2switch-nodejs-etherpad-1.png"
+    title="Creating a Node.js environment on o2switch"
+    caption="Form for creating the virtual Node.js environment to install Etherpad"
+    alt="Screenshot of the Setup Node.js tool to create a Node.js environment on o2switch"
+/>
+
+In the form for creating our Node.js environment, you need to define the following:
+  - `Node Version`: we choose Node.js version 10, which is the version recommended by Etherpad (at the time of
+    writing this article)
+  - `Application mode`: production, because we want to install the application for use and not for testing
+    or development
+  - `Application root`: this is the directory containing the application source files; previously we
+    placed this in `appEtherpad`
+  - `Application URL`: we choose the domain/URL on which the application will respond
+  - `Application startup file`: in the case of Etherpad, it is the `src/node/server.js` file that starts
+    Etherpad
+  - Finally, just validate by clicking `Create`
+
+Once the **application is created, it gives us access to the `source` command** which allows us to enter the SSH
+environment!
+
+<Image
+    src="/img/docs/guides/nodejs/o2switch-nodejs-etherpad-ssh-2.png"
+    title="Command to run to enter the virtual Node.js environment"
+    caption="The source command allows you to enter the Node.js environment via SSH"
+    alt="Screenshot of the Setup Node.js tool showing the command to execute to enter the environment"
+/>
+
+## Installing Dependencies
+
+The virtual environment is created; you can connect via SSH, run the `source` command provided by the tool,
+then **install the dependencies** with `npm`. It is during this step that you will need to perform several operations
+with symbolic links to fix path issues.
+
+These path issues are essentially related to three things:
+  * the source files and `package.json` are located in a `src` subdirectory within the application
+  * the Etherpad application needs a symbolic link on `ep_etherpad-lite` pointing to `src`
+  * there are other dependency files in `src/static` that are required by the application, and without creating
+    symbolic links, the application won't find them because it will look for them in `node_modules`
+
+```bash title="Installing dependencies"
+# Enter the virtual Node.js environment
+source /home/o3dev/nodevenv/appEtherpad/10/bin/activate && cd /home/o3dev/appEtherpad
+
+# So we can run the npm command directly in appEtherpad, we create a symbolic link to the dependency file in src
+# It is necessary to run npm in appEtherpad directly, so that the node_modules folder is managed correctly (symbolic link, Setup Node.js App specificity)
+ln -s src/package.json package.json
+
+# Then we create the link needed by Etherpad
+ln -s src ep_etherpad-lite
+
+# Now we can install the dependencies
+npm install
+
+# Once this is done, a node_modules symbolic link is created at the project root
+# Get the path to the folder this link points to with
+# Warning, note the / after node_modules!!
+# You should get a path that looks like /home/o3dev/nodevenv/appEtherpad/10/lib/node_modules
+ls -lh node_modules
+
+# The next link to create in the src folder, pointing to the folder found in the previous step
+cd src
+ln -s /home/o3dev/nodevenv/appEtherpad/10/lib/node_modules node_modules
+cd ..
+
+# There is one more link to create in node_modules to the src folder
+# This is so that Etherpad can find its dependency files that are outside of node_modules
+cd node_modules
+ln -s /home/o3dev/appEtherpad/src ep_etherpad-lite
+
+# Note: if you don't know the full path, like /home/o3dev/appEtherpad/src in the example
+# Before running cd node_modules, run the pwd command
+# This will show you the full path to your application, then just add /src at the end of this path
+```
+
+To summarize all the symbolic links you should have at the end, your project should look like this:
+
+```
+# In the main application directory
+[appEtherpad (10)] [o3dev@californie appEtherpad]$ pwd
+/home/o3dev/appEtherpad
+[appEtherpad (10)] [o3dev@californie appEtherpad]$ ls -lh ep_etherpad-lite node_modules package.json
+lrwxrwxrwx 1 o3dev o3dev  3 Mar 26 11:59 ep_etherpad-lite -> src
+lrwxrwxrwx 1 o3dev o3dev 52 Mar 26 11:59 node_modules -> /home/o3dev/nodevenv/appEtherpad/10/lib/node_modules
+lrwxrwxrwx 1 o3dev o3dev 16 Mar 26 11:55 package.json -> src/package.json
+
+# In the src folder
+[appEtherpad (10)] [o3dev@californie src]$ pwd
+/home/o3dev/appEtherpad/src
+[appEtherpad (10)] [o3dev@californie src]$ ls -lh node_modules
+lrwxrwxrwx 1 o3dev o3dev 52 Mar 26 12:06 node_modules -> /home/o3dev/nodevenv/appEtherpad/10/lib/node_modules
+
+# In the node_modules folder
+[appEtherpad (10)] [o3dev@californie node_modules]$ pwd
+/home/o3dev/appEtherpad/src/node_modules
+[appEtherpad (10)] [o3dev@californie node_modules]$ ls -lh ep_etherpad-lite
+lrwxrwxrwx 1 o3dev o3dev 27 Mar 26 12:02 ep_etherpad-lite -> /home/o3dev/appEtherpad/src
+```
+
+## Launching the Application
+
+All that's left is to launch the application by clicking the `restart` button in the **Setup Node.js App** tool.
+
+<Image
+    src="/img/docs/guides/nodejs/o2switch-etherpad-nodejs-3.png"
+    title="Launching the Node.js Etherpad application"
+    caption="The Setup Node.js tool allows you to launch the application"
+    alt="Screenshot of the Setup Node.js tool for launching the application"
+/>
+
+The application is launched and functional.
+
+<Image
+    src="/img/docs/guides/nodejs/o2switch-etherpad-4.png"
+    title="The Etherpad application is working properly"
+    caption="The Etherpad application is functional"
+    alt="Screenshot of Etherpad"
+/>

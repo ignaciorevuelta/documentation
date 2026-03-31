@@ -1,0 +1,58 @@
+---
+title: Cambiar los servidores DNS de un nombre de dominio en Gandi
+sidebar_label: Gandi
+description: Este tutorial explica cómo cambiar los servidores DNS de un nombre de dominio gestionado en Gandi
+image: /img/docs/nom-de-domaine/changer-dns/modifier-serveur-dns-gandi-3.png
+tags:
+  - nombre de dominio
+  - dns
+  - gandi
+---
+# Modificar los servidores DNS en Gandi.net
+
+Esta guía explica cómo **modificar los servidores DNS** de un nombre de dominio reservado en Gandi.net. Este procedimiento
+permite apuntar un nombre de dominio hacia un [espacio de alojamiento web
+o2switch](https://www.o2switch.fr/hebergement-illimite/)
+
+
+Primero, hay que conectarse a la interfaz de cliente de Gandi mediante [este
+enlace](https://id.gandi.net/fr/login).
+
+<Badge text="1" /> Una vez conectado en el panel de control, hay que hacer clic en el enlace `dominio` en el menú situado a la izquierda.
+
+<Image
+    src="/img/docs/nom-de-domaine/changer-dns/gestion-domaine-gandi-1.png"
+    title="Gestión de dominios en Gandi"
+    caption="Panel de Gandi, gestión de dominios"
+    alt="Captura de pantalla de la interfaz de Gandi para gestionar los dominios"
+/>
+
+<Badge text="2" /> A continuación, hay que hacer clic en el nombre de dominio para el cual hay que cambiar los servidores DNS.
+
+<Image
+    src="/img/docs/nom-de-domaine/changer-dns/preference-domaine-gandi-2.png"
+    title="Acceso a la información de un dominio en Gandi"
+    caption="Acceso a la página de información del dominio en gestión en Gandi"
+    alt="Captura de pantalla de la interfaz de Gandi para gestionar los dominios"
+/>
+
+<Badge text="3" /> En el segundo menú, hay que ir a la sección de `servidores de nombres` y luego hacer clic en
+`modificar`, para poner los servidores DNS de o2switch que son:
+  * `ns1.o2switch.net`
+  * `ns2.o2switch.net`
+
+Si hay otros servidores DNS, hay que eliminarlos, de forma que solo queden dos entradas: las de o2switch.
+
+<Image
+    src="/img/docs/nom-de-domaine/changer-dns/modifier-serveur-dns-gandi-3.png"
+    title="Modificar los servidores DNS de un dominio en Gandi"
+    caption="Modificar los servidores DNS de un dominio en Gandi para apuntarlo hacia o2switch"
+    alt="Captura de pantalla de la interfaz de Gandi para cambiar los DNS de un dominio"
+/>
+
+Hay que esperar aproximadamente 24h antes de que este cambio de DNS sea efectivo y visible.
+
+Durante este tiempo, los visitantes de su sitio web llegarán ya sea a su antiguo proveedor o a su
+espacio o2switch de manera aleatoria. Si su sitio está instalado en "ambos lados", ningún corte será visible.
+
+Puede seguir la propagación de los DNS con una herramienta como [What's my DNS](https://www.whatsmydns.net/).

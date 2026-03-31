@@ -1,0 +1,126 @@
+---
+title: Renovación automática
+sidebar_label: Renovación automática
+description: Este tutorial explica cómo configurar la renovación automática en el alojamiento web o2switch
+image: /img/docs/espace-client/commande/o2switch-sauvegarder-carte-bancaire.png
+tags:
+  - área de cliente
+  - facturación
+  - renovación automática
+---
+
+# ¿Cómo activar la renovación automática?
+
+En el área de cliente o2switch, es posible **registrar un método de pago** y configurar una
+renovación automática de sus productos.
+
+Esta guía explica **cómo activar la renovación automática** en o2switch.
+
+## ¿Cómo funciona la renovación automática?
+
+La renovación automática en o2switch se activa en varias etapas.
+
+
+<Badge text="1" /> La primera etapa es **registrar** su método de pago. Esto se realiza en su área de cliente,
+en la sección `Métodos de pago` puede registrar su tarjeta bancaria. Esto permite a o2switch
+reutilizar este método de pago más adelante, durante una renovación o durante un nuevo pedido.
+
+En cuanto haya registrado una tarjeta bancaria, también puede utilizarla para realizar nuevos pedidos. Este
+método de pago registrado se propondrá como método de pago por defecto para sus futuros pedidos.
+
+<Badge text="2" /> Luego decide lo que desea poner como renovación automática en su
+área de cliente.
+
+Esta selección se hace en la sección `Gestionar mis servicios`, en la página de `Servicios activos`. Para cada
+servicio / prestación, puede decidir activar o no una renovación automática.
+
+<Badge text="3" /> Una renovación automática se programa 15 días (o D-22, véase la explicación más abajo)
+antes de la fecha de expiración de uno de sus servicios.
+
+Con el fin de evitar generar 1 carrito (y por tanto una factura) por cada producto a renovar, **agrupamos** las
+renovaciones en un período de 7 días. Esto significa que listamos todos los servicios elegibles para una
+renovación automática, es decir, todo lo que expira entre D+15 y D+22.
+
+En cuanto se programa la renovación automática, recibe un correo electrónico informativo, que lista lo que se renovará y
+que contiene un enlace para cancelar la renovación si ha cambiado de opinión. Esto le deja 7 días para cancelar.
+
+<Badge text="4" /> A D-14 de la fecha de expiración más cercana, la renovación automática se ejecuta. Es en
+esta fecha cuando se efectúa el pago.
+
+En caso de errores con la renovación (tarjeta rechazada, por ejemplo), esto le deja 7 días adicionales para
+renovar manualmente.
+
+Si varias tarjetas están registradas en el área de cliente, si una tarjeta da error, o2switch intentará utilizar las
+tarjetas secundarias que están registradas en su lugar.
+
+:::info[¿Es seguro? ¿O2switch tiene mi número de tarjeta bancaria?]
+Utilizamos el procesador de pagos **[Stripe](https://stripe.com/fr)** para los pagos con tarjeta bancaria.
+Es Stripe quien gestiona toda la parte de pago y quien manipula los datos de la tarjeta bancaria.
+
+En ningún momento o2switch tiene conocimiento de su número de tarjeta bancaria completo. Para ser transparentes, aquí tiene un
+resumen del modo de [funcionamiento de las tarjetas registradas](https://stripe.com/docs/payments/save-and-reuse):
+  * En el área de cliente o2switch, se muestra un formulario Stripe que permite indicar su número de tarjeta bancaria.
+    Los datos de este formulario no se envían a los servidores de o2switch, se envían directamente a Stripe.
+  * Stripe transmite a o2switch un Token, que es una cadena de caracteres aleatoria y que corresponde a este método de
+    pago. El Token es lo que permite identificar el método de pago en Stripe, es la referencia de la
+    tarjeta registrada. o2switch registra este Token, así como la fecha de expiración de la tarjeta bancaria y los 4
+    últimos dígitos.
+  * O2switch utiliza este Token cuando se programa un pago. Stripe se encarga luego de la parte de pago y
+autorización.
+:::
+
+
+### Registrar su tarjeta bancaria
+
+Para registrar su tarjeta bancaria, debe conectarse al área de cliente, luego hacer clic en la sección `Métodos de
+pago` <Badge text="A" type="danger" /> y luego `Añadir una tarjeta bancaria` <Badge text="B" type="danger"/>
+
+
+<Image
+    src="/img/docs/espace-client/commande/o2switch-enregistrer-carte-bancaire.png"
+    title="Registrar una tarjeta bancaria como método de pago"
+    caption="Primera etapa para añadir una tarjeta bancaria en los métodos de pago registrados"
+    alt="Captura de pantalla de la primera etapa de adición de una tarjeta bancaria como método de pago"
+/>
+
+A continuación basta con rellenar el formulario que se muestra con los datos de su tarjeta bancaria.
+
+<Image
+    src="/img/docs/espace-client/commande/o2switch-sauvegarder-carte-bancaire.png"
+    title="Registrar una tarjeta bancaria como método de pago"
+    caption="Registro de una tarjeta bancaria como método de pago en o2switch"
+    alt="Guardar su tarjeta bancaria en memoria en o2switch"
+/>
+
+Si todo va bien, será redirigido a la página que lista las tarjetas bancarias que están registradas.
+
+
+
+### Activar la renovación automática
+
+Después de haber registrado su método de pago, puede elegir cuáles son los servicios que desea
+activar en renovación automática yendo a <Badge text="1" type="warning" /> `Gestionar mis servicios`
+y luego <Badge text="2" type="warning" /> `Servicios activos`.
+
+En la lista de sus servicios, debe hacer clic en el icono `...` <Badge text="3" type="warning" /> que permite ver
+las acciones que es posible realizar en el servicio.
+
+A continuación debe hacer clic en <Badge text="1" type="warning" /> `Activar la renovación automática`.
+
+<Image
+    src="/img/docs/espace-client/commande/o2switch-activer-renouvellement-automatique.png"
+    title="Activación de la renovación automática"
+    caption="Procedimiento para activar la renovación automática en un servicio o2switch"
+    alt="Captura de pantalla del procedimiento para activar la renovación automática en una oferta o2switch"
+/>
+
+Tenga en cuenta que también puede activar la renovación automática de forma masiva seleccionando manualmente los
+servicios para los que desea una renovación automática y luego utilizar el formulario de acción masiva del
+área de cliente.
+
+<Image
+    src="/img/docs/espace-client/commande/activer-renouvellement-auto-o2switch.png"
+    title="Activación masiva de la renovación automática"
+    caption="Procedimiento para activar masivamente la renovación automática en o2switch"
+    alt="Captura de pantalla del procedimiento para activar masivamente la renovación automática en o2switch"
+/>

@@ -1,0 +1,51 @@
+---
+title: Terminal SSH web
+sidebar_label: Terminal SSH Web
+description: The tool terminal permet d'accéder à your hosting en SSH, depuis un navigateur web sur cPanel, sans avoir besoin d'un client SSH comme Putty
+image: /img/docs/tools/terminal.png
+tags:
+  - cpanel
+  - shared hosting
+  - unique offer
+  - terminal
+  - ssh
+---
+# Terminal SSH Web : Accès shell sur l'hosting
+
+The tool **Terminal** dans cPanel vous offre un **accès shell SSH** directement on your [hosting
+web](https://www.o2switch.fr/hebergement-illimite/), via votre navigateur web, sans avoir besoin d'un client SSH comme
+PuTTY.
+
+C'est a tool pratique si vous avez besoin de lancer des commandes on your hosting mais que vous n'avez pas envie
+d'installer un logiciel comme Putty et demander le passage en liste blanche. 
+
+The tool est simple, il vous fourni un shell dans lequel you can exécuter des commandes. L'auto-complétion est
+fonctionnelle.
+
+<PreviewToolCard tool='terminal' />
+
+## The tool n'est pas visible ?
+
+Si the tool Terminal n'est pas visible, contactez le support technique et demandez l'accès au shell de l'hosting.
+Cela est actif de base sur la majorité des nouveaux comptes d'hosting mais sur un compte plus anciens, l'accès n'a
+peut être pas été attribué automatiquement. Le support peut corriger cela.
+
+## Les limitations de the tool Terminal
+
+The tool terminal dans cPanel à quelques restrictions supplémentaires sur le nombre de processus qu'it is possible to
+lancer ainsi que l'utilisation mémoire, comparé à un client SSH conventionnel comme PuTTy.
+
+
+Par conséquent, cela peut générer des erreurs `wasm memory`, `fork failed` ou `out of memory` comme sur la capture
+d'écran ci-dessous. 
+
+<Image
+    src="/img/docs/cpanel/outils-avances/o2switch_wasm_memory_error.png"
+    title="Erreur wasm out of memory"
+    caption="Cette erreur est liée aux restrictions supplémentaires de the tool Terminal"
+    alt="Screenshot de l'erreur wasm out of memory avec the tool Terminal"
+/>
+
+
+Dans ce cas, you need to essayer en passant par un [client SSH classique](/guides/webmastering/connexion-ssh),
+comme PuTTy. Avec un client SSH classique, il y a moins de restrictions en place.

@@ -1,0 +1,116 @@
+---
+title: Configuration d'un email client
+sidebar_label: Client de messagerie
+description: This page gathers les tutorials de configuration des clients de messageries pour une email address o2switch
+tags:
+  - guides
+  - email
+  - logiciel messagerie
+---
+
+# Configure un email client
+
+Cette page donne les différents settings que peut vous demander votre email client pour la configuration d'une
+email address créée sur un [web hosting o2switch](https://www.o2switch.fr).
+
+import DocCardList from '@theme/DocCardList';
+
+<DocCardList />
+
+
+Below un tableau avec un rappel des configurations emails. Nous recommandons l'usage de l'IMAP avec une connection
+chiffrée. Si vous souhaitez comprendre pourquoi nous recommandons cela, you can consulter : 
+- [Différence entre une encrypted connection et non chiffrée](/guides/emails/difference-chiffree-vs-non-chiffree)
+- [Différence entre POP et IMAP](/guides/emails/differences-pop-vs-imap)
+
+<table className="text--center">
+    <thead>
+        <tr>
+            <th></th>
+            <th><span className="text--danger"><FAIcon icon="fa-solid fa-thumbs-down" /> IMAP<br/>*non chiffré*</span></th>
+            <th><FAIcon icon="fa-solid fa-thumbs-up" /> IMAP<br/>*chiffré*</th>
+            <th><span className="text--danger"><FAIcon icon="fa-solid fa-thumbs-down" /> POP<br/>*non chiffré*</span></th>
+            <th><span className="text--danger"><FAIcon icon="fa-solid fa-thumbs-down" /> POP<br/>*chiffré*</span></th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <th>Incoming server</th>
+            <td>Domain name<sup>1</sup><br/>Server name<sup>2</sup></td>
+            <td>Server name<sup>2</sup></td>
+            <td>Domain name<sup>1</sup><br/>Server name<sup>2</sup></td>
+            <td>Server name<sup>2</sup></td>
+        </tr>
+        <tr>
+            <th>Identifiant / login</th>
+            <td colSpan="4">Votre email address complète</td>
+        </tr>
+        <tr>
+            <th>Password</th>
+            <td colSpan="4">Password de votre email address</td>
+        </tr>
+        <tr>
+            <th>Port entrant</th>
+            <td>143</td>
+            <td>993</td>
+            <td>110</td>
+            <td>995</td>
+        </tr>
+        <tr>
+            <th>Connection sécurisée SSL/TLS</th>
+            <td>Non</td>
+            <td>Oui</td>
+            <td>Non</td>
+            <td>Oui</td>
+        </tr>
+        <tr>
+            <th>Outgoing server SMTP</th>
+            <td>Domain name<sup>1</sup><br/>Server name<sup>2</sup></td>
+            <td>Server name<sup>2</sup></td>
+            <td>Domain name<sup>1</sup><br/>Server name<sup>2</sup></td>
+            <td>Server name<sup>2</sup></td>
+        </tr>
+        <tr>
+            <th>Identifiant / login</th>
+            <td colSpan="4">Votre email address complète</td>
+        </tr>
+        <tr>
+            <th>Password</th>
+            <td colSpan="4">Password de votre email address</td>
+        </tr>
+        <tr>
+            <th>Activer l'authentification</th>
+            <td colSpan="4">Oui, l'authentification est requise</td>
+        </tr>
+        <tr>
+            <th>Port sortant</th>
+            <td>25 ou 26<sup>3</sup></td>
+            <td>465</td>
+            <td>25 ou 26<sup>3</sup></td>
+            <td>465</td>
+        </tr>
+        <tr>
+            <th>Connection sécurisée SSL/TLS</th>
+            <td>Non</td>
+            <td>Oui</td>
+            <td>Non</td>
+            <td>Oui</td>
+        </tr>
+    </tbody>
+</table>
+
+1 : Sur les connections non chiffrées, you can utiliser votre domain name. Le domain name doit être
+noté sans les `www.`, ni le `http://` devant. 
+
+2 : Le server name est de la forme suivante `nom-server.o2switch.net`. Ce nom de server peut être 
+retrouvé à deux endroits : 
+- dans le mail `Bienvenue chez o2switch` qui est envoyé à l'ouverture de votre hosting account 
+- dans votre client area, dans le détail de votre prestation d'hosting 
+
+A noter que you can tout de même utiliser votre domain name dans une encrypted connection. Mais you need to au
+préalable [générer et install un certificat SSL](/cpanel/securite/lets-encrypt-ssl-gratuit), sinon les logiciels de
+messageries retourneront des erreurs en rapport avec les certificats SSL.
+
+3 : Pour le port sortant, en mode de connection non chiffrée, vous avez le choix entre le port 25 et 26. Si cela
+ne fonctionne pas avec le port 25 by default, you can mettre le 26. Certains firewall ou fournisseur d'accès internet
+bloquant le port 25 pour éviter l'envoi de spam. 

@@ -1,0 +1,494 @@
+---
+title: Desplegar una aplicación Python en un alojamiento o2switch
+sidebar_label: Python
+description: La herramienta Setup Python App le permite crear un entorno virtual Python personalizado para desplegar una aplicación web Python.
+image: /img/docs/tools/lvepythonsel.png
+tags:
+  - cpanel
+  - alojamiento compartido
+  - oferta única
+  - oferta scale'up
+  - python
+  - pip
+  - wagtail
+---
+
+# Desplegar una aplicación Python en o2switch
+
+La herramienta **Setup Python App** permite crear un **entorno Python** en su alojamiento con el fin de desplegar e
+**instalar una aplicación web diseñada con Python**. La herramienta le permite:
+  * **Elegir la versión de Python** que se utilizará en el proyecto. En este momento, las versiones *2.7, 3.3, 3.4, 3.5,
+3.6, 3.7, 3.8, 3.9, 3.10, 3.11* de Python están disponibles (actualizado el 03/10/24)
+  * Esto también hará el vínculo entre su nombre de dominio y su aplicación Python. En segundo plano, esto
+utiliza [Phusion Passenger](https://www.phusionpassenger.com/docs/tutorials/what_is_passenger/) y la **wsgi**
+  * También puede **instalar las dependencias con pip**
+  * Un **entorno virtual Python** se crea, con la versión de su elección y un comando especial será proporcionado
+para entrar en este entorno virtual cuando trabaje en SSH
+
+En resumen, es la herramienta a usar si desea **instalar una aplicación web diseñada con Python en un
+alojamiento web o2switch**. Se trata de una [oferta de alojamiento Python](https://www.o2switch.fr/hebergement-illimite/),
+compatible con varias versiones de Python diferentes. Las ofertas de o2switch también soportan otros
+[lenguajes como PHP, NodeJS y Ruby](/guides/langages-supportes-php-node-ruby-python).
+
+<PreviewToolCard tool='lvepythonsel' />
+
+## Descubrimiento de la herramienta Setup Python App
+
+La herramienta **Setup Python App** contiene tres grandes partes/páginas:
+  * La página de inicio que lista las aplicaciones Python desplegadas
+  * La página de creación de una nueva aplicación, que permite crear un entorno virtual Python
+  * La página de edición y gestión de una aplicación que ya está desplegada
+
+### Lista de las aplicaciones Python desplegadas
+
+En la página de inicio de la herramienta, encontrará el conjunto de las **aplicaciones Python desplegadas** en su
+alojamiento, así como diferentes botones que permiten editar/iniciar/detener/reiniciar la aplicación.
+También está el botón que permite **crear un nuevo proyecto Python**.
+
+<Image
+    src="/img/docs/cpanel/logiciels/python-selector-liste-apps.png"
+    alt="Captura de pantalla de la herramienta Setup Python App con la lista de las aplicaciones Python desplegadas"
+    caption="Página de inicio de la herramienta Setup Python App que lista los proyectos web Python desplegados"
+    title="Lista de los proyectos Python desplegados en el alojamiento o2switch" />
+
+Aquí está el detalle de cada parte interesante de esta página de inicio:
+
+<span className="badge badge--danger">1</span> **Create Application** le permite acceder al formulario de creación
+de un nuevo proyecto web Python. Este formulario se detallará un poco más adelante.
+
+<span className="badge badge--danger">2</span> **App URI** le indica en qué dominio y URL está instalada
+la aplicación Python
+
+<span className="badge badge--danger">3</span> **App Root Directory** le indica en qué carpeta de su
+alojamiento se encuentran los archivos fuente de su proyecto web
+
+<span className="badge badge--danger">4</span> **Status** indica si la aplicación está iniciada o detenida. A diferencia
+de una aplicación PHP por ejemplo, una aplicación Python puede ser iniciada, detenida, reiniciada.
+
+<span className="badge badge--danger">5</span> <FAIcon icon="fa-solid fa-stop" size="1x" /> permite detener
+la aplicación
+
+<span className="badge badge--danger">6</span> <FAIcon icon="fa-solid fa-refresh" size="1x" /> permite reiniciar
+la aplicación
+
+<span className="badge badge--danger">7</span> <FAIcon icon="fa-solid fa-pencil" size="1x" /> permite abrir la página de
+gestión de la aplicación
+
+<span className="badge badge--danger">8</span> <FAIcon icon="fa-solid fa-trash" size="1x" /> permite eliminar
+la aplicación
+
+### Creación de una aplicación Python
+
+La siguiente página es la página de **creación de una aplicación web Python** que es accesible después de hacer clic en el
+botón **Create Application**.
+
+<Image
+    src="/img/docs/cpanel/logiciels/python-creer-application.png"
+    alt="Instalar una aplicación Python en un alojamiento o2switch"
+    caption="Formulario que permite desplegar una aplicación Python en un alojamiento o2switch"
+    title="Crear una nueva aplicación Python con Setup Python App" />
+
+Aquí está el detalle de este formulario de creación de un entorno virtual Python:
+
+<span className="badge badge--danger">1</span> **Create** permite validar el formulario y crear la aplicación
+
+<span className="badge badge--danger">2</span> **Python Version** permite **elegir la versión de Python** que será
+utilizada en el proyecto. A la fecha de creación de esta página, tiene la opción entre las siguientes versiones de
+Python: 2.7, 3.3, 3.4, 3.5, 3.6, 3.7, 3.8, 3.9, 3.10, 3.11 (actualizado el 03/10/24)
+
+<span className="badge badge--danger">3</span> **Application Root** corresponde a la carpeta donde se almacenarán los
+archivos fuente de su aplicación Python. Generalmente se trata de una carpeta que se encuentra en la raíz de su
+alojamiento: es la configuración recomendada. No confundir con la raíz del documento vinculada al nombre de
+dominio, que es generalmente diferente. Vea la nota a continuación para más información al respecto.
+
+<span className="badge badge--danger">4</span> **Application URL** permite definir en qué dominio/URL será desplegada
+la aplicación
+
+<span className="badge badge--danger">5</span> **Application Startup File** es el archivo, que se encuentra dentro
+del `Application Root`, que sirve para iniciar la aplicación. Este archivo debe seguir la especificación
+[WSGI](https://fr.wikipedia.org/wiki/Web_Server_Gateway_Interface). En resumen, el WSGI es lo que permite hacer el
+vínculo entre la aplicación Python y el servidor web.
+
+<span className="badge badge--danger">6</span> **Application Entry Point** es el nombre de la función, contenida en el
+archivo WSGI del `Application startup file`, que debe ser llamada para ejecutar la aplicación. Generalmente, es
+`application`.
+
+<span className="badge badge--danger">7</span> **Passenger log file** corresponde a la ruta del archivo de log que será
+creado por Phusion Passenger que es la tecnología utilizada, del lado del servidor, para hacer funcionar una aplicación Python.
+Útil para depuración o cuando una aplicación no se inicia correctamente.
+
+<span className="badge badge--danger">8</span> **Add Variable** permite crear variables de entorno que serán
+pasadas a la aplicación. Generalmente se usa para pasar la configuración a la aplicación, para evitar tener
+esto en un archivo de configuración.
+
+:::warning Application root vs. Carpeta vinculada al nombre de dominio
+La carpeta **Application root** es la carpeta que contiene los archivos de la aplicación Python.
+
+La mayoría de las veces, es una carpeta en la raíz del alojamiento y recomendamos que se mantenga así.
+
+Esta carpeta no debe confundirse con la raíz del documento del nombre de dominio, que corresponde a la carpeta
+a la que apunta el nombre de dominio. Generalmente el nombre de dominio está asociado con una carpeta `nombre-de-dominio.tld`
+en la raíz del alojamiento o en la carpeta `public_html` del alojamiento.
+
+Esto significa que la aplicación Python se encuentra en una carpeta diferente de la carpeta asociada al dominio. Es normal.
+
+Un ejemplo concreto: los archivos fuente de la aplicación Python estarán en la carpeta `miAplicacionPython`
+en la raíz del alojamiento. El nombre de dominio apunta a la carpeta `mi-dominio.tld` en la raíz del alojamiento.
+En la carpeta del nombre de dominio, la herramienta **Setup Python App** creará un archivo `.htaccess` que permite hacer el vínculo
+con la aplicación Python.
+
+No coloque su aplicación Python en la carpeta vinculada al nombre de dominio. Esto representa un problema de seguridad,
+ya que cuando su aplicación está detenida, los archivos en la carpeta del dominio se vuelven accesibles.
+:::
+
+### Gestión de una aplicación Python
+
+La siguiente página es la página de edición y gestión de una aplicación existente, accesible haciendo clic en el icono de
+lápiz <FAIcon icon="fa-solid fa-pencil" size="1x" /> en la página de inicio de la herramienta.
+
+<Image
+    src="/img/docs/cpanel/logiciels/python-gestion-app.png"
+    alt="Gestión de una aplicación web Python en un alojamiento o2switch"
+    caption="Página de gestión y edición de una aplicación Python ya desplegada"
+    title="Gestión de una nueva aplicación Python con Setup Python App" />
+
+La página de **gestión de una aplicación Python** contiene numerosas funcionalidades:
+
+<span className="badge badge--danger">1</span> <FAIcon icon="fa-solid fa-trash" size="1x" /> **Destroy** permite
+eliminar una aplicación que ya está desplegada. Simplemente elimina el entorno Python creado por la herramienta pero no
+sus archivos fuente.
+
+<span className="badge badge--danger">2</span> **Save** permite guardar los cambios que haya podido hacer en
+el formulario de edición
+
+<span className="badge badge--danger">3</span> **Source** el comando source es muy importante. Es el comando
+a ejecutar para **entrar en su entorno Python** cuando trabaja en
+[SSH](/guides/webmastering/connexion-ssh) o con la [herramienta Terminal](/cpanel/outils-avances/terminal-ssh-web).
+
+<span className="badge badge--danger">4</span> <FAIcon icon="fa-solid fa-stop" size="1x" /> **Stop App** permite
+detener la aplicación Python. Al detener la aplicación, esta ya no responde y el contenido vinculado al nombre de
+dominio será directamente accesible, así que tenga cuidado de no poner nada confidencial en la carpeta vinculada al dominio.
+
+<span className="badge badge--danger">5</span> <FAIcon icon="fa-solid fa-refresh" size="1x" /> **Restart** permite
+reiniciar la aplicación, a usar cuando los archivos fuente de su aplicación cambien
+
+<span className="badge badge--danger">6</span> **Python Version** permite **cambiar la versión de Python** que está
+actualmente en su proyecto. Las versiones actualmente disponibles son: *2.7, 3.3, 3.4, 3.5, 3.6, 3.7, 3.8,
+3.9, 3.10, 3.11* (actualizado el 03/10/24)
+
+<span className="badge badge--danger">7</span> **Application Root** permite cambiar la carpeta donde se encuentran
+los archivos fuente de su aplicación. No mueve nada, solo cambia la configuración del proyecto. Se recomienda **no
+modificar** el `application root` de una aplicación desplegada, esto causa problemas. En el peor de los casos,
+es **mejor eliminar/recrear la aplicación**.
+
+<span className="badge badge--danger">8</span> **Application URL** indica en qué nombre de dominio/URL está instalada
+la aplicación
+
+<span className="badge badge--danger">9</span> **Application startup file** es la ruta hacia el archivo
+[wsgi](https://en.wikipedia.org/wiki/Web_Server_Gateway_Interface) de la aplicación que debe encontrarse en la carpeta
+**Application root**
+
+<span className="badge badge--danger">10</span> **Application entry point** es el nombre de la función (o `callable`),
+contenida en el wsgi, que debe ser llamada para ejecutar la aplicación. En el 90% de los casos, es `application`.
+
+<span className="badge badge--danger">11</span> **Passenger log file** es la ruta hacia el archivo de log creado por
+Phusion Passenger que es la tecnología utilizada para hacer funcionar Python en un contexto web en el alojamiento.
+A usar si tiene errores con la aplicación.
+
+<span className="badge badge--danger">12</span> **Run pip install** permite **instalar las dependencias con pip**.
+Este botón se activa después de proporcionar al menos un archivo de dependencias (generalmente `requirements.txt`)
+en el campo que se encuentra justo debajo y validar con **Add**.
+
+<span className="badge badge--danger">13</span>**Execute Python script** permite ejecutar un script Python, como el
+`manage.py` en el caso de Django por ejemplo. Puede permitirle evitar tener que usar
+[SSH](/guides/webmastering/connexion-ssh) o la [herramienta Terminal](/cpanel/outils-avances/terminal-ssh-web). Sin embargo,
+recomendamos igualmente ejecutar sus comandos en SSH o con el terminal, la visualización/gestión será mejor
+que la proporcionada por **Execute Python script**
+
+<span className="badge badge--danger">14</span> **Add Variable** permite crear/modificar las variables de entorno
+que se pasan a su aplicación
+
+## Ejemplo de despliegue: Wagtail
+
+Para tomar un ejemplo concreto, vamos a **desplegar la aplicación Wagtail** que es un CMS diseñado en Python y que
+se basa en [Django](https://www.djangoproject.com/). Se trata por lo tanto de una aplicación completa y un buen caso de estudio.
+
+Para realizar esta instalación, seguiremos el procedimiento de instalación indicado en el sitio de
+[Wagtail](https://wagtail.io/). La aplicación se instala con una utilidad proporcionada por Wagtail.
+
+En resumen, vamos a:
+ 1. Crear un proyecto Python vacío para crear un entorno Python
+ 2. Instalar la utilidad Wagtail
+ 3. Con la utilidad Wagtail, crearemos un nuevo proyecto de sitio Wagtail
+ 4. Configuraremos Wagtail y especialmente su base de datos MySQL y ejecutaremos el asistente de creación/llenado de la
+base de datos con los datos necesarios para el funcionamiento de Wagtail
+ 5. Finalmente, solo quedará ajustar el proyecto, hasta ahora vacío, para hacerlo apuntar hacia el `wsgi` correcto
+y no más el "Hello World" por defecto
+
+```bash title="Comandos para instalar Wagtail"
+# El procedimiento de instalación de Wagtail en 7 líneas
+pip install wagtail
+wagtail start mysite
+cd mysite
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py createsuperuser
+# Esta línea no será necesaria, la aplicación será ejecutada por Phusion Passenger
+python manage.py runserver
+```
+
+### Creación de un proyecto Python vacío
+
+
+El primer paso consiste en crear un proyecto Python vacío. La herramienta creará así un **entorno Python** que
+podremos usar para **instalar la utilidad de instalación de Wagtail**.
+
+Nos dirigimos a la herramienta **Setup Python App** y hacemos clic en el botón **Create Application**. En la pantalla
+siguiente, creamos un proyecto vacío, como se muestra a continuación.
+
+<Image
+    src="/img/docs/cpanel/logiciels/python-wagtail-creer-app.png"
+    alt="Creación de un entorno virtual Python para instalar Wagtail"
+    caption="Creación de una aplicación vacía para generar el entorno virtual Python"
+    title="Creación de un entorno virtual Python" />
+
+Para detallar cada paso:
+
+<span className="badge badge--danger">1</span> **Python Version**: elegimos la versión 3.11 de Python, Wagtail
+necesitará esto.
+
+La versión de Python compatible con Wagtail no está grabada en piedra, hay que verificar la
+[tabla de compatibilidad](https://docs.wagtail.org/en/stable/releases/upgrading.html#id1) en el sitio de Wagtail. A la
+fecha de redacción de esta guía (10/2024), la versión 3.11 es adecuada.
+
+<span className="badge badge--danger">2</span> **Application Root**: respetamos las buenas prácticas y elegimos una
+carpeta en la raíz del alojamiento donde irán los archivos fuente de la aplicación Wagtail
+
+<span className="badge badge--danger">3</span> **Application URL**: seleccionamos en qué dominio se instalará la aplicación
+
+<span className="badge badge--danger">4</span> **Application startup file**: lo dejamos vacío para crear un proyecto vacío.
+La herramienta creará automáticamente una aplicación "Hello World" de ejemplo. Actualizaremos este campo más tarde cuando
+hayamos instalado Wagtail.
+
+<span className="badge badge--danger">5</span> **Application entry point**: lo dejamos vacío también, la herramienta
+pre-llenará esto con el "Hello World" de ejemplo. El valor por defecto que llenará la herramienta es adecuado.
+
+<span className="badge badge--danger">6</span> Finalmente validamos haciendo clic en **Create**
+
+### Instalación de la utilidad Wagtail
+
+Una vez creado el proyecto, llegamos a la página de gestión del proyecto. El siguiente paso es instalar la utilidad
+`wagtail` que permitirá instalar en algunos comandos el CMS Wagtail.
+
+Lo haremos con la herramienta [Terminal](/cpanel/outils-avances/terminal-ssh-web) en cPanel
+(o por [SSH](/guides/webmastering/connexion-ssh) si lo prefiere, es lo mismo).
+
+Primer paso, hay que copiar el comando `source` que se proporciona en la página de gestión del proyecto.
+Es el comando que permite **entrar en el entorno Python**.
+
+<Image
+    src="/img/docs/cpanel/logiciels/python-wagtail-commande-source.png"
+    alt="Captura de pantalla de la herramienta Python proporcionando el comando source para entrar en el entorno Python en SSH"
+    caption="El comando source permite entrar en el entorno Python creado por la herramienta"
+    title="El proyecto está creado, el comando source permite entrar en el entorno Python" />
+
+En la captura de pantalla, también notamos que **Application startup file** y **Application entry point** han sido
+llenados con los valores por defecto del "Hello World".
+
+Luego, nos dirigimos a la herramienta terminal, ejecutamos el comando `source`, y luego el primer comando dado por la guía
+de instalación de Wagtail, que permite instalar la utilidad de instalación.
+
+```bash title="Los comandos a ejecutar para instalar la CLI Wagtail"
+# No copie este comando, tome el proporcionado por la herramienta Python en su alojamiento
+# El comando cambia según el nombre de su proyecto y la versión de Python seleccionada
+source /home/dojo2567/virtualenv/app-wagtail/3.11/bin/activate && cd /home/dojo2567/app-wagtail
+
+# Instalación de la CLI Wagtail
+pip install wagtail
+```
+
+<Image
+    src="/img/docs/cpanel/logiciels/python-wagtail-installation-cli.png"
+    alt="Captura de pantalla del terminal con las líneas de comando que permiten instalar la CLI Wagtail"
+    caption="Instalación de la CLI `wagtail` con pip en el alojamiento o2switch"
+    title="Instalación del comando Wagtail en el alojamiento o2switch con la herramienta Python" />
+
+En la captura de pantalla, se puede notar que el `prompt` cambia después de ejecutar el comando `source`. Esto permite
+ver visualmente que nos encontramos **en el entorno Python** creado por la herramienta. De un vistazo,
+notamos que estamos usando la versión 3.11 de Python.
+
+
+
+### Instalación del CMS Wagtail
+
+Ahora que tenemos acceso a la utilidad Wagtail, podemos crear un proyecto de sitio. Para ello, hay que
+ejecutar los siguientes comandos:
+
+```bash title="Los comandos a ejecutar para instalar el CMS Wagtail"
+# Nos reubicamos en la raíz del alojamiento
+cd
+
+# Eliminamos el Hello World Python creado por cPanel
+rm -fr app-wagtail/*
+
+# Iniciamos un nuevo proyecto Wagtail
+# La primera opción corresponde al nombre del proyecto
+# Seguido de la carpeta donde deseamos instalarlo. Por lo tanto la misma que el Application Root definido anteriormente
+wagtail start monsitewagtail "app-wagtail"
+
+# Nos ubicamos en la carpeta que contiene los archivos fuente de la aplicación
+cd app-wagtail
+
+# Ejecutamos la instalación de las dependencias
+pip install -r requirements.txt
+```
+
+<Image
+    src="/img/docs/cpanel/logiciels/python-wagtail-installation-cms.png"
+    alt="Captura de pantalla de los comandos a ejecutar para instalar el CMS Wagtail"
+    caption="Comandos a ejecutar para crear un nuevo sitio Wagtail"
+    title="Instalación del CMS Wagtail en línea de comandos" />
+
+### Configuración y puesta en marcha de Wagtail
+
+Ahora, hay que hacer algunos ajustes y configuraciones:
+  * hay que finalizar la instalación de Wagtail configurando la base de datos e importando el esquema base
+  * hay que crear un usuario administrador en Wagtail
+  * hay que actualizar el proyecto y especialmente el **Application startup file** para quitar el creado por defecto con el "Hello World"
+
+Para la base de datos, nos quedaremos con la opción por defecto que consiste en usar una base de datos sqlite.
+
+```bash title="Configuración de la base de datos"
+cd app-wagtail
+# Este comando creará una base de datos sqlite y ejecutará las migraciones (importar el esquema y los datos base)
+python manage.py migrate
+```
+
+<Image
+    src="/img/docs/cpanel/logiciels/python-wagtail-migration-db.png"
+    alt="Captura de pantalla de los comandos a ejecutar para crear la base de datos para Wagtail"
+    caption="Creación de la base de datos Wagtail"
+    title="Creación de la base de datos sqlite para Wagtail" />
+
+Luego, hay que crear una cuenta de administrador.
+
+```bash title="Configuración de la base de datos"
+cd app-wagtail
+# Este comando creará un usuario administrador
+python manage.py createsuperuser
+```
+
+<Image
+    src="/img/docs/cpanel/logiciels/python-wagtail-creation-admin.png"
+    alt="Captura de pantalla de los comandos a ejecutar para crear un administrador para Wagtail"
+    caption="Creación de un usuario administrador para Wagtail"
+    title="Creación de un administrador para Wagtail" />
+
+Finalmente, solo queda ajustar las configuraciones en la herramienta Python, especialmente el **Application startup file**.
+
+<Image
+    src="/img/docs/cpanel/logiciels/python-wagtail-finalisation.png"
+    alt="Captura de pantalla de la herramienta Setup Python App para finalizar la instalación de Wagtail"
+    caption="Finalizamos la instalación de Wagtail en el alojamiento o2switch actualizando el **Application startup file**"
+    title="Finalización de la instalación de Wagtail" />
+
+Tenga cuidado con la ruta que indica, depende del nombre de la aplicación Wagtail creada. Por lo tanto depende de
+lo que haya indicado en el comando `wagtail start`.
+
+La instalación de Wagtail ha terminado, ahora puede acceder desde un navegador web.
+
+<Image
+    src="/img/docs/cpanel/logiciels/python-wagtail-home.png"
+    alt="Captura de pantalla de la página de inicio de Wagtail"
+    caption="La instalación de Wagtail ha terminado"
+    title="La instalación de Wagtail ha finalizado" />
+
+## Despliegue de una aplicación genérica
+
+El despliegue de **Wagtail** es un ejemplo concreto completo, sin embargo en la realidad, el despliegue es
+generalmente diferente, ya que no hay una herramienta, como la utilidad de Wagtail, para crear el proyecto.
+
+
+Aquí está el procedimiento para un despliegue más genérico, de una aplicación que haya podido diseñar usted mismo:
+  1. Primero, hay que recuperar los archivos fuente de la aplicación y colocarlos en una carpeta en la raíz del alojamiento. Los archivos fuente pueden recuperarse por FTP o con GIT en SSH.
+  2. Luego, a través de la herramienta **Setup Python App**, hay que **crear un entorno virtual Python**:
+     * Se selecciona la versión de Python a usar. Depende de su proyecto.
+     * En **Application root**, se indica la ruta donde se encuentran los archivos fuente de la aplicación, por lo tanto la misma carpeta que la creada en el paso 1
+     * En **Application URL**, hay que elegir en qué dominio/URL responderá la aplicación
+     * En **Application startup file** hay que poner la ruta hacia el archivo `wsgi.py` de la aplicación, que debe estar contenido en la carpeta (o en una subcarpeta de) **Application root**
+     * **Application entry point** generalmente se define en `application`
+  3. Una vez creado el entorno, hay que instalar las dependencias de la aplicación
+     * Se puede hacer esto indicando el archivo de dependencias `requirements.txt` en la parte **Configurations files** y luego hacer un **Run pip install**
+     * O bien (y es lo recomendado), hacer esto desde [SSH](/guides/webmastering/connexion-ssh) o con la [herramienta Terminal](/cpanel/outils-avances/terminal-ssh-web). Habrá que ejecutar bien el comando proporcionado por la herramienta, el que empieza por `source` para **entrar en el entorno Python** y luego ejecutar `pip install`
+  4. Si tiene configuraciones que hacer en la aplicación, habrá que modificar los archivos adecuados. Lo mismo si hay que ejecutar comandos para iniciar correctamente la aplicación (como la creación de tablas de una base de datos con una `migration`)
+  5. Finalmente, basta con reiniciar la aplicación desde la herramienta **Setup Python App**
+
+## Usos avanzados
+
+
+### Modo de depuración
+
+En caso de errores, la página de error que se muestra (en el navegador web) no contiene mucha información por
+defecto. Es posible activar el modo de depuración avanzado de Phusion Passenger, la página de error generada será mucho
+más completa.
+
+Para ello, basta con añadir las siguientes líneas en el archivo `.htaccess` en la raíz del sitio web:
+
+```apacheconf title="Activación del modo de depuración"
+PassengerAppEnv development
+PassengerFriendlyErrorPages on
+```
+
+Los errores también se registran en la [herramienta errores](/cpanel/mesures/erreurs-apache) de cPanel.
+
+### Acceso a los compiladores
+
+Por defecto, el acceso a los compiladores está bloqueado en los alojamientos, pero el desbloqueo puede solicitarse
+contactando al soporte técnico.
+
+El bloqueo del acceso a los compiladores puede generar errores durante la instalación de dependencias.
+
+Los mensajes de error contendrán referencias a: `gcc`, `make`, `g++`, `ld`
+
+El error indicará que algo no puede ser compilado o que el compilador no es ejecutable.
+
+``` title="Ejemplos de errores relacionados con el bloqueo de los compiladores"
+make [una larga serie de argumentos]
+gcc [una larga serie de argumentos]
+make: excepvp: gcc: Permissions denied
+make: *** [Makefile:247: autolink.o] Error 127
+make failed, exit code 2
+```
+
+Si ve este tipo de errores, contacte al soporte y solicite el acceso a los compiladores.
+
+### Despliegue en CLI
+
+Es posible desplegar íntegramente una aplicación Python en línea de comandos. Esto está fuera del alcance de
+esta documentación, pero puede usar el comando `cloudlinux-selector` que está
+[documentado aquí](https://docs.cloudlinux.com/command-line_tools/#python-selector).
+
+Esto puede usarse durante un despliegue automático, vía GIT por ejemplo.
+
+### Rutas hacia las diferentes versiones de Python
+
+Hay varias versiones de Python instaladas, a veces es necesario conocer la ruta completa hacia las
+diferentes versiones de los archivos ejecutables, especialmente cuando Python se usa como un comando CLI,
+independiente de un proyecto web completo Python.
+
+Para un ejemplo de uso, vea la guía: [¿Cómo modificar el $PATH?](/guides/langages-supportes-php-node-ruby-python).
+
+```bash title="Ruta hacia los ejecutables Python"
+# En las carpetas hay otros ejecutables presentes
+# Ejemplo: pip, pydoc, pyjwt
+/opt/alt/python27/bin/python2
+/opt/alt/python33/bin/python3
+/opt/alt/python34/bin/python3
+/opt/alt/python35/bin/python3
+/opt/alt/python36/bin/python3
+/opt/alt/python37/bin/python3
+/opt/alt/python38/bin/python3
+/opt/alt/python39/bin/python3
+/opt/alt/python310/bin/python3
+/opt/alt/python311/bin/python3
+```

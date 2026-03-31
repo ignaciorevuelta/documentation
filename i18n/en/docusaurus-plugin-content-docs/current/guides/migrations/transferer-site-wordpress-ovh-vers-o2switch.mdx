@@ -1,0 +1,704 @@
+---
+title: Transfer a WordPress site from OVH to o2switch
+sidebar_label: WordPress OVH to o2switch
+description: This tutorial explains how to transfer a WordPress site and email accounts from OVH web hosting to o2switch
+image: /img/docs/guides/migrations/transferer-site-ovh-vers-o2switch-1.png
+toc_min_heading_level: 2
+toc_max_heading_level: 4
+tags:
+  - guides
+  - migration
+---
+# Migrate a WordPress site from OVH to o2switch
+
+This tutorial explains **how to migrate a WordPress website from OVH hosting to an [o2switch web hosting](https://www.o2switch.fr/hebergement-illimite/)**.
+
+This tutorial aims to be exhaustive and complete, a more detailed version of the [guide to switching hosting providers](/guides/migrations/changer-hebergeur), specific to OVH and WordPress. We will cover:
+  * How to **transfer a WordPress site** from one hosting to another,
+  * How to perform this transfer while **minimizing service interruption**,
+  * If you have email accounts to transfer, we will discuss how to **recreate your email accounts** and **transfer email history** from OVH to o2switch,
+  * How to **point the domain name** to o2switch by performing a DNS change,
+  * And optionally how to fully transfer the domain from OVH to o2switch
+  * How to set up HTTPS on the website again
+
+In summary, we will cover all points necessary for a **hosting provider switch**, if you wish to transfer your data from OVH web hosting to o2switch.
+
+The transfer procedure is long but not necessarily complicated. It takes time due to delays in retrieving site data and re-uploading to the hosting.
+
+## Foreword on the migration procedure
+
+The migration procedure detailed in this tutorial is designed to strongly limit service interruption, or even cause no interruption at all if everything is **done correctly in the right order**.
+
+To avoid a service outage, the main idea is to transfer data and reinstall the website at o2switch **before** changing the domain name pointing.
+
+Operations on the domain name, such as a DNS change or complete transfer **must be done last**.
+
+In summary, here are the steps we will follow.
+
+<Badge text="1" /> Retrieve the site data from OVH, namely:
+  * download a copy of the website files [via FTP with Filezilla](/guides/configuration-logiciel/filezilla)
+  * retrieve a copy of the site's database by [performing a data export with phpMyAdmin](/cpanel/bases-de-donnees/phpmyadmin#créer-une-sauvegarde-dune-base-de-données-mysql)
+
+<Badge text="2" /> Re-upload the site data to o2switch hosting, namely:
+  * [configure the domain on the hosting](/cpanel/domaines/configuration-domaine) or ensure it is already configured
+  * re-upload the site files via FTP to the o2switch hosting
+  * create a new MySQL database, user, and password with the [MySQL databases tool](/cpanel/bases-de-donnees/mysql)
+  * import a copy of the database [with phpMyAdmin](/cpanel/bases-de-donnees/phpmyadmin)
+
+<Badge text="3" /> Reconfigure the website at o2switch by updating the site's configuration file `wp-config.php`
+
+<Badge text="4" /> Test the site's functionality on o2switch hosting in advance using the `hosts` file trick
+
+<Badge text="5" /> If there are email accounts at OVH, we will see how to
+  * recreate email accounts at o2switch with the [Email Accounts tool](/cpanel/emails/adresse-email)
+  * retrieve/reinject all email history with [imapsync](https://imapsync.lamiral.info/X)
+
+<Badge text="6" /> Point the domain from OVH to o2switch by performing a [DNS change](/nom-de-domaine/changer-dns/ovh)
+
+<Badge text="7" /> Fully transfer the domain from OVH to o2switch by performing a [domain transfer](/nom-de-domaine/code-transfert/ovh) (optional)
+
+## Retrieve the site data
+
+The first step is to **retrieve all the website data** from OVH.
+
+A WordPress site consists of at least two parts:
+  * the **website files**. These are all the `.php` files that make up WordPress, as well as media added to your website. Files are retrieved using [an FTP client like Filezilla][/guides/configuration-logiciel/filezilla].
+  * the **database**. This is the database containing all WordPress settings and all textual content of the site (your articles, pages). This is retrieved using phpMyAdmin.
+
+To retrieve the site data, we will see:
+  * How to configure the FTP client Filezilla with OVH settings. We will also see how to recover the FTP username/password at OVH, assuming you don't have the credentials handy.
+  * How to use Filezilla to download a copy of the site data to a folder on your computer.
+  * How to export (backup) the database with phpMyAdmin. Same as FTP, we will assume you don't have your database credentials and we will see how to find them.
+
+### Configure Filezilla with OVH settings
+
+The first thing to do is to connect to OVH from [this link](https://www.ovh.com/auth/?onsuccess=https%3A//www.ovh.com/manager&ovhSubsidiary=FR).
+
+Once connected to OVH, the dashboard appears. From this page, navigate to `Web Cloud` <Badge text="1" type="danger" /> in the top menu.
+
+Then click on `Hosting plans` <Badge text="2" type="danger" /> in the left menu to expand the list of your OVH hosting plans, then click on the hosting name where your website is located <Badge text="3" type="danger" />.
+
+Then click on the `FTP - SSH` tab <Badge text="4" type="danger" /> to access the OVH tool that allows you to regenerate your FTP credentials.
+
+Indeed, we assume you don't have your FTP credentials so we will regenerate them. If you already have your credentials, you can skip this step.
+
+On this page, click the pencil icon <FAIcon icon="fa-solid fa-pencil" /> <Badge text="5" type="danger" /> to change/force the FTP password.
+
+<Image
+    src="/img/docs/guides/migrations/transferer-site-ovh-vers-o2switch-1.png"
+    title="Change FTP credentials at OVH"
+    caption="The first step is to change the FTP credentials at OVH"
+    alt="Screenshot of the OVH dashboard explaining how to change FTP credentials"
+/>
+
+After clicking the pencil icon <FAIcon icon="fa-solid fa-pencil" />, a form appears <Badge text="1" type="danger" /> and you can change/force the FTP password. Follow OVH's security criteria otherwise the validation button will be grayed out <Badge text="2" type="danger" />.
+
+<Image
+    src="/img/docs/guides/migrations/changer-code-ftp-ovh-2.png"
+    title="Form to change FTP credentials at OVH"
+    caption="We change and force the OVH FTP account password"
+    alt="Screenshot of the form to change FTP credentials at OVH"
+/>
+
+Now you have all the information to configure the FTP client:
+  * The FTP server connection address. This is the `FTP Server` part visible in the screenshot, highlighted with the green arrow.
+  * The connection identifier. Found in the table under `Login`.
+  * The password. The one you just set.
+
+Now you can download and install Filezilla. To do this, go to [the publisher's download page](https://filezilla-project.org/download.php?type=client). We won't detail the Filezilla installation as it is normally straightforward; just run the executable and follow the wizard. Default settings are fine.
+
+Once the software is installed, launch it then go to `File` then `Site Manager` to open the tool for adding a new FTP connection.
+
+In this new window, click `New Site` <Badge text="1" type="danger" /> then give a name to this connection <Badge text="2" type="danger" /> (it doesn't matter, enter whatever you want).
+
+Then fill in the right part <Badge text="3" type="danger" /> with the information found in OVH's interface:
+  * Host: Corresponds to the `FTP Server` in OVH's interface. It is in the format `ftp.clusterXXX.hosting.ovh.net` where `XXX` is a number.
+  * Port: 21
+  * Protocol: FTP
+  * Encryption: Plain FTP connection.
+  * Authentication type: Normal
+  * Username: the one visible in OVH's interface
+  * Password: the one you just changed
+
+<Image
+    src="/img/docs/guides/migrations/configurer-filezilla-ovh-3.png"
+    title="Filezilla configuration with OVH settings"
+    caption="Filezilla configuration with OVH settings to retrieve site data"
+    alt="Screenshot of the Filezilla software for OVH FTP configuration"
+/>
+
+Then click the `Connect` button <Badge text="4" type="danger" />.
+
+At this point, one or more warning messages may appear. This depends on your Filezilla version. Fortunately nothing serious:
+  * A message may appear explaining that Filezilla is not configured to remember your password. Not very important; you'll just need to enter your password each time you open the software.
+  * A message may appear explaining that a plain FTP connection is not recommended. If this bothers you, in the `Site Manager` you can choose `FTPS encrypted FTP connection` instead of `Plain FTP`.
+  * A message may appear explaining that a `certificate` is unknown. This is normal; you can check the box to add the exception and continue. This message will appear on the first FTP connection (if you chose FTPS).
+
+Now you should be connected! You can see:
+  * In the upper part of the software, logs appear. Messages should indicate that the connection was successful.
+  * In the right part of the software, you should see the content of your OVH hosting. For example a `www` folder or a folder with the same name as your website.
+
+The next step is to find which folder on your hosting contains the website and download a copy of the data.
+
+### Download the site files
+
+If everything went well, you should be connected via FTP to your OVH hosting with Filezilla. You should have a window similar to the following:
+
+<Image
+    src="/img/docs/guides/migrations/filezilla-ovh.png"
+    title="Filezilla is connected to OVH hosting"
+    caption="Filezilla is properly connected to the OVH hosting server"
+    alt="Screenshot of the Filezilla software connected via FTP to OVH hosting"
+/>
+
+To verify it went well, in the upper part of the software you should have a message indicating the connection was successful. And in the right part, you should see your files at OVH.
+
+The next step is to determine which folder on your hosting contains the website files. Your site is most likely:
+  * at the root of your hosting, in which case you directly see PHP files
+  * in the `www` folder
+
+However, if you have a hosting with multiple websites at OVH, it's not necessarily that simple. So let's see how to reliably find which folder to retrieve at OVH.
+
+In OVH's interface, go to `Web Cloud` <Badge text="1" type="danger" /> in the top menu bar then `Hosting plans` <Badge text="2" type="danger" /> in the left menu, click on your hosting <Badge text="3" type="danger" /> then navigate to the `Multisite` tab <Badge text="4" type="danger" />.
+
+On this page, you should see all domains configured on your OVH hosting and the folder they are associated with. Look for the domain you want to transfer and note which folder it is in. In this case, we confirm it will be in `www`.
+
+<Image
+    src="/img/docs/guides/migrations/trouver-dossier-site-ovh-5.png"
+    title="Find the folder linked to an OVH website"
+    caption="How to find the folder linked to a website at OVH"
+    alt="Screenshot of the OVH dashboard to identify the folder linked to a domain name"
+/>
+
+Then in the right part of Filezilla, navigate to the folder found previously. In this tutorial's case, it is `www`. Enter this folder by double-clicking on it.
+
+To make sure you're in the right place, in the right part of Filezilla you should see the same folder name in the `Remote site` box <Badge text="1" type="danger" /> as what you found in OVH's interface.
+
+Then select all files <Badge text="2" type="danger" /> (you can use the keyboard shortcut CTRL+A) then drag and drop them to the left part of Filezilla into a folder on your computer <Badge text="3" type="danger" />.
+
+<Image
+    src="/img/docs/guides/migrations/transfert-site-ovh-ftp-6.png"
+    title="Retrieve files from a website hosted at OVH"
+    caption="How to retrieve website files from OVH via FTP"
+    alt="Screenshot of Filezilla explaining how to retrieve data from OVH hosting"
+/>
+
+After this, Filezilla starts downloading all files. This can take time depending on the size of your website and your internet connection speed. It can range from a few minutes to several hours or even days if you have many files.
+
+At the end, you should have all files downloaded and possibly a few files with errors. Most of the time, these errors are ignorable if there are few. They correspond to empty files or special hosting files. If you have many errors, it could be a source of problems, so keep this in mind if you have errors in the following steps.
+
+Congratulations, now you have a copy of your website files on your computer!
+
+### Export a copy of the database
+
+Now you need to retrieve the site's database.
+
+We assume you don't know which database is used by your website and that you don't have the necessary connection credentials.
+
+The first step is to find this database connection information. You can do this by opening WordPress's `wp-config.php` file. This file should be at the root of the folder containing your site (what was retrieved in the previous step). The file can be opened with the simple `Notepad` application. Be careful to use the `Notepad` application and not an application like `Word` or `Wordpad`.
+
+You should see something similar to the screenshot below (minus the colors).
+
+<Image
+    src="/img/docs/guides/migrations/wordpress-ovh-vers-o2switch-7.png"
+    title="Find database connection information"
+    caption="By opening WordPress's wp-config.php file we find the MySQL database access credentials"
+    alt="Screenshot of Notepad with the content of WordPress's wp-config.php file"
+/>
+
+In this file, you should see lines with:
+  * `DB_NAME` corresponds to the database name
+  * `DB_USER` corresponds to the MySQL user connecting to the database. Often the user has the same name as the database; it's a naming convention.
+  * `DB_PASSWORD` corresponds to the MySQL user's password
+  * `DB_HOST` corresponds to the database connection address
+
+Note all this information (highlighted in the screenshot) as it will be needed to export a copy of the database.
+
+Now go to OVH's `phpMyAdmin`. You can access it from OVH's admin interface where there's a link to PhpMyAdmin, or you can access it from the following address: [https://phpmyadmin-gra2.hosting.ovh.net/](https://phpmyadmin-gra2.hosting.ovh.net/)
+
+Then connect with the credentials found earlier.
+
+<Image
+    src="/img/docs/guides/migrations/ovh-connexion-phpmyadmin-8.png"
+    title="Connecting to OVH's phpMyAdmin"
+    caption="Connect to phpMyAdmin with the credentials found in WordPress's wp-config.php file"
+    alt="Screenshot showing how to connect to OVH's phpMyAdmin"
+/>
+
+Once connected, you should arrive at a page with the list of database(s) associated with the user in the left menu.
+
+To export the database, click the database name <Badge text="1" type="danger" /> in the left menu. If you have multiple databases and are unsure which one to choose, pick the one with the same name as defined in the `wp-config.php` file in the `DB_NAME` line.
+
+Then click `Export` <Badge text="2" type="danger" /> in the top menu then `Go` <Badge text="3" type="danger" /> leaving the default values. This should offer a `.sql` file for download.
+
+<Image
+    src="/img/docs/guides/migrations/export-phpmyadmin-ovh.png"
+    title="Export a copy of the database with phpMyAdmin"
+    caption="Database export from OVH's phpMyAdmin"
+    alt="Screenshot showing how to export an OVH database"
+/>
+
+Keep this file; it is a copy of your database.
+
+### Re-upload the site data
+
+Now you need to re-upload the site data to your o2switch hosting, which means:
+  * verify the domain is already configured on the hosting and configure it if not with the [Configured Domains](/cpanel/domaines/configuration-domaine) tool
+  * re-upload the files via FTP with [Filezilla](/guides/configuration-logiciel/)
+  * create a MySQL database, user and password on your hosting with [the MySQL databases tool](/cpanel/bases-de-donnees/mysql)
+  * import a copy of the database exported from OVH with [PhpMyAdmin](/cpanel/bases-de-donnees/phpmyadmin)
+
+#### Configure the domain on the hosting
+
+Before transferring data, verify if the domain name is already configured on the hosting; if not, configure it.
+
+The domain must be associated with a folder on your o2switch hosting. In the next step, you will need to send the site files to this folder.
+
+First, [connect to cPanel](/guides/cpanel/comment-se-connecter). The credentials are in the `Welcome to o2switch` email, in the first part of the email.
+
+<Image
+    src="/img/docs/guides/migrations/extrait-bienvenue-chez-o2switch.png"
+    title="Connecting to o2switch cPanel hosting"
+    caption="Connect to cPanel with the credentials sent in the Welcome to o2switch email"
+    alt="Screenshot of the cPanel login page"
+/>
+
+Then go to the [Configured Domains tool](/cpanel/domaines/configuration-domaine). This tool links a domain name with a folder of your choice on your hosting.
+
+In this tool, check the summary table:
+  * for your first domain, the one requested with the hosting, it should appear as we pre-configure it for you. If not, no problem, just configure it.
+  * for an additional domain you're configuring on the hosting, you will need to add the domain with the form
+
+<Image
+    src="/img/docs/guides/migrations/o2switch-verifier-domaine-configure.png"
+    title="Checking if the domain is already configured"
+    caption="Checking if the domain is already configured with the Configured Domains tool"
+    alt="Screenshot of the hosting's Configured Domains tool"
+/>
+
+If the domain is already configured, it will appear in the table <Badge text="1" type="danger" /> above. Note the folder it is associated with, in the `Document root` column <Badge text="2" type="danger" />.
+
+If the domain is not visible, configure it on the hosting using the form in the tool.
+
+<Image
+    src="/img/docs/guides/migrations/configurer-domaine-o2switch.png"
+    title="Configure the domain name on o2switch hosting"
+    caption="Domain name configuration on the hosting"
+    alt="Screenshot of the tool to configure a domain name"
+/>
+
+In the form to configure the domain name on the hosting:
+
+<Badge text="1" type="danger" /> Fill the first box `New domain name` with your domain name. Just the domain name, no `http` in front, no `www`. Make sure there are no spaces.
+
+<Badge text="2" type="danger" /> The `subdomain` box will fill automatically; leave the default value.
+
+<Badge text="3" type="danger" /> Same with the `document root` box which fills automatically; leave the pre-filled value. Note this value as it is the folder with which the domain will be associated; this is the directory where you will send the site data.
+
+<Badge text="4" type="danger" /> Then validate. It should take a few seconds then a message indicating the domain was configured will appear.
+
+Now you are sure the domain is properly configured on your hosting and you know which folder on your hosting the domain is in. ==== Send site files via FTP ====
+
+You should now be a bit more familiar with the Filezilla software. Configure a new FTP connection by going to `File` then `Site Manager`.
+
+Then configure the software with the credentials from the `Welcome to o2switch` email.
+
+<Image
+    src="/img/docs/guides/migrations/configurer-filezilla-o2switch-transfert.png"
+    title="Configure Filezilla with o2switch"
+    caption="Filezilla configuration with o2switch settings"
+    alt="Screenshot of Filezilla with o2switch configuration"
+/>
+
+Then transfer the site data to the folder associated with the domain name. To do this:
+
+<Badge text="1" type="danger" /> Navigate to the folder associated with the domain name on your hosting. This is done in the right part of Filezilla.
+
+<Badge text="2" type="danger" /> Navigate to the folder containing your website files on your computer. This is done in the left part of Filezilla.
+
+<Badge text="3" type="danger" /> Select all website files retrieved in the previous step. This is done in the left part of Filezilla; you can use the `CTRL` + `A` shortcut.
+
+<Badge text="4" type="danger" /> Initiate the data transfer by dragging and dropping from left to right.
+
+<Image
+    src="/img/docs/guides/migrations/configurer-filezilla-o2switch-transfert.png"
+    title="Sending data to o2switch hosting with Filezilla"
+    caption="Re-upload the website data to o2switch hosting via FTP with Filezilla"
+    alt="Screenshot of Filezilla for sending data to o2switch"
+/>
+
+Now the website files are uploaded to your o2switch hosting. The next step is to set up the site's database.
+
+#### Create an empty MySQL database
+
+The WordPress website uses a database. The database contains all settings, all articles, all pages -- in summary, all dynamic content of the website.
+
+To restore this database, you first need to do three things:
+  * Create a new empty database on your hosting
+  * Create a new MySQL user and assign a password. This user will be used by the website to connect to the database.
+  * Grant the user permissions on the database.
+
+All of this is done in the [MySQL Databases tool](/cpanel/bases-de-donnees/mysql) in cPanel under the `Databases` category. Go to this tool and use the three forms from top to bottom.
+
+In the first form, create a new database by giving it a name <Badge text="1" type="danger" /> then validating <Badge text="2" type="danger" />.
+
+The name doesn't really matter; you just need something relatively short that briefly describes the website.
+
+In my case `o2demo_wp01` will suggest this database is linked to a WordPress site. Having a database name that describes the site is important when you have multiple websites -- at a glance you know which database corresponds to which site.
+
+<Image
+    src="/img/docs/guides/migrations/o2switch-creer-base-mysql.png"
+    title="Create a MySQL database"
+    caption="The first step is to create a MySQL database on the hosting"
+    alt="Screenshot of the tool to create a database at o2switch"
+/>
+
+Then create a MySQL user; we recommend giving it the same name <Badge text="1" type="danger" /> as the database. This is a convention: the user linked to the database has the same name as the database. Then generate a strong password <Badge text="2" type="danger" />, confirm it <Badge text="3" type="danger" /> then validate the creation <Badge text="4" type="danger" />.
+
+<Image
+    src="/img/docs/guides/migrations/o2switch-creer-utilisateur-mysql.png"
+    title="Creating a MySQL user on cPanel"
+    caption="Then create a new MySQL user"
+    alt="Screenshot of the tool to create a MySQL user"
+/>
+
+The last step is to use the two dropdown menus to give the user all permissions on the database.
+
+<Image
+    src="/img/docs/guides/migrations/o2switch-attribuer-drois-mysql.png"
+    title="Grant user permissions on the database"
+    caption="Grant the user permissions on the database"
+    alt="Screenshot of the MySQL permission assignment form"
+/>
+
+A page will appear with the list of MySQL permissions. Check `All Privileges` <Badge text="1" type="danger" /> then validate <Badge text="2" type="danger" />.
+
+<Image
+    src="/img/docs/guides/migrations/o2switch-attribuer-permissions-mysql-2.png"
+    title="Give all permissions to the user on the MySQL database"
+    caption="Grant the user permissions on the database"
+    alt="Screenshot of the full SQL permission assignment form"
+/>
+
+Done with creating the MySQL database and user. Now you should have:
+  * an empty database
+  * a user with its password with permissions on this database
+
+In the summary table, you should see the database with the username linked to it.
+
+<Image
+    src="/img/docs/guides/migrations/o2switch-mysql-bdd-3.png"
+    title="The user has permissions on the database"
+    caption="The summary table confirms the user has permissions on the database"
+    alt="Screenshot of the database and user summary table"
+/>
+
+#### Import a copy of the database
+
+The next step is to import a copy of the database. Go to cPanel then to [the phpMyAdmin tool](/cpanel/bases-de-donnees/phpmyadmin).
+
+In this tool, click <Badge text="1" type="danger" /> on the database name created in the previous step; in our case it is `o2demo_wp01`. This is in the far-left menu.
+
+Then click `Import` <Badge text="2" type="danger" /> then select the SQL file you retrieved from OVH to import it <Badge text="3" type="danger" />. Confirm by clicking `Go` <Badge text="4" type="danger" />.
+
+The import can take time, several minutes or even tens of minutes depending on the size of your SQL file and your connection speed.
+
+<Image
+    src="/img/docs/guides/migrations/importer-base-de-donnees-o2switch.png"
+    title="Import the database with phpMyAdmin"
+    caption="Import a copy of the database using phpMyAdmin"
+    alt="Screenshot of a database import"
+/>
+
+At the end, a success message should appear and `tables` should be displayed in the database.
+
+#### Reconfigure the site
+
+The hard part is done! Now you need to reconfigure the website, i.e., update WordPress's `wp-config.php` file to specify the database access parameters for o2switch. Indeed, compared to OVH, the database connection information changes; it is no longer the same username, password, or even connection address.
+
+To edit this `wp-config.php` file, we will use the cPanel [File Manager](/cpanel/fichiers/gestionnaire-fichiers-web). In this tool, navigate to the folder containing the site files <Badge text="1" type="danger" />, then click once on the `wp-config.php` file <Badge text="2" type="danger" />. The file should be highlighted. Then click `Edit` in the top menu <Badge text="3" type="danger" />.
+
+<Image
+    src="/img/docs/guides/migrations/editer-fichier-wp-config-01.png"
+    title="Edit the wp-config.php file using the file manager"
+    caption="The file manager tool allows editing files like wp-config.php"
+    alt="Screenshot of the cPanel file manager"
+/>
+
+A window with a warning message will appear; leave default values and click `edit`.
+
+An editor appears; in this editor modify the following lines:
+
+<Badge text="1" type="danger" /> `DB_NAME` enter the database name created previously. In our example, it is `o2demo_wp01`.
+
+<Badge text="2" type="danger" /> `DB_USER` enter the user name linked to the database. If you followed our recommendations, it has the same name as the database, so in our example `o2demo_wp01`.
+
+<Badge text="3" type="danger" /> `DB_PASSWORD` corresponds to the database user's password. Enter what you set when creating the MySQL user in previous steps.
+
+<Badge text="4" type="danger" /> `DB_HOST` corresponds to the database server address. For our hosting, always put `localhost`.
+
+<Badge text="5" type="danger" /> Finally, confirm the changes by clicking the save button.
+
+<Image
+    src="/img/docs/guides/migrations/editer-fichier-wp-config-02.png"
+    title="Change the website's wp-config.php"
+    caption="How to update WordPress's `wp-config.php` with the correct connection information"
+    alt="Screenshot of the cPanel file manager for editing the wp-config.php file"
+/>
+
+Done! Now the site uses the correct database.
+
+### Test the site functionality
+
+The site installation is complete; normally the site should work correctly. However, we will make sure by testing its functionality before pointing the domain to o2switch.
+
+At this stage of the migration process, the domain name does not yet point to o2switch. We will use the `hosts file` trick to make your computer believe the domain points to o2switch. This will allow us to test the site's functionality under good conditions, meaning with exactly the same domain name.
+
+:::info[What is the hosts file?]
+Simply put, the `hosts file` is a file on your computer that allows you to force a correspondence between an IP address and a domain name.
+
+This file contains a few lines, with each line containing an IP address followed by one or more domains separated by spaces.
+
+In our use case, we will use it to make your computer believe that the domain name points to o2switch hosting. This is useful for testing your site's functionality in advance, before making any DNS settings.
+:::
+
+This hosts file trick simulates the step of pointing the domain to our services.
+
+To use this hosts file trick, there are two steps:
+  * We will see how to retrieve the o2switch hosting IP address
+  * Then we will see how to edit your computer's `hosts` file. This procedure depends on your operating system; we will show how to do it on Windows.
+
+#### Find the hosting IP address
+
+To use the hosts file trick, you need to know the IP address linked to your hosting. To do this, go to cPanel then on the home page look at the right menu. The IP address will be listed under `Shared IP Address`.
+
+Be careful not to confuse this with the IP address displayed under `Last Login IP Address` which is the last IP address that connected to cPanel.
+
+<Image
+    src="/img/docs/guides/migrations/o2switch-trouver-adresse-ip.png"
+    title="How to find your o2switch hosting IP address"
+    caption="How to find your hosting IP address from cPanel"
+    alt="Screenshot of cPanel showing where the hosting IP address is"
+/>
+
+
+#### Modify the Host file on Windows
+
+To modify the host file, start by opening the simple text editor, also called Notepad, in administrator mode on Windows.
+
+The simplest method is to search for `notepad` in the Windows search bar <Badge text="1" type="danger" />, then `right-click` <Badge text="2" type="danger" /> then `Run as administrator` <Badge text="3" type="danger" /> on the search result found in `Best match`.
+
+Another window will appear asking for confirmation to run this program in administrator mode; you will need to confirm. Your password may also be requested.
+
+<Image
+    src="/img/docs/guides/migrations/ouvrir-notepad-administrateur.png"
+    title="Open Notepad in administrator mode on Windows"
+    caption="How to open Notepad in administrator mode"
+    alt="Screenshot explaining how to open Notepad as administrator on Windows"
+/>
+
+Then go to `File`, then `Open` then browse to the following file: `C:\Windows\System32\drivers\etc\hosts`.
+
+To get there easily, click on the main drive `C:` <Badge text="1" type="danger" /> then copy/paste `C:\Windows\System32\drivers\etc` in the top bar where the path is displayed <Badge text="2" type="danger" />.
+
+By default, the host file won't be visible; click the dropdown menu then select `All files` to make it appear <Badge text="3" type="danger" />.
+
+Finally, select the `hosts` file <Badge text="4" type="danger" /> then click `Open` <Badge text="5" type="danger" />.
+
+<Image
+    src="/img/docs/guides/migrations/o2switch-modifier-host-windows-1.png"
+    title="Open the host file in administrator mode"
+    caption="Open the Host file with Windows Notepad in administrator mode"
+    alt="Screenshot explaining how to open the host file as administrator on Windows"
+/>
+
+In the host file, add a line containing the following elements separated by spaces:
+  * your hosting IP address, retrieved in the previous step
+  * your domain name
+  * your domain name with `www.` in front
+
+So using our example, this would be:
+
+```
+109.234.165.87 my-website.com www.my-website.com
+```
+
+<Image
+    src="/img/docs/guides/migrations/modifier-fichier-host-3.png"
+    title="Modifying the host file"
+    caption="We modify the host file to make it believe the domain points to o2switch hosting"
+    alt="Screenshot showing how to modify the hosts file"
+/>
+
+Then quit while saving the changes. Now when you access your domain name from your computer, you should see the version of the site hosted at o2switch. This simulates pointing the domain to o2switch.
+
+#### Test the website
+
+Then test the website functionality. To do this, in your web browser, open a new private browsing window then access your domain name. After modifying the Host file, you should arrive at the o2switch version of the site.
+
+If your site was using HTTPS, you will get a security error or a `connection is not private` error: this is normal.
+
+For now, your site does not have a valid SSL certificate so your web browser displays a warning message. You need to accept the security exception; this does not prevent you from testing your site.
+
+<Image
+    src="/img/docs/guides/migrations/erreur-https-transfert-site.png"
+    title="SSL certificate error"
+    caption="You need to ignore the HTTPS error to test the site"
+    alt="Screenshot of the HTTPS error and how to bypass it"
+/>
+
+After accepting the security exception, you can access your website and test its functionality. Test a few pages of your site and also try connecting to the administration area.
+
+SSL certificate generation and installation happens at the last step, when the domain points to your hosting. Unfortunately, you cannot generate this in advance.
+
+### Recreate email accounts
+
+This step is optional. If you have email accounts associated with your domain name at OVH and want to migrate them to your o2switch hosting along with your website, this is possible.
+
+You will need to:
+  * Recreate email accounts in advance on your o2switch hosting with [the email accounts tool](/cpanel/emails/adresse-email)
+  * Reinject email history with [ImapSync](https://imapsync.lamiral.info/X/)
+
+#### Create email accounts
+
+To recreate email accounts, [go to cPanel](/guides/cpanel/comment-se-connecter) then go to [the email accounts tool](/cpanel/emails/adresse-email).
+
+In this tool, click the `Create` button <Badge text="1" type="danger" /> to launch the email account creation wizard.
+
+<Image
+    src="/img/docs/guides/migrations/o2switch-creer-compte-email.png"
+    title="Email account creation tool"
+    caption="First step of creating an email account"
+    alt="Screenshot of the Email Accounts tool"
+/>
+
+A form appears on the next page:
+
+<Badge text="1" type="danger" /> Select the domain name on which the email account will be created in the first dropdown.
+
+<Badge text="2" type="danger" /> Define which email account you want to create in the form.
+
+<Badge text="3" type="danger" /> Define a strong enough password.
+
+<Badge text="4" type="danger" /> Validate by clicking the creation button.
+
+<Image
+    src="/img/docs/guides/migrations/creer-adresse-email-o2switch-2.png"
+    title="Create an email account at o2switch"
+    caption="How to create an email account at o2switch"
+    alt="Screenshot of the Email Accounts tool"
+/>
+
+The email account is created! It should appear in the summary table in the `email accounts` tool on cPanel.
+
+#### Retrieve email history
+
+The email account is recreated on your o2switch hosting but this account is empty. The email history is still at OVH.
+
+Fortunately, solutions exist to transfer email history from one hosting to another. One of these solutions is [ImapSync](https://imapsync.lamiral.info/X/). ImapSync allows synchronizing email history from server to server. It preserves email dates as well as your email organization (folders, subfolders, etc.).
+
+The software can be used via command line or directly from a web interface. We will use the web interface which is simpler.
+
+First, go to [the web version of ImapSync](https://imapsync.lamiral.info/X/) then fill in the fields:
+
+**Imap source mailbox** (corresponds to the source, the email address at OVH)
+
+<Badge text="1" type="danger" /> `Login`: The full email address at OVH
+
+<Badge text="2" type="danger" /> `Password`: The email address password at OVH
+
+<Badge text="3" type="danger" /> `IMAP Server Hostname`: The OVH IMAP server address. This should be indicated in OVH documentation. Most of the time, enter `ssl0.ovh.net`
+
+**IMAP Destination Mailbox** (corresponds to the destination, the email address at o2switch)
+
+<Badge text="4" type="danger" /> `Login`: The full email address created on cPanel
+
+<Badge text="5" type="danger" /> `Password`: The email address password
+
+<Badge text="6" type="danger" /> `Imap Server Hostname`: The name of the server where your hosting is located. In the format `something.o2switch.net`; the exact address is provided in the `Welcome to o2switch` email.
+
+<Badge text="7" type="danger" /> Finally, validate by clicking `sync or resync`.
+
+<Image
+    src="/img/docs/guides/migrations/o2switch-imapsync.png"
+    title="Transfer email content from server to server with imapsync"
+    caption="Email history transfer from server to server with ImapSync"
+    alt="Screenshot of the online version of imapsync"
+/>
+
+Once the transfer is complete, go back to [the email accounts tool on cPanel](/cpanel/emails/adresse-email) then click the quick login link to access the webmail. Verify and ensure all email history has been properly transferred.
+
+### Domain pointing
+
+At this stage of the migration process, the site should be pre-installed, tested, email accounts pre-created and email history transferred. All that remains is to point the domain name to the o2switch hosting.
+
+The simplest method is to change the domain's DNS servers at OVH to set up o2switch DNS servers. The DNS change makes everything point to o2switch: the website part and the domain's emails.
+
+The first step to change DNS servers linked to the domain name is to connect to OVH. Then go to `Web cloud` <Badge text="1" type="danger" /> in the top menu, then click `Domain names` <Badge text="2" type="danger" /> in the left menu, then click the domain name you want to point to o2switch <Badge text="3" type="danger" />.
+
+Then click the `DNS servers` tab <Badge text="4" type="danger" /> then `Modify DNS servers` <Badge text="5" type="danger" />.
+
+<Image
+    src="/img/docs/guides/migrations/ovh-changer-dns-1.png"
+    title="Change DNS servers for a domain at OVH"
+    caption="First step to change DNS for an OVH domain"
+    alt="Screenshot of the OVH dashboard explaining how to change DNS"
+/>
+
+On the next page a form appears. Replace OVH servers <Badge text="1" type="danger" /> with the following then validate by clicking `Apply configuration` <Badge text="2" type="danger" />:
+  * ns1.o2switch.net, 109.234.160.5
+  * ns2.o2switch.net, 109.234.161.5
+
+<Image
+    src="/img/docs/guides/migrations/ovh-changer-dns-o2switch-2.png"
+    title="Replace OVH DNS servers with o2switch ones"
+    caption="Replace OVH DNS servers with o2switch ones"
+    alt="Replace OVH DNS servers with o2switch ones"
+/>
+
+Finally, you should get a result similar to the screenshot below.
+
+<Image
+    src="/img/docs/guides/migrations/ovh-changer-dns-vers-o2switch-3.png"
+    title="DNS change in progress"
+    caption="DNS servers are being changed"
+    alt="DNS change in progress"
+/>
+
+The DNS change can take several hours to take effect.
+
+
+### Complete domain transfer
+
+After performing the DNS change, you can decide to fully transfer domain management to o2switch: this is a domain name transfer.
+
+This step is optional; you can perfectly keep your domain at OVH with o2switch DNS and it will work correctly. A complete domain transfer can be interesting to:
+  * group everything in one place, at o2switch
+  * avoid paying for a domain at OVH; you can use the free domain included with the hosting to transfer your domain to o2switch
+
+To transfer the domain to o2switch, you can follow this guide:
+  * [How to unlock a domain at OVH and retrieve the transfer code (authcode)?](/nom-de-domaine/code-transfert/ovh)
+
+### SSL and HTTPS
+
+As soon as the domain points to o2switch, you can generate an SSL certificate to have HTTPS on your website without invalid certificate errors.
+
+To generate an SSL certificate, [connect to cPanel](/guides/cpanel/comment-se-connecter) then go to [the Let's Encrypt SSL tool](/cpanel/securite/lets-encrypt-ssl-gratuit).
+
+In this tool, click the `Generate` button <Badge text="1" type="danger" /> next to the domain name in the `Generate a new certificate` section.
+
+<Image
+    src="/img/docs/guides/migrations/o2switch-generer-certificat-ssl-2.png"
+    title="First step to generate an SSL certificate"
+    caption="First step to generate a valid SSL certificate"
+    alt="First step to generate a valid SSL certificate"
+/>
+
+On the next page, leave all default settings then click the `Generate` button <badge>1</badge>. If you get errors, you can try choosing the `DNS` validation method instead.
+
+<Image
+    src="/img/docs/guides/migrations/o2switch-certificat-ssl-2.png"
+    title="Generate a free SSL certificate"
+    caption="Generate and install a Let's Encrypt SSL certificate at o2switch"
+    alt="Generate a free SSL certificate"
+/>

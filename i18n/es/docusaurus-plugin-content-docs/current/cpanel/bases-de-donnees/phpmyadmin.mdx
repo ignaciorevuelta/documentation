@@ -1,0 +1,234 @@
+---
+title: Gestione sus bases de datos MySQL con phpMyAdmin
+sidebar_label: phpMyAdmin
+description: "La herramienta phpMyAdmin permite trabajar en sus bases de datos MySQL: copia de seguridad, restauración, ejecución de consultas SQL"
+image: /img/docs/tools/php_my_admin.png
+tags:
+  - cpanel
+  - alojamiento compartido
+  - oferta única
+  - oferta scale'up
+  - mysql
+  - mariadb
+  - bases de datos
+  - phpmyadmin
+---
+import ToolCard from '@site/src/components/ToolCard';
+import Image from '@site/src/components/Image';
+import CpanelIcon from '@site/src/components/CpanelIcon';
+import PreviewToolCard from '@site/src/components/PreviewToolCard';
+import YoutubeVideo from "@site/src/components/YoutubeVideo";
+
+# Gestione sus bases de datos MySQL con phpMyAdmin
+
+La herramienta **phpMyAdmin** permite trabajar fácilmente en sus **bases de datos MySQL** en su
+[plan de alojamiento](https://www.o2switch.fr/hebergement-illimite/), es la herramienta que deberá utilizar para:
+  * modificar entradas en la base de datos
+  * vaciar/eliminar información
+  * realizar copias de seguridad y restaurar copias de seguridad descargadas
+  * ejecutar consultas SQL específicas en una base de datos
+
+La herramienta **no puede servir para la creación de nuevas bases de datos y usuarios MySQL**, hay que utilizar
+la herramienta [base de datos MySQL](/cpanel/bases-de-donnees/mysql) para ello.
+
+No es posible acceder a phpMyAdmin de otra manera que conectándose a través de cPanel, no existe un enlace
+directo a la herramienta.
+
+Sin embargo, nada le impide [instalar un phpMyAdmin](/guides/base-de-donnees/phpmyadmin-independant) en su
+[espacio de alojamiento](https://www.o2switch.fr/hebergement-illimite/). Esto es útil si desea dar acceso
+a un desarrollador sin darle todos los accesos a cPanel, o el acceso a todas las bases de datos.
+
+
+<PreviewToolCard tool='php_my_admin' />
+
+## Presentación en vídeo
+
+En este tutorial en vídeo, descubrimos rápidamente la interfaz de phpMyAdmin con un ejemplo práctico.
+
+<YoutubeVideo id='2F4N9Wb6GYU' title="Descubrimiento de phpMyAdmin"/>
+
+## Descubrimiento de phpMyAdmin
+
+Si no está familiarizado con las bases de datos, debe saber que están organizadas de manera jerárquica.
+Se puede hacer la comparación con un archivo Excel. Partiendo del bloque más grande hasta llegar al más pequeño, encontramos:
+  * la base de datos: es el contenedor. Tomando el ejemplo de un documento Excel, sería el equivalente del archivo Excel.
+  * una base de datos está compuesta por una o varias tablas. Una tabla sería el equivalente de una hoja de cálculo en el documento Excel.
+  * una tabla está estructurada/organizada con varias columnas. En el ejemplo de Excel, representa lo mismo: las columnas de una hoja de cálculo.
+  * una tabla contiene entradas. Son los datos registrados. Para continuar con el ejemplo de Excel, una entrada corresponde a una fila de una hoja de cálculo.
+
+Con estas bases establecidas, vamos a descubrir las principales pantallas de phpMyAdmin:
+  * la página de inicio que lista las bases de datos
+  * la visualización de una base de datos específica
+  * la visualización de una tabla contenida en una base de datos
+  * la modificación de una entrada en una tabla
+
+### Lista de bases de datos
+
+Cuando hace clic en phpMyAdmin en cPanel, llega a la página de inicio que se muestra a continuación. La herramienta siempre está separada en dos partes:
+* en la parte izquierda, tiene la lista de bases de datos de su cuenta de alojamiento
+* en la parte derecha, la zona de trabajo o de información
+
+Siempre hay un pequeño menú en la barra superior.
+
+<Image
+    src="/img/docs/cpanel/bases-de-donnees/accueil-phpmyadmin.png"
+    title="Las diferentes secciones de phpMyAdmin"
+    caption="Presentación de las diferentes partes de phpMyAdmin (página de inicio)"
+    alt="Captura de pantalla que presenta las diferentes secciones de phpMyAdmin"
+/>
+
+En la parte izquierda, es posible hacer clic en el nombre de una base de datos.
+
+### Detalle de una base de datos
+
+Después de hacer clic en el nombre de una de las bases de datos en la parte izquierda, esto actualizará la parte derecha
+y desplegará la lista de tablas contenidas en la base de datos en la parte izquierda.
+
+Así, verá el conjunto de **tablas** contenidas en la base de datos, puede realizar diferentes operaciones en
+estas tablas:
+  * entrar en una tabla haciendo clic en ella, para ver las diferentes entradas que contiene
+  * seleccionar una o varias tablas con la casilla de verificación junto a cada tabla para:
+    * exportar: genera un archivo SQL de copia de seguridad de las tablas
+    * vaciar: borra las entradas contenidas en las tablas, elimina los datos pero conserva la estructura
+    * eliminar: elimina completamente la tabla y la estructura
+    * analizar / verificar / optimizar / reparar: permite realizar operaciones de mantenimiento
+    * añadir / reemplazar un prefijo: modifica el prefijo de las tablas (wp_, joom_)
+
+En la parte inferior, también tiene la posibilidad de añadir una nueva tabla a la base de datos.
+
+<Image
+    src="/img/docs/cpanel/bases-de-donnees/phpmyadmin-vue-base-de-donnees.png"
+    title="Vista de una base de datos en phpMyAdmin"
+    caption="Detalle de las tablas de una base de datos y resumen de las acciones posibles"
+    alt="Captura de pantalla de la vista de una base de datos en phpMyAdmin"
+/>
+
+### Detalle de una tabla
+
+Al hacer clic en una de las tablas (a continuación la tabla wp_users), se muestra el contenido de la tabla así como la consulta
+SQL generada para mostrar este contenido.
+
+Es posible modificar o eliminar el contenido mostrado con las opciones de modificación y eliminación.
+
+También se observa que el nombre de la tabla y el nombre de la base de datos aparecen en todo momento en la parte
+superior y la parte izquierda, lo que facilita la navegación.
+
+<Image
+    src="/img/docs/cpanel/bases-de-donnees/phpmyadmin-vue-table.png"
+    title="Vista de una tabla en phpMyAdmin"
+    caption="Visualización del contenido de una tabla en phpMyAdmin"
+    alt="Captura de pantalla de la vista de una tabla en phpMyAdmin"
+/>
+
+### Modificación de una entrada
+
+Al hacer clic en el enlace de modificación, se llega a una página que permite editar la entrada seleccionada.
+
+<Image
+    src="/img/docs/cpanel/bases-de-donnees/phpmyadmin-vue-modification.png"
+    title="Pantalla de modificación de una entrada en phpMyAdmin"
+    caption="Herramientas de edición de una entrada en phpMyAdmin"
+    alt="Captura de pantalla de la vista de modificación de una entrada en phpMyAdmin"
+/>
+
+Esto es todo para el uso habitual de phpMyAdmin.
+
+Este software es realmente muy completo, no es posible detallar todo. Puede ver el tutorial en vídeo
+para obtener más información con un ejemplo práctico.
+
+Para el resto, hay que hacer pruebas y navegar por la herramienta, ¡teniendo cuidado de hacer una copia de seguridad de la base antes!
+
+## Copias de seguridad y restauraciones
+
+phpMyAdmin permite hacer **copias de seguridad** (exportar) de sus bases de datos.
+
+También permite **restaurar** (importar) una copia de seguridad que haya realizado anteriormente.
+
+### Crear una copia de seguridad de una base de datos MySQL
+
+Para **hacer una copia de seguridad de una base de datos** con phpMyAdmin, basta con seleccionar la base de datos a guardar en
+el menú de la izquierda y luego hacer clic en exportar en el menú superior.
+
+<Image
+    src="/img/docs/cpanel/bases-de-donnees/sauvegarder-base-de-donnees-phpmyadmin.png"
+    title="Cómo exportar una base de datos con phpMyAdmin"
+    caption="Primer paso del proceso de copia de seguridad de phpMyAdmin"
+    alt="Captura de pantalla de phpMyAdmin explicando cómo hacer una copia de seguridad"
+/>
+
+En la siguiente página, puede dejar todas las opciones por defecto e iniciar la exportación.
+
+Se le propondrá descargar un archivo con el nombre de su base de datos (`subase.sql`).
+
+Si desea hacer una copia de seguridad más detallada, en las opciones personalizadas puede:
+  * elegir guardar solo algunas tablas de la base y no toda la base completa como es el caso por defecto
+  * elegir guardar solo la estructura de las tablas o inversamente solo los datos sin la estructura
+  * solicitar la compresión de la base antes de proponerla para descarga. No recomendado ya que aumenta el riesgo de generar un archivo corrupto o truncado
+
+<Image
+    src="/img/docs/cpanel/bases-de-donnees/cpanel-phpmyadmin-sauvegarde-2-o2switch.png"
+    title="Cómo hacer una copia de seguridad de una base de datos con phpMyAdmin"
+    caption="Inicio del proceso de copia de seguridad con phpMyAdmin"
+    alt="Captura de pantalla de phpMyAdmin explicando cómo exportar una base de datos"
+/>
+
+Hay que conservar bien este archivo `subase.sql` que es la copia de seguridad de su base de datos.
+
+Idealmente también hay que verificar que el archivo no esté corrupto importándolo en una base vacía para probarlo.
+
+### Restaurar una copia de seguridad MySQL
+
+Hay varios enfoques para la restauración de una base de datos:
+
+**Método no destructivo: crear una nueva base de datos (recomendado)**
+
+Puede crear una nueva base de datos mediante la herramienta base de datos MySQL de cPanel y luego importar su copia de seguridad en esta nueva base.
+
+A continuación hay que editar el archivo de configuración de su sitio para indicarle el nombre de la nueva base a utilizar
+(y volver a hacer el paso de atribución de permisos al usuario en la base).
+
+Esto es lo recomendado, este método tiene la ventaja de ser no destructivo, es muy fácil volver atrás
+(solo hay que cambiar un nombre de base en el archivo de configuración de su sitio).
+
+**Método destructivo: sobrescribir la base de datos con la copia de seguridad**
+
+Puede sobrescribir su base de datos actual importando la copia de seguridad.
+
+Esto es lo que se explica en esta guía, primero se eliminan los datos contenidos en la base antes
+de importar la copia de seguridad.
+
+Este método no se recomienda porque es destructivo (los datos de la base original se eliminan).
+Puede hacer una (nueva) copia de seguridad de la base antes de eliminar los datos (recomendado).
+
+
+Con el método destructivo, en primer lugar, hay que eliminar todos los datos de la base de datos
+(para una restauración completa).
+
+Para ello, hay que seleccionar la base de datos a restaurar, marcar la casilla seleccionar todo y luego seleccionar eliminar
+en el menú de selección, en la pantalla siguiente hay que validar la operación.
+
+:::info
+En efecto, si intenta importar el archivo SQL en una base de datos que no ha sido previamente vaciada,
+puede obtener errores. El servidor MySQL indicará que hay duplicados de datos o que las tablas ya existen.
+
+En realidad, depende de cómo se haya generado el archivo de copia de seguridad. El archivo puede haber sido generado de tal
+manera que incluya directivas que eliminan las tablas antes de importar los datos, permitiendo evitar estos errores.
+Pero generalmente no es la configuración por defecto.
+:::
+
+<Image
+    src="/img/docs/cpanel/bases-de-donnees/supprimer-table-phpmyadmin.png"
+    title="Eliminar las tablas de una base de datos en phpMyAdmin"
+    caption="Primer paso de la restauración, eliminar los datos antiguos"
+    alt="Captura de pantalla de phpMyAdmin mostrando cómo eliminar las tablas"
+/>
+
+A continuación, hay que ir al menú de importación (siempre estando situado en la base de datos que se quiere restaurar
+en el menú izquierdo) y luego buscar el archivo SQL de copia de seguridad de la base con el botón examinar.
+
+<Image
+    src="/img/docs/cpanel/bases-de-donnees/phpmyadmin-import-base-de-donnees.png"
+    title="Importación de un archivo SQL en phpMyAdmin"
+    caption="Importación de la copia de seguridad de la base de datos en phpMyAdmin"
+    alt="Captura de pantalla de phpMyAdmin explicando cómo importar un archivo de copia de seguridad"
+/>

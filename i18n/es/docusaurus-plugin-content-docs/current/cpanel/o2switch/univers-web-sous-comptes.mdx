@@ -1,0 +1,309 @@
+---
+title: Mi Universo Web, la herramienta para aislar los sitios web
+sidebar_label: Mi Universo Web
+description: La herramienta Mi Universo Web mejora el aislamiento y la seguridad de tus sitios permitiendo la creación de subcuentas cPanel aisladas.
+image: /img/docs/tools/o2switch-multiple-accounts.png
+tags:
+  - cpanel
+  - alojamiento compartido
+  - oferta única
+  - servidores gestionados
+  - seguridad
+  - universo web
+  - subcuenta
+---
+
+
+# Crear subcuentas con la herramienta Mi Universo Web
+
+La herramienta **Mi Universo Web** permite crear subcuentas de alojamiento cPanel, de forma gratuita.
+
+Esto te permite **aislar tus sitios web** en cuentas diferentes, para mejorar la seguridad de tus sitios.
+
+Las subcuentas creadas (llamadas "luna") son similares a cuentas de alojamiento independientes. El funcionamiento
+de los recursos depende de la oferta (compartidos en Grow, recursos dedicados por luna en Cloud y Pro).
+
+En resumen, el [alojamiento web francés](https://www.o2switch.fr/hebergement-illimite/) o2switch te permite con esta
+herramienta dividir tu cuenta principal en varias subcuentas, para mejorar el aislamiento y la seguridad de tus
+sitios web.
+
+El número de lunas gratuitas depende de tu oferta:
+  * **Grow.** : 4 lunas gratuitas
+  * **Cloud.** : 8 lunas gratuitas
+  * **Pro.** : 16 lunas gratuitas
+
+Esto te permite tener 1 cuenta principal + tus lunas gratuitas.
+
+En la oferta **Grow**, las lunas sirven sobre todo para aislar tus sitios en cuanto a seguridad, pero los recursos se
+comparten con la cuenta principal.
+
+En las ofertas **Cloud** y **Pro**, cada luna dispone de recursos independientes. Es por tanto interesante para el
+rendimiento, además de la seguridad.
+
+Desde hace poco, también es posible pedir lunas adicionales. Puedes comprar lunas suplementarias
+al mismo precio, con un límite total de **20 lunas** (gratuitas + de pago). Las lunas suplementarias se
+facturan mensualmente a 1.5 EUR con impuestos incluidos.
+
+<PreviewToolCard tool='o2switch-multiple-accounts' />
+
+## ¿Cuáles son las ventajas?
+
+La herramienta **Mi Universo Web** es útil para:
+  * mejorar la seguridad de los sitios web alojados aislando los sitios en cuentas separadas
+  * para los webmasters, puede ayudarles a mejorar la gestión de clientes aislando los clientes en cuentas distintas
+
+
+### Aislamiento de los sitios
+
+Por defecto, en un alojamiento compartido clásico (o2switch u otro), generalmente es posible configurar
+varios nombres de dominio para tener varios sitios web diferentes.
+
+Sin embargo, todos los sitios se encuentran en **el mismo espacio de alojamiento**, el mismo espacio de almacenamiento. No hay **aislamiento**. Esto significa que la seguridad del conjunto de sitios de la cuenta de alojamiento **depende del eslabón
+más débil**: es decir, el sitio menos seguro del espacio de alojamiento en cuestión.
+
+<Image
+    src="/img/docs/cpanel/o2switch/univers-web-attaque-infection-sites.svg"
+    alt="Esquema explicativo sobre la propagación de un malware en un alojamiento web"
+    caption="Ejemplo de un ataque pirata que apunta al sitio menos protegido para alcanzar los otros sitios de la misma cuenta de alojamiento"
+    title="El malware se propaga en el alojamiento"/>
+
+Generalmente "el eslabón más débil" corresponde a un sitio que no está actualizado. Uno de los consejos que más se
+encuentra es actualizar regularmente las herramientas / sitios web. Desafortunadamente, en la realidad, no es
+necesariamente sencillo de implementar:
+  * la actualización puede ser muy compleja en ciertos CMS
+  * puede romper la compatibilidad de las extensiones y los temas
+  * por lo tanto requiere desarrollo adicional (y por tanto tiempo o presupuesto)
+
+
+No es recomendable quedarse en esta situación pero desafortunadamente, son cosas que suceden y no
+es raro tener un sitio así en un alojamiento.
+
+En un alojamiento con varios sitios configurados, **la seguridad de los sitios actualizados depende también de los sitios vecinos
+que no lo están necesariamente**. Si uno de los sitios vecinos es comprometido, el compromiso de datos puede extenderse
+hasta el conjunto de sitios de la misma cuenta.
+
+La primera ventaja de esta herramienta es **aislar los sitios web en subcuentas**, llamadas "lunas".
+Estas subcuentas están totalmente aisladas unas de otras. Es interesante tener un sitio web por cuenta.
+Si el número de sitios web es demasiado importante y no es posible tener una cuenta por sitio, entonces
+al menos es posible aislar los sitios que no están actualizados en una cuenta específica (los eslabones débiles).
+
+Si es necesario, también es posible pedir otras ofertas de alojamiento para disponer de más subcuentas posibles.
+
+<Image
+    src="/img/docs/cpanel/o2switch/univers-web-sites-isoles-lunes.svg"
+    alt="Esquema explicativo sobre la no propagación del virus con la herramienta Universo Web"
+    caption="Ejemplo de organización en un alojamiento donde los sitios están aislados en cuentas separadas"
+    title="El malware no se propaga"/>
+
+Es decir, poner los "eslabones débiles" en una subcuenta aparte.
+
+Esto no resuelve el problema de posible compromiso de los eslabones débiles, pero permite aislar los otros sitios que
+sí están actualizados. Esto permite **limitar los daños** y ganar algo de tiempo para actualizar poco a poco estos
+sitios que no están al día.
+
+### Gestión de clientes para los webmasters
+
+La segunda gran ventaja concierne a los **creadores de sitios**. Un webmaster o una **agencia web** puede tomar una
+cuenta de alojamiento, a su nombre, para alojar varios de sus clientes. Varios clientes se encuentran en la
+misma oferta de alojamiento y es el webmaster quien gestiona todo por ellos.
+
+Por nuestra parte, recomendamos tener una cuenta de alojamiento diferente por cliente pero no todos los webmasters
+desean hacerlo.
+
+Siempre existe la problemática de **aislamiento de los sitios web**, un cliente A de la cuenta de alojamiento puede impactar
+los datos del cliente B alojado en la misma cuenta, pero en este caso, es el rol del webmaster gestionar esto.
+
+La otra problemática es el acceso a las cuentas por los clientes (finales). A veces es útil que un cliente pueda tener
+acceso a cPanel, para crear él mismo sus cuentas de correo electrónico por ejemplo. Esto permite dar un poco más de libertad al
+cliente final y permite al webmaster ganar tiempo.
+
+Sin embargo, en el caso clásico de un alojamiento con varios sitios/clientes, esto no es posible ya que los accesos
+a cPanel dan acceso al conjunto del alojamiento y cPanel no gestiona (nativamente) los sub-accesos o una
+gestión de permisos muy avanzada.
+
+
+Las subcuentas permiten remediar este problema. El webmaster puede crear una subcuenta para cada uno de sus clientes.
+
+Puede proporcionar los identificadores/contraseñas de las subcuentas a los clientes directamente y por su lado, conservará
+los accesos a todo con su cuenta principal (cf. parte "autenticación").
+
+<Image
+    src="/img/docs/cpanel/o2switch/univers-web-webmaster.svg"
+    alt="Esquema explicativo del funcionamiento de las contraseñas en la herramienta Universo Web"
+    caption="Una luna es accesible desde 2 códigos de acceso diferentes"
+    title="Las maneras de autenticarse con las lunas"/>
+
+Con el sistema de lunas, hay por tanto tres maneras de autenticarse y acceder a las subcuentas:
+  * con el identificador de la luna (sc1qqch0000 por ejemplo) y su contraseña: puedes proporcionar estos accesos al
+cliente final
+  * con el identificador de la luna pero con la contraseña de la cuenta de alojamiento principal: puedes utilizar este
+código, es el equivalente del código administrador
+  * o estando conectado desde tu cuenta principal, puedes conectarte rápidamente a las lunas desde la herramienta
+y navegar de luna en luna así, con la misma sesión
+
+## Acceso a la herramienta Mi Universo Web
+
+En el primer acceso a la herramienta, en ciertos casos, un mensaje te advertirá que hay que **hacer clic en un botón para
+desbloquear el acceso** a la herramienta.
+
+<Image
+    src="/img/docs/cpanel/o2switch/univers-web-deblocage-lune-o2switch.png"
+    alt="Captura de pantalla del botón de desbloqueo de la herramienta Universo Web"
+    caption="Captura de pantalla del mensaje que aparece cuando hay que solicitar el desbloqueo de la funcionalidad"
+    title="Desbloqueo de la herramienta de creación de subcuentas de o2switch"/>
+
+La herramienta es **gratuita** y está **disponible en todas las cuentas de alojamiento o2switch**.
+Sin embargo, ciertas operaciones deben realizarse, individualmente, en cada cuenta para poder usar la herramienta.
+Es por esta razón que hay que desbloquear la herramienta haciendo clic en el botón visible en la página de inicio.
+
+El acceso a la herramienta será automáticamente **desbloqueado 5 minutos más tarde**.
+
+## Pedir lunas suplementarias
+
+Desde la herramienta, es posible pedir lunas suplementarias más allá de tu cuota gratuita.
+El límite total permanece en **20 lunas** (gratuitas + de pago).
+
+Cada luna suplementaria se factura a 1.5 EUR con impuestos incluidos / mes. La facturación es mensual, puedes pedir
+1 luna suplementaria durante 2 meses por ejemplo y luego decidir no renovarla más tarde.
+
+Una luna no puede expirar después de la fecha de expiración del alojamiento principal asociado. Por lo tanto si tu alojamiento
+expira en menos de 30 días, el pedido de lunas suplementarias no será posible antes de haber renovado
+el alojamiento.
+
+El proceso de pedido comienza a través del selector que se encuentra en la herramienta. Elige el número de lunas que
+deseas pedir adicionales y luego haz clic en el botón de pedido.
+Serás redirigido a un carrito de compra, que se creará automáticamente en tu espacio de cliente.
+
+<Image
+    src="/img/docs/cpanel/o2switch/univers-web-commande-lunes.png"
+    alt="Captura de pantalla del formulario de pedido de subcuentas suplementarias"
+    caption="Pedido de subcuentas lunas suplementarias"
+    title="Pedido de lunas suplementarias"/>
+
+
+## Crear una subcuenta luna
+
+La creación de una subcuenta cPanel (luna) es muy sencilla.
+Basta con hacer clic en **Activar la luna** junto a la luna que deseas activar.
+
+<Image
+    src="/img/docs/cpanel/o2switch/univers-web-activation-lune.png"
+    alt="Captura de pantalla de la herramienta Mi Universo Web en la activación de una luna suplementaria"
+    caption="Primera etapa de la creación de una subcuenta luna"
+    title="Primera etapa de la creación de una luna"/>
+
+
+Luego hay que completar el formulario que se muestra indicando una contraseña. Hay algunas restricciones respecto a la contraseña:
+  * 6 caracteres como mínimo
+  * debe ser suficientemente compleja
+  * la contraseña no puede contener el identificador
+
+<Image
+    src="/img/docs/cpanel/o2switch/univers-web-creation-lune.png"
+    alt="Captura de pantalla de la herramienta Mi Universo Web en la activación de una luna suplementaria"
+    caption="Definición de la contraseña de la subcuenta de alojamiento"
+    title="Formulario de creación de una luna o2switch"/>
+
+La creación de la cuenta puede tardar un tiempo, de unos segundos hasta un minuto en el peor de los casos, esto es normal:
+**no hay que interrumpir la página en curso de procesamiento**.
+
+Hay que esperar hasta que la línea se actualice en la lista de lunas:
+
+<Image
+    src="/img/docs/cpanel/o2switch/univers-web-etape-lunes.png"
+    alt="Captura de pantalla de las etapas de creación de una cuenta suplementaria"
+    caption="La luna ya no se muestra en gris, ha sido creada correctamente"
+    title="La luna ha sido creada"/>
+
+
+El identificador así como el dominio principal de la subcuenta luna es **impuesto**.
+El identificador será de la forma: `sc[1-20][identificador cuenta maestra truncado a 9 caracteres]`
+
+El dominio principal asociado será de la forma: `[identificador generado].universe.wf`
+
+En la gestión de las subcuentas (luna), es posible:
+  * cambiar la contraseña de la cuenta en cuestión
+  * conectarse al cPanel de la cuenta (en 1 clic, cf. parte "autenticación")
+  * eliminar la cuenta
+  * anotar la luna con un comentario personal. Puede ser útil para tu organización, por ejemplo para recordar que un sitio está configurado en una luna precisa.
+
+## Eliminar una subcuenta luna
+
+Para eliminar una subcuenta, basta con hacer clic en el icono de eliminación visible en la herramienta para la luna correspondiente.
+
+
+
+<Image
+    src="/img/docs/cpanel/o2switch/univers-web-supprimer-lune.png"
+    alt="Captura de pantalla del botón para eliminar una subcuenta luna"
+    caption="Primera etapa para eliminar una luna o2switch"
+    title="Eliminación de una luna"/>
+
+Luego, hay que validar el formulario escribiendo (o copiando/pegando) la frase de confirmación.
+
+<Image
+    src="/img/docs/cpanel/o2switch/univers-web-confirmation-suppression.png"
+    alt="Confirmación antes de la eliminación de la cuenta"
+    caption="Confirmación de la eliminación de la luna"
+    title="Confirmación de eliminación"/>
+
+La eliminación de la cuenta puede tardar un tiempo, el retraso es proporcional al tamaño de los datos almacenados en la cuenta, no hay que salir y hay que esperar hasta ver el mensaje de confirmación.
+
+La eliminación de la cuenta es definitiva, una vez lanzada la operación, ya no es posible volver atrás.
+
+Después de haber eliminado la cuenta, es posible volver a crear la luna, para obtener una luna nueva/virgen.
+
+
+## Métodos de autenticación
+
+Existen varias maneras de autenticarse en una subcuenta:
+  * con el identificador y la contraseña de la cuenta en cuestión, definidos durante la creación de la cuenta
+  * con el identificador de la cuenta y la contraseña de la cuenta maestra, es decir la cuenta de alojamiento de origen
+  * desde la cuenta maestra, haciendo clic en el botón "conectarse" visible en la herramienta.
+
+<Image
+    src="/img/docs/cpanel/o2switch/univers-web-authentification-rapide.png"
+    alt="Captura de pantalla de la herramienta Mi Universo Web con los enlaces de conexión rápida"
+    caption="Enlace de conexión rápida hacia una cuenta independiente"
+    title="Conexión rápida a una subcuenta de alojamiento"/>
+
+Si estás conectado en tu cuenta principal (con tu contraseña principal), puedes navegar de luna en luna con la misma sesión volviendo a la herramienta "Mi Universo Web" estando conectado en una luna:
+
+<Image
+    src="/img/docs/cpanel/o2switch/univers-web-authentification-principale.png"
+    alt="Captura de pantalla de la herramienta Mi Universo Web con los enlaces de conexión rápida"
+    caption="Estando conectado a la cuenta principal, puedes navegar de una cuenta a otra"
+    title="Navegación de luna en luna"/>
+
+Para el cambio de contraseña, es posible hacerlo:
+  * estando conectado en la cuenta con el identificador/contraseña de la cuenta de origen, haciendo clic en el identificador cPanel visible en la parte superior derecha de la pantalla
+  * o desde la cuenta maestra con el enlace "contraseña"
+
+Es posible tener acceso SSH y acceso shell en las subcuentas. Hay que seguir el mismo procedimiento que para
+la cuenta principal.
+
+
+## Transferir sitios hacia subcuentas
+
+La herramienta de subcuentas que permite un aislamiento más fuerte, es lógico querer separar los sitios web en
+cuentas distintas.
+
+Si los dominios ya están configurados en la cuenta principal, entonces hay que tener cuidado durante la etapa de migración
+del dominio principal hacia una subcuenta.
+
+Habrá que hacer esta migración en el siguiente orden:
+
+  - Creación de la subcuenta desde la herramienta "Gestión de su Universo Web"
+  - Creación de una carpeta en la raíz de la subcuenta, que servirá para el almacenamiento del sitio a migrar. Nombra la carpeta
+como el sitio web. Si deseas migrar un sitio llamado "mi-sitio.com", la carpeta en la raíz
+de la subcuenta debe llamarse "mi-sitio.com" también
+  - Hay que instalar los datos del sitio web en la carpeta creada en el paso anterior
+  - Si el sitio en cuestión dispone de una base de datos, hay que exportarla de la primera cuenta de alojamiento y luego
+recrear una base de datos en la nueva cuenta para importar la copia de seguridad.
+  - Hay que revisar los archivos de configuración del sitio web (ejemplo: wp-config.php para WordPress)
+  - Hay que **eliminar el dominio adicional o el alias** correspondiente al dominio en la cuenta maestra
+  - Luego recrear el **dominio adicional** en la subcuenta. (en este orden, eliminar y luego recrear)
+  - Hay que rehacer las diferentes cuentas de correo electrónico asociadas al dominio y luego probar.
+
+Lo más importante es respetar bien **los pasos 6 y 7**, es decir eliminar primero el dominio de la primera cuenta
+**ANTES** de reconfigurarlo en la subcuenta.

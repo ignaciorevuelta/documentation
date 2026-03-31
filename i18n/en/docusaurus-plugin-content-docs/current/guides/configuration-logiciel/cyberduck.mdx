@@ -1,0 +1,99 @@
+---
+title: Comment configure le logiciel FTP Cyberduck ?
+sidebar_label: Cyberduck
+description: This tutorial explains how to configure le logiciel FTP Cyberduck sur un hosting account mutualisé o2switch
+image: /img/docs/guides/configuration-logiciel/cyberduck-parametres.png
+tags:
+  - guides
+  - ftp
+---
+
+# Configuration du logiciel FTP Cyberduck 
+
+This guide explains how to configure le logiciel FTP Cyberduck sur un [espace
+d'hosting](https://www.o2switch.fr/hebergement-illimite/) o2switch. 
+
+Cyberduck est compatible Mac et PC, le logiciel vous permet d'envoyer et de récupérer massivement des files sur votre
+hosting account. 
+
+## Download Cyberduck
+
+Commencez par download le logiciel directement depuis [le site officiel](https://cyberduck.io/download/). Prenez la
+version .exe si vous êtes sur Windows et la version .dmg si vous êtes sur Mac. 
+
+Si vous êtes sur Mac, préférez la version de l'appstore. Double click on le file et laissez vous guider pour
+l'installation.
+
+## Configure Cyberduck
+
+First, retrouvez l'email `Bienvenue chez o2switch`. Ce mail contient une rubrique `Accès FTP` qui
+donne toute la configuration. 
+
+<Image
+    src="/img/docs/guides/configuration-logiciel/mail-bienvenue-o2switch.png"
+    title="Le mail Bienvenue chez O2switch donne la configuration FTP"
+    caption="Le mail Bienvenue chez o2switch contient une rubrique FTP avec tous les éléments de configuration"
+    alt="Screenshot du mail Bienvenue chez o2switch"
+/>
+
+Then, ouvrez le logiciel puis click on `Ouvrir une connection` pour ajouter une connection FTP.
+
+<Image
+    src="/img/docs/guides/configuration-logiciel/cyberduck-nouvelle-connection.png"
+    title="Ajout d'une nouvelle connection FTP"
+    caption="Configuration d'une nouvelle connection dans Cyberduck"
+    alt="Screenshot du logiciel FTP Cyberduck montrant l'ajout d'une connection FTP"
+/>
+
+A l'aide du mail intitulé `Bienvenue chez o2switch` que vous avez reçu lors de votre inscription, précisez les
+settings suivants :
+  * `Protocole FTP` dans la liste déroulante
+  * `Server` : votre domain name ou le cas échéant l'adresse temporaire de la forme `qqch.o2switch.net` précisé dans
+    le mail de bienvenue
+  * `Port` : by default, 21
+  * `Username` : votre login cPanel
+  * `Password` : password de votre compte cPanel
+  * `Enregistrer le password` : oui
+
+<Image
+    src="/img/docs/guides/configuration-logiciel/cyberduck-parametres.png"
+    title="Settings de configuration pour la connection FTP Cyberduck"
+    caption="La configuration à appliquer dans Cyberduck pour la connection FTP"
+    alt="Screenshot du logiciel FTP Cyberduck montrant les settings FTP à utiliser"
+/>
+
+Then, lorsque vous allez vous connecter pour la première fois, le logiciel affichera un avertissement de la sorte
+pour indiquer que la connection n'est pas chiffrée, click on continuer *(et cochez "ne plus afficher")*. 
+
+<Image
+    src="/img/docs/guides/configuration-logiciel/cyberduck-avertissement.png"
+    title="Avertissement de sécurité sur le chiffrement de la connection"
+    caption="Avertissement de sécurité sur la connection FTP non chiffrée"
+    alt="Screenshot du message d'avertissement de sécurité d'une connection FTP non chiffrée"
+/>
+
+La configuration du logiciel est terminée, you can envoyer vos données.
+
+:::info[Connection FTP chiffrée]
+Si vous souhaitez établir une connection FTP chiffrée, alors :
+- ajoutez une exception SSH pour votre adresse IP depuis l'[outil d'autorisation SSH](/cpanel/outils/exception-parefeu)
+  dans cPanel
+- choisissez le protocole `SFTP` à la place de `FTP` dans Cyberduck
+- utilisez le port `22` à la place de `21`
+- you need to impérativement utiliser votre identifiant et password cPanel. La connection FTP n'est pas possible sur
+un compte FTP secondaire.
+:::
+
+## Transferer des files 
+
+Pour transférer vos données, il suffit de vous placer dans le folder côté server où vous souhaitez que les données
+soient transférées puis de cliquer sur `Téléverser`.
+
+Le folder "public_html" est le folder qui doit contenir les files de votre website principal.
+
+<Image
+    src="/img/docs/guides/configuration-logiciel/cyberduck-connection-ok-legende.png"
+    title="Envoi de files avec cyberduck"
+    caption="Explication rapide du fonctionnement de Cyberduck"
+    alt="Screenshot de Cyberduck pour l'envoi de files"
+/>

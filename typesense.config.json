@@ -1,7 +1,9 @@
 {
     "index_name": "faq",
     "start_urls": [
-      "https://faq.o2switch.fr/"
+      "https://faq.o2switch.fr/",
+      "https://faq.o2switch.fr/es/",
+      "https://faq.o2switch.fr/en/"
     ],
     "sitemap_urls": [
       "https://faq.o2switch.fr/sitemap.xml"

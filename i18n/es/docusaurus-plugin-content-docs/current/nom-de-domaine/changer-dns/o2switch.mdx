@@ -1,0 +1,51 @@
+---
+title: Cambiar los servidores DNS de un nombre de dominio en o2switch
+sidebar_label: o2switch
+description: Este tutorial explica cómo cambiar los servidores DNS de un nombre de dominio gestionado en o2switch
+image: /img/docs/nom-de-domaine/changer-dns/o2switch-changer-serveurs-noms-2.png
+tags:
+  - nombre de dominio
+  - dns
+---
+# Modificar los servidores DNS reservados en o2switch
+
+Este tutorial explica cómo cambiar los servidores DNS de un nombre de dominio que está reservado en
+[o2switch](https://www.o2switch.fr/infrastructures/).
+
+El cambio de DNS de un dominio reservado en o2switch es posible a través del [espacio cliente
+o2switch](https://clients.o2switch.fr/).
+
+Primero, [conéctese al espacio cliente o2switch](https://clients.o2switch.fr/auth/connexion).
+
+A continuación, navegue a la sección `Gestionar mis servicios` mediante el enlace presente en el menú de la izquierda, y luego en
+la pestaña `Estado de mis dominios`. También puede
+[hacer clic aquí](https://clients.o2switch.fr/mes-produits/etat-domaines) estando previamente conectado para acceder a
+esta página de estado de los dominios.
+
+Luego hay que hacer clic en el icono con forma de puntos `...` junto al dominio correspondiente y después hacer clic en `Cambiar los
+servidores DNS`.
+
+<Image
+    src="/img/docs/nom-de-domaine/changer-dns/o2switch-changer-dns-1.png"
+    title="Cambiar los DNS de un dominio reservado en o2switch"
+    caption="Acceso a la herramienta de cambio de servidores DNS desde el espacio cliente o2switch"
+    alt="Captura de pantalla del espacio cliente o2switch"
+/>
+
+La siguiente página muestra el formulario de cambio de DNS.
+Puede cambiar los servidores DNS asociados a su nombre de dominio. Tras la validación, recibirá un email
+unos minutos después informándole de que el cambio ha sido registrado.
+
+Después de este correo, hay que esperar algunas horas antes de que sea realmente efectivo, el tiempo necesario para que las diferentes
+cachés DNS expiren.
+
+<Image
+    src="/img/docs/nom-de-domaine/changer-dns/o2switch-changer-serveurs-noms-2.png"
+    title="Cambio de los servidores DNS de un dominio en gestión en o2switch"
+    caption="Formulario de cambio de servidores DNS de un dominio reservado en o2switch"
+    alt="Captura de pantalla del espacio cliente o2switch"
+/>
+
+Hay que esperar aproximadamente 24h antes de que este cambio de DNS sea efectivo y visible.
+
+Puede seguir la propagación de los DNS con una herramienta como [What's my DNS](https://www.whatsmydns.net/).

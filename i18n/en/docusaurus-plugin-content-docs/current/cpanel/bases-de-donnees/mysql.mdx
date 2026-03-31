@@ -1,0 +1,191 @@
+---
+title: MySQL Database
+sidebar_label: MySQL Database
+description: The MySQL database tool allows you to create MySQL databases, MySQL users and manage user permissions on databases
+image: /img/docs/tools/mysql_databases.png
+tags:
+  - cpanel
+  - shared hosting
+  - unique offer
+  - scale'up offer
+  - mysql
+  - mariadb
+  - databases
+---
+
+# MySQL Databases
+
+The **MySQL databases** tool allows you to create MySQL databases, users and manage user
+permissions on databases.
+
+cPanel allows fairly detailed control of users and permissions on databases.
+
+A database can be managed by several different users.
+Additionally, it is possible to control what types of permissions a user has on a database
+(select, insert, etc...).
+
+As a reminder, on your [cPanel hosting account](https://www.o2switch.fr/hebergement-illimite/) you can create
+as many databases as you wish, there are no limits.
+
+<PreviewToolCard tool='mysql_databases' />
+
+## Video presentation
+
+In this video tutorial, we see how to create a database, a user and how to assign permissions to the user on the database.
+Everything is explained with a practical example.
+
+<YoutubeVideo id='cfuwHD2g4co' title="How to manage databases in cPanel?"/>
+
+## How to use the MySQL database tool?
+
+Generally, the cPanel **MySQL database** tool is used to do three things:
+  1. Create a database, with the first form of the tool
+  2. Create a user, with the second form
+  3. Manage user permissions on the database, via the two dropdown lists visible at the bottom of the page
+
+:::tip
+It is good practice to have a different MySQL database and user for each script/site
+or CMS you deploy. You have **no limit** on the number of databases and users, take advantage of it
+to isolate each script/site in its own database.
+
+1 script (CMS) = 1 database dedicated to that CMS = 1 user with permissions on the relevant database
+:::
+
+### Create a database
+
+The first form of the tool allows you to **create a database**. There is only one field to fill in: the name
+of the database to create
+
+<Image
+    src="/img/docs/cpanel/bases-de-donnees/creer-base-donnees-mysql.png"
+    title="Database creation form in cPanel"
+    caption="MySQL database creation form"
+    alt="Screenshot of the MySQL database creation form"
+/>
+
+The database name is always prefixed with the cPanel identifier.
+
+The same applies to the user. It will always be in the form: cpanelIdentifier_something.
+
+### Create a MySQL user
+
+The second form allows you to **create a MySQL user**. Two elements are required:
+  * the username (8 characters maximum) to create
+  * the password associated with this user. The password must be sufficiently complex
+
+:::info
+For the password, we recommend using **long alphanumeric passwords**. Why?
+
+Some PHP scripts are poorly designed and generate configuration files with double quotes `"`
+(instead of single quotes `'`).
+
+Some **special characters have a particular meaning**. For example in PHP, the `$`
+will be treated as a variable name if it is enclosed between two double quotes `"`. Therefore, in the case of defining
+a password, this will generate a syntax error in the code.
+
+Another common problem concerns passwords containing the `@`, `:` or `/` symbols. This can conflict
+with the [DSN](https://en.wikipedia.org/wiki/Data_Source_Name) format often used in `.env` files.
+
+When this type of error occurs, it is quite difficult to find because it is not something you
+think to check immediately. For this reason, we recommend generating alphanumeric passwords,
+but very long ones, to maintain security.
+
+You can use the cPanel password generator requesting only alphanumeric characters.
+:::
+
+<Image
+    src="/img/docs/cpanel/bases-de-donnees/creer-utilisateur-mysql.png"
+    title="New MySQL user creation form"
+    caption="MySQL user creation form"
+    alt="Screenshot of the MySQL user creation form"
+/>
+
+As it stands, the created user cannot do much because they do not yet have permissions on the database
+created previously.
+
+### Assigning permissions
+
+cPanel allows you to manage **user permissions** on databases in a fairly detailed way.
+
+Thus, a user can have permissions on several different databases.
+
+Or conversely, databases can be managed by several different users.
+
+It is also possible to provide limited access (read-only for example) to a user on a database.
+
+At the bottom of the page in the cPanel MySQL database tool, there is a form with two dropdown menus. You need to:
+  * select the user to whom you want to assign permissions
+  * then select the database on which you want to grant permissions
+  * then validate
+
+<Image
+    src="/img/docs/cpanel/bases-de-donnees/attribution-droits-utilisateur-mysql.png"
+    title="MySQL permission assignment form for a user"
+    caption="Form to assign MySQL permissions to a user on a database"
+    alt="Screenshot of the MySQL permission assignment form"
+/>
+
+Then, on the next screen you need to:
+  * either carefully check the permissions you want to assign to the user (advanced usage)
+  * or check the `ALL PRIVILEGES` box and validate (common usage)
+
+<Image
+    src="/img/docs/cpanel/bases-de-donnees/permissions-mysql-utilisateur.png"
+    title="MySQL permission selection form"
+    caption="Selection of the permissions the user will have on the database"
+    alt="Screenshot of the MySQL permission selection form"
+/>
+
+If everything goes well, a green message appears indicating that the operation was successful and the user
+appears next to the database in the summary table.
+
+<Image
+    src="/img/docs/cpanel/bases-de-donnees/utilisateur-permission-base-donnnes.png"
+    title="Summary table of databases and users"
+    caption="The user correctly has permissions on the database"
+    alt="Screenshot of the summary table of databases and users"
+/>
+
+## Script configuration
+
+In the configuration of a PHP script, for a CMS for example, several elements are required:
+  * `Database name`: this is the name of the database you created in the first form, the database name is always prefixed with your cPanel identifier
+  * `User`: the user created in the second form, also prefixed with your cPanel identifier
+  * `Password`: the user's password (as explained previously, beware of double quotes for the definition in the PHP configuration file, some characters in the password may be misinterpreted)
+  * `Connection address` or `host`: localhost (it is always localhost on our hosting)
+
+
+### WordPress wp-config.php
+
+Example for the WordPress `wp-config.php` file. The values should be replaced with what you created in the tool.
+
+```php title="wp-config.php"
+define('DB_NAME', 'utilisateurCpanel_nomDeVotreBase');
+define('DB_USER', 'utilisateurCpanel_nomDeVotreUtilisateur');
+define('DB_PASSWORD', 'mot de passe');
+define('DB_HOST', 'localhost');
+```
+
+### Joomla configuration.php
+
+Example for the Joomla `configuration.php` file. The values should be replaced with what you created in the tool.
+
+```php title="configuration.php"
+public $dbtype = 'mysql';
+public $host = 'localhost';
+public $user = 'utilisateurCpanel_nomDeVotreUtilisateur';
+public $password = 'mot de passe';
+public $db = 'utilisateurCpanel_nomDeVotreBase';
+```
+
+### DSN format .env
+
+The example below is suitable for most PHP Frameworks that use `.env` files for passing
+configurations and use the DSN format:
+
+```text title=".env"
+DATABASE_URL="mysql://NOM_UTILISATEUR:MOT_DE_PASSE@127.0.0.1:3306/db_name?serverVersion=10.6.19-MariaDB"
+```
+
+
+

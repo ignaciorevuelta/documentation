@@ -1,0 +1,402 @@
+---
+title: Seguimiento del consumo de CPU, memoria e IO del alojamiento
+sidebar_label: Uso de recursos
+description: La herramienta de uso de recursos permite seguir el consumo de recursos CPU, memoria e IO del alojamiento
+image: /img/docs/tools/lveresusage.png
+tags:
+  - cpanel
+  - alojamiento compartido
+  - oferta única
+  - oferta scale'up
+  - mediciones
+  - cpu
+  - memoria
+  - IO
+  - monitorización
+  - saturación
+  - depuración
+---
+
+# Seguir el uso de recursos CPU, memoria e IO del alojamiento
+
+La herramienta **uso de recursos** de cPanel permite seguir el consumo de memoria, CPU e I/O (acceso a disco) de
+su espacio de alojamiento.
+
+En el [alojamiento web](https://www.o2switch.fr/hebergement-illimite/) o2switch, cada cuenta de alojamiento está
+**aislada** y dispone de **recursos utilizables**.
+
+Así, un cliente que consume muchos recursos o tiene un script con errores (bucle) no afectará a los demás
+clientes del mismo servidor, ya que su entorno está aislado. El aislamiento es similar a las técnicas utilizadas
+en VPS o virtualización.
+
+La herramienta **uso de recursos** permite ver los recursos utilizables y utilizados en la cuenta
+de alojamiento. Esto permite seguir su consumo real y ver si está llegando pronto al límite de su
+cuenta de alojamiento o no.
+
+<PreviewToolCard tool='lveresusage' />
+
+## Descubrimiento de la herramienta
+
+Al acceder a la herramienta, la primera página indica si su alojamiento ya ha alcanzado uno de los límites de uso.
+Esta primera página puede ignorarse, ya que no proporciona información relevante.
+
+<Image
+    src="/img/docs/cpanel/mesures/ressource-homepage.png"
+    alt="Captura de pantalla de la página de inicio de la herramienta de seguimiento del uso de recursos"
+    caption="Primera página de la herramienta de uso de recursos (ignorar)"
+    title="Captura de pantalla de la página de inicio de la herramienta de seguimiento del uso de recursos" />
+
+Esta **primera página puede ignorarse**, ya que mostrará muy a menudo un mensaje indicando que ha
+alcanzado el límite de CPU o I/O en las últimas 24h.
+
+Esto es probablemente normal. En efecto, si ejecuta un proceso un poco pesado, como la generación de una
+copia de seguridad o una importación grande, el script PHP ejecutado en ese momento consumirá todos los recursos disponibles.
+El hecho de alcanzar 1 vez (o algunas veces) este límite es completamente normal.
+
+Lo que es anormal, en cambio, es consumir más del 50% del tiempo el conjunto de los recursos asignados.
+Generalmente es señal de que un proceso PHP (u otro) tiene errores en su espacio de alojamiento y consume
+inútilmente los recursos que le están asignados.
+
+La página de inicio contiene dos enlaces, que sí proporcionan información interesante:
+  * **Current Usage**: permite ver el historial del consumo de su alojamiento
+  * **Snapshot**: permite tener una idea de lo que se ejecuta en su alojamiento, puede ayudarle a encontrar la
+fuente de un consumo anormal de recursos
+
+### Historial del consumo de CPU, memoria e IO
+
+Para obtener información interesante, hay que hacer clic en el enlace **Current Usage** y luego observar las curvas de
+consumo de las últimas 24h o los últimos 7 días.
+
+<Image
+    src="/img/docs/cpanel/mesures/ressource-exemple-consommation.png"
+    alt="Captura de pantalla del uso de recursos de dos cuentas de alojamiento"
+    caption="Ejemplo de uso de recursos en dos cuentas: la segunda cuenta tiene numerosos picos de uso de CPU"
+    title="Captura de pantalla de la herramienta de seguimiento del uso de recursos en dos alojamientos" />
+
+Resumen de los diferentes tipos de recursos visibles en los gráficos, seguido de una explicación rápida sobre lo que
+consume dichos recursos.
+
+#### Consumo de CPU
+
+**<FAIcon icon="fa-solid fa-bolt" size="1x" /> CPU Usage**: El consumo de CPU (procesador) de su alojamiento
+
+Todos los procesos ejecutados en su alojamiento consumen CPU. En la mayoría de los casos, el consumo de CPU está
+relacionado con los procesos PHP ejecutados en su alojamiento. Se genera un proceso PHP para responder a un visitante que
+navega en su sitio.
+
+Si utiliza otros lenguajes como NodeJS, Ruby o Python, entonces son esos procesos los que consumirán CPU.
+
+Tenga en cuenta que los procesos de correo electrónico (IMAP, POP) también se contabilizan en el cómputo de CPU, pero es raro que
+esto sea un problema (salvo si tiene un número muy importante de direcciones de correo).
+
+#### Consumo de memoria
+
+**<FAIcon icon="fa-solid fa-memory" size="1x" /> Physical Memory Usage**: El consumo de memoria RAM de su alojamiento
+
+Es muy raro que la memoria RAM se convierta en un problema. Todos los procesos consumen un poco de memoria RAM para
+funcionar. Según cómo estén diseñados los scripts ejecutados en el alojamiento, consumen más o
+menos memoria RAM (especialmente cuando es necesario aumentar el `memory_limit` de PHP por ejemplo).
+
+Los tratamientos pesados (variantes de productos en un E-Commerce, análisis/tratamiento de importación/exportación de datos) tienden
+a consumir más memoria.
+
+Los gestores de dependencias como `composer`, `npm` o `pip` también son muy consumidores de memoria, ya que
+deben conservar todo el árbol de dependencias en memoria.
+
+#### Accesos a disco / IO
+
+**<FAIcon icon="fa-solid fa-hard-drive" size="1x" /> Input/Output Usage**: Las operaciones de lectura/escritura en el disco de su alojamiento
+
+Todos los procesos que manipulan muchos archivos en el alojamiento generan accesos a disco. Lo más frecuente es que
+sean los procesos de copia de seguridad (recorren la totalidad de los archivos de una carpeta).
+
+Las cachés en forma de archivo también pueden generar muchas IO. Las operaciones de archivado / compresión
+generan IO.
+
+En resumen, todo lo que necesita leer/escribir cosas en el disco duro de su alojamiento genera IO.
+
+#### Número de slots web
+
+**<FAIcon icon="fa-solid fa-users-gear" size="1x" /> Entry Process**: Número de conexiones activas en el servidor web para su cuenta
+
+Cada vez que tiene una visita en su sitio web, esto utiliza un puesto (un slot) en el servidor web.
+
+Cuando un puesto está reservado, se cuenta como un entry process. Este puesto está reservado/activo hasta que el servidor
+web responda al visitante con la página solicitada.
+
+En un sitio que funciona normalmente, un slot se reserva durante algunos milisegundos.
+
+Pero si tiene procesos bloqueantes, el puesto puede estar reservado durante varios segundos, ya que el servidor web
+espera la respuesta para enviar al cliente.
+
+En ese caso y si tiene muchas visitas, puede saturar su número de **entry process**.
+
+Hay que ver el **entry process** como el número de conexiones concurrentes en sus sitios.
+
+#### Número de procesos
+
+**<FAIcon icon="fa-solid fa-gears" size="1x" /> Processes**: Número de procesos en ejecución
+
+Lo más frecuente es que sean los sitios web y los procesos resultantes (PHP, NodeJS, Ruby, Python) los que representan
+la mayoría del número de procesos en ejecución en un alojamiento.
+
+Los procesos IMAP, para los correos electrónicos, también se contabilizan. Es importante, ya que esto puede aumentar rápidamente
+con los correos: hay que contar 1 proceso IMAP por carpeta de una cuenta de correo en la que alguien está conectado.
+
+:::info
+La herramienta de uso de recursos y todos los gráficos que ve representan **únicamente la actividad de su propia
+cuenta de alojamiento**. Esto no es representativo de la actividad del servidor en su globalidad.
+
+Su cuenta de alojamiento puede perfectamente llegar a saturación y al 100% de consumo, pero el servidor físico
+que sirve para el alojamiento de esta cuenta puede estar a menos del 30% de uso global.
+:::
+
+### Historial de la actividad del alojamiento
+
+Al hacer clic en el enlace **Snapshot** de la página de inicio de la herramienta, puede encontrar una captura de
+los procesos que estaban en ejecución en su alojamiento, durante los períodos en los que había problemas.
+
+El hecho de ver que su alojamiento consume el 100% de CPU en un instante T es bueno. Lo que es mejor es ver
+qué estaba ejecutándose en ese instante T y es lo que permite la herramienta snapshot.
+
+<Image
+    src="/img/docs/cpanel/mesures/ressource-usage-activite.png"
+    alt="Historial de la actividad del alojamiento en el momento en que había un problema"
+    caption="Ejemplo del historial de los procesos en ejecución en un alojamiento con un problema"
+    title="Captura de pantalla de la herramienta de seguimiento del uso de recursos con el seguimiento de actividad" />
+
+La herramienta **Snapshot** contiene varias cosas:
+
+<span className="badge badge--danger">1</span> Primero, se encuentra el calendario que permite elegir la fecha en
+la que se desea verificar si un snapshot está presente
+
+<span className="badge badge--danger">2</span> Luego en **Choose snapshot** se debe elegir el snapshot que se
+desea consultar. Es la herramienta la que decide cuándo debe tomar un snapshot o no, no es raro que ningún
+snapshot esté presente.
+
+<span className="badge badge--danger">3</span> En **Process List** se encuentra la lista de procesos en un formato
+similar al del comando Linux **top**. Los elementos importantes son el comando en **CMD** que permite
+ver qué se ejecuta y a partir de la ruta, se puede deducir el sitio concernido. Luego las columnas **CPU**
+y **MEM**.
+
+<span className="badge badge--danger">4</span> En **Database queries snapshot** se pueden encontrar ejemplos de
+consultas SQL que estaban en ejecución en el momento del snapshot
+
+<span className="badge badge--danger">5</span> En **HTTP Queries snapshot** se encuentran las solicitudes que estaban
+presentes en el servidor web en el momento del snapshot
+
+<span className="badge badge--danger">6</span> Al hacer clic en el comando **CMD**, el comando completo se muestra en
+un tooltip.
+
+## ¿Qué hacer en caso de saturación?
+
+
+Cuando llega a los límites, lo notará en las tendencias de las curvas y también en el historial de
+procesos. Lo primero que hay que preguntarse es: **¿el uso visible en las curvas parece
+coherente con lo que alojo?**
+
+Si aloja un sitio que tiene muchas visitas, el consumo de CPU probablemente será importante, ya que se lanzarán procesos
+para responder a cada visita. En ese caso, hay que ver si es posible optimizar cosas:
+  * ¿Mi sitio tiene un **sistema de caché**? ¿He verificado si la caché funciona correctamente?\
+Si no, instale un sistema de caché en forma de extensión a añadir al sitio o un sistema más agresivo y
+eficaz como Litespeed. \
+Piense en probar que la caché funcione correctamente. Muy a menudo, nos contentamos con instalar un módulo de caché
+pensando que funciona correctamente. Pero a veces configuraciones adicionales son necesarias.
+  * ¿Mi sistema de **caché no es contraproducente**?\
+Pruebe activando y desactivando la caché, compare los dos. En los sistemas de caché en forma de archivo,
+si los archivos se acumulan sin purga de la caché, puede ocurrir que un sitio con caché se vuelva más lento que sin
+caché. Una purga regular de la caché es importante. Especialmente en extensiones que generan una carpeta `cache`
+en el alojamiento que puede contener potencialmente millones de archivos si no se purga regularmente.
+  * ¿Estoy usando una **versión reciente de PHP**?\
+Esto se puede verificar en la herramienta [seleccionar una versión de PHP](/cpanel/logiciels/hebergement-php-multi-version).
+Las versiones recientes de PHP son más rápidas y consumen menos recursos.
+  * ¿El **opcache** está bien activado en la herramienta [seleccionar una versión de PHP](/cpanel/logiciels/hebergement-php-multi-version)?\
+opcache hace una enorme diferencia. Es muy importante que esté activo en un sitio en producción.
+  * ¿Cuál es el **tamaño de mi base de datos**? Si la base de datos tiene varios cientos de megas, ¿tengo la
+posibilidad de aligerarla?\
+Por ejemplo, vaciando tablas de logs o de historial. Esto se puede verificar con
+[phpMyAdmin](/cpanel/bases-de-donnees/phpmyadmin), mirando las tablas y ordenando por tamaño. Luego haga una
+búsqueda sobre el nombre de la tabla, según el CMS que utilice, para ver para qué sirve y si se puede
+vaciar.
+
+Por otro lado, si tiene un sitio que no tiene muchas visitas, que no debería consumir mucho y nota
+que el consumo (CPU, memoria, IO) se dispara, **es anormal**.
+
+En ese caso, puede venir de una de las siguientes cosas:
+  * El sitio web está **pirateado**.\
+Procesos maliciosos se ejecutan en su alojamiento y consumen todos sus recursos. Verifique esto yendo
+a ver en su alojamiento si no ve archivos nuevos, con nombres sospechosos. Si tiene soluciones
+antivirus en sus sitios, ejecute análisis y escaneos.
+  * Algo no va bien con el sitio.\
+Si ha instalado cosas nuevas recientemente, comience por desactivarlas si el problema es reciente.
+Desactive progresivamente lo que ha instalado recientemente para ver si el uso vuelve a ser coherente. Si es el caso,
+encontrará al culpable (temas, extensiones instaladas) procediendo por eliminación.
+  * Mire en la herramienta **snapshot** los procesos que están en ejecución. ¿Le resultan familiares?
+¿Sabe a qué corresponden estos procesos? A partir de ahí, puede deducir qué causa el problema en el sitio/alojamiento.
+  * Verifique sus [tareas programadas (cron)](/cpanel/outils-avances/tache-planifiee-cron) y sus copias de seguridad, especialmente si nota una regularidad en los picos de consumo.
+
+La segunda pregunta a hacerse es: ¿tengo **varios sitios** en la misma cuenta de alojamiento? ¿Puedo tomar una
+segunda cuenta de alojamiento y migrar una parte de los sitios a ella para **equilibrar** la carga?
+
+En el caso de que tenga varios sitios web en la misma cuenta de alojamiento y que el conjunto de estos sitios reciba
+un tráfico web medio, es posible contratar una segunda cuenta de alojamiento y luego migrar una parte de los sitios
+a ella.
+
+Esto aligerará la primera cuenta de alojamiento, dispondrá de los recursos de dos cuentas de alojamiento para
+alojar todos sus sitios.
+
+Sin embargo, esto no funcionará si:
+  * solo tiene un sitio web, no será posible hacer una separación de sitios.
+  * o si tiene varios sitios web, pero el problema de consumo está únicamente relacionado con la actividad de **un
+solo sitio**. Es decir, si tiene 5 sitios web en una misma cuenta de alojamiento, que 1 sitio tiene muchas visitas,
+pero que los otros 4 tienen un número de visitas anecdótico, no servirá de nada aislar los otros 4 sitios en una
+segunda cuenta: casi no consumen nada.
+
+Para que una separación de sitios en varias cuentas de alojamiento sea útil y eficaz, es necesario que el
+consumo del alojamiento provenga de la actividad de todos estos sitios (y no solo de 1 sitio).
+
+## Lista de verificación de problemas de saturación
+
+### Consumo anormal de CPU
+
+La lista de verificaciones corresponde a problemas de saturación de CPU.
+
+#### ¿Estoy usando una versión reciente de PHP?
+
+PHP 5.6 es 3-4 veces más lento que PHP 7. Verifique su versión de PHP con la herramienta
+[Seleccionar una versión de PHP](/cpanel/logiciels/hebergement-php-multi-version) en cPanel.
+Intente usar una versión reciente de PHP si su sitio lo permite.
+
+#### ¿El `opcache` está bien activo?
+
+opcache hace una enorme diferencia en el rendimiento de PHP, verifique que el módulo esté activo con la herramienta
+[Seleccionar una versión de PHP](/cpanel/logiciels/hebergement-php-multi-version) en cPanel.
+
+#### ¿Tengo más visitas de lo habitual? ¿Mi sitio se ha hecho viral?
+
+Mire en sus herramientas de estadísticas (use AWStats si es necesario) si su sitio no tiene más visitas
+de lo habitual. Basta con que un influencer publique uno de sus artículos para tener miles de visitantes
+simultáneos.
+
+Verifique también si no son robots o sistemas automatizados los que visitan / escanean / atacan su sitio.
+
+Si sospecha que se trata de un ataque DOS por ejemplo, puede activar protecciones adicionales
+con [Tiger Protect](/cpanel/o2switch/tiger-protect-waf).
+
+#### ¿Tengo un sistema de caché en mi sitio? ¿Lo he probado?
+
+Si no tiene un sistema de caché en su sitio, instale uno. Puede ser en forma de extensión
+como [WP Super Cache](https://fr.wordpress.org/plugins/wp-super-cache/), o incluso [WP Rocket](https://wp-rocket.me/fr/).
+
+O una caché de servidor un poco más agresiva como [Litespeed](/cpanel/o2switch/litespeed-cache-webadc).
+
+#### ¿Tengo un proceso que está bloqueado en un bucle infinito?
+
+Si hay un error en el código, en una mala condición de salida de un bucle por ejemplo, puede suceder que un
+proceso quede bloqueado en un bucle infinito.
+
+En ese caso, el proceso estará bloqueado permanentemente al 100% de uso de CPU. Si varios procesos de este tipo se
+ejecutan al mismo tiempo, esto puede saturar rápidamente el alojamiento.
+
+La mejor manera de verificar esto es conectarse por [SSH](/guides/webmastering/connexion-ssh) al alojamiento.
+
+Luego ejecutar un comando como `top` o `ps -ef` para listar los procesos en ejecución. Luego, observar
+esto durante algunas decenas de segundos.
+
+Se dará cuenta rápidamente si un proceso está bloqueado al 100% de uso de CPU.
+
+Si tiene este tipo de proceso, entonces puede:
+  * anotar el nombre del proceso y el archivo asociado
+  * ejecutar un `strace -f -s 256 -p {PID}` donde \{PID\} se reemplazará por el PID del proceso a vigilar. Manténgalo abierto algunos segundos y luego corte con `CTRL + C`. Esto dará una idea de lo que "hace" el proceso bloqueado.
+  * matar el proceso con `kill -9 {PID}`
+  * investigar en el código responsable para corregir el problema
+
+### Consumo anormal de IO
+
+#### ¿Estoy haciendo copias de seguridad? ¿Cuándo se ejecutan?
+
+Si hace copias de seguridad, ejecútelas en períodos de baja actividad como la noche por ejemplo
+
+#### ¿Tengo un directorio de caché en mi sitio? ¿Lo he purgado recientemente?
+
+Una caché almacenada en forma de archivos puede ser contraproducente y generar IO masivas si no se purga
+regularmente. Si no ha vaciado su caché recientemente, púrguelo.
+
+
+### Número de procesos
+
+#### ¿He verificado los procesos que se ejecutaban en mi alojamiento?
+
+Lo primero que hay que hacer cuando hay un problema con el número de procesos es listar los procesos ejecutados
+en el instante T en el alojamiento.
+
+Para ello, hay que conectarse por [SSH](/guides/webmastering/connexion-ssh) al alojamiento.
+
+Luego ejecutar un comando como `top` o `ps -ef`. Luego, verificar durante 1-2 minutos la actividad de los procesos.
+Mire cuáles son los procesos que se ejecutan. ¿Es normal? ¿Corresponde a los procesos que
+suele ver? ¿Qué está ejecutando los procesos concernidos?
+
+#### ¿Tengo muchas cuentas de correo? ¿O una dirección con muchas carpetas?
+
+Hay 1 proceso IMAP que se genera en el alojamiento por cada carpeta que está sincronizada en IMAP con un
+cliente de correo.
+
+Si ha creado 10 cuentas de correo, que las 10 cuentas tienen 3 carpetas (recepción, nuevo mensaje, spam) y que
+los 10 usuarios están conectados con un cliente de correo, entonces tendrá 30 procesos activos solo para
+los correos.
+
+#### ¿Tengo una tarea cron que se ejecuta demasiado frecuentemente o que genera una infinidad de procesos?
+
+Un error común es crear una tarea cron que se ejecuta cada minuto y que lanza un proceso que tarda
+más de 1 minuto en interrumpirse. O un proceso que nunca se interrumpe en modo "daemon" como un servicio por
+ejemplo.
+
+Esto provoca una acumulación de procesos. Al cabo de cierto tiempo, habrá errores indicando que ya no es
+posible generar nuevos procesos. Esto puede causar errores 503.
+
+Puede usar el comando `flock` para asegurarse de que un proceso, definido como tarea cron, se ejecute
+solo una vez en paralelo. Se dan ejemplos en la página de documentación de las
+[tareas cron](/cpanel/outils-avances/tache-planifiee-cron).
+
+### Verificaciones genéricas
+
+Estas verificaciones son más genéricas y pueden servir para corregir problemas que entran en varias categorías
+diferentes.
+
+#### ¿He hecho una gran modificación recientemente? ¿Qué he instalado de nuevo o actualizado?
+
+Intente volver atrás, progresivamente, en las últimas grandes operaciones que pudo haber hecho en
+el alojamiento o en la instalación de extensiones particulares, especialmente si el problema es reciente: el problema
+ciertamente fue introducido tras una modificación efectuada.
+
+#### ¿Tengo tareas cron u operaciones ejecutadas a intervalos regulares?
+
+Generalmente las [tareas cron](/cpanel/outils-avances/tache-planifiee-cron) consumen CPU, ya que las tareas que se
+ejecutan son a menudo tareas pesadas como la generación de una copia de seguridad.
+
+Mire si el aspecto de la curva de consumo parece indicar que es algo ejecutado a intervalos regulares.
+
+Compare esto con los cron que tiene en cPanel. Tenga en cuenta que algunos CMS tienen sus propios sistemas de cron,
+como wpcron para WordPress, ejecutados independientemente de lo que haya podido configurar en cPanel también.
+
+Verifique esto también. Verifique también la periodicidad de los cron, si están configurados cada minuto, entonces
+vea si es posible reducir eso.
+
+#### ¿He verificado si mi sitio no ha sido pirateado?
+
+Procesos maliciosos pueden estar en el origen de un consumo anormal en su alojamiento.
+
+Conéctese a su alojamiento, dé un vistazo a sus archivos, buscando archivos con nombres
+sospechosos, fuera de lo normal.
+
+En su alojamiento, también puede ejecutar un escaneo [Imunify](/cpanel/securite/antivirus-imunify).
+
+También puede hacer escaneos en línea con herramientas como sucuri site check.
+
+#### ¿Estoy usando la última versión del CMS / extensión / tema que utilizo?
+
+Si no está usando la última versión de las herramientas que ha desplegado en su alojamiento, mire si es posible hacer una actualización. Las actualizaciones corrigen problemas, esto también puede corregir problemas relacionados con el rendimiento.
+
+#### ¿He mirado los logs de error de mi aplicación o de PHP?
+
+Si su aplicación genera un archivo de log, ábralo para verificar los últimos errores. Active y verifique también los errores PHP. Verifique también los logs de errores web.

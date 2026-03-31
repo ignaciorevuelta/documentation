@@ -1,0 +1,84 @@
+---
+title: ¿Como importar una base de datos grande?
+sidebar_label: Importar una base grande
+description: Este tutorial explica como importar una base de datos MySQL grande en un alojamiento o2switch, mediante linea de comandos SSH
+tags:
+  - guides
+  - base de datos
+  - import
+---
+
+# ¿Como importar una base de datos MySQL grande?
+Puede importar bases de datos de pequeno o mediano tamano (250 MB) desde
+la [herramienta PhpMyAdmin](/cpanel/bases-de-donnees/phpmyadmin) que se encuentra en la seccion de bases de datos de cPanel.
+
+Sin embargo, la [herramienta PhpMyAdmin](/cpanel/bases-de-donnees/phpmyadmin) no es adecuada para importar bases de datos
+de mas de 250 MB. Para bases de datos voluminosas, **hay que importarlas por linea de comandos** con el comando
+mysql directamente.
+
+Este tutorial explica **como importar un archivo SQL grande** en una base de datos MySQL con el comando `mysql`
+por linea de comandos en el **[alojamiento web](https://www.o2switch.fr/hebergement-illimite/)** o2switch
+
+El primer paso es **crear una base de datos vacia** mediante la [herramienta bases de datos MySQL de
+cPanel](/cpanel/bases-de-donnees/mysql). El archivo de respaldo SQL se importara en esta base de datos vacia.
+Si ya tiene una base de datos, puede omitir este paso.
+
+<Image
+    src="/img/docs/guides/base-de-donnees/o2switch-creer-bases-donnees.png"
+    title="Creacion de una nueva base de datos"
+    caption="Creacion de una nueva base de datos en la que se importara el respaldo/archivo SQL"
+    alt="Captura de pantalla del formulario de creacion de una nueva base de datos"
+/>
+
+El segundo paso es **enviar su archivo SQL grande al alojamiento**. Hay varios metodos para hacer esto:
+  * puede enviarlo por FTP con la ayuda de [FileZilla](/guides/configuration-logiciel) por
+    ejemplo
+  * o bien utilizar el [administrador de archivos de cPanel](/cpanel/fichiers/gestionnaire-fichiers-web), que es una
+    herramienta de apoyo muy practica en casos como este
+
+Envie el archivo directamente a la **raiz de su alojamiento**, para que sea mas facil de gestionar durante la
+fase de importacion.
+
+<Image
+    src="/img/docs/guides/base-de-donnees/import-grosse-base-donnees-1.png"
+    title="Envio del archivo SQL grande a importar con la herramienta Administrador de Archivos"
+    caption="Envio del archivo SQL con la herramienta Administrador de Archivos de cPanel"
+    alt="Captura de pantalla del administrador de archivos de cPanel para el envio de un archivo grande"
+/>
+
+Finalmente, hay que ir a la [herramienta Terminal de cPanel](/cpanel/outils-avances/terminal-ssh-web) para **importar la
+base de datos por linea de comandos**. Para ello, utilizaremos el **comando mysql**.
+
+```bash
+# Exemple 1 d'importation avec la commande mysql
+# L'option -p est bien collé au mot de passe
+# Si votre mot de passe contient des caractères spéciaux, utilisez la commande 2
+mysql -u identifiantCpanel -pMotDePasseCpanel nom_de_la_base_de_donnes < ~/nom_du_fichier.sql
+
+# Exemple 2 d'importation avec la commande mysql
+# Le mot de passe sera demandé de manière intéractive
+mysql -u identifiantCpanel -p nom_de_la_base_de_donnes < ~/nom_du_fichier.sql
+```
+
+Algunos detalles adicionales sobre los comandos:
+  * `mysql` es el nombre del comando a ejecutar. Es una utilidad que permite, entre otras cosas, importar respaldos
+    de bases de datos
+  * `opcion -u` permite indicar el identificador a utilizar para trabajar en la base de datos. No puede
+    trabajar en una base de datos sin identificarse primero. Lo mas sencillo es usar el **mismo identificador
+    que utiliza para conectarse a cPanel**
+  * `opcion -p` permite indicar la contrasena. Con el identificador de cPanel, es la **misma contrasena que
+    cPanel** la que debe indicar. Con esta opcion, tiene dos posibilidades:
+    * Si su contrasena es alfanumerica, puede **pegar la opcion `-p` a su contrasena** directamente en la linea de comandos como en el ejemplo 1.
+    * Si su contrasena contiene caracteres especiales, use el ejemplo 2 anadiendo solo `-p`, la contrasena se pedira
+    mas tarde.
+  * Luego, debe indicar el nombre de la base de datos **en la que desea importar su
+    respaldo/archivo SQL**, que corresponde al nombre de la base creada en el paso 1 por ejemplo.
+  * `< ~/nom_du_archivo.sql` corresponde a la ruta hacia su archivo SQL, que debio colocar en la raiz del
+    alojamiento si siguio esta guia.
+
+<Image
+    src="/img/docs/guides/base-de-donnees/o2switch-importer-grosse-base-mysql.png"
+    title="Importacion de una base de datos voluminosa con la herramienta Terminal de cPanel"
+    caption="Importacion de la base de datos grande con la herramienta Terminal y el comando mysql"
+    alt="Captura de pantalla del terminal con los comandos a ejecutar para importar una base de datos"
+/>

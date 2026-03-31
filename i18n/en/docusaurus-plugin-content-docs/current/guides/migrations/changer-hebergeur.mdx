@@ -1,0 +1,245 @@
+---
+title: Tutorial to switch web hosting providers and transfer your site
+sidebar_label: Switch hosting provider
+description: This tutorial explains how to migrate a website from one host to another web hosting. Domain transfer procedure included.
+image: /img/docs/guides/migrations/migration-configurer-domaine.png
+tags:
+  - guides
+  - migration
+---
+# How to switch web hosting providers and transfer your site?
+
+If you have hosting with a third-party host and want to **migrate your website to your o2switch hosting**, in order to switch web hosting providers while avoiding service interruption, you can follow this guide.
+
+The tutorial assumes that you **have already ordered a hosting account** and that you have already received all access credentials in the `Welcome to o2switch` email. If this is not yet the case, then the first step is to [order o2switch web hosting](https://clients.o2switch.fr/commander).
+
+:::info[More specific versions of this guide]
+There are more specific and comprehensive versions of this guide:
+* [Transfer a WordPress site from OVH to o2switch](/guides/migrations/transferer-site-wordpress-ovh-vers-o2switch)
+:::
+
+## Steps to transfer a website
+
+To transfer a website from one hosting to another while avoiding service interruption, the main idea is to **transfer the site data** and reinstall the site **before pointing the domain to the new hosting**.
+
+The domain pointing operation or complete domain transfer **must be the last step in the migration process**.
+
+In summary, you need to follow these steps:
+
+<Badge text="1" /> Order a hosting plan; if you want to transfer your domain name, choose the plan with a domain and enter your existing domain
+
+<Badge text="2" /> Retrieve all your data using an [FTP client](/guides/configuration-logiciel/filezilla) from your previous provider
+
+<Badge text="3" /> Retrieve a copy of your databases by exporting with [PhpMyAdmin](/cpanel/bases-de-donnees/phpmyadmin) for example
+
+<Badge text="4" /> Upload your data to your o2switch hosting, in the "public_html" folder if it is your main domain
+
+<Badge text="5" /> Create a database, a user, and grant the user permissions on the database (with the [MySQL databases tool](/cpanel/bases-de-donnees/mysql))
+
+<Badge text="6" /> Import a copy of your database with [PhpMyAdmin](/cpanel/bases-de-donnees/phpmyadmin)
+
+<Badge text="7" /> [Modify the configuration file](/cpanel/fichiers/gestionnaire-fichiers-web) of your site, for example the `wp-config.php` for WordPress, to specify the new database connection parameters
+
+<Badge text="8" /> Test that the reinstalled site works correctly using the technical address provided with the hosting (the address in the format `identifier.odns.fr`)
+
+<Badge text="9" /> If you have email accounts, recreate the email accounts you had using the [email accounts tool](/cpanel/emails/adresse-email) in cPanel
+
+<Badge text="10" /> [Configure your email clients](/guides/configuration-logiciel/) (Outlook, Thunderbird)
+
+<Badge text="11" /> Make a [DNS change](/nom-de-domaine/changer-dns) at your provider to specify our servers `ns1.o2switch.net` and `ns2.o2switch.net`. 24 hours later the domain will point to your hosting
+
+<Badge text="12" /> Make sure everything works and correct (immediately) if needed
+
+<Badge text="13" /> Make the [domain transfer](/nom-de-domaine/code-transfert) request if you wish
+
+
+## Transfer your websites
+
+The first step is to **pre-install your websites on your o2switch hosting**, using your credentials and the temporary address you received in the `Welcome to o2switch` email. The temporary or technical address is in the format `your-identifier.odns.fr`.
+
+<Image
+    src="/img/docs/guides/cpanel/mail-bienvenue-o2switch.png"
+    title="The Welcome to o2switch email with cPanel credentials"
+    caption="The Welcome to o2switch email contains all access credentials for cPanel"
+    alt="Screenshot of the Welcome to o2switch email"
+/>
+
+The process for migrating a website varies depending on the type of site you have:
+  * Is it a CMS, a hand-coded site?
+  * Or a site built using software or a CMS like WordPress?
+
+Below is the **generic procedure** for transferring a website; further in this guide you will find more specific procedures (for WordPress, Joomla and other well-known systems).
+
+### Configure the domain on cPanel
+
+The first step for installing your website is to **configure your domain name** on your cPanel hosting. Two cases are possible:
+  * it is your main domain name, specified during your order, in which case you don't need to do anything as this domain is already associated with your cPanel hosting
+  * it is an additional domain or an order without a domain. In this case, you need to use the [configured domains tool](/cpanel/domaines/configuration-domaine) of your cPanel account to **associate your domain name with a directory on your hosting**.
+
+<Image
+    src="/img/docs/guides/migrations/migration-configurer-domaine.png"
+    title="Domain name configuration on cPanel"
+    caption="You need to configure the domain name on cPanel with the Configured Domains tool"
+    alt="Screenshot of the Configured Domains tool on cPanel"
+/>
+
+Pay attention to the `document root`: this is the folder where you will need to send your website files.
+
+### Retrieve and upload your data
+
+You then need to **retrieve all the data** currently at your current provider. To do this, you need to use an FTP client to connect to your remote server.
+
+An **FTP client** is software that allows you to connect to a hosting server using the FTP protocol and **allows you to send and retrieve files in bulk**.
+
+We recommend [Filezilla](https://filezilla-project.org/download.php?type=client) which is a well-known, easy-to-use and reliable FTP client.
+
+Start by **connecting to your current provider with Filezilla**, the software will ask for 3 parameters, normally provided by your provider (look in the very first messages received or request new access):
+  * Host: generally your site address, or ftp.yourSite.com
+  * Login: a connection identifier
+  * Password: a password for your FTP account
+
+Once connected, you will need to retrieve all your website files to your computer. You will need to drag and drop the site files from the remote server (right panel in Filezilla) to your computer (left panel in Filezilla).
+
+Then you need to do the reverse operation, meaning **send the files from your computer to your o2switch hosting**. To do this, add a new site in Filezilla with the o2switch settings this time. These settings are provided in the `Welcome to o2switch` email. You can refer to the guide [Configure and understand Filezilla](/guides/configuration-logiciel/filezilla).
+
+Then drag and drop from left to right this time.
+
+<Image
+    src="/img/docs/guides/configuration-logiciel/filezilla-transfert-complet.png"
+    title="Illustration of the different zones in Filezilla"
+    caption="Explanations of the different zones in the FTP software Filezilla"
+    alt="Annotated screenshot of the FTP software Filezilla showing the different zones"
+/>
+
+### Reimport MySQL databases
+
+If you have a modern site using a CMS like Joomla or WordPress, you will need to **retrieve your databases** and then **reimport them on your o2switch hosting**.
+
+To retrieve your databases, look for a PhpMyAdmin tool at your current provider. It allows you to manage your databases and export them for a backup.
+
+Once you have opened this tool, connect *(with the credentials your provider gave you)* then select the database in the left menu, then click on `Export` in the menu near the top of the screen. You should have something similar to:
+
+<Image
+    src="/img/docs/cpanel/bases-de-donnees/sauvegarder-base-de-donnees-phpmyadmin.png"
+    title="How to export a database with phpMyAdmin"
+    caption="First step of the phpMyAdmin backup process"
+    alt="Screenshot of phpMyAdmin explaining how to make a backup"
+/>
+
+If you don't have the "phpMyAdmin" tool, you certainly have an equivalent; look for an option to retrieve a backup, a dump of the database. If you have a .sql, .sql.tar.gz or even .dump file, it should work.
+
+On your o2switch hosting, you now need to:
+  * Create a new database
+  * Create a MySQL user with a password
+  * Grant permissions to the user on the database
+
+All of this is done with the [MySQL Databases tool on the hosting](/cpanel/bases-de-donnees/mysql).
+
+Then you need to import the backup copy of your database (retrieved in the previous step) into the new empty database you just created on cPanel.
+
+This is done with the [PhpMyAdmin tool](/cpanel/bases-de-donnees/phpmyadmin) on your cPanel hosting. This time, click on the database name then use the `Import` option.
+
+<Image
+    src="/img/docs/cpanel/bases-de-donnees/phpmyadmin-import-base-de-donnees.png"
+    title="Import an SQL file in phpMyAdmin"
+    caption="Importing the database backup in phpMyAdmin"
+    alt="Screenshot of phpMyAdmin explaining how to import a backup file"
+/>
+
+### Update the site configuration file
+
+You will certainly need to modify your website's configuration files, such as the database connection information.
+
+Note that this configuration depends on the content management system you use for your website:
+
+<Badge text="A" /> If you have a WordPress site, you will need to modify the `wp-config.php` file at the root of your site and update the database connection parameters. For example:
+
+```php
+define('DB_NAME', 'cpanelLogin_yourDatabaseName');
+define('DB_USER', 'cpanelLogin_yourUsername');
+define('DB_PASSWORD', 'password');
+define('DB_HOST', 'localhost');
+```
+
+<Badge text="B" /> If you have a Joomla site, you will need to modify the `configuration.php` file at the root of the site. For example:
+
+```php
+// essential to modify the following elements
+public $dbtype = 'mysql';
+public $host = 'localhost';
+public $user = 'cpanelLogin_yourUsername';
+public $password = 'password';
+public $db = 'cpanelLogin_yourDatabaseName';
+public $dbprefix = 'jos_';
+
+// absolute path to Joomla's logs and tmp directories
+// if this is wrong, you may get a 500 error
+public $log_path = '/home/cpanelLogin/public_html/logs';
+public $tmp_path = '/home/cpanelLogin/public_html/joomla16/tmp';
+
+// optional (you can leave default, empty)
+// do not put your cPanel login/password here
+// if you want to fill this in, create a secondary FTP access
+// with the "FTP accounts" tool
+public $ftp_host = '127.0.0.1';
+public $ftp_port = '21';
+public $ftp_user = 'ftpLogin';
+public $ftp_pass = 'ftpPassword';
+public $ftp_root = 'siteDirectory';
+```
+
+<Badge text="C" /> Otherwise, look for a `config.php` file or `settings.php` or `connexion.php` (or something similar).
+
+To help find this file, you can open any PHP file from your website and look at the first lines. Very often, you will find an `include(conf.php)` indicating where the configuration file is located (which must be loaded on most of your pages, in the headers).
+
+### Test the site functionality
+
+The deployment of your website and its configuration should now be complete. You can test that it works correctly using the temporary address provided in your welcome email.
+
+:::warning
+Be careful, not all sites or CMS will work with the temporary address provided because they detect that it is not the "real" site address and perform a redirect.
+
+For example, you can only test the homepage of a WordPress site, as secondary links will point to your actual domain (which does not yet point to your hosting).
+
+If you really want to test this, you can [modify your hosts file](http://www.commentcamarche.net/faq/5993-modifier-son-fichier-hosts) on your computer to make it "believe" that your site is hosted on our servers (before making the actual transfer).
+:::
+
+## Email configuration
+
+Once your site is online and before making the final DNS change, you can create all your email addresses in advance on your cPanel account to generate server-side configurations and not lose any email during the DNS change process.
+
+To do this, you can consult these tutorials:
+  * [Create email addresses on o2switch hosting](/cpanel/emails/adresse-email)
+  * [Configure your email client](/guides/emails/client/)
+
+## Domain name pointing
+
+When you have pre-installed your website, tested that it works correctly, and created your email addresses in advance on your cPanel hosting, you need to point the domain name to your hosting. We recommend doing this in two steps:
+  - first a DNS change to point the domain to our servers (this takes about 24 hours on average)
+  - then (if you wish), a complete domain name transfer (can take between 5 and 7 days, a delay that depends on your domain provider who must confirm the operation)
+
+During either of these operations, your site remains always accessible. During the DNS change step, visitors (and emails) will arrive randomly for 24 hours at your old provider or at o2switch (but if emails and sites are configured on "both sides", there is no loss or very little).
+
+During the complete domain transfer, the domain points where it is configured; the operation is more administrative than technical.
+
+### DNS server change
+
+For the DNS change, you must specify our DNS servers which are `ns1.o2switch.net` and `ns2.o2switch.net`. Most hosts offer a tool directly accessible from the client area to make this change (look for a "change DNS servers" tool).
+
+You can check the documentation page explaining how to make this change with most well-known hosts (OVH, 1&1, BookMyName, etc.): [How to change DNS servers at my registrar?](/nom-de-domaine/changer-dns/)
+
+### Complete domain name transfer
+
+For the complete domain name transfer, simply reply to the "domain transfer" email you received from o2switch during your order with your `transfer code` and confirmation that your domain is unlocked.
+
+You can find this information in your client file at your domain provider or on request.
+
+You can consult our guide explaining this process with most well-known providers: [How to unlock and retrieve the transfer code](/nom-de-domaine/code-transfert/)
+
+If you did not receive your "domain transfer" email, make sure the domain name is properly ordered in your client file or associated with your hosting plan.
+
+## Conclusion
+
+The transfer of your website, email addresses and domain name is now complete. If you followed this guide and properly tested everything in advance, you should not have any problems.
+
+If you are having trouble transferring your site or if you think information is missing from this guide, do not hesitate to [contact support](https://www.o2switch.fr/support-hebergeur/).

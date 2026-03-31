@@ -1,0 +1,80 @@
+---
+title: Create a subdomain
+sidebar_label: Subdomains
+description: This tutorial explains how to manage and create subdomains on an o2switch web hosting space
+image: /img/docs/tools/subdomains.png
+tags:
+  - cpanel
+  - shared hosting
+  - unique offer
+  - scale'up offer
+  - domains
+  - subdomain
+---
+import ToolCard from '@site/src/components/ToolCard';
+import Image from '@site/src/components/Image';
+import CpanelIcon from '@site/src/components/CpanelIcon';
+import PreviewToolCard from '@site/src/components/PreviewToolCard';
+import YoutubeVideo from "@site/src/components/YoutubeVideo";
+
+
+# Create and manage subdomains
+
+The **subdomains** tool allows you to add and manage subdomains on your shared hosting space,
+i.e. domains in the form: `something.your-site.com`.
+
+A subdomain can be useful to create test addresses, without needing to order additional domain
+names. Or it can be used to logically divide your website, for example by having your
+main site on `my-domain.com` and a blog on `blog.my-domain.com`.
+
+<PreviewToolCard tool='subdomains' />
+
+## Video presentation
+
+In this video tutorial, we see how to create subdomains from cPanel and what the common uses of subdomains are.
+
+<YoutubeVideo id='297c_of9qxM' title="How to create a subdomain?"/>
+
+## Configure a subdomain
+
+To add a subdomain, go to the **subdomains** tool located in the **domains** category in cPanel and fill in the following parameters:
+  * `Subdomain`: the subdomain you want to add, for example `blog` in this case.
+  * `Domain`: select the site on which you want to create this subdomain. If the address of the site on which you want to create the subdomain does not appear in the dropdown list, you must first add your domain with the cPanel [configured domains tool](/cpanel/domaines/configuration-domaine).
+  * `Document root`: the folder that will contain the files of your subdomain. We recommend leaving the value that is pre-filled by default.
+
+:::info
+For the subdomain to work correctly, your domain name (or at least the subdomain) must point to
+our servers. To do this, you can make a [DNS change](/nom-de-domaine).
+:::
+
+<Image
+    src="/img/docs/cpanel/domaines/configurer-sous-domaine.png"
+    title="Adding a subdomain to the o2switch hosting"
+    caption="Subdomain creation form on o2switch hosting"
+    alt="Screenshot of the subdomain creation tool on o2switch hosting"
+/>
+
+## Manage existing subdomains
+
+You can manage existing subdomains, you can delete them, redirect to another site
+(with the `manage` link) or change the directory that the domain points to on your space.
+
+<Image
+    src="/img/docs/cpanel/domaines/modifier-sous-domaine.png"
+    title="Modify a subdomain on o2switch hosting"
+    caption="Managing your subdomains and modifying the root directory"
+    alt="Screenshot of the subdomain editing tool on o2switch hosting"
+/>
+
+
+## Special subdomains
+
+You may have noticed that there are subdomains present that you did not create and that you
+cannot delete.
+
+These are special subdomains, created by cPanel for its own internal needs.
+
+For example, if the technical domain linked to your hosting is `dojo0001.odns.fr` and if you configure
+the domain name `my-domain.com` then cPanel will also create a subdomain in the form
+`my-domaincom.dojo0001.odns.fr`. You can ignore it, it does not affect the operation of your domain.
+

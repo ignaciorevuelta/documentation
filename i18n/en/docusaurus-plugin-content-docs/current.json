@@ -1,0 +1,230 @@
+{
+  "version.label": {
+    "message": "Next",
+    "description": "The label for version current"
+  },
+  "sidebar.domainSidebar.category.Nom de domaine": {
+    "message": "Domain name",
+    "description": "The label for category 'Nom de domaine' in sidebar 'domainSidebar'"
+  },
+  "sidebar.domainSidebar.category.Changement de DNS": {
+    "message": "DNS change",
+    "description": "The label for category 'Changement de DNS' in sidebar 'domainSidebar'"
+  },
+  "sidebar.domainSidebar.category.Code de transfert": {
+    "message": "Transfer code",
+    "description": "The label for category 'Code de transfert' in sidebar 'domainSidebar'"
+  },
+  "sidebar.domainSidebar.link.Accueil": {
+    "message": "Home",
+    "description": "The label for link 'Accueil' in sidebar 'domainSidebar', linking to '/'"
+  },
+  "sidebar.domainSidebar.link.Hébergement web": {
+    "message": "Web hosting",
+    "description": "The label for link 'Hébergement web' in sidebar 'domainSidebar', linking to '/cpanel'"
+  },
+  "sidebar.domainSidebar.link.Espace client": {
+    "message": "Client area",
+    "description": "The label for link 'Espace client' in sidebar 'domainSidebar', linking to '/espace-client'"
+  },
+  "sidebar.domainSidebar.link.Guides & Tutoriels": {
+    "message": "Guides & Tutorials",
+    "description": "The label for link 'Guides & Tutoriels' in sidebar 'domainSidebar', linking to '/guides'"
+  },
+  "sidebar.domainSidebar.link.Questions Fréquentes": {
+    "message": "FAQ",
+    "description": "The label for link 'Questions Fréquentes' in sidebar 'domainSidebar', linking to '/questions'"
+  },
+  "sidebar.guideSidebar.category.Guides & Tutoriels": {
+    "message": "Guides & Tutorials",
+    "description": "The label for category 'Guides & Tutoriels' in sidebar 'guideSidebar'"
+  },
+  "sidebar.guideSidebar.category.Base de données": {
+    "message": "Database",
+    "description": "The label for category 'Base de données' in sidebar 'guideSidebar'"
+  },
+  "sidebar.guideSidebar.category.Configuration logiciel": {
+    "message": "Software configuration",
+    "description": "The label for category 'Configuration logiciel' in sidebar 'guideSidebar'"
+  },
+  "sidebar.guideSidebar.category.cPanel": {
+    "message": "cPanel",
+    "description": "The label for category 'cPanel' in sidebar 'guideSidebar'"
+  },
+  "sidebar.guideSidebar.category.Emails": {
+    "message": "Emails",
+    "description": "The label for category 'Emails' in sidebar 'guideSidebar'"
+  },
+  "sidebar.guideSidebar.category.Logiciel de Messagerie": {
+    "message": "Email client",
+    "description": "The label for category 'Logiciel de Messagerie' in sidebar 'guideSidebar'"
+  },
+  "sidebar.guideSidebar.category.Migration de site": {
+    "message": "Site migration",
+    "description": "The label for category 'Migration de site' in sidebar 'guideSidebar'"
+  },
+  "sidebar.guideSidebar.category.Langages": {
+    "message": "Languages",
+    "description": "The label for category 'Langages' in sidebar 'guideSidebar'"
+  },
+  "sidebar.guideSidebar.category.NodeJS": {
+    "message": "NodeJS",
+    "description": "The label for category 'NodeJS' in sidebar 'guideSidebar'"
+  },
+  "sidebar.guideSidebar.category.PHP": {
+    "message": "PHP",
+    "description": "The label for category 'PHP' in sidebar 'guideSidebar'"
+  },
+  "sidebar.guideSidebar.category.Webmastering": {
+    "message": "Webmastering",
+    "description": "The label for category 'Webmastering' in sidebar 'guideSidebar'"
+  },
+  "sidebar.guideSidebar.category.WordPress": {
+    "message": "WordPress",
+    "description": "The label for category 'WordPress' in sidebar 'guideSidebar'"
+  },
+  "sidebar.guideSidebar.link.Accueil": {
+    "message": "Home",
+    "description": "The label for link 'Accueil' in sidebar 'guideSidebar', linking to '/'"
+  },
+  "sidebar.guideSidebar.link.Hébergement web": {
+    "message": "Web hosting",
+    "description": "The label for link 'Hébergement web' in sidebar 'guideSidebar', linking to '/cpanel'"
+  },
+  "sidebar.guideSidebar.link.Espace client": {
+    "message": "Client area",
+    "description": "The label for link 'Espace client' in sidebar 'guideSidebar', linking to '/espace-client'"
+  },
+  "sidebar.guideSidebar.link.Nom de domaine": {
+    "message": "Domain name",
+    "description": "The label for link 'Nom de domaine' in sidebar 'guideSidebar', linking to '/nom-de-domaine'"
+  },
+  "sidebar.guideSidebar.link.Questions Fréquentes": {
+    "message": "FAQ",
+    "description": "The label for link 'Questions Fréquentes' in sidebar 'guideSidebar', linking to '/questions'"
+  },
+  "sidebar.guideSidebar.link.Les Outils cPanel": {
+    "message": "cPanel Tools",
+    "description": "The label for link 'Les Outils cPanel' in sidebar 'guideSidebar', linking to '/cpanel'"
+  },
+  "sidebar.guideSidebar.doc.Python": {
+    "message": "Python",
+    "description": "The label for the doc item 'Python' in sidebar 'guideSidebar', linking to the doc cpanel/logiciels/hebergement-python-multi-version"
+  },
+  "sidebar.guideSidebar.doc.Ruby": {
+    "message": "Ruby",
+    "description": "The label for the doc item 'Ruby' in sidebar 'guideSidebar', linking to the doc cpanel/logiciels/hebergement-ruby-multi-version"
+  },
+  "sidebar.customerInterface.category.Espace client": {
+    "message": "Client area",
+    "description": "The label for category 'Espace client' in sidebar 'customerInterface'"
+  },
+  "sidebar.customerInterface.category.Les Offres": {
+    "message": "Plans",
+    "description": "The label for category 'Les Offres' in sidebar 'customerInterface'"
+  },
+  "sidebar.customerInterface.category.Authentification": {
+    "message": "Authentication",
+    "description": "The label for category 'Authentification' in sidebar 'customerInterface'"
+  },
+  "sidebar.customerInterface.category.Commande & Facturation": {
+    "message": "Orders & Billing",
+    "description": "The label for category 'Commande & Facturation' in sidebar 'customerInterface'"
+  },
+  "sidebar.customerInterface.category.Gestion des contacts": {
+    "message": "Contact management",
+    "description": "The label for category 'Gestion des contacts' in sidebar 'customerInterface'"
+  },
+  "sidebar.customerInterface.category.Changement de titulaire": {
+    "message": "Ownership transfer",
+    "description": "The label for category 'Changement de titulaire' in sidebar 'customerInterface'"
+  },
+  "sidebar.customerInterface.link.Accueil": {
+    "message": "Home",
+    "description": "The label for link 'Accueil' in sidebar 'customerInterface', linking to '/'"
+  },
+  "sidebar.customerInterface.link.Hébergement web": {
+    "message": "Web hosting",
+    "description": "The label for link 'Hébergement web' in sidebar 'customerInterface', linking to '/cpanel'"
+  },
+  "sidebar.customerInterface.link.Nom de Domaine": {
+    "message": "Domain name",
+    "description": "The label for link 'Nom de Domaine' in sidebar 'customerInterface', linking to '/nom-de-domaine'"
+  },
+  "sidebar.customerInterface.link.Guides & Tutoriels": {
+    "message": "Guides & Tutorials",
+    "description": "The label for link 'Guides & Tutoriels' in sidebar 'customerInterface', linking to '/guides'"
+  },
+  "sidebar.customerInterface.link.Questions Fréquentes": {
+    "message": "FAQ",
+    "description": "The label for link 'Questions Fréquentes' in sidebar 'customerInterface', linking to '/questions'"
+  },
+  "sidebar.webHosting.category.Hébergement Web": {
+    "message": "Web Hosting",
+    "description": "The label for category 'Hébergement Web' in sidebar 'webHosting'"
+  },
+  "sidebar.webHosting.category.Outils Exclusifs": {
+    "message": "Exclusive Tools",
+    "description": "The label for category 'Outils Exclusifs' in sidebar 'webHosting'"
+  },
+  "sidebar.webHosting.category.Domaines": {
+    "message": "Domains",
+    "description": "The label for category 'Domaines' in sidebar 'webHosting'"
+  },
+  "sidebar.webHosting.category.Emails": {
+    "message": "Emails",
+    "description": "The label for category 'Emails' in sidebar 'webHosting'"
+  },
+  "sidebar.webHosting.category.Bases de données": {
+    "message": "Databases",
+    "description": "The label for category 'Bases de données' in sidebar 'webHosting'"
+  },
+  "sidebar.webHosting.category.Langages": {
+    "message": "Languages",
+    "description": "The label for category 'Langages' in sidebar 'webHosting'"
+  },
+  "sidebar.webHosting.category.Sécurité": {
+    "message": "Security",
+    "description": "The label for category 'Sécurité' in sidebar 'webHosting'"
+  },
+  "sidebar.webHosting.category.Fichiers": {
+    "message": "Files",
+    "description": "The label for category 'Fichiers' in sidebar 'webHosting'"
+  },
+  "sidebar.webHosting.category.Outils": {
+    "message": "Tools",
+    "description": "The label for category 'Outils' in sidebar 'webHosting'"
+  },
+  "sidebar.webHosting.category.Outils Avancés": {
+    "message": "Advanced Tools",
+    "description": "The label for category 'Outils Avancés' in sidebar 'webHosting'"
+  },
+  "sidebar.webHosting.category.Mesures": {
+    "message": "Metrics",
+    "description": "The label for category 'Mesures' in sidebar 'webHosting'"
+  },
+  "sidebar.webHosting.category.Préférences": {
+    "message": "Preferences",
+    "description": "The label for category 'Préférences' in sidebar 'webHosting'"
+  },
+  "sidebar.webHosting.link.Accueil": {
+    "message": "Home",
+    "description": "The label for link 'Accueil' in sidebar 'webHosting', linking to '/'"
+  },
+  "sidebar.webHosting.link.Espace Client": {
+    "message": "Client Area",
+    "description": "The label for link 'Espace Client' in sidebar 'webHosting', linking to '/espace-client'"
+  },
+  "sidebar.webHosting.link.Nom de Domaine": {
+    "message": "Domain Name",
+    "description": "The label for link 'Nom de Domaine' in sidebar 'webHosting', linking to '/nom-de-domaine'"
+  },
+  "sidebar.webHosting.link.Guides & Tutoriels": {
+    "message": "Guides & Tutorials",
+    "description": "The label for link 'Guides & Tutoriels' in sidebar 'webHosting', linking to '/guides'"
+  },
+  "sidebar.webHosting.link.Questions Fréquentes": {
+    "message": "FAQ",
+    "description": "The label for link 'Questions Fréquentes' in sidebar 'webHosting', linking to '/questions'"
+  }
+}

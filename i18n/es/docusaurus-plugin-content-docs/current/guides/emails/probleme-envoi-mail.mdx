@@ -1,0 +1,128 @@
+---
+title: Desbloquear un problema de envio de correo
+sidebar_label: Problema de envio
+description: Este tutorial explica como resolver los problemas de correo comunes en una cuenta cPanel o2switch
+image: /img/docs/guides/emails/client/mail-bienvenue-configuration.png
+tags:
+  - guides
+  - email
+---
+# Desbloquear un problema de envio de correo en o2switch
+
+Cuando configura un cliente de correo, puede enfrentarse al siguiente problema, recibe bien
+sus mensajes, pero no logra enviarlos.
+
+Esto puede deberse a dos cosas diferentes:
+  * un problema durante la configuracion de su software (las configuraciones posibles se detallan mas adelante)
+  * un filtrado a nivel de su red u operador que no autoriza el uso de SMTP de terceros
+
+## Configuracion SMTP
+
+Este tutorial explica como resolver los problemas de correo comunes en una cuenta cPanel o2switch
+
+Cuando tiene un problema durante el envio de mensajes, el primer reflejo consiste en verificar la configuracion de
+su servidor de envio. Estos son los puntos que a menudo bloquean:
+
+### Autenticacion
+
+¿La autenticacion esta bien activada? Se trata de un parametro a menudo presente en forma de casilla de verificacion
+en su software de correo. Muy a menudo, se llama `mi servidor requiere autenticacion` o bien
+`autenticacion: contrasena`.
+
+Cuando esta primera casilla esta marcada, otras opciones se desbloquean. Ya sea:
+  * `usar los mismos parametros que el servidor entrante` en ese caso debe marcar eso
+  * o tiene dos casillas que se desbloquean, una pidiendo un login *(especifique su direccion de correo completa)* y
+    otra una contrasena *(especifique la contrasena de su direccion de correo)*
+
+### Puertos SMTP
+
+Para el servidor de envio, puede utilizar los siguientes puertos:
+  * `25` : la opcion por defecto que deberia funcionar *(requiere que SSL/TLS o "conexion cifrada" este
+    desactivado)*
+  * `26` : un puerto no estandar que ofrecemos y que permite pasar a traves de ciertos filtros. Si su
+    configuracion inicial no funciona, intente cambiar el puerto por el 26 *(requiere que
+    SSL/TLS o "conexion cifrada" este desactivado)*
+  * `465` : configuracion por defecto si utiliza una conexion cifrada. Si tiene este puerto, debe obligatoriamente
+    marcar la casilla "conexion cifrada" o TLS/SSL.
+
+### Nombre de host o direccion de conexion
+
+Otro parametro es el nombre de host o la direccion del servidor de correo. Varias opciones son posibles:
+  * su nombre de dominio, sin www, ni HTTP delante `su-sitio.es`
+  * un subdominio existente `mail.su-sitio.es`
+  * la direccion "bruta" del servidor `kewek.o2switch.net`
+  * su nombre de dominio temporal `algo.odns.fr`
+  * la direccion IP del servidor `109.234.161.42`
+
+En realidad, todo lo que "apunta" hacia su espacio de alojamiento es una configuracion posible. Sin embargo, tenga cuidado
+con las siguientes direcciones que no existen por defecto:
+  * `smtp.su-dominio.es`
+  * `out.su-dominio.es`
+
+Para simplificar, si aloja el sitio web en su espacio de alojamiento, simplemente especifique
+`su-dominio.es`.
+
+Si tiene una configuracion con TLS/SSL, debe `obligatoriamente` especificar la direccion bruta del servidor en el que
+esta (`kewek.o2switch.net` por ejemplo). Si no hace esto, corre el riesgo de tener un mensaje "certificado SSL
+invalido".
+
+La direccion del servidor se puede encontrar en el correo `Bienvenue chez o2switch` o tambien desde su area de cliente
+yendo a los detalles de su [prestacion de alojamiento web](https://www.o2switch.fr/).
+
+<Image
+    src="/img/docs/guides/emails/client/mail-bienvenue-configuration.png"
+    title="El correo Bienvenue chez o2switch contiene toda la configuracion a usar para los correos"
+    caption="El correo bienvenue chez o2switch contiene la configuracion a utilizar"
+    alt="Captura de pantalla del correo enviado por o2switch al abrir una cuenta de alojamiento"
+/>
+
+## Bloqueo por un cortafuegos
+
+Si ha probado todos los parametros anteriores y sigue sin funcionar, probablemente es un bloqueo
+a nivel de su cortafuegos.
+
+Desafortunadamente no podemos hacer mucho para ayudarle con este tema, ya que el bloqueo no es de nuestro lado,
+pero aqui hay algunas pistas a explorar:
+
+### WiFi gratuito
+
+Si utiliza una conexion tipo "WiFi gratuito" o "WiFi de hotel", las configuraciones con mas posibilidades de
+funcionar son las que usan el puerto 25 y la del puerto 465. Si estas dos configuraciones no funcionan,
+no pierda su tiempo y pase directamente al webmail en linea, ya que es muy probable que solo el puerto 80
+*(para la consulta de paginas web)* este abierto.
+
+Si utiliza el webmail, use la direccion especial: `webmail.su-dominio-principal.es` como se explica en
+[esta guia](/guides/emails/webmail/).
+
+### Conexion de empresa
+
+Si esta en una empresa y un administrador de red gestiona la red, preguntele que puertos estan desbloqueados. Si
+no tiene manera de contactar a esta persona, las conexiones en el puerto 25 o en el puerto 465 tienen mas
+posibilidades de funcionar.
+
+Si es necesario, pida a la administracion que ponga todo su dominio en lista blanca.
+
+### Router de internet
+
+En algunos routers de internet, una configuracion por defecto bloquea el uso de SMTP de terceros. Para solucionar este problema,
+conectese a la interfaz de administracion de su router. Para conectarse a la administracion de este
+router:
+  * intente ir a `http://192.168.1.1`
+  * mire en la parte trasera de su router si hay una etiqueta que lo explique
+  * consulte el manual de su router
+  * recupere la direccion de la "puerta de enlace predeterminada" (en linea de comandos, avanzado)
+  * contacte al soporte de su operador para pedirle mas informacion (sobre la interfaz de administracion y
+    los correos)
+
+Cuando este conectado a la administracion del router, busque parametros de seguridad y mire
+si hay una opcion del tipo "impedir el envio de correo via SMTP de terceros".
+
+Si aun no logra quitar esta configuracion en su router, contacte al soporte de su operador o
+configure el servidor SMTP de su operador en su cliente de correo.
+
+### Cortafuegos / antivirus
+
+Si ha instalado un cortafuegos adicional o un antivirus, desactivelos temporalmente mientras hace una prueba
+de envio de mensaje. Si los mensajes se envian bien habiendo desactivado el antivirus/cortafuegos, mire en las preferencias
+del software si puede abrir puertos (los citados mas arriba), agregar un dominio en lista blanca (su dominio)
+o un programa (su cliente de correo).

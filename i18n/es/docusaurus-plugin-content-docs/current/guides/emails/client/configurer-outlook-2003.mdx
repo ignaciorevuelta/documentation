@@ -1,0 +1,120 @@
+---
+title: Configurar una direccion de correo o2switch en Outlook 2003
+sidebar_label: Outlook 2003
+description: Este tutorial explica como configurar una direccion de correo o2switch en Outlook 2003
+image: /img/docs/guides/emails/client/outlook2003_parametres_imap_non_chiffre.png
+tags:
+  - guides
+  - email
+  - outlook
+  - logiciel messagerie
+---
+
+# Configurar una direccion de correo en Outlook 2003
+
+Esta guia explica como configurar una direccion de correo creada mediante cPanel, en el **[alojamiento
+o2switch](https://www.o2switch.fr/hebergement-illimite/)**, en el software de correo **Microsoft Outlook 2003**.
+
+:::danger[El software ya no se mantiene y no garantiza una conexion segura]
+Dejamos la guia de configuracion para Outlook 2003 en linea para la minoria de clientes que aun utilizan este
+software y que potencialmente aun estan vinculados a el.
+
+Sin embargo, Outlook 2003 esta **obsoleto** y **no permite una conexion de correo segura**. Por ejemplo, Outlook no
+soportara una conexion SSL cifrada entre su ordenador y el servidor, ya que el servidor utilizara una
+configuracion SSL demasiado reciente que Outlook 2003 no entendera.
+
+Le recomendamos encarecidamente actualizar el software de correo. O cambiar a otro software como
+[Thunderbird](/guides/emails/client/configurer-thunderbird), o incluso utilizar el [Webmail](/guides/emails/webmail/).
+
+En resumen, realmente **no es una buena idea** seguir usando Outlook 2003.
+:::
+
+:::info[¿Tiene una version mas reciente de Outlook?]
+Si tiene una version mas reciente de Outlook, consulte las otras guias:
+- [Outlook - Tutorial mas reciente](/guides/emails/client/configurer-outlook)
+- [Outlook 2016](/guides/emails/client/configurer-outlook-2016)
+:::
+
+## Tutorial en video
+
+En este tutorial en video, vemos como configurar Outlook en IMAP (no SSL)
+
+<YoutubeVideo id='u0ouJ5vPvHc' title="¿Como configurar Outlook 2003 en IMAP no SSL?"/>
+
+## Requisitos previos antes de la configuracion
+
+En primer lugar, encuentre el correo `Bienvenue chez o2switch`. Este correo contiene una seccion `Crear sus correos` que proporciona toda la configuracion de correo y en particular la direccion del servidor de la forma `algo.o2switch.net` que sera necesaria mas adelante.
+
+<Image
+    src="/img/docs/guides/emails/client/mail-bienvenue-configuracion.png"
+    title="El correo Bienvenue chez o2switch contiene toda la configuracion a usar para los correos"
+    caption="El correo bienvenue chez o2switch contiene la configuracion a utilizar"
+    alt="Captura de pantalla del correo enviado por o2switch al abrir una cuenta de alojamiento"
+/>
+
+
+## Configurar una cuenta de correo en Outlook 2003
+
+Abra el software, luego haga clic en `Herramientas` y luego `Cuentas de correo`.
+
+<Image
+    src="/img/docs/guides/emails/client/outlook2003_comptes_messagerie.png"
+    title="Primera etapa para configurar Outlook 2003"
+    caption="Primera etapa de la configuracion de una cuenta en Outlook 2003"
+    alt="Captura de pantalla de la primera etapa de configuracion de Outlook 2003"
+/>
+
+Luego, seleccione `agregar una nueva cuenta de correo` y valide.
+
+<Image
+    src="/img/docs/guides/emails/client/outlook2003_ajouter_compte.png"
+    title="Agregar una cuenta de correo en Outlook 2003"
+    caption="Agregar una nueva cuenta de correo"
+    alt="Captura de pantalla de Outlook 2003 para agregar una cuenta de correo"
+/>
+
+Luego, elija "IMAP" como tipo de cuenta.
+
+<Image
+    src="/img/docs/guides/emails/client/outlook2003_choix_imap.png"
+    title="Configuracion de una cuenta de correo IMAP en Outlook"
+    caption="Configuracion de una cuenta en IMAP"
+    alt="Captura de pantalla de Outlook 2003 para agregar una cuenta IMAP"
+/>
+
+Luego, rellene los siguientes campos con estos parametros:
+  * `Su nombre` : lo que desea que aparezca en el campo FROM de las personas que contacte
+  * `Direccion de correo` : su direccion de correo completa
+  * `Servidor de correo entrante` : su nombre de dominio, sin www, ni HTTP delante. Tambien puede anotar el nombre
+    del servidor comunicado en el correo `Bienvenue chez o2switch`. El nombre tiene la forma: `algo.o2switch.net`
+  * `Servidor de correo saliente` : su nombre de dominio. Tambien puede anotar el nombre del servidor *(ver comentario
+    anterior)*
+  * `Nombre de usuario` : Su direccion de correo completa *(no solo la primera parte)*
+  * `Contrasena` : la contrasena de su cuenta de correo
+  * Necesitara especificar `parametros adicionales` *(siguiente etapa)*
+
+Debe tener una configuracion que se parezca a esto:
+
+<Image
+    src="/img/docs/guides/emails/client/outlook2003_parametres_imap_non_chiffre.png"
+    title="Parametros de Outlook 2003 en IMAP no cifrado"
+    caption="Parametros para la creacion de una cuenta IMAP"
+    alt="Captura de pantalla de Outlook 2003 con los parametros IMAP no SSL"
+/>
+
+
+En los parametros adicionales, debe prestar atencion a dos cosas:
+  * En la pestana `servidor saliente`, debe marcar `mi servidor saliente (SMTP) requiere autenticacion` y
+    "utilizar los mismos parametros que mi servidor de correo entrante"
+  * En la pestana `opciones avanzadas`, debe tener el puerto `143` en IMAP y `25` en SMTP. Las casillas `este servidor
+    necesita una conexion cifrada` deben permanecer desmarcadas.
+
+<Image
+    src="/img/docs/guides/emails/client/outlook2003_parametres_avances_imap_non_chiffre_complet.png"
+    title="Parametros adicionales para configurar Outlook 2003"
+    caption="Parametros adicionales durante la configuracion de una cuenta. Permite activar la autenticacion SMTP
+    y definir los puertos a utilizar."
+    alt="Captura de pantalla de los parametros adicionales de Outlook 2003"
+/>
+
+Valide haciendo clic en "OK" y luego "Validar", ha terminado la configuracion de su cliente de correo.

@@ -1,0 +1,235 @@
+---
+title: Manage your MySQL databases with phpMyAdmin
+sidebar_label: phpMyAdmin
+description: "The phpMyAdmin tool allows you to work on your MySQL databases: backup, restore, run SQL queries"
+image: /img/docs/tools/php_my_admin.png
+tags:
+  - cpanel
+  - shared hosting
+  - unique offer
+  - scale'up offer
+  - mysql
+  - mariadb
+  - databases
+  - phpmyadmin
+---
+import ToolCard from '@site/src/components/ToolCard';
+import Image from '@site/src/components/Image';
+import CpanelIcon from '@site/src/components/CpanelIcon';
+import PreviewToolCard from '@site/src/components/PreviewToolCard';
+import YoutubeVideo from "@site/src/components/YoutubeVideo";
+
+# Manage your MySQL databases with phpMyAdmin
+
+The **phpMyAdmin** tool allows you to easily work on your **MySQL databases** on your
+[hosting plan](https://www.o2switch.fr/hebergement-illimite/), it is the tool you will need to use to:
+  * modify database entries
+  * empty/delete information
+  * perform backups and restore downloaded backups
+  * run specific SQL queries on a database
+
+The tool **cannot be used to create new databases and MySQL users**, you need to use
+the [MySQL database](/cpanel/bases-de-donnees/mysql) tool for that.
+
+It is not possible to access phpMyAdmin other than by connecting through cPanel, there is no direct
+link to the tool.
+
+However, nothing prevents you from [installing a phpMyAdmin](/guides/base-de-donnees/phpmyadmin-independant) on your
+[hosting space](https://www.o2switch.fr/hebergement-illimite/). This is useful if you want to give access
+to a developer without giving them full cPanel access, or access to all databases.
+
+
+<PreviewToolCard tool='php_my_admin' />
+
+## Video presentation
+
+In this video tutorial, we quickly discover the phpMyAdmin interface with a practical example.
+
+<YoutubeVideo id='2F4N9Wb6GYU' title="Discovering phpMyAdmin"/>
+
+## Discovering phpMyAdmin
+
+If you are not familiar with databases, you should know that they are organized hierarchically.
+You can compare it to an Excel file. Starting from the largest block down to the smallest, we find:
+  * the database: it is the container. Taking the example of an Excel document, it would be the equivalent of the Excel file.
+  * a database consists of one or more tables. A table would be the equivalent of a spreadsheet in the Excel document.
+  * a table is structured/organized with several columns. In the Excel example, it represents the same thing: the columns of a spreadsheet.
+  * a table contains entries. These are the recorded data. To continue the Excel example, an entry corresponds to a row of a spreadsheet.
+
+With these basics established, we will discover the main phpMyAdmin screens:
+  * the home page that lists databases
+  * the display of a specific database
+  * the display of a table contained in a database
+  * modifying an entry in a table
+
+### List of databases
+
+When you click on phpMyAdmin in cPanel, you arrive at the home page shown below. The tool is always separated into two parts:
+* on the left side, you have the list of databases for your hosting account
+* on the right side, the workspace or information area
+
+There is always a small menu in the top bar.
+
+<Image
+    src="/img/docs/cpanel/bases-de-donnees/accueil-phpmyadmin.png"
+    title="The different sections of phpMyAdmin"
+    caption="Presentation of the different parts of phpMyAdmin (home page)"
+    alt="Screenshot showing the different sections of phpMyAdmin"
+/>
+
+On the left side, you can click on the name of a database.
+
+### Database detail
+
+After clicking on the name of one of the databases on the left side, this will update the right side
+and expand the list of tables contained in the database on the left side.
+
+Thus, you will see all the **tables** contained in the database, you can perform different operations on
+these tables:
+  * enter a table by clicking on it, to see the different entries it contains
+  * select one or more tables using the checkbox next to each table to:
+    * export: generates a SQL backup file of the tables
+    * empty: erases the entries contained in the tables, removes the data but keeps the structure
+    * delete: completely deletes the table and the structure
+    * analyze / check / optimize / repair: allows performing maintenance operations
+    * add / replace a prefix: modifies the table prefix (wp_, joom_)
+
+In the lower section, you also have the option to add a new table to the database.
+
+<Image
+    src="/img/docs/cpanel/bases-de-donnees/phpmyadmin-vue-base-de-donnees.png"
+    title="View of a database in phpMyAdmin"
+    caption="Detail of database tables and summary of possible actions"
+    alt="Screenshot of the database view in phpMyAdmin"
+/>
+
+### Table detail
+
+By clicking on one of the tables (below the wp_users table), the table content is displayed along with the SQL
+query generated to display this content.
+
+It is possible to modify or delete the displayed content using the edit and delete options.
+
+You will also notice that the table name and database name appear at all times in the upper
+and left sections, which makes navigation easier.
+
+<Image
+    src="/img/docs/cpanel/bases-de-donnees/phpmyadmin-vue-table.png"
+    title="View of a table in phpMyAdmin"
+    caption="Display of a table's content in phpMyAdmin"
+    alt="Screenshot of the table view in phpMyAdmin"
+/>
+
+### Modifying an entry
+
+By clicking on the edit link, you arrive at a page that allows you to edit the selected entry.
+
+<Image
+    src="/img/docs/cpanel/bases-de-donnees/phpmyadmin-vue-modification.png"
+    title="Entry modification screen in phpMyAdmin"
+    caption="Entry editing tools in phpMyAdmin"
+    alt="Screenshot of the entry modification view in phpMyAdmin"
+/>
+
+That is all for the common usage of phpMyAdmin.
+
+This software is very comprehensive, it is not possible to detail everything. You can watch the video tutorial
+for more information with a practical example.
+
+For the rest, you need to test and navigate the tool, making sure to back up the database first!
+
+## Backups and restorations
+
+phpMyAdmin allows you to make **backups** (export) of your databases.
+
+It also allows you to **restore** (import) a backup you have previously made.
+
+### Create a MySQL database backup
+
+To **back up a database** with phpMyAdmin, simply select the database to back up in
+the left menu then click on export in the top menu.
+
+<Image
+    src="/img/docs/cpanel/bases-de-donnees/sauvegarder-base-de-donnees-phpmyadmin.png"
+    title="How to export a database with phpMyAdmin"
+    caption="First step of the phpMyAdmin backup process"
+    alt="Screenshot of phpMyAdmin explaining how to make a backup"
+/>
+
+On the following page, you can leave all the default options and start the export.
+
+A file named after your database will be offered for download (`yourdatabase.sql`).
+
+If you want to make a more detailed backup, in the custom options you can:
+  * choose to back up only some tables of the database and not the entire database as is the default
+  * choose to back up only the table structure or conversely only the data without the structure
+  * request compression of the database before offering it for download. Not recommended as it increases the risk of generating a corrupt or truncated file
+
+<Image
+    src="/img/docs/cpanel/bases-de-donnees/cpanel-phpmyadmin-sauvegarde-2-o2switch.png"
+    title="How to back up a database with phpMyAdmin"
+    caption="Starting the backup process with phpMyAdmin"
+    alt="Screenshot of phpMyAdmin explaining how to export a database"
+/>
+
+You should keep this `yourdatabase.sql` file which is the backup of your database.
+
+Ideally you should also verify that the file is not corrupt by importing it into a blank database to test it.
+
+### Restore a MySQL backup
+
+There are several approaches to restoring a database:
+
+**Non-destructive method: create a new database (recommended)**
+
+You can create a new database via the cPanel MySQL database tool then import your backup into this new database.
+
+Then you need to edit your site's configuration file to specify the name of the new database to use
+(and redo the step of assigning permissions to the user on the database).
+
+This is what is recommended, this method has the advantage of being non-destructive, it is very easy to go back
+(just a database name to change in your site's configuration file).
+
+**Destructive method: overwrite the database with the backup**
+
+You can overwrite your current database by importing the backup.
+
+This is what is explained in this guide, we first delete the data contained in the database before
+importing the backup.
+
+This method is not recommended because it is destructive (the original database data is deleted).
+You can make a (new) backup of the database before deleting the data (recommended).
+
+
+With the destructive method, first, you need to delete all data from the database
+(for a complete restoration).
+
+To do this, you need to select the database to restore, check the select all checkbox then select delete
+in the selection menu, on the next screen you need to validate the operation.
+
+:::info
+Indeed, if you try to import the SQL file on a database that has not been previously emptied, you
+may get errors. The MySQL server will indicate that there are data duplicates or that tables already
+exist.
+
+In reality, it depends on how the backup file was generated. The file may have been generated in such
+a way as to include directives that delete tables before importing data, thus avoiding these errors.
+But this is generally not the default setting.
+:::
+
+<Image
+    src="/img/docs/cpanel/bases-de-donnees/supprimer-table-phpmyadmin.png"
+    title="Delete database tables in phpMyAdmin"
+    caption="First step of restoration, deleting old data"
+    alt="Screenshot of phpMyAdmin showing how to delete tables"
+/>
+
+Then, you need to go to the import menu (still being on the database you want to restore
+in the left menu) then browse for the SQL backup file using the browse button.
+
+<Image
+    src="/img/docs/cpanel/bases-de-donnees/phpmyadmin-import-base-de-donnees.png"
+    title="Import of an SQL file in phpMyAdmin"
+    caption="Importing the database backup in phpMyAdmin"
+    alt="Screenshot of phpMyAdmin explaining how to import a backup file"
+/>

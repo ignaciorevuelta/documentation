@@ -1,0 +1,295 @@
+---
+title: Let's Encrypt, certificado SSL gratuito
+sidebar_label: Let's Encrypt SSL
+description: La herramienta Let's Encrypt SSL permite generar gratuitamente un certificado SSL válido, lo que permite tener HTTPS en su sitio web.
+image: /img/docs/tools/letsencrypt-cpanel.png
+tags:
+  - cpanel
+  - alojamiento compartido
+  - oferta única
+  - servidores gestionados
+  - ssl
+  - let's encrypt
+---
+
+# Let's Encrypt, certificado SSL gratuito
+
+La herramienta **Let's Encrypt SSL** de cPanel permite instalar un **certificado SSL gratuito** reconocido emitido por la autoridad
+de certificación **Let's Encrypt**.
+
+El proyecto [Let's Encrypt](https://letsencrypt.org/) es una autoridad de certificación que proporciona certificados SSL
+de forma gratuita. La particularidad de los certificados Let's Encrypt es que son muy bien reconocidos y permiten tener el
+candado verde en la barra de direcciones del navegador, sin mensaje de error. El proyecto busca democratizar el uso de
+conexiones cifradas en internet.
+
+En resumen, es la herramienta a usar si desea que su sitio responda en la versión **HTTPS** sin errores ni
+advertencias de seguridad, en su **[alojamiento web](https://www.o2switch.fr/hebergement-illimite/)**.
+
+
+<PreviewToolCard tool='letsencrypt-cpanel' />
+
+## Presentación en vídeo
+
+En este tutorial en vídeo, vemos cómo activar simplemente un certificado Let's Encrypt en uno de los dominios alojados.
+También vemos cómo superar los dos errores más comunes.
+
+<YoutubeVideo id='krYdlo7Thik' title="¿Cómo instalar un certificado SSL gratuitamente?"/>
+
+## ¿Cómo generar gratuitamente un certificado SSL?
+
+La herramienta Let's Encrypt SSL del alojamiento permite generar gratuitamente dos tipos de certificados SSL:
+  * los certificados SSL clásicos
+  * los certificados SSL llamados Wildcards
+
+### ¿Cómo generar un certificado Let's Encrypt?
+
+Para activar un certificado SSL Let's Encrypt, hay que ir a la herramienta **Let's Encrypt** de cPanel y luego hacer clic
+en el enlace `Generar` junto al dominio en el que desea instalar el certificado.
+
+<Image
+    src="/img/docs/cpanel/outils/o2switch-generer-certificat-ssl-2.png"
+    alt="Captura de pantalla de la herramienta Let's Encrypt destacando el enlace de generación de un certificado SSL"
+    title="Primera etapa de la activación de un certificado Let's Encrypt"
+    caption="Primera etapa de la activación de un certificado Let's Encrypt: selección del dominio"
+/>
+
+Luego, tiene algunas opciones y elecciones posibles:
+
+<Badge type="danger" text="A" /> Puede incluir subdominios adicionales en el certificado SSL.
+
+:::warning[No incluya los subdominios técnicos]
+Tenga cuidado de no incluir nunca subdominios técnicos. Son los subdominios que terminan en `odns.fr`,
+`o2switch.net` o `universe.wf` ya que esto fallará sistemáticamente.
+:::
+
+<Badge type="danger" text="B" /> Puede marcar la casilla `Incluir el Wildcard *` si desea generar un
+certificado SSL Wildcard, es decir, un certificado SSL que protege el dominio principal así como todos sus
+subdominios de primer nivel.
+
+Para generar un certificado SSL Wildcard, es imprescindible marcar el método de validación por DNS.
+
+<Badge type="danger" text="C" /> Puede marcar `¿Incluir los subdominios cPanel?` para generar el certificado SSL
+en los subdominios especiales, como *cpanel.dominio.com* por ejemplo. No es necesario marcarlo.
+
+<Badge type="danger" text="D" /> El "Método de validación" permite seleccionar el método utilizado por Let's Encrypt para verificar que usted es el propietario del dominio.
+
+Hay dos métodos:
+  * `http-01`: se trata del método utilizado por defecto y recomendado. Let's Encrypt verifica que un archivo, generado
+  automáticamente por nuestra herramienta, está presente en su sitio web.
+  * `dns-01`: Este método requiere el uso de nuestros servidores DNS para su nombre de dominio. En lugar de verificar
+  un archivo generado automáticamente, verifica la existencia de una entrada DNS generada automáticamente.
+
+<Badge type="danger" text="E" /> Recomendamos encarecidamente usar el botón `Generar la simulación` que permite
+hacer una simulación de emisión del certificado SSL. En efecto, en caso de errores, no hay que insistir, de lo contrario
+alcanzará los límites de solicitudes de Let's Encrypt, que le bloqueará temporalmente.
+
+El modo de simulación permite hacer pruebas, sin que Let's Encrypt incremente su contador de errores en caso de
+problema.
+
+Si la simulación se realiza correctamente, puede hacer clic en `Generar` para generar el certificado SSL.
+
+<Image
+    src="/img/docs/cpanel/outils/o2switch-certificat-ssl-lets-encrypt.png"
+    alt="Captura de pantalla del formulario para generar un certificado SSL Let's Encrypt"
+    title="Formulario para generar un certificado SSL Let's Encrypt"
+    caption="Activación del certificado SSL en uno o varios dominios"
+/>
+
+Si todo va bien, aparece un mensaje indicando que el certificado SSL ha sido instalado correctamente.
+
+<Image
+    src="/img/docs/cpanel/outils/cpanel-lets-encrypt-3-o2switch.png"
+    alt="Captura de pantalla del mensaje indicando que el certificado SSL ha sido generado correctamente"
+    title="El certificado ha sido instalado correctamente"
+    caption="El certificado ha sido instalado correctamente"
+/>
+
+El sitio responde correctamente en HTTPS, el certificado es bien detectado por el navegador en HTTPS.
+
+<Image
+    src="/img/docs/cpanel/outils/cpanel-lets-encrypt-4-o2switch.png"
+    alt="Captura de pantalla de las propiedades del certificado SSL generado"
+    title="Certificado Let's Encrypt activo"
+    caption="El certificado SSL Let's Encrypt está activo"
+/>
+
+### ¿Cómo generar un certificado SSL Wildcard?
+
+Es posible generar **certificados SSL Wildcard** con la herramienta Let's Encrypt de o2switch.
+
+Para generar un certificado SSL Wildcard, hay que:
+  - Crear un [subdominio](/cpanel/domaines/configuration-sous-domaine) Wildcard. Basta con ir a
+    la herramienta subdominio y crear un subdominio que tenga como nombre `*`
+  - En Let's Encrypt, hay que elegir este subdominio Wildcard en la lista de dominios propuestos
+  - En la página de preferencias de generación del certificado SSL, hay que elegir imperativamente **el método de
+    validación DNS**. Es el único método que permite obtener un certificado SSL Wildcard. Esto implica también
+    que el dominio debe imperativamente usar nuestros servidores DNS.
+
+<Image
+    src="/img/docs/cpanel/outils/o2switch-wildcard-ssl.png"
+    title="Configuración para emitir un certificado SSL Wildcard"
+    caption="Generación de un certificado SSL Wildcard en un alojamiento o2switch"
+    alt="Generación de un certificado SSL Wildcard"
+/>
+
+Tener un certificado SSL Wildcard **no significa** que todos los subdominios afectados lo tendrán automáticamente
+instalado por defecto.
+
+Esta es una sutileza de cPanel, que es más fácil de entender con un ejemplo:
+  * Tiene un subdominio `*.midominio.tld` en el que ha generado un Wildcard con Let's Encrypt
+  * También tiene otro subdominio, definido manualmente en la herramienta
+    [subdominio](/cpanel/domaines/configuration-sous-domaine) de cPanel: `sub-dominio.midominio.tld`
+  * Por defecto, `sub-dominio.midominio.tld` no se beneficiará del certificado SSL Wildcard de `*.midominio.tld`
+  * Si desea que `sub-dominio.midominio.tld` tenga un certificado SSL válido instalado, hay que:
+    * O bien generar un certificado SSL en este subdominio con Let's Encrypt
+    * O bien instalar el certificado SSL Wildcard, en este subdominio, con la
+    [herramienta SSL/TLS](/cpanel/securite/certificat-ssl) de cPanel
+
+Hay una diferencia entre tener un certificado Wildcard a disposición y el hecho de que esté instalado en los
+subdominios.
+
+## Recibir alertas de expiración
+
+Es posible recibir **alertas** de parte de la herramienta Let's Encrypt en cPanel. Es especialmente práctico
+para **seguir las renovaciones automáticas** de certificados SSL y en caso de problema actuar antes de que el certificado
+expire.
+
+En primer lugar, hay que ir a definir su dirección de correo en la parte `datos de contacto` de cPanel, accesible
+haciendo clic en su identificador arriba a la derecha y luego yendo a `Datos de contacto`.
+
+En la página siguiente, hay que indicar su dirección de correo y marcar las `preferencias de contacto`.
+
+<Image
+    src="/img/docs/cpanel/outils/coordonnees-cpanel.png"
+    title="Configuración para recibir las alertas de expiración SSL"
+    caption="Configuración de las preferencias de contacto de cPanel"
+    alt="Definición de la dirección de correo de contacto en cPanel"
+/>
+
+Luego, hay que ir a la herramienta Let's Encrypt, y luego hacer clic en `Ver los parámetros` para verificar que las
+notificaciones de renovación no han sido **desactivadas**.
+
+<Image
+    src="/img/docs/cpanel/outils/alerte-lets-encrypt.png"
+    title="Configuración para recibir las alertas de expiración de Let's Encrypt"
+    caption="Configuración de los correos de alerta de renovación de SSL"
+    alt="Notificación de renovación de certificado SSL"
+/>
+
+## Errores y soluciones
+
+Hay cuatro errores comunes durante la activación de un certificado SSL:
+  * el primer error se produce cuando Let's Encrypt no puede verificar que usted es el propietario del sitio
+  * el segundo error ocurre si ha superado la cuota impuesta por Let's Encrypt
+  * el tercer error ocurre si el nombre de dominio no apunta hacia o2switch *(variante del 1er error)*
+  * la inclusión de dominios técnicos (`.odns.fr`, `.o2switch.net`, `.universe.wf`) en los certificados
+
+
+### Error de validación
+
+Al solicitar un certificado Let's Encrypt, este verifica que usted es **efectivamente el propietario** del nombre de
+dominio.
+
+Para ello, hay dos métodos de validación:
+  * **http-01**: Let's Encrypt verificará que un archivo con un nombre y contenido generado aleatoriamente existe
+  en su nombre de dominio en la carpeta `.well-known` situada en la raíz del sitio
+  * **dns-01**: Let's Encrypt verificará que una entrada DNS de tipo TXT con un valor aleatorio ha sido creada
+
+Cuando un sitio está protegido por una autenticación básica *(vía un `.htaccess`*) o cuando hay redirecciones
+establecidas, esto genera un error indicando que Let's Encrypt no puede verificar que la solicitud es
+legítima. Uno de los dos errores siguientes se muestra:
+
+<Image
+    src="/img/docs/cpanel/outils/cpanel-lets-encrypt-error-auth-1-o2switch.png"
+    title="Error durante el proceso de validación de Let's Encrypt"
+    caption="Error indicando que Let's Encrypt no puede verificar que usted es el propietario debido a la autenticación básica"
+    alt="Captura de pantalla del mensaje de error de fallo de validación de Let's Encrypt"
+/>
+
+> The Let's Encrypt HTTP challenge failed: acme error `urn:acme:error:unauthorized`: Invalid response from
+> `http://mon-tuto.com/.well-known/acme-challenge/ZwX0175cq5EA1-V6su-kKaTDuyYXKsjbRFsHrt2gVNY` [109.234.162.16]: 401
+
+<Image
+    src="/img/docs/cpanel/outils/cpanel-lets-encrypt-error-redirect-1-o2switch.png"
+    title="Error durante el proceso de validación de Let's Encrypt"
+    caption="Error indicando que Let's Encrypt no puede verificar que usted es el propietario debido a una redirección"
+    alt="Captura de pantalla del mensaje de error de fallo de validación de Let's Encrypt"
+/>
+
+> The Let's Encrypt HTTP challenge failed: acme error `urn:acme:error:unauthorized`: Error parsing key authorization
+> file: Invalid key authorization: 147 parts
+
+Para solucionar estos dos errores, hay que hacer accesible la carpeta `.well-known` a Let's Encrypt, una manera de
+hacer esto es colocar un archivo `.htaccess` en el directorio `.well-known` con las siguientes reglas:
+
+```apacheconf title=".well-known/.htaccess"
+RewriteEngine off
+Order Deny,Allow
+Allow from all
+Satisfy any
+```
+
+También puede intentar **cambiar el método de validación** para usar la **validación DNS** en su lugar
+*(implica que el dominio debe usar los DNS de o2switch)*.
+
+### Rate Limit - Demasiados errores
+
+El segundo error está relacionado con las restricciones *(rate limit)* establecidas por Let's Encrypt. Estos límites están
+establecidos por Let's Encrypt para evitar abusos y conservar la estabilidad del servicio. Let's Encrypt habla de ello en
+[este artículo](https://letsencrypt.org/docs/rate-limits/).
+
+Cuando alcanza uno de estos límites, aparece el siguiente error:
+
+<Image
+    src="/img/docs/cpanel/outils/cpanel-lets-encrypt-error-ratelimit-1-o2switch.png"
+    title="Error de Rate Limit de Let's Encrypt"
+    caption="Error relacionada con las limitaciones de Let's Encrypt"
+    alt="Captura de pantalla del mensaje de error de rate limit de Let's Encrypt"
+/>
+
+> Error during certificate generation: acme error `rateLimited`: Error creating new cert :: Too many certificates
+> already issued for exact set of domains: mon-tuto.com
+
+
+Si encuentra este error, hay que ser paciente y esperar algunos días *(una semana incluso)* antes de intentar
+de nuevo la operación.
+
+### El dominio no apunta hacia o2switch
+
+Es imprescindible que el nombre de dominio apunte hacia el alojamiento o2switch, de lo contrario el proceso de validación de Let's
+Encrypt fallará.
+
+Para el método de validación **http-01**, es necesario que el nombre esté correctamente asociado al alojamiento.
+Esto significa que:
+  * el dominio no necesariamente necesita usar nuestros servidores DNS `ns1.o2switch.net` / `ns2.o2switch.net`
+  * el dominio debe apuntar hacia el alojamiento. Si se crea un archivo `toto.txt` en la raíz del sitio en el alojamiento,
+    este debe responder
+  * el uso de un CDN como CloudFlare no es un problema, siempre que el CDN haga proxy correctamente hacia
+    el alojamiento o2switch y que no bloquee las solicitudes de validación previamente
+
+Para el método de validación **dns-01** es imprescindible que el nombre de dominio use los servidores DNS de o2switch:
+`ns1.o2switch.net` / `ns2.o2switch.net`
+
+Con el método de validación DNS, el uso de un CDN será bloqueante para generar un certificado SSL Let's Encrypt.
+Esto no es necesariamente un problema en sí, ya que el CDN se encargará de gestionar la parte SSL a su
+nivel.
+
+### Dominios técnicos
+
+No es posible generar certificados SSL Let's Encrypt para los nombres de dominio técnicos generados en
+el alojamiento.
+
+Los dominios técnicos son todos los dominios o subdominios que terminan en:
+  * `.odns.fr`
+  * `.o2switch.net`
+  * `.universe.wf`
+
+La generación de certificados SSL fallará sistemáticamente para estos dominios.
+
+También es importante asegurarse de no incluir uno de estos dominios durante la generación de un certificado SSL
+para otro de sus nombres de dominio.
+
+## Páginas relacionadas
+
+  * [Forzar un sitio WordPress existente en HTTPS en pocos clics y de forma sencilla](/guides/wordpress/forcer-https)
+  * [Forzar HTTPS en un sitio genérico](/guides/webmastering/forcer-https)

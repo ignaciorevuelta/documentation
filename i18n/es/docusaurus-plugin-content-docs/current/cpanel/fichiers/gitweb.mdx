@@ -1,0 +1,391 @@
+---
+title: "Git version control - Gitweb"
+sidebar_label: Git Web
+description: El gestor de archivos permite enviar, recibir y modificar fácilmente archivos desde una interfaz web
+image: /img/docs/tools/version_control.png
+tags:
+  - cpanel
+  - alojamiento compartido
+  - oferta única
+  - oferta scale'up
+  - archivos
+  - git
+  - gitweb
+  - despliegue
+---
+import ToolCard from '@site/src/components/ToolCard';
+import Image from '@site/src/components/Image';
+import CpanelIcon from '@site/src/components/CpanelIcon';
+import PreviewToolCard from '@site/src/components/PreviewToolCard';
+import YoutubeVideo from "@site/src/components/YoutubeVideo";
+
+# Gestione repositorios Git en su alojamiento
+
+La funcionalidad **Git™ Version Control** le permite alojar fácilmente repositorios Git en su cuenta
+de [alojamiento web](https://www.o2switch.fr/hebergement-entreprise/).
+
+Puede usar la herramienta Git incluida en cPanel para gestionar cualquier conjunto de archivos (por ejemplo,
+los archivos y recursos de un sitio web, un proyecto de desarrollo de software o simples archivos de texto).
+
+La herramienta tiene varios usos, puede:
+  * crear repositorios Git localmente en su alojamiento
+  * crear un repositorio Git localmente en su alojamiento a partir de un repositorio externo (GitHub, GitLab)
+  * consultar los repositorios Git presentes en su alojamiento con la interfaz de gestión Gitweb
+  * usar la herramienta para desplegar sus proyectos en su alojamiento con el sistema de despliegue de cPanel
+
+Tenga en cuenta que no está obligado a usar esta herramienta para utilizar **Git** en su alojamiento. También puede
+[conectarse por SSH](/guides/webmastering/connexion-ssh) a su cuenta de alojamiento y usar directamente el comando **git**.
+La herramienta ofrece una capa gráfica sobre Git, pero a cambio, puede haber limitaciones adicionales.
+
+<PreviewToolCard tool='version_control' />
+
+## Crear un repositorio Git
+
+La herramienta permite crear repositorios Git en su alojamiento. Hay dos enfoques posibles:
+  * el repositorio Git en su alojamiento es su repositorio principal, es allí donde envía/sincroniza sus datos.
+El repositorio presente en el alojamiento será la fuente principal de los datos.
+  * el repositorio Git en su alojamiento es un espejo de otro repositorio, alojado en otro lugar. Por ejemplo, un repositorio alojado en GitHub, GitLab u otro.
+En ese caso, la fuente es el repositorio remoto, el repositorio en el alojamiento es solo una copia.
+
+Para iniciar la creación de un repositorio (local o espejo), hay que navegar a la herramienta **Git** de cPanel y luego hacer clic
+en el botón **Crear**.
+
+<Image
+    src="/img/docs/cpanel/fichiers/creer-depot-git.png"
+    title="Página de inicio de la herramienta Git del alojamiento web"
+    caption="Página de inicio de la herramienta Git del alojamiento cPanel con el botón para crear un nuevo repositorio"
+    alt="Captura de pantalla de la herramienta Git del alojamiento mostrando la lista de repositorios Git existentes"
+/>
+
+En la página siguiente, puede elegir crear un repositorio local o a partir de una fuente remota.
+
+:::info
+No se menciona aquí, pero un prerrequisito importante es tener acceso SSH abierto y haber configurado
+una autenticación por clave SSH en su alojamiento.
+
+Es decir, debe ser capaz de ejecutar un comando como `ssh identificador@su-alojamiento.o2switch.net`
+sin interacciones (sin solicitud de contraseña, sin solicitud de aceptación de firmas). Si esto no está hecho,
+puede causar problemas para ciertos comandos.
+
+Puede consultar las siguientes guías para hacer esto:
+  * [Apertura del acceso SSH, añadir a la lista blanca del cortafuegos](/cpanel/outils/exception-parefeu)
+  * [Acceso SSH y configuración de la autenticación por claves](/guides/webmastering/connexion-ssh)
+:::
+
+### Crear un repositorio Git local
+
+Para crear un repositorio Git local, basta con desmarcar la casilla **Clone a repository**. Luego hay que completar:
+  * **Repository Path**: la ruta hacia la carpeta que contendrá el repositorio Git en su alojamiento
+  * **Repository Name**: el nombre del proyecto Git
+
+<Image
+    src="/img/docs/cpanel/fichiers/creer-depot-git-local.png"
+    title="Creación de un repositorio Git local"
+    caption="Configuración a realizar para crear un repositorio Git local"
+    alt="Captura de pantalla de la herramienta Git mostrando la creación de un repositorio Git local en el alojamiento o2switch"
+/>
+
+El proyecto Git está ahora creado en su alojamiento cPanel.
+
+Ahora, queda vincular el proyecto Git presente en cPanel con la versión local, de desarrollo, en
+su computadora. En efecto, va a trabajar en su computadora con la versión clonada del repositorio Git, luego
+va a actualizar el repositorio Git presente en su cPanel a medida que avanza el desarrollo.
+
+La página que se muestra después de la creación del proyecto Git en cPanel explica cómo hacer esto. Tiene dos enfoques
+diferentes:
+  * **partir de un proyecto existente**: ya tiene un proyecto Git en su computadora en el que ha empezado a trabajar.\
+Queda vincular este proyecto con el repositorio Git del alojamiento añadiendo el proyecto Git del alojamiento como una **fuente remota**.
+  * **crear un nuevo proyecto desde cero**: aún no ha empezado a trabajar, parte de cero. Por lo tanto habrá que clonar el repositorio Git del alojamiento.
+
+#### Configuración a partir de un proyecto existente
+
+Ya ha empezado a trabajar en su proyecto. Tiene un repositorio Git en su computadora, pero este repositorio no está
+aún vinculado a una fuente remota, en este punto, se trata solo de un repositorio Git presente en su máquina.
+
+:::tip
+Si ya ha empezado a trabajar en su proyecto en su computadora, pero aún no está en forma
+de repositorio Git, entonces puede inicializar un repositorio Git a partir de su carpeta.
+
+```bash title="Partir de una carpeta existente que aún no es un proyecto Git"
+cd suCarpeta
+git init
+```
+
+Luego, puede continuar con el resto de este procedimiento.
+:::
+
+<Image
+    src="/img/docs/cpanel/fichiers/git-projet-existant-local.png"
+    title="Sincronización del proyecto local con el proyecto remoto en cPanel"
+    caption="Instrucciones para vincular su proyecto Git local al proyecto Git remoto en el alojamiento"
+    alt="Captura de pantalla de la herramienta Git explicando cómo configurar el alojamiento como fuente de origen de un proyecto Git"
+/>
+
+Para vincular este repositorio al repositorio de su alojamiento cPanel y poder realizar un `git push` por ejemplo, hay
+que:
+
+```bash title="Añadir el repositorio del alojamiento como fuente remota"
+# Navegue hasta la carpeta Git en su máquina
+cd suProyectoGit
+
+# Añada el repositorio Git presente en cPanel como una nueva fuente remota (origin)
+# Atención: este comando varía según su alojamiento y el repositorio.
+# Copie/pegue el comando proporcionado por la herramienta en cPanel
+git remote add origin ssh://dojo2567@dojo2567.odns.fr/home/dojo2567/depots/projet-1
+
+# Envíe su proyecto hacia cPanel en la rama principal
+git push -u origin master
+```
+
+A partir de ahora, los dos repositorios deberían estar sincronizados y debería encontrar los archivos de su proyecto en el
+repositorio Git de su alojamiento.
+
+#### Configuración para un nuevo proyecto
+
+Si comienza un nuevo proyecto, parte de cero, entonces puede simplemente clonar el repositorio Git de su
+alojamiento.
+
+<Image
+    src="/img/docs/cpanel/fichiers/git-projet-vierge.png"
+    title="Clonación del proyecto Git presente en el alojamiento"
+    caption="Instrucciones para clonar el repositorio Git del alojamiento"
+    alt="Captura de pantalla de la herramienta Git explicando cómo clonar el repositorio Git del alojamiento"
+/>
+
+Para clonar el proyecto, puede:
+
+```bash title="Clonar el proyecto Git del alojamiento"
+# Atención: este comando varía según su alojamiento y el repositorio.
+# Copie/pegue el comando proporcionado por la herramienta en cPanel
+git clone ssh://dojo2567@dojo2567.odns.fr/home/dojo2567/depots/projet-1
+cd projet-1
+
+# Luego puede hacer sus modificaciones
+echo "# README" >> README.md
+
+# Luego commit/push en la rama master
+git add README.md
+git commit -m "Initial Commit"
+git push -u origin master
+```
+
+### Crear un repositorio Git a partir de una fuente remota
+
+Para crear un repositorio Git a partir de una fuente remota (GitHub, GitLab u otro), basta con marcar la casilla
+**Clone a repository**. Luego, hay que completar:
+  * **Clone URL**: la URL del repositorio remoto. Algunas precisiones sobre esta configuración:
+    * La URL debe comenzar con uno de los siguientes protocolos: `http://`, `https://`, `ssh://`, o `git://`
+    * La URL no puede contener un par identificador+contraseña, esto no es compatible
+    * Para repositorios SSH, la autenticación por clave debe estar configurada previamente y la firma del servidor SSH debe estar ya aceptada (SSH host key verification)
+  * **Repository Path**: la ruta hacia la carpeta que contendrá el repositorio Git en su alojamiento
+  * **Repository Name**: el nombre del proyecto Git
+
+<Image
+    src="/img/docs/cpanel/fichiers/creer-depot-git-distant.png"
+    title="Creación de un repositorio Git a partir de una fuente remota"
+    caption="Creación de un repositorio Git a partir de una fuente remota"
+    alt="Captura de pantalla de la herramienta Git mostrando la creación de un repositorio Git a partir de una fuente remota en el alojamiento o2switch"
+/>
+
+
+:::info
+Para **clonar un repositorio privado**, es imprescindible usar el protocolo **ssh://**.
+
+Esto implica que previamente hay que instalar una **clave SSH** y poner en lista blanca el servidor Git remoto:
+  * [Apertura del acceso SSH, añadir a la lista blanca del cortafuegos](/cpanel/outils/exception-parefeu)
+  * [Acceso SSH y configuración de la autenticación por claves](/guides/webmastering/connexion-ssh)
+
+---
+
+Respecto a la **autenticación por claves SSH** (imprescindible), tendrá **dos configuraciones** que hacer y no confundir.
+
+<span className='badge badge--primary'>A</span> Conexión SSH desde su computadora hacia su alojamiento o2switch
+
+Hay que instalar su clave pública en su alojamiento en `.ssh/authorized_keys`.
+
+Esto le permitirá conectarse por SSH a su alojamiento o2switch **desde su computadora** sin contraseña.
+
+<span className='badge badge--primary'>B</span> Conexión SSH desde su alojamiento o2switch hacia el servidor Git
+
+Hay que instalar una clave privada en su alojamiento en `.ssh/id_rsa` e instalar la clave pública en su repositorio
+Git remoto.
+
+Esto para autorizar a su alojamiento o2switch a conectarse por SSH a su repositorio Git, sin contraseña/interacción.
+
+No está obligado a usar la misma clave SSH para la conexión A y B. Es incluso una buena idea tener claves SSH diferentes para estos dos usos.
+
+---
+
+Es el mismo principio respecto a la puesta en **lista blanca** para la **autorización SSH** en el alojamiento, tendrá
+**dos configuraciones** que hacer.
+
+<span className='badge badge--primary'>A</span> Autorizar la conexión SSH desde su computadora hacia su
+alojamiento o2switch
+
+<span className='badge badge--primary'>B</span> Autorizar la conexión SSH desde su alojamiento hacia el repositorio Git
+
+Algunos proveedores conocidos como GitHub están (normalmente) ya en lista blanca del lado de o2switch.
+
+Para otros proveedores, como GitLab, la puesta en lista blanca no es posible, ya que no comunican
+sobre las direcciones IP que utilizan o piden poner en lista blanca proveedores Cloud enteros.
+
+Si tiene un timeout SSH en la conexión de su alojamiento hacia el repositorio Git, contacte al soporte. El soporte
+verificará si es posible establecer una excepción para el servicio.
+
+Es decir, desde su espacio de alojamiento cPanel, debe ser capaz de poder clonar un repositorio en el
+servidor Git remoto, por SSH, sin interacción.
+
+:::
+
+:::info
+
+No es **posible** pasar el identificador / contraseña en la URL con algo que se parezca a esto por ejemplo:
+
+```
+# No funcionará
+https://miIdentificador:contraseña@github.com/miIdentificador/mi-repositorio.git
+```
+:::
+
+
+Después de la creación de este proyecto Git, cPanel iniciará la clonación del repositorio Git remoto. Esto puede tardar varios
+minutos, depende del tamaño del proyecto a clonar. Durante esta fase de clonación, los botones de acción están desactivados.
+
+<Image
+    src="/img/docs/cpanel/fichiers/git-clonage-depot-distant.png"
+    title="Clonación del repositorio Git remoto"
+    caption="La herramienta clona el proyecto Git remoto, mientras tanto, las acciones están desactivadas"
+    alt="Captura de pantalla de la herramienta Git mostrando la clonación de un repositorio Git remoto"
+/>
+
+Cuando la clonación haya terminado, todas las opciones están desbloqueadas.
+
+<Image
+    src="/img/docs/cpanel/fichiers/git-clonage-termine.png"
+    title="La clonación del repositorio remoto ha terminado"
+    caption="La clonación del repositorio remoto ha terminado, las opciones están desbloqueadas"
+    alt="Captura de pantalla de la herramienta Git mostrando el repositorio clonado"
+/>
+
+## Usar Gitweb
+
+La herramienta **Git** del alojamiento añade una capa visual a Git. La herramienta pone a disposición Gitweb, una pequeña
+aplicación web que permite consultar más fácilmente el historial de un proyecto Git.
+
+Para acceder a GitWeb, hay que hacer clic en **History** junto a uno de los proyectos Git instalados en el alojamiento.
+
+<Image
+    src="/img/docs/cpanel/fichiers/gitweb.png"
+    title="Acceso a Gitweb para consultar el historial del proyecto"
+    caption="Cómo acceder a Gitweb para consultar visualmente el historial del proyecto"
+    alt="Captura de pantalla de la herramienta Git explicando cómo acceder a Gitweb"
+/>
+
+En la página siguiente, Gitweb se muestra con el historial de commits del proyecto.
+
+<Image
+    src="/img/docs/cpanel/fichiers/interface-gitweb.png"
+    title="Captura de pantalla de Gitweb"
+    caption="Captura de pantalla de Gitweb para explorar el historial del proyecto"
+    alt="Captura de pantalla de la herramienta Gitweb para navegar por el historial de un proyecto Git"
+/>
+
+## Despliegue a partir de Git
+
+La herramienta Git añade un [githooks](https://git-scm.com/docs/githooks) `post-receive` en los repositorios gestionados en
+el alojamiento.
+
+Esto permite usar la herramienta para automatizar un despliegue. La herramienta permite dos tipos de despliegues diferentes:
+  * El despliegue PUSH. Envía su versión del repositorio Git hacia el alojamiento, luego el despliegue se activa.
+  * El despliegue PULL. Envía su versión del repositorio Git hacia un repositorio remoto (GitHub por ejemplo). Luego, inicia la recuperación de las actualizaciones desde su alojamiento haciendo clic en un botón. Luego, inicia el despliegue haciendo clic en otro botón.
+
+
+### Despliegue de tipo PUSH
+
+En un despliegue de tipo **PUSH**, **envía** las modificaciones que ha hecho localmente en su
+computadora (o recuperadas desde un repositorio remoto) hacia el repositorio Git presente en su alojamiento.
+
+Después de eso, si el script de despliegue está configurado, se ejecutará automáticamente.
+
+<Image
+    src="/img/docs/cpanel/fichiers/git-push-deploiement.png"
+    title="Despliegue de tipo PUSH"
+    caption="En un despliegue de tipo PUSH, envía directamente su proyecto Git al alojamiento"
+    alt="Esquema explicando el despliegue de tipo PUSH a través de la herramienta Git del alojamiento"
+/>
+
+### Despliegue de tipo PULL desde un repositorio remoto
+
+El despliegue de tipo **PULL** se usa cuando el repositorio Git de su alojamiento está vinculado a un repositorio remoto
+(como GitHub).
+
+En ese caso, desde su computadora, actualiza el repositorio remoto en la fuente principal (ejemplo GitHub).
+Luego en cPanel, puede iniciar la actualización haciendo clic en **Update from Remote** en la interfaz.
+La herramienta Git actualizará los datos realizando un `git pull` desde el alojamiento.
+
+<Image
+    src="/img/docs/cpanel/fichiers/git-pull-deploiement.png"
+    title="Despliegue de tipo PULL"
+    caption="En un despliegue de tipo PULL, el alojamiento recupera los datos desde un repositorio remoto"
+    alt="Esquema explicando el despliegue de tipo PULL a través de la herramienta Git del alojamiento"
+/>
+
+Luego, el script de despliegue puede ejecutarse haciendo clic en **Deploy Head Commit** en la interfaz
+Git del alojamiento.
+
+Los botones **Update from Remote** y **Deploy Head Commit** son visibles en la herramienta Git del alojamiento, al
+hacer clic en **Gestionar** junto a uno de los repositorios, luego navegando a la pestaña **Pull or Deploy**.
+
+<Image
+    src="/img/docs/cpanel/fichiers/git-deploy-buttons.png"
+    title="Botones para recuperar el código (pull) y desplegar"
+    caption="Los botones para actualizar el código del repositorio Git del alojamiento y desplegar"
+    alt="Captura de pantalla de la herramienta Git mostrando los botones de actualización de código y despliegue"
+/>
+
+### El archivo `.cpanel.yml`
+
+El archivo `.cpanel.yml` determina cómo y dónde se despliegan los archivos modificados. El archivo `.cpanel.yml` debe estar
+presente en la raíz de su proyecto Git.
+
+Los archivos `.cpanel.yml` deben usar el formato de los ejemplos a continuación.
+
+:::info
+Hay varios prerrequisitos para que un despliegue automático se realice correctamente.
+
+El archivo `.cpanel.yml` debe ser válido, debe seguir la sintaxis de los ejemplos que se darán a continuación.
+
+Debe tener un espacio de trabajo Git limpio (clean working tree). Es decir, si accede por SSH a su
+alojamiento y ejecuta un `git status` en la carpeta del repositorio Git, el comando debe indicar que no hay
+nada que cambiar.
+
+Si el espacio de trabajo contiene código o modificaciones pendientes de commit, entonces la herramienta Git de cPanel rechazará
+ejecutar el despliegue.
+:::
+
+Imaginemos que tiene un proyecto Git que contiene un sitio HTML estático en la carpeta `html` del proyecto. El despliegue
+de este sitio consiste en copiar todos los datos del directorio `html` del proyecto hacia la carpeta `mon-site-internet.fr`
+presente en el alojamiento.
+
+El archivo `.cpanel.yml` que permite hacer esto sería:
+
+```yaml title=".cpanel.yml"
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/user1234/mon-site-internet.fr
+    - /usr/bin/rsync -av html/ $DEPLOYPATH
+```
+
+El archivo es relativamente simple, contiene solo una lista de comandos a ejecutar.
+
+Si no quiere enumerar una lista de comandos con este formato (es tedioso) entonces, puede añadir
+un script bash en su proyecto que se encargue del despliegue. Luego tener un archivo `.cpanel.yml` minimalista que
+ejecute su script bash de despliegue.
+
+```yaml title=".cpanel.yml"
+---
+deployment:
+  tasks:
+    - /usr/bin/bash deploy.sh
+```

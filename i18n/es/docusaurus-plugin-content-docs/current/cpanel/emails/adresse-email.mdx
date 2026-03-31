@@ -1,0 +1,170 @@
+---
+title: Gestión de las cuentas de correo
+sidebar_label: Cuentas de mensajería
+description: La herramienta cuenta de mensajería permite gestionar y crear direcciones de correo en el alojamiento web o2switch
+image: /img/docs/tools/email_accounts.png
+tags:
+  - cpanel
+  - alojamiento compartido
+  - oferta única
+  - oferta scale'up
+  - correos electrónicos
+---
+import ToolCard from '@site/src/components/ToolCard';
+import Image from '@site/src/components/Image';
+import CpanelIcon from '@site/src/components/CpanelIcon';
+import PreviewToolCard from '@site/src/components/PreviewToolCard';
+import YoutubeVideo from "@site/src/components/YoutubeVideo";
+
+
+# Crear y gestionar direcciones de correo
+
+La herramienta **cuentas de mensajería** de cPanel permite **crear direcciones de correo** personalizadas y **gestionar**
+las direcciones existentes.
+
+A nivel de la gestión de las direcciones existentes, es posible:
+  * cambiar la cuota de una cuenta de correo
+  * eliminar una dirección de correo
+  * bloquear la identificación (login)
+  * bloquear la recepción de mensajes
+  * suspender completamente la mensajería
+  * acceder al webmail para consultar los mensajes (desde cPanel, sin la contraseña de la cuenta)
+  * obtener la lista de configuraciones para la configuración de un cliente de correo
+  * eliminar masivamente correos mediante una búsqueda con filtro
+
+En resumen, es la herramienta a utilizar si desea **crear una dirección de correo**, o **modificar** una dirección de correo
+existente en su [cuenta de alojamiento web o2switch](https://www.o2switch.fr/hebergement-illimite/).
+
+<PreviewToolCard tool='email_accounts' />
+
+## Presentación en vídeo
+
+En este tutorial en vídeo, vemos cómo es posible crear cuentas de mensajería desde cPanel.
+
+<YoutubeVideo id='ZHU7oxz8mb8' title="¿Cómo crear una cuenta de correo?"/>
+
+## Gestión de correos electrónicos
+
+La herramienta **cuentas de mensajería** agrupa varias páginas:
+  * la página de inicio de la herramienta lista todas las cuentas de correo
+  * una página permite crear una cuenta de mensajería
+  * otra página permite editar una cuenta existente
+  * finalmente otra página proporciona las configuraciones para los clientes de correo
+
+### Lista de direcciones de correo
+
+En la página de inicio de la herramienta, encontrará una tabla con la lista de todas las cuentas de correo.
+
+<Image
+    src="/img/docs/cpanel/emails/liste-adresses-emails.png"
+    title="Lista de direcciones de correo creadas"
+    caption="Página de inicio de la herramienta de gestión de cuentas de mensajería mostrando las diferentes acciones posibles"
+    alt="Captura de pantalla de la herramienta de gestión de cuentas de correo mostrando las acciones posibles"
+/>
+
+Varias acciones son posibles:
+  * <span className="badge badge--danger">A</span> **Crear**: muestra la ventana que permite crear nuevas cuentas de correo\
+Puede crear cuentas de correo en todos los dominios configurados en su alojamiento. No está limitado a su dominio "principal".
+  * <span className="badge badge--danger">B</span> **Check email**: le permite conectarse rápidamente a una cuenta de mensajería y acceder al webmail (sin contraseña)
+  * <span className="badge badge--danger">C</span> **Gestionar**: permite gestionar la cuenta de correo existente, es decir: cambiar contraseña, cambiar cuota, activar o desactivar restricciones, cambiar el método de gestión del plus addressing, eliminar la cuenta
+  * <span className="badge badge--danger">D</span> **Connect devices**: proporciona explicaciones sobre cómo configurar la dirección de correo en un cliente de correo
+  * <span className="badge badge--danger">E</span> **Restricted**: la mención restricted indica que la cuenta de correo tiene una restricción activa: un bloqueo de la conexión, del envío o de la recepción
+
+### Crear una dirección de correo
+
+Al hacer clic en el botón `crear` <span class="badge badge--danger">A</span> visible en la página de inicio, se muestra el formulario
+de creación de una cuenta de correo.
+
+<Image
+    src="/img/docs/cpanel/emails/creer-compte-email.png"
+    title="Crear una dirección de correo personalizada"
+    caption="Formulario de creación de una nueva dirección de correo"
+    alt="Captura de pantalla de la herramienta que permite crear una cuenta de correo"
+/>
+
+El formulario de creación de una cuenta de correo contiene varios campos:
+  * <span className="badge badge--warning">A</span> **Dominio**: el campo dominio contiene la lista de todos los dominios configurados en su alojamiento.\
+Si su dominio no aparece, debe añadirlo con la [herramienta dominio configurado](/cpanel/domaines/configuration-domaine)
+  * <span className="badge badge--warning">B</span> **Nombre de usuario**: es en este formulario donde indica la dirección de correo que desea crear.\
+Tenga cuidado, el dominio ya está prerellenado, solo tiene que rellenar la primera parte de la dirección de correo (ejemplo `contact`)
+  * <span className="badge badge--warning">C</span> **Contraseña**: es en este campo donde elige su contraseña.\
+También puede decidir generar una contraseña compleja con la ayuda de la herramienta `Generar`\
+También es posible no definir una contraseña y enviar un correo al usuario final para que la elija él mismo
+  * <span className="badge badge--warning">D</span> **Storage space**: elige el tamaño máximo del buzón de correo, puede elegir ilimitado para no estar restringido.\
+Cuando su buzón de correo está lleno, los nuevos mensajes son rechazados.
+  * <span className="badge badge--warning">E</span> **Automatically Create Folders for Plus Addressing**: define el comportamiento a adoptar en caso del plus addressing.\
+Es un uso más avanzado. El plus addressing consiste en crear dinámicamente varias variaciones de una dirección de correo añadiendo `+algo` después del nombre de usuario.\
+Ejemplo: su dirección principal es `contact@dominio.tld`. La dirección `contact+algo@dominio.tld` también responderá, así como `contact+otracosa@dominio.tld`.\
+Es práctico para tener una dirección única por sitio web en los que se registra, por ejemplo.\
+Hay dos comportamientos posibles con esta técnica del plus addressing:
+    * o bien todo llega a la bandeja de entrada.
+    * o bien se crea automáticamente una carpeta correspondiente a lo que hay detrás del `+`
+Cuando elige la creación de una carpeta, un correo que llegue a `contact+o2switch@dominio.tld` será automáticamente clasificado en la carpeta `o2switch` de la dirección de correo.
+  * <span className="badge badge--warning">F</span> **Send a welcome email with instructions to set up a mail client**: si marca esto, se enviará un correo a la dirección de correo creada con los parámetros de configuración a utilizar para configurar un cliente de correo
+  * <span className="badge badge--warning">G</span> **Crear**: Finaliza la creación de la cuenta de correo
+
+### Gestionar una cuenta de correo existente
+
+Al hacer clic en el botón `Gestionar` <span className="badge badge--danger">C</span> visible en la página de inicio de
+la herramienta, se muestra el formulario de gestión de la cuenta de correo.
+
+<Image
+    src="/img/docs/cpanel/emails/modifier-compte-email.png"
+    title="Modificar una cuenta de correo existente"
+    caption="Formulario de modificación de una cuenta de correo existente con las diferentes acciones posibles"
+    alt="Captura de pantalla de la herramienta que permite modificar una cuenta de correo con todas las acciones posibles"
+/>
+
+El formulario de gestión de una cuenta de correo permite gestionar varias cosas:
+  * <span className="badge badge--info">A</span> **Nueva contraseña**: permite cambiar la contraseña de la dirección de mensajería. No se solicitará la contraseña anterior.
+  * <span className="badge badge--info">B</span> **Allocated Storage Space**: permite cambiar la cuota del buzón de correo, puede aumentarla, disminuirla o desactivarla pasando el buzón a ilimitado
+  * **Restricciones**: es posible aplicar varias restricciones en una cuenta de correo
+    * <span className="badge badge--info">C</span> **Receiving Incoming Mail**: impide que la cuenta de correo reciba nuevos mensajes (útil en caso de una oleada de delivery failed por ejemplo)
+    * <span className="badge badge--info">D</span> **Sending Outgoing Email**: impide que la cuenta de correo envíe correos
+    * <span className="badge badge--info">E</span> **Logging In**: bloquea la conexión a la cuenta de correo (recepción de mensajes en un cliente de correo)
+  * <span className="badge badge--info">F</span> **Automatically Create Folders for Plus Addressing**: gestión del plus addressing (ver más arriba, en la parte de creación de una cuenta de correo, para las explicaciones)
+  * <span className="badge badge--info">G</span> **Update email settings**: guarda sus modificaciones
+  * <span className="badge badge--info">H</span> **Delete email account**: elimina la cuenta de correo
+  * <span className="badge badge--info">I</span> **Free up Email Storage**: lanza la herramienta que le permite eliminar mensajes masivamente, con reglas de búsqueda Dovecot o filtros predefinidos (ejemplo: eliminar los mensajes que tienen más de un año)
+  * <span className="badge badge--info">J</span> **Manage Email Filters**: enlace hacia la herramienta de gestión de filtros de mensajería
+  * <span className="badge badge--info">K</span> **Send Automated Responses**: enlace hacia la herramienta de respuestas automáticas
+  * <span className="badge badge--info">L</span> **Connected Devices**: muestra una configuración utilizable en un cliente de correo
+  * <span className="badge badge--info">M</span> **Configurar calendarios y contactos**: muestra los parámetros de configuración de calendarios y agendas CalDAV/CardDAV
+
+### Configurar un cliente de correo
+
+Al hacer clic en **Connect devices** <span className="badge badge--danger">D</span> desde la página de inicio de la herramienta
+o la página de gestión, se muestra una página con un ejemplo de configuración manual para clientes de correo
+y scripts de configuración automática.
+
+No recomendamos el uso de estos scripts de instalación ni instrucciones de configuración. Prefiera la configuración siguiente en su lugar:
+  * **Nombre del servidor (SMTP, IMAP o POP)**: el nodo de alojamiento, que puede encontrar en el correo **Bienvenido a o2switch**. Ejemplo: machette.o2switch.net (siempre termina en .o2switch.net)
+  * **POP o IMAP**: debe elegir entre POP o IMAP. Recomendamos IMAP\
+Si en **IMAP**, debe utilizar el puerto **993** con cifrado SSL\
+Si en **POP**, debe utilizar el puerto **995** con cifrado SSL
+  * Para el **SMTP (servidor de envío)**, es el puerto **465** con cifrado SSL
+  * Una **autenticación es necesaria**, **no es opcional** (el iPhone indica erróneamente que es opcional por ejemplo)
+  * El **identificador** corresponde a la **dirección de correo completa**, la contraseña corresponde a la de la dirección de correo
+
+Si lo necesita, encontrará diferentes guías (+ vídeos) para configurar un cliente de correo: [Configuración de los clientes de correo](/guides/emails/client)
+
+
+<Image
+    src="/img/docs/cpanel/emails/configuration-email.png"
+    title="Las diferentes configuraciones para los clientes de correo"
+    caption="Página con ejemplos de configuraciones de correo para los clientes de correo"
+    alt="Captura de pantalla de una página que proporciona todas las configuraciones POP, IMAP y SMTP para los clientes de correo"
+/>
+
+## Preguntas frecuentes
+
+  * [¿Cómo configurar mi cliente de correo?](/guides/emails/client)
+  * [¿Cómo crear filtros de correo?](/cpanel/emails/filtre-email)
+  * [¿Cómo crear redirecciones de correo?](/cpanel/emails/redirecteur-email)
+  * [¿Cómo activar o desactivar el antispam?](/cpanel/emails/filtre-antispam)
+  * [¿Puedo crear varias cuentas de correo? ¿Hay algún límite?](/questions/plusieurs-comptes-emails)
+  * [¿Hay un límite de tamaño máximo en los buzones de correo?](/questions/limite-taille-adresse-email)
+
+
+
+

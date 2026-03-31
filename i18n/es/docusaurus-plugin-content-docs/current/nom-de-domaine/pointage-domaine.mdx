@@ -1,0 +1,131 @@
+---
+title: ¿Cómo apuntar un nombre de dominio hacia un alojamiento o2switch?
+sidebar_label: Apuntamiento de dominio
+description: Procedimiento para apuntar un nombre de dominio hacia un alojamiento web o2switch
+image: /img/docs/nom-de-domaine/pointage-ip-manuel.png
+tags:
+  - nombre de dominio
+  - zona dns
+  - dns
+  - authcode
+---
+# ¿Cómo apuntar un dominio hacia una cuenta o2switch?
+
+Si tiene dominios con otro proveedor de dominios, puede utilizarlos en su cuenta
+de **[alojamiento web](https://www.o2switch.fr/hebergement-illimite/)** o2switch. Se habla de **apuntar un dominio
+hacia o2switch**.
+
+Tiene tres posibilidades si desea utilizar uno de los dominios que gestiona con otro registrador:
+
+<Badge text="A" /> Puede transferir el dominio de forma integral, para que o2switch recupere la gestión completa del
+dominio. La gestión completa significa la gestión administrativa y técnica. El dominio cambia de registrador.
+
+<Badge text="B" /> Puede conservar el dominio con el proveedor donde se encuentra actualmente y hacer un
+**cambio de DNS** para apuntar el dominio hacia su alojamiento web o2switch. Se habla de un cambio
+técnico en este caso. La parte administrativa no cambia.
+
+<Badge text="C" /> Puede conservar los DNS de su registrador de dominio y apuntar el nombre de dominio
+manualmente hacia la dirección IP de su alojamiento o2switch. Este método no se recomienda pero sigue siendo posible.
+
+Después de apuntar el dominio hacia o2switch, con uno u otro de estos métodos, el siguiente paso consiste en
+configurar el dominio en su alojamiento con la herramienta [dominios
+configurados](/cpanel/domaines/configuration-domaine).
+
+## Transferencia completa del dominio
+
+Para la transferencia completa del dominio, hay que comenzar por [solicitar el nombre de
+dominio](https://clients.o2switch.fr/acheter-nom-de-domaine) en su espacio cliente.
+
+La operación de transferencia completa es de pago, ya que también renueva el dominio por 1 año. Puede hacerlo
+antes de la expiración de su dominio: en ese caso, prevea 20-30 días antes de la expiración del dominio ya que la
+transferencia no es inmediata. Una vez expirado el dominio, la transferencia ya no es posible.
+
+Tras esta solicitud, recibirá un email de `transferencia de dominio`. Este correo explica el proceso de transferencia
+de dominio y le pide dos cosas:
+  * el código de transferencia de su dominio, también llamado authcode o eppcode. Es una especie de contraseña asociada a
+    su dominio que nos permite recuperarlo en gestión.
+  * el desbloqueo del nombre de dominio.
+
+Si lo necesita, le explicamos cómo encontrar esta información en los siguientes proveedores:
+
+  * [Recuperar el código de transferencia en Bookmyname](/nom-de-domaine/code-transfert/bookmyname)
+  * [Recuperar el código de transferencia en Gandi](/nom-de-domaine/code-transfert/gandi)
+  * [Recuperar el código de transferencia en OVH](/nom-de-domaine/code-transfert/ovh)
+  * [Recuperar el código de transferencia en Ionos/1&1](/nom-de-domaine/code-transfert/ionos-1and1)
+  * [Recuperar el código de transferencia en Online](/nom-de-domaine/code-transfert/online)
+
+Una vez que tenga el código de transferencia, puede introducirlo en su espacio cliente o2switch para iniciar la
+transferencia.
+
+Puede introducir el código de transferencia navegando en `Gestionar mis servicios` y luego `Estado de los dominios`, después
+haciendo clic en los `...` junto al dominio para mostrar el menú con las acciones posibles. Una de las acciones será
+iniciar la transferencia de dominio.
+
+Generalmente, la transferencia completa de un dominio tarda entre 5 y 7 días. A veces hay una validación por email.
+
+Pasado el plazo de 5 a 7 días, si todo va bien, habremos recuperado la gestión del dominio y los DNS apuntarán
+hacia nuestros alojamientos.
+
+Durante la transferencia completa del dominio (5 a 7 días), el dominio sigue apuntando hacia su proveedor anterior.
+Es únicamente al final de la transferencia cuando el dominio apuntará hacia su alojamiento o2switch. No hay un corte
+"brusco" del dominio durante este tiempo de transferencia.
+
+Por su parte, no debe olvidar configurar el dominio con la herramienta [dominios
+configurados](/cpanel/domaines/configuration-domaine) de cPanel. Es la herramienta que permite hacer el enlace entre su nombre
+de dominio y un directorio, de su elección, de su alojamiento. Puede hacer esta operación antes, durante o
+después de la transferencia del dominio.
+
+## Cambio de DNS
+
+El otro método consiste en mantener el dominio con el proveedor donde está reservado pero cambiar los DNS asociados
+al dominio. Esto tendrá el efecto de apuntar la totalidad del dominio hacia nuestras ofertas de alojamiento (incluyendo
+webmail y email).
+
+Los DNS a definir en el dominio son los siguientes:
+  * `ns1.o2switch.net`
+  * `ns2.o2switch.net`
+
+Este cambio de DNS es posible en la interfaz cliente de su proveedor de dominio. Explicamos en detalle
+esta operación para los siguientes proveedores:
+
+  * [Cambiar los servidores DNS cuando el dominio está en Bookmyname](/nom-de-domaine/changer-dns/bookmyname)
+  * [Cambiar los servidores DNS cuando el dominio está en OVH](/nom-de-domaine/code-transfert/ovh)
+  * [Cambiar los servidores DNS cuando el dominio está en Ionos/1&1](/nom-de-domaine/code-transfert/ionos-1and1)
+  * [Cambiar los servidores DNS cuando el dominio está en Gandi](/nom-de-domaine/code-transfert/gandi)
+  * [Cambiar los servidores DNS cuando el dominio está en Online](/nom-de-domaine/code-transfert/online)
+
+Aproximadamente 24h después, el dominio apuntará hacia nuestras ofertas de alojamiento.
+
+Por su parte, no debe olvidar configurar el dominio con la herramienta [dominios
+adicionales](/cpanel/domaines/configuration-domaine) de cPanel. Es
+la herramienta que permite hacer el enlace entre su nombre de dominio y un directorio, de su elección, de su alojamiento.
+Puede hacer esta operación antes, durante o después de la transferencia del dominio.
+
+## Apuntamiento manual con la dirección IP
+
+Si no desea transferir totalmente su nombre de dominio, ni cambiar los servidores DNS (porque tiene
+otros servicios que no desea modificar), otro método consiste en apuntar manualmente el
+dominio hacia la dirección IP del servidor de alojamiento o2switch.
+
+Esto le da la posibilidad de apuntar con precisión, únicamente lo que desee, hacia el alojamiento o2switch.
+
+Para hacer esto, necesitará la dirección IP de su alojamiento o2switch. Esta dirección IP se puede encontrar
+en cPanel, en el menú que se muestra a la derecha de la página de inicio, en la sección `Shared IP Address`.
+
+<Image
+    src="/img/docs/nom-de-domaine/pointage-ip-manuel.png"
+    title="Cómo encontrar la dirección IP de su alojamiento o2switch"
+    caption="Puede encontrar la dirección IP de su alojamiento o2switch desde cPanel"
+    alt="Captura de pantalla de cPanel explicando cómo recuperar la dirección IP"
+/>
+
+## Cambio de DNS y luego transferencia de dominio
+
+Estos métodos no son incompatibles entre sí.
+
+De hecho, se recomienda hacerlo en dos pasos:
+  1. primero, realizar la operación de cambio de DNS. Esto tendrá el efecto de apuntar el dominio
+     hacia nuestros alojamientos en 24h.
+  2. Luego, realizar la transferencia completa del nombre de dominio. La transferencia completa tarda de 5 a 7 días pero como el cambio de
+     DNS se hizo antes, el dominio ya apunta hacia nuestros alojamientos y el plazo es principalmente administrativo. No
+     habrá corte del dominio ni del servicio de alojamiento durante este tiempo.

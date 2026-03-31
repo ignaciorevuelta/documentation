@@ -1,0 +1,68 @@
+---
+title: Protéger un directory web par un password
+sidebar_label: Confidentialité du directory
+description: Ce tutoriel explique comment utiliser l'outil confidentialité du directory, dans cPanel. The tool allows you to protéger un directory par password.
+image: /img/docs/tools/directory_privacy.png
+tags:
+  - cpanel
+  - shared hosting
+  - unique offer
+  - scale'up offer
+  - files
+  - htpasswd
+---
+import ToolCard from '@site/src/components/ToolCard';
+import Image from '@site/src/components/Image';
+import CpanelIcon from '@site/src/components/CpanelIcon';
+import PreviewToolCard from '@site/src/components/PreviewToolCard';
+import YoutubeVideo from "@site/src/components/YoutubeVideo";
+
+# Protéger un répertoire web par password
+
+The tool **confidentialité du répertoire** de l'[web hosting](https://www.o2switch.fr/hebergement-entreprise/)
+permet d'add une **protection par password** sur un dossier de votre choix d'un de vos sites internet hébergés
+votre hosting account.
+
+C'est très utilisé pour protéger l'accès à la partie d'administration d'un website ou faire une **double
+authentification**.
+
+<PreviewToolCard tool='directory_privacy' />
+
+## How to protéger un répertoire par password ?
+
+Lorsque vous vous rendez sur the tool, l'arborescence de votre hosting apparaît.
+
+Cette liste de dossiers allows you to naviguer dans les répertoires de votre hosting et de sélectionner un dossier à
+protéger.
+
+L'une des subtilités de the tool confidentialité du répertoire de cPanel est la manière dont you need to naviguer dans les
+dossiers :
+
+<span className='badge badge--danger'>A</span> Si vous cliquez sur **Modifier**, vous entrez dans le mode de protection
+du répertoire et vous lancez the tool qui allows you to mettre en place un password
+
+<span className='badge badge--danger'>B</span> vous cliquez sur l'icône du dossier, vous entrez dans le répertoire en
+question, pour naviguer dans le répertoire
+
+<Image
+    src="/img/docs/cpanel/fichiers/proteger-repertoire-mot-passe.png"
+    title="Protection d'un répertoire par password"
+    caption="Navigation et protection par password"
+    alt="Screenshot de the tool de protection par password d'un dossier web"
+/>
+
+Dans le mode de protection du répertoire, qui s'affiche après avoir cliqué sur **Modify**, vous devez réaliser
+plusieurs actions :
+  * Cocher la case **protéger ce répertoire par password** et mettre un nom sur le répertoire protégé (ce nom
+apparaît dans la fenêtre de demande du password dans le navigateur web)
+  * Create un utilisateur et lui attribuer un password. C'est possible d'en create plusieurs si besoin.
+
+<Image
+    src="/img/docs/cpanel/fichiers/proteger-dossier-htpasswd.png"
+    title="Création d'un utilisateur et password"
+    caption="Protection d'un dossier par password : création d'un utilisateur et password"
+    alt="Screenshot de the tool de protection par password sur l'étape de création d'un utilisateur"
+/>
+
+Lorsque la protection a été ajoutée, vous avez un récapitulatif des utilisateurs autorisés à avoir accès sur un dossier
+et la demande de protection qui est effective.

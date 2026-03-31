@@ -1,0 +1,144 @@
+---
+title: Modifier le file hosts pour tester un site avant migration
+sidebar_label: Modifier le file hosts
+description: Découvrez comment modifier le file hosts sur Windows, macOS et Linux afin de tester votre site sur un nouvel hosting.
+toc_min_heading_level: 2
+toc_max_heading_level: 4
+tags:
+  - guides
+  - migration
+---
+
+Lors d’une migration de site web, il est souvent nécessaire de tester le site sur le nouvel hosting avant de modifier les DNS.
+La modification du file hosts permet de visualiser le site hosted chez o2switch sans impacter le site en production.
+
+- [Modifier le file hosts sous **Windows**](/guides/migrations/modifier-fichier-hosts/#modifier-le-file-hosts-sous-windows)
+- [Modifier le file hosts sous **macOS** et **Linux**](/guides/migrations/modifier-fichier-hosts/#modifier-le-file-hosts-sous-macos-et-linux)
+- [**Questions fréquentes** sur la modification du file hosts](/guides/migrations/modifier-fichier-hosts/#questions-fréquentes-sur-la-modification-du-file-hosts)
+
+## Qu’est-ce que le file hosts ?
+
+Le file **hosts** permet d’associer manuellement un domain name à une adresse IP sur votre ordinateur, sans modification au niveau DNS.
+
+Cette modification est **locale**, c'est-à-dire qu'elle n’affecte que votre ordinateur et n’a aucun impact sur les visiteurs de votre site ou sur votre site.
+
+## Pourquoi modifier le file hosts lors d’une migration ?
+
+Lors de la migration de votre site web vers un nouvel hosting, il est recommandé de tester le site avant de modifier les DNS.
+
+Cela vous permet de visualiser votre site sur le nouvel hosting, vérifier que tout fonctionne (formulaires, back-office), sans couper l'accès à votre site en production.
+
+## Comment fonctionne le file hosts ?
+
+Chaque ligne du file hosts suit cette structure :
+
+```
+adresse_IP   nom_de_domaine
+```
+
+Exemple :
+
+```
+203.0.113.10   example.com
+```
+
+Une fois la ligne enregistrée, votre ordinateur utilisera cette adresse IP pour accéder au domaine concerné.
+
+## Modifier le file hosts sous Windows
+
+### Emplacement du file hosts sous Windows
+
+Le file hosts se trouve à l’emplacement suivant :
+
+```
+C:\Windows\System32\drivers\etc\hosts
+```
+
+### Étapes pour modifier le file hosts sous Windows
+
+1. Ouvrez le **Bloc-notes** en tant qu’administrateur  
+2. Click on **File > Ouvrir**
+3. Accédez au folder :
+   ```
+   C:\Windows\System32\drivers\etc\
+   ```
+4. Sélectionnez **Tous les files**
+5. Ouvrez le file `hosts`
+6. Ajoutez la ligne suivante en bas du file :
+   ```
+   203.0.113.10   example.com
+   ```
+7. Enregistrez puis fermez le file
+
+<Image
+    src="/img/docs/guides/migrations/modifier-file-hosts-windows.png"
+    title="Modification du file hosts sous Windows"
+    caption="Ici nous sommes sur Windows 11, mais la procédure est identique pour 10, 8, 7, etc"
+    alt="Screenshot de la modification du file hosts sous Windows"
+/>
+
+## Modifier le file hosts sous macOS et Linux
+
+### Emplacement du file hosts sous macOS et Linux
+
+Sur macOS et Linux, le file hosts se trouve au même emplacement :
+
+```
+/etc/hosts
+```
+
+### Étapes pour modifier le file hosts sous macOS et Linux
+
+1. Ouvrez un terminal
+2. Exécutez la commande suivante :
+   ```
+   sudo nano /etc/hosts
+   ```
+3. Saisissez votre password utilisateur
+4. Ajoutez la ligne souhaitée :
+   ```
+   203.0.113.10   example.com
+   ```
+5. Enregistrez avec `Ctrl + O`, puis quittez avec `Ctrl + X`
+
+<Image
+    src="/img/docs/guides/migrations/modifier-file-hosts-linux.png"
+    title="Modification du file hosts via nano"
+    caption="Ici nous sommes sous Fedora, mais c'est parfaitement identique pour une autre distribution Linux ou macOS."
+    alt="Screenshot de la modification du file hosts via nano"
+/>
+
+Si vous préférez, you can utiliser un autre éditeur comme **vim** ou **vi**.
+
+## La modification est-elle immédiate ?
+
+Oui, la modification du file hosts est **prise en compte immédiatement**.
+
+Si le site ne s’affiche pas correctement :
+- videz le cache de votre navigateur
+- ou testez en navigation privée **(recommandé)**
+
+## Avertissement SSL lors des tests
+
+Attention : le certificat SSL de votre site actuel ne couvre pas the hosting de test. Votre navigateur affichera probablement un avertissement de sécurité, et certaines ressources (images, scripts) pourraient ne pas se charger. C'est normal et temporaire.
+
+## Comment annuler une modification du file hosts ?
+
+Pour revenir au comportement normal, supprimez simplement la ligne ajoutée et enregistrez le file. Le domaine utilisera alors à nouveau le DNS public.
+
+## Questions fréquentes sur la modification du file hosts
+
+### Pourquoi utiliser le file hosts plutôt que modifier les DNS ?
+Modifier le file hosts permet de tester un site sur un nouvel hosting **sans impacter les visiteurs**, contrairement à un changement de DNS qui est public.
+
+### Combien de temps dure l’effet d’une modification du file hosts ?
+La modification reste active tant que la ligne est présente dans le file hosts. Elle peut être supprimée à tout moment.
+
+### Est-ce dangereux de modifier le file hosts ?
+Non, à condition de respecter la syntaxe et de delete les lignes temporaires après les tests.
+
+### Dois-je redémarrer mon ordinateur après modification ?
+Non, la modification est appliquée immédiatement après l’enregistrement du file.
+
+### Puis-je modifier le file hosts sur plusieurs domaines ?
+Oui, il est possible d’ajouter plusieurs lignes, une par domaine.

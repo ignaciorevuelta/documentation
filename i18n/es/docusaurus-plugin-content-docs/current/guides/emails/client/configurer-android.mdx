@@ -1,0 +1,94 @@
+---
+title: Configurar una direccion de correo o2switch en Android
+sidebar_label: Smartphone Android
+description: Este tutorial explica como configurar una direccion de correo o2switch en un telefono Android
+image: /img/docs/guides/emails/client/o2switch-configurar-android-1.png
+tags:
+  - guides
+  - email
+  - logiciel messagerie
+---
+
+# Configurar una direccion de correo en smartphone Android
+
+Esta guia explica como configurar una direccion de correo, creada en un [alojamiento
+o2switch](https://www.o2switch.fr/hebergement-illimite/) en un smartphone Android con la aplicacion Gmail nativa.
+
+Esto le permitira consultar y enviar correos desde su telefono.
+
+
+## Requisitos previos antes de la configuracion
+
+
+En primer lugar, encuentre el correo `Bienvenue chez o2switch`. Este correo contiene una seccion `Crear sus correos` que
+proporciona toda la configuracion de correo y en particular la direccion del servidor de la forma `algo.o2switch.net` que sera necesaria
+mas adelante.
+
+<Image
+    src="/img/docs/guides/emails/client/mail-bienvenue-configuracion.png"
+    title="El correo Bienvenue chez o2switch contiene toda la configuracion a usar para los correos"
+    caption="El correo bienvenue chez o2switch contiene la configuracion a utilizar"
+    alt="Captura de pantalla del correo enviado por o2switch al abrir una cuenta de alojamiento"
+/>
+
+## Configurar la aplicacion Gmail en Android
+
+Si desea configurar su direccion de correo en la aplicacion **Gmail** por defecto en Android, entonces debe:
+
+<Badge text="1" type="danger" /> Abra la aplicacion `Gmail`.
+
+<Badge text="2" type="danger" /> Luego, haga clic en su avatar y en `Agregar una cuenta`.
+
+Si no tiene cuentas de correo configuradas, un asistente se mostrara en su lugar y propondra directamente agregar
+una cuenta de correo.
+
+<Badge text="3" type="danger" /> Haga clic en `Otra` para el tipo de cuenta a configurar.
+
+<Badge text="4" type="danger" /> Rellene el campo `Introduzca su direccion de correo` indicando su direccion completa.
+
+<Badge text="5" type="danger" /> A la pregunta `¿De que tipo de cuenta se trata?` elija una cuenta `IMAP`.
+
+<Image
+    src="/img/docs/guides/emails/client/o2switch-configurar-android-1.png"
+    title="Primera etapa de la configuracion de una direccion de correo en Gmail en Android"
+    caption="Primera etapa en la configuracion de la direccion de correo o2switch en Gmail en Android"
+    alt="Captura de pantalla de las primeras pantallas de configuracion de una direccion de correo en Gmail en Android"
+/>
+
+<Badge text="6" type="danger" /> En el campo `Contrasena`, introduzca la contrasena de su direccion de correo.
+
+Eligio esta contrasena al crear la cuenta de correo con la [herramienta Cuenta de
+correo](/cpanel/emails/adresse-email)
+
+<Badge text="7" type="danger" /> Los `Parametros del servidor entrante` deberian detectarse automaticamente.
+
+Si los parametros no se detectan automaticamente, o si tiene un error de validacion, o un error relacionado
+con un certificado SSL invalido, puede introducir los siguientes ajustes:
+- `Nombre de usuario` : introduzca su direccion de correo completa
+- `Contrasena` : la de la direccion de correo
+- `Servidor` : retome el nombre del servidor comunicado en el correo `Bienvenue chez o2switch`. Tiene la forma
+`algo.o2switch.net`
+
+<Badge text="8" type="danger" /> Los `Parametros del servidor saliente` deberian detectarse automaticamente.
+
+Si los parametros no se detectan automaticamente, o si tiene un error de validacion, o un error relacionado
+con un certificado SSL invalido, puede introducir los siguientes ajustes:
+- `Nombre de usuario` : introduzca su direccion de correo completa
+- `Contrasena` : la de la direccion de correo
+- `Servidor` : retome el nombre del servidor comunicado en el correo `Bienvenue chez o2switch`. Tiene la forma
+`algo.o2switch.net`
+
+<Badge text="9" type="danger" /> En la pantalla de `Opciones de la cuenta`, puede dejar los ajustes por defecto
+y validar.
+
+<Badge text="10" type="danger" /> Su cuenta de correo esta configurada, solo le queda introducir un
+nombre para mostrar. Este nombre se mostrara en los correos que envie.
+
+Ahora puede enviar y consultar sus correos desde su telefono.
+
+<Image
+    src="/img/docs/guides/emails/client/o2switch-configurar-android-2.png"
+    title="Ultima etapa de la configuracion de una direccion de correo en Gmail en Android"
+    caption="Ultima etapa en la configuracion de la direccion de correo o2switch en Gmail en Android"
+    alt="Captura de pantalla de las ultimas pantallas de configuracion de una direccion de correo en Gmail en Android"
+/>

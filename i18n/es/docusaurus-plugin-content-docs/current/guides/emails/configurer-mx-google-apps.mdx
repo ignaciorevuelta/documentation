@@ -1,0 +1,52 @@
+---
+title: ¿Como configurar los servidores MX de Google Apps / Gsuite / Google Workspace?
+sidebar_label: MX Google Workspace
+description: Como instalar los MX de Google Apps, Gsuite o Google Workspace en un dominio alojado en o2switch
+image: /img/docs/guides/emails/o2switch-google-workspace.png
+tags:
+  - guides
+  - email
+---
+
+# Como configurar los MX de Google Apps, GSuite o Google Workspace
+
+Este tutorial explica como instalar las entradas MX de Google Apps, tambien llamado Gsuite o Google Workspace en un
+dominio alojado en un alojamiento o2switch.
+
+Con su [alojamiento o2switch](https://www.o2switch.fr/notre-histoire/), tiene la posibilidad de gestionar su sitio
+web en o2switch mientras utiliza otro proveedor para la gestion de sus correos, como Google Workspace
+(anteriormente Google Apps / G Suite / Gmail).
+
+Para hacer esto, debe configurar la [entrada MX de Google
+Workspace](https://support.google.com/a/answer/16004259?hl=fr&visit_id=638804934582427744-3355588511&rd=1) en el nombre
+de dominio. Esto para apuntar la parte de correo del dominio hacia Google. Este ajuste se realiza en la [herramienta Zone
+Editor](/cpanel/domaines/editeur-zone-dns) de su alojamiento cPanel.
+
+En primer lugar, debe navegar a la [herramienta Zone Editor](/cpanel/domaines/editeur-zone-dns) de cPanel.
+
+<Badge text="1" type="danger" /> Luego, debe hacer clic en `Gestionar` frente al nombre de dominio en el que desea
+activar Google Workspace.
+
+<Badge text="2" type="danger" /> Luego debe editar la entrada de tipo MX que ya existe y que corresponde a o2switch.
+Debe cambiar el valor hacia `smtp.google.com`.
+
+Normalmente solo deberia haber una unica entrada MX. Si ve otras, eliminelas. Al final, solo debe
+tener una unica entrada MX, que apunte a `smtp.google.com`, con prioridad 0.
+
+
+
+<Image
+    src="/img/docs/guides/emails/o2switch-google-workspace.png"
+    title="Configuracion de Google Workspace en un dominio configurado en o2switch"
+    caption="Configuracion DNS para la instalacion de Google Workspace en un dominio alojado en o2switch"
+    alt="Captura de pantalla del procedimiento a realizar en cPanel para instalar Google Workspace"
+/>
+
+:::danger[Todos los correos deben crearse en Google Workspace]
+Despues de realizar esta manipulacion, todo el trafico de correo del dominio sera gestionado por Google Workspace.
+
+Concretamente, esto significa que debe crear todas sus cuentas de correo en Google Workspace.
+
+No puede tener una cuenta de correo en Google Workspace y las demas cuentas en su alojamiento o2switch
+por ejemplo.
+:::

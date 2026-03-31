@@ -1,0 +1,57 @@
+---
+title: Forzar el uso de HTTPS en un sitio genérico
+sidebar_label: Forzar HTTPS
+description: Este tutorial explica cómo forzar el HTTPS en un sitio genérico instalado en un alojamiento web o2switch.
+image: /img/docs/guides/webmastering/forcer-https.png
+tags:
+  - guides
+  - webmastering
+  - https
+---
+# ¿Cómo forzar el HTTPS en un sitio genérico?
+
+<Badge text="1" type="danger" /> [Conéctese](/guides/cpanel/comment-se-connecter) a cPanel. Como recordatorio, los
+accesos se envían en el correo `Bienvenue chez o2switch`.
+
+<Badge text="2" type="danger" /> Si aún no lo ha hecho, [active un certificado SSL
+gratuitamente](/cpanel/securite/lets-encrypt-ssl-gratuit) con Let's Encrypt SSL que se encuentra en cPanel en la
+categoría `seguridad`
+
+<Badge text="3" type="danger" /> Navegue a la herramienta [Dominios Configurados](/cpanel/domaines/configuration-domaine),
+haga clic en su `Raíz del documento`.
+
+<Badge text="4" type="danger" /> Active la visualización de archivos ocultos haciendo clic en `Parámetros` en la parte
+superior derecha y luego `Mostrar archivos ocultos`.
+
+<Badge text="5" type="danger" /> Abra `.htaccess` para modificarlo o créelo si no existe haciendo clic en `+
+Archivo`.
+
+<Badge text="6" type="danger" /> Añada el siguiente código en la parte superior del archivo para que sea prioritario sobre sus
+otras reglas si las tiene:
+
+```apacheconf
+RewriteEngine On
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteCond %{HTTPS} !on
+RewriteRule ^(.*) https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+```
+
+:::info[Problema de contenido mixto]
+Este procedimiento permite forzar el uso de HTTPS en un sitio web.
+
+Sin embargo, esto no será suficiente para corregir los problemas de contenido mixto.
+
+Un problema de contenido mixto ocurre cuando:
+- tiene su sitio web en HTTPS
+- pero uno de los elementos incluidos en la página de su sitio se carga en HTTP. Por ejemplo, una imagen se carga en HTTP
+y no en HTTPS
+- es un problema porque la totalidad de la página no puede realmente ser certificada como de confianza
+- por lo tanto, los navegadores web muestran un mensaje de advertencia en este caso
+:::
+
+<Image
+    src="/img/docs/guides/webmastering/forcer-https.png"
+    title="Forzar la redirección hacia HTTPS"
+    caption="Forzar la redirección hacia HTTPS con reglas .htaccess"
+    alt="Captura de pantalla del procedimiento para modificar el archivo .htaccess y forzar el HTTPS"
+/>

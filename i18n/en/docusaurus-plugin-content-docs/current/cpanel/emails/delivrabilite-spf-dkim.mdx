@@ -1,0 +1,124 @@
+---
+title: Authentication SPF et DKIM des emails
+sidebar_label: Authentication SPF/DKIM
+description: The tool authentication allows you to manage les entrées SPF et DKIM d'un domain name. Améliore la délivrabilité des emails, limite l'usurpation.
+image: /img/docs/tools/email_deliverability.png
+tags:
+  - cpanel
+  - shared hosting
+  - unique offer
+  - scale'up offer
+  - emails
+  - spf
+  - dkim
+  - délivrabilité
+---
+import ToolCard from '@site/src/components/ToolCard';
+import Image from '@site/src/components/Image';
+import CpanelIcon from '@site/src/components/CpanelIcon';
+import PreviewToolCard from '@site/src/components/PreviewToolCard';
+import YoutubeVideo from "@site/src/components/YoutubeVideo";
+
+:::tip[Attention aux SPF générés par des IA]
+Nous avons constaté que certaines IA peuvent proposer une configuration SPF incorrecte pour nos services.
+
+**Le seul SPF à use pour envoyer des e-mails depuis nos services est :**
+
+
+**`include:spf.jabatus.fr`**
+
+Toute autre valeur ou combinaison différente peut empêcher l’envoi correct de vos mails.
+
+En cas de doute, n’hésitez pas à contacter notre support avant toute modification.
+:::
+
+The tool **authentification** d'email allows you to **configure les DKIM et SPF** pour l'ensemble des comptes mail de votre
+hosting account.
+
+Les DKIM et SPF permettent d'**authentifier** le serveur servant à envoyer votre message. Cela permet d'avoir une
+meilleure note sur les filtres antispam et limite l'usurpation de vos domaines (d'autres personnes envoyant
+illégitimement des messages avec votre domaine dans les entêtes).
+
+In summary, c'est a tool à use si vous souhaitez **améliorer la délivrabilité de vos emails** et limiter
+l'usurpation (d'autres personnes envoyant des messages en se faisant passer pour vous).
+
+<PreviewToolCard tool='email_deliverability' />
+
+## How to fonctionnent les SPF ?
+
+De manière schématique et (très) simplifiée, here are how to les DKIM et SPF fonctionnent :
+
+<Image
+    src="/img/docs/cpanel/emails/explication-spf-dkim-simple-bg.png"
+    title="Authentification SPF et DKIM des emails"
+    caption="Fonctionnement des DKIM et SPF pour l'envoi d'emails"
+    alt="Schéma expliquant le fonctionnement de l'authentification email SPF et DKIM"
+/>
+
+Lorsque vous envoyez un message, le serveur de messagerie va add des entêtes à votre message pour le signer, avec DKIM.
+
+Dans la DNS zone de votre domain name sont contenus des informations, des enregistrements DKIM et SPF.
+Les enregistrements SPF allow you to définir une liste de serveurs autorisés à envoyer des messages pour votre domain name.
+
+Lorsqu'une personne reçoit votre message, elle va chercher ces informations (SPF, DKIM) dans la DNS zone de votre
+domaine pour comparer les entêtes du message reçu à ce que cela devrait réellement être.
+
+Si le message est bien parti d'un serveur défini dans la liste des serveurs SPF et que l'email contient les bonnes
+informations DKIM, le message est considéré comme fiable et aura un bonus au niveau du filtre antispam distant.
+
+Si le message provient d'une source qui n'est pas sûre, cela se verra dans les entêtes (l'adresse IP du sending server
+n'étant pas défini dans les DNS zones SPF et les DKIM n'étant pas valides). Le message aura un malus sur l'antispam
+et passera en spam.
+
+## Configuration SPF et DKIM pour o2switch
+
+By default, DKIM et SPF sont activés on your espace d'web hosting. You can durcir la configuration by default des SPF.
+
+En ce qui concerne le DKIM, you can juste l'enable et le désenable. Si vous souhaitez préciser des DKIM
+personnalisés, you need to aller dans l'[éditeur de DNS zone (Zone Editor)](/cpanel/domaines/editeur-zone-dns).
+
+Pour les emails qui partent depuis un o2switch hosting, you need to s'assurer d'avoir `spf.jabatus.fr` dans les
+enregistrements SPF.
+
+<Image
+    src="/img/docs/cpanel/emails/authentification-spf.png"
+    title="L'authentification SPF est correctement configuré sur ce domaine"
+    caption="On observe que l'authentification SPF/DKIM est correctement configuré sur ce domaine"
+    alt="Screenshot de the tool Authentification montrant que les SPF et DKIM sont correctement configuré"
+/>
+
+
+Dans the tool Authentification, by clicking on **Manage** puis **Personnaliser**, you can add `spf.jabatus.fr`
+dans la partie **INCLUDE**.
+
+You can cocher la case **Toute la liste (ALL)** pour durcir la configuration en indiquant, que pour le domaine
+concerné, les emails doivent être émis uniquement depuis les expéditeurs définis.
+
+<Image
+    src="/img/docs/cpanel/emails/modification-spf.png"
+    title="Modifiation des SPF pour add spf.jabatus.fr"
+    caption="Modification des enregistrements SPF pour s'assurer que spf.jabatus.fr est en place"
+    alt="Screenshot de the tool Authentification expliquant how to modify les enregistrements SPF"
+/>
+
+## Utilisation de services de mailing tiers
+
+Si vous utilisez des services d'envoi de mails tiers, pour l'envoi de campagnes de mail for example alors vous devez
+adapter la configuration SPF. Regardez dans la documentation du prestataire de mail que vous utilisez ou demandez-lui
+de vous fournir les **enregistrements SPF**.
+
+Il faudra then mettre en place cette configuration avec the tool Authentification de votre hosting.
+
+Quelques liens vers les pages de fournisseurs de mails fréquemment utilisés :
+  * [Configuration SPF pour Gmail](https://support.google.com/a/answer/178723) (à add dans la partie “include”)
+  * [Configuration des SPF pour mailjet](https://fr.mailjet.com/support/personnalisation-de-dkim-spf-pour-eliminer-le-via-bnc-mailjet-com,376.htm)
+  * [Configuration SPF pour Brevo](https://help.brevo.com/hc/fr/articles/12163873383186-Authentifier-votre-domaine-avec-Brevo-code-Brevo-enregistrement-DKIM-enregistrement-DMARC)
+
+Si vous utilisez les serveurs SMTP de votre opérateur et que vous ne souhaitez pas use les serveurs SMTP de votre
+hosting, you can laisser les configurations by default, sans les durcir ou désenable les SPF (la plupart des
+opérateurs ne fournissent pas d'éléments complets pour configure correctement les SPF malheureusement).
+
+
+
+
+

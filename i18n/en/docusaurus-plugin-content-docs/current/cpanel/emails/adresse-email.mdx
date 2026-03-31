@@ -1,0 +1,171 @@
+---
+title: Gestion des email accounts
+sidebar_label: Email accounts
+description: The tool email account allows you to manage et create des email addresses on theweb hosting o2switch
+image: /img/docs/tools/email_accounts.png
+tags:
+  - cpanel
+  - shared hosting
+  - unique offer
+  - scale'up offer
+  - emails
+---
+import ToolCard from '@site/src/components/ToolCard';
+import Image from '@site/src/components/Image';
+import CpanelIcon from '@site/src/components/CpanelIcon';
+import PreviewToolCard from '@site/src/components/PreviewToolCard';
+import YoutubeVideo from "@site/src/components/YoutubeVideo";
+
+
+# Create et manage des email addresses
+
+The tool **email accounts** de cPanel allows you to **create des email addresses** personnalisées et de **manage**
+les adresses existantes.
+
+Au niveau de la gestion des adresses existantes, it is possible to :
+  * changer le quota d'un compte mail
+  * delete une email address
+  * bloquer l'identification (login)
+  * bloquer la réception des messages
+  * suspendre intégralement la messagerie
+  * accéder au webmail pour consulter les messages (depuis cPanel, sans le password du compte)
+  * récupérer la liste des réglages pour la configuration d'un email client
+  * delete en masse des emails via une recherche avec un filtre
+
+In summary, c'est the tool à use si vous souhaitez **create une email address**, ou **modify** une email address
+existante on your [compte d'web hosting o2switch](https://www.o2switch.fr/hebergement-illimite/).
+
+<PreviewToolCard tool='email_accounts' />
+
+## Video presentation
+
+In this video tutorial, we see how to it is possible to create des email accounts à partir de cPanel.
+
+<YoutubeVideo id='ZHU7oxz8mb8' title="How to create un email account ?"/>
+
+## Gestion des emails
+
+The tool **email accountss** regroupe plusieurs pages :
+  * l'accueil de the tool liste tous les email accounts
+  * une page allows you to create un email account
+  * une autre page permet d'éditer un compte existant
+  * enfin une autre page donne les configurations pour les email clientss
+
+### Liste des email addresses
+
+Sur la home page de the tool, vous retrouvez un tableau avec la liste de tous les email accounts.
+
+<Image
+    src="/img/docs/cpanel/emails/liste-adresses-emails.png"
+    title="Liste des email addresses créées"
+    caption="Page d’accueil de l'management tool des email accountss montrant les différentes actions possibles"
+    alt="Screenshot de l'management tool des email accounts montant les actions possibles"
+/>
+
+Plusieurs actions sont possibles :
+  * <span className="badge badge--danger">A</span> **Create** : affiche la fenêtre qui allows you to create des nouveaux email accounts\
+You can create des email accounts sur tous les domaines qui sont configurés on your hosting. Ce n'est pas limité à votre domaine "principal".
+  * <span className="badge badge--danger">B</span> **Check email** : vous allows you to vous connecter rapidement sur un email account et d'accéder au webmail (sans password)
+  * <span className="badge badge--danger">C</span> **Manage** : allows you to manage le email account existant, i.e. : changer de password, changer le quota, enable ou désenable des restrictions, changer la méthode de gestion du plus addressing, delete le compte
+  * <span className="badge badge--danger">D</span> **Connect devices** : donne des explications sur la manière de configure l'email address sur un email client
+  * <span className="badge badge--danger">E</span> **Restricted** : la mention restricted indique que le email account à une restriction en place : un blocage de la connexion, de l'envoi ou de la réception
+
+### Create une email address
+
+By clicking on le bouton `create` <span class="badge badge--danger">A</span> visible en page d’accueil, le formulaire
+de création d'un email account s'affiche.
+
+<Image
+    src="/img/docs/cpanel/emails/creer-compte-email.png"
+    title="Create une email address personnalisée"
+    caption="Formulaire de création d'une nouvelle email address"
+    alt="Screenshot de the tool allowing to create un compte mail"
+/>
+
+Le formulaire de création d'un email account contient plusieurs champs :
+  * <span className="badge badge--warning">A</span> **Domaine** : le champs domaine contient la liste de tous les domaines configurés on your hosting.\
+Si votre domaine ne s'affiche pas alors, you need to l'add avec l'[outil domaine configuré](/cpanel/domaines/configuration-domaine)
+  * <span className="badge badge--warning">B</span> **Nom d'utilisateur** : c'est dans ce formulaire que vous indiquez l'email address que vous souhaitez créez.\
+Prenez garde, le domaine est déjà pré-rempli, vous n'avez qu'à remplir la première partie de l'email address (exemple `contact`)
+  * <span className="badge badge--warning">C</span> **Password** : c'est dans ce champs que vous choisissez votre password.\
+You can aussi décider de générer un password complexe avec l'aide de the tool `Générer`\
+It is also possible de ne pas définir de password et d'envoyer un email à l'utilisateur final qui le choisisera lui même
+  * <span className="badge badge--warning">D</span> **Storage space** : vous choisissez la taille maximale de la mailbox, you can choisir illimité pour ne pas être restreint.\
+Lorsque votre mailbox est pleine, les nouveaux messages sont refusés.
+  * <span className="badge badge--warning">E</span> **Automatically Create Folders for Plus Addressing** : définie le comportement à adopter dans le cas du plus addressing.\
+C'est un usage plus avancé. Le plus adressing consiste à create dynamiquement plusieurs déclinaisons d'une email address en ajoutant `+quelquechose` après le nom d'utilisateur.\
+Exemple : votre adresse principale est `contact@domaine.tld`. L'adresse `contact+quelquechose@domaine.tld` répondra aussi, ainsi que `contact+autrechose@domaine.tld`.\
+C'est pratique pour avoir une adresse unique par website sur lesquels vous vous inscrivez for example.\
+Il y a deux comportements possibles avec cette technique du plus addressing :
+    * soit tout arrive en inbox.
+    * soit you need to create automatiquement un dossier correspond à ce qu'il y a derrière le `+`
+Lorsque vous choisissez la création d'un dossier, un email arrivant sur `contact+o2switch@domaine.tld` sera automatiquement triés dans le dossier `o2switch` de l'email address.
+  * <span className="badge badge--warning">F</span> **Send a welcome email with instructions to set up a mail client** : si vous cochez cela, un email sera envoyé à l'email address créé avec les paramètres de configuration à use pour configure un email client
+  * <span className="badge badge--warning">G</span> **Create** : Finalise la création du email account
+
+### Manage un email account existant
+
+By clicking on le bouton `Manage` <span className="badge badge--danger">C</span> visible sur la page d’accueil de
+the tool, le formulaire de gestion du email account s'affiche.
+
+<Image
+    src="/img/docs/cpanel/emails/modify-compte-email.png"
+    title="Modify un email account existant"
+    caption="Formulaire de modification d'un email account existant avec les différentes actions possibles"
+    alt="Screenshot de the tool allowing to modify un email account avec toutes les actions possibles"
+/>
+
+Le formulaire de gestion d'un email account allows you to manage plusieurs choses :
+  * <span className="badge badge--info">A</span> **Nouveau password**  : allows you to changer le password de l'adresse de messagerie. L'ancien password ne sera pas demandé.
+  * <span className="badge badge--info">B</span> **Allocated Storage Space** : allows you to changer le quota de la mailbox, you can l'augmenter, le diminuer ou le désenable en passant la boite en illimité
+  * **Restrictions** : il est possible d'appliquer plusieurs restrictions sur un email account
+    * <span className="badge badge--info">C</span> **Receiving Incoming Mail** : empêche le email account de recevoir des nouveaux messages (utile en cas d'une vague de delivery failed for example)
+    * <span className="badge badge--info">D</span> **Sending Outgoing Email** : empêche le email account d'envoyer des emails
+    * <span className="badge badge--info">E</span> **Logging In** : bloque la connexion au email account (réception des messages sur un client de messagerie)
+  * <span className="badge badge--info">F</span> **Automatically Create Folders for Plus Addressing** : gestion du plus adressing (voir plus haut, dans la partie création d'un email account, pour les explications)
+  * <span className="badge badge--info">G</span> **Update email settings** : enregistre vos modifications
+  * <span className="badge badge--info">H</span> **Delete email account** : supprime le email account
+  * <span className="badge badge--info">I</span> **Free up Email Storage** : lance the tool vous allowing to delete des messages en masses, avec des règles de recherches Dovecot ou des filtres pré-conçus (exemple : delete les messages qui ont plus d'un an)
+  * <span className="badge badge--info">J</span> **Manage Email Filters**  : lien vers l'management tool des email filterss
+  * <span className="badge badge--info">K</span> **Send Automated Responses** : lien vers the tool de réponses automatique
+  * <span className="badge badge--info">L</span> **Connected Devices** : affiche une configuration utilisable dans un email client
+  * <span className="badge badge--info">M</span> **Configure les calendriers et les contacts** : affiche les paramètres de configurations du calendriers et des agendas caldav/carddav
+
+### Configure un email client
+
+By clicking on **Connect devices** <span className="badge badge--danger">D</span> depuis la home page de the tool
+ou la page de gestion, une page s'affiche avec un exemple de configuration manuelle pour des email clients
+et des scripts de configurations automatiques.
+
+Nous ne recommandons pas l'utilisation de ces scripts d'installation ou instructions de configurations. Préférez la configuration ci-dessous à la place :
+  * **Nom du serveur (SMTP, IMAP ou POP)** : le node d'hosting, trouvable dans le mail **Bienvenue chez o2switch**. Exemple : machette.o2switch.net (se termine toujours par .o2switch.net)
+  * **POP ou IMAP** : vous devez choisir entre POP ou IMAP. We recommend l'IMAP\
+Si en **IMAP**, you need to use le port **993** avec un chiffrement SSL \
+Si en **POP**, you need to use le port **995** avec un chiffrement SSL
+  * Pour le **SMTP (sending server)**, c'est le port **465** avec un chiffrement SSL
+  * Une **authentification est nécessaire**, ce n'est **pas facultatif** (l'iPhone indique à tort que c'est facultatif for example)
+  * L'**identifiant** correspond à l'**email address complète**, le password correspond à celui de l'email address
+
+Si besoin, vous trouvez différents guides (+ vidéos) pour configure un email client : [Configuration des email clientss](/guides/emails/client)
+
+
+<Image
+    src="/img/docs/cpanel/emails/configuration-email.png"
+    title="Les différentes configurations pour les email clientss"
+    caption="Page avec des exemples de configurations emails pour les email clientss"
+    alt="Screenshot d'une page donnant toutes les configurations POP, IMAP et SMTP pour les email clientss"
+/>
+
+## Frequently asked questions
+
+  * [How to configure mon email client ?](/guides/emails/client)
+  * [How to create des email filters ?](/cpanel/emails/filtre-email)
+  * [How to create des redirections email ?](/cpanel/emails/redirecteur-email)
+  * [How to enable ou désenable l'antispam ?](/cpanel/emails/filtre-antispam)
+  * [Puis-je create plusieurs email accounts ? Est-ce qu'il y a une limite ?](/questions/plusieurs-comptes-emails)
+  * [Est-ce qu'il y a une limite de taille maximale sur les boites emails ?](/questions/limite-taille-adresse-email)
+
+
+
+
+

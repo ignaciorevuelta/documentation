@@ -1,0 +1,126 @@
+---
+title: Automatic renewal
+sidebar_label: Automatic renewal
+description: This tutorial explains how to set up automatic renewal at o2switch web hosting
+image: /img/docs/espace-client/commande/o2switch-sauvegarder-carte-bancaire.png
+tags:
+  - client area
+  - billing
+  - automatic renewal
+---
+
+# How to enable automatic renewal?
+
+On the o2switch client area, it is possible to **register a payment method** and set up
+automatic renewal of your products.
+
+This guide explains **how to enable automatic renewal** at o2switch.
+
+## How does automatic renewal work?
+
+Automatic renewal at o2switch is activated in several steps.
+
+
+<Badge text="1" /> The first step is to **register** your payment method. This is done on your client area,
+in the `Payment methods` section you can register your bank card. This allows o2switch to
+reuse this payment method later, during a renewal or during a new order.
+
+Once you have registered a bank card, you can also use it to place new orders. This
+registered payment method will be offered as the default payment method for your future orders.
+
+<Badge text="2" /> Then you decide what you wish to set up as automatic renewal on your
+client area.
+
+This selection is done in the `Manage my services` section, on the `Active services` page. For each
+service, you can decide whether or not to enable automatic renewal.
+
+<Badge text="3" /> An automatic renewal is scheduled 15 days (or D-22, see explanation below)
+before the expiration date of one of your services.
+
+To avoid generating 1 cart (and therefore an invoice) for each product to renew, we **group** the
+renewals over a 7-day period. This means we list all services eligible for
+automatic renewal, i.e., everything expiring between D+15 and D+22.
+
+As soon as the automatic renewal is scheduled, you receive an informational email, listing what will be renewed and
+containing a link to cancel the renewal if you have changed your mind. This gives you 7 days to cancel.
+
+<Badge text="4" /> At D-14 from the nearest expiration date, the automatic renewal is executed. This is the
+date when the payment is made.
+
+In case of errors with the renewal (card declined for example), this gives you 7 additional days to
+renew manually.
+
+If multiple cards are registered in the client area, if one card has an error, o2switch will try to use the
+secondary cards that are registered instead.
+
+:::info[Is it secure? Does o2switch hold my bank card number?]
+We use the payment processor **[Stripe](https://stripe.com/fr)** for bank card payments.
+It is Stripe that manages the entire payment part and handles the bank card data.
+
+At no point does o2switch have knowledge of your complete bank card number. To be transparent, here is a
+summary of how [saved cards work](https://stripe.com/docs/payments/save-and-reuse):
+  * On the o2switch client area, a Stripe form is displayed allowing you to enter your bank card number.
+    The data from this form is not sent to o2switch servers, it is sent directly to Stripe.
+  * Stripe transmits a Token to o2switch, which is a random character string corresponding to this payment
+    method. The Token is what identifies the payment method at Stripe, it is the reference of the
+    saved card. o2switch stores this Token, as well as the bank card expiration date and the last 4
+    digits.
+  * O2switch uses this Token when a payment is scheduled. Stripe then handles the payment and
+authorization part.
+:::
+
+
+### Register your bank card
+
+To register your bank card, you need to log in to the client area, then click on the `Payment
+methods` section <Badge text="A" type="danger" /> then `Add a bank card` <Badge text="B" type="danger"/>
+
+
+<Image
+    src="/img/docs/espace-client/commande/o2switch-enregistrer-carte-bancaire.png"
+    title="Register a bank card as a payment method"
+    caption="First step to add a bank card to the registered payment methods"
+    alt="Screenshot of the first step of adding a bank card as a payment method"
+/>
+
+Then simply fill in the form that appears with your bank card information.
+
+<Image
+    src="/img/docs/espace-client/commande/o2switch-sauvegarder-carte-bancaire.png"
+    title="Register a bank card as a payment method"
+    caption="Registering a bank card as a payment method at o2switch"
+    alt="Save your bank card in memory at o2switch"
+/>
+
+If everything goes well, you will be redirected to the page that lists the registered bank cards.
+
+
+
+### Enable automatic renewal
+
+After registering your payment method, you can choose which services you wish to
+enable for automatic renewal by going to <Badge text="1" type="warning" /> `Manage my services`
+then <Badge text="2" type="warning" /> `Active services`.
+
+In the list of your services, you need to click on the `...` icon <Badge text="3" type="warning" /> to see
+the actions that can be performed on the service.
+
+Then you need to click on <Badge text="1" type="warning" /> `Enable automatic renewal`.
+
+<Image
+    src="/img/docs/espace-client/commande/o2switch-activer-renouvellement-automatique.png"
+    title="Enabling automatic renewal"
+    caption="Procedure to enable automatic renewal on an o2switch service"
+    alt="Screenshot of the procedure to enable automatic renewal on an o2switch plan"
+/>
+
+Note that you can also enable automatic renewal in bulk by manually selecting the
+services for which you want automatic renewal then using the bulk action form in the
+client area.
+
+<Image
+    src="/img/docs/espace-client/commande/activer-renouvellement-auto-o2switch.png"
+    title="Bulk activation of automatic renewal"
+    caption="Procedure to enable automatic renewal in bulk at o2switch"
+    alt="Screenshot of the procedure to enable automatic renewal in bulk at o2switch"
+/>

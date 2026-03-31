@@ -1,0 +1,99 @@
+---
+title: ¿Como configurar el software FTP Cyberduck?
+sidebar_label: Cyberduck
+description: Este tutorial explica como configurar el software FTP Cyberduck en una cuenta de alojamiento compartido o2switch
+image: /img/docs/guides/configuration-logiciel/cyberduck-parametres.png
+tags:
+  - guides
+  - ftp
+---
+
+# Configuracion del software FTP Cyberduck
+
+Esta guia explica como configurar el software FTP Cyberduck en un [espacio
+de alojamiento](https://www.o2switch.fr/hebergement-illimite/) o2switch.
+
+Cyberduck es compatible con Mac y PC, el software le permite enviar y recuperar archivos masivamente en su
+cuenta de alojamiento.
+
+## Descargar Cyberduck
+
+Comience descargando el software directamente desde [el sitio oficial](https://cyberduck.io/download/). Tome la
+version .exe si esta en Windows y la version .dmg si esta en Mac.
+
+Si esta en Mac, prefiera la version del App Store. Haga doble clic en el archivo y siga las instrucciones para
+la instalacion.
+
+## Configurar Cyberduck
+
+En primer lugar, encuentre el correo `Bienvenue chez o2switch`. Este correo contiene una seccion `Acceso FTP` que
+proporciona toda la configuracion.
+
+<Image
+    src="/img/docs/guides/configuration-logiciel/mail-bienvenue-o2switch.png"
+    title="El correo Bienvenue chez O2switch proporciona la configuracion FTP"
+    caption="El correo Bienvenue chez o2switch contiene una seccion FTP con todos los elementos de configuracion"
+    alt="Captura de pantalla del correo Bienvenue chez o2switch"
+/>
+
+Luego, abra el software y haga clic en `Abrir una conexion` para agregar una conexion FTP.
+
+<Image
+    src="/img/docs/guides/configuration-logiciel/cyberduck-nouvelle-conexion.png"
+    title="Agregar una nueva conexion FTP"
+    caption="Configuracion de una nueva conexion en Cyberduck"
+    alt="Captura de pantalla del software FTP Cyberduck mostrando la adicion de una conexion FTP"
+/>
+
+Con la ayuda del correo titulado `Bienvenue chez o2switch` que recibio al inscribirse, especifique los
+siguientes parametros:
+  * `Protocolo FTP` en la lista desplegable
+  * `Servidor` : su nombre de dominio o en su defecto la direccion temporal de la forma `algo.o2switch.net` indicada en
+    el correo de bienvenida
+  * `Puerto` : por defecto, 21
+  * `Nombre de usuario` : su login cPanel
+  * `Contrasena` : contrasena de su cuenta cPanel
+  * `Guardar la contrasena` : si
+
+<Image
+    src="/img/docs/guides/configuration-logiciel/cyberduck-parametres.png"
+    title="Parametros de configuracion para la conexion FTP Cyberduck"
+    caption="La configuracion a aplicar en Cyberduck para la conexion FTP"
+    alt="Captura de pantalla del software FTP Cyberduck mostrando los ajustes FTP a utilizar"
+/>
+
+Luego, cuando se conecte por primera vez, el software mostrara una advertencia de este tipo
+para indicar que la conexion no esta cifrada, haga clic en continuar *(y marque "no volver a mostrar")*.
+
+<Image
+    src="/img/docs/guides/configuration-logiciel/cyberduck-avertissement.png"
+    title="Advertencia de seguridad sobre el cifrado de la conexion"
+    caption="Advertencia de seguridad sobre la conexion FTP no cifrada"
+    alt="Captura de pantalla del mensaje de advertencia de seguridad de una conexion FTP no cifrada"
+/>
+
+La configuracion del software ha terminado, puede enviar sus datos.
+
+:::info[Conexion FTP cifrada]
+Si desea establecer una conexion FTP cifrada, entonces:
+- agregue una excepcion SSH para su direccion IP desde la [herramienta de autorizacion SSH](/cpanel/outils/exception-parefeu)
+  en cPanel
+- elija el protocolo `SFTP` en lugar de `FTP` en Cyberduck
+- utilice el puerto `22` en lugar de `21`
+- es imprescindible utilizar su identificador y contrasena cPanel. La conexion FTP no es posible con
+una cuenta FTP secundaria.
+:::
+
+## Transferir archivos
+
+Para transferir sus datos, basta con colocarse en la carpeta del lado del servidor donde desea que los datos
+sean transferidos y luego hacer clic en `Subir`.
+
+La carpeta "public_html" es la carpeta que debe contener los archivos de su sitio web principal.
+
+<Image
+    src="/img/docs/guides/configuration-logiciel/cyberduck-conexion-ok-legende.png"
+    title="Envio de archivos con Cyberduck"
+    caption="Explicacion rapida del funcionamiento de Cyberduck"
+    alt="Captura de pantalla de Cyberduck para el envio de archivos"
+/>

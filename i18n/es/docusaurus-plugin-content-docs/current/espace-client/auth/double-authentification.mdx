@@ -1,0 +1,110 @@
+---
+title: Autenticación de dos factores - 2FA - MFA
+sidebar_label: Doble autenticación
+description: Procedimiento para activar o desactivar la doble autenticación en el área de cliente o2switch
+image: /img/docs/espace-client/auth/gerer-double-authentification.png
+tags:
+  - área de cliente
+  - autenticación
+  - mfa
+  - 2fa
+  - doble autenticación
+---
+
+# Gestión de la doble autenticación
+
+Puede activar la **doble autenticación** en su área de cliente o2switch.
+
+La autenticación de dos factores es un método de seguridad que requiere dos formas de identificación para acceder a
+una cuenta, como una contraseña y un código enviado a su teléfono o dirección de correo electrónico.
+
+Por defecto, la doble autenticación *(2FA)* por correo electrónico está activa para las direcciones IP desconocidas.
+
+## ¿Cómo gestionar la doble autenticación?
+
+Puede gestionar los ajustes de la doble autenticación desde su área de cliente, navegando a
+`Información Personal` y luego `Modificar datos`.
+
+En esta página, puede elegir:
+  * **desactivar** totalmente la doble autenticación
+  * activar la doble autenticación con el envío de un **código por correo electrónico**
+  * activar la doble autenticación **TOTP**, es decir, que es una aplicación a instalar en su teléfono que
+  genera códigos cada 30 segundos
+  * activar o desactivar la **lista blanca de direcciones IP**. Cuando la lista blanca está activa, el código de doble
+  autenticación no se solicita para las conexiones que provienen de direcciones IP conocidas
+  *(es decir, las direcciones IP que han logrado autenticarse una vez anteriormente)*
+
+Por defecto, la autenticación de dos factores por correo electrónico con la lista blanca de direcciones IP está activa.
+
+La lista blanca de direcciones IP permite hacer un poco menos restrictivo el uso de la autenticación reforzada.
+
+<Image
+    src="/img/docs/espace-client/auth/gerer-double-authentification.png"
+    title="Gestión de la doble autenticación en el área de cliente o2switch"
+    caption="Página de gestión de la doble autenticación"
+    alt="Captura de pantalla del formulario de gestión de la doble autenticación o2switch"
+/>
+
+## Activar la doble autenticación TOTP
+
+Para activar la autenticación de doble factor TOTP, que utiliza una aplicación instalada en su smartphone,
+siga estos pasos:
+
+1. [Conéctese](https://clients.o2switch.fr/auth/connexion) a su área de cliente
+
+2. Navegue a `Información personal` y luego `Modificar datos`
+
+3. En la sección `Modificar mis preferencias`, en el campo `Doble Autenticación`, elija `Activar la doble
+autenticación TOTP`.
+
+4. Valide su elección haciendo clic en `Actualizar mis preferencias`. Será necesario introducir su contraseña
+para confirmar la elección.
+
+<Image
+    src="/img/docs/espace-client/auth/2fa-totp-google-authenticator.png"
+    title="Activar la doble autenticación TOTP"
+    caption="Activación de la doble autenticación TOTP en el área de cliente o2switch"
+    alt="Captura de pantalla del formulario de activación de la doble autenticación TOTP"
+/>
+
+La siguiente página muestra un **QR Code**. Este QR Code debe ser escaneado desde una aplicación de autenticación de dos
+factores que debe instalar en su teléfono.
+  * Google Authenticator es la aplicación recomendada por defecto. Existe para
+  [Android](https://play.google.com/store/apps/details?id=com.google.android.apps.authenticator2&hl=fr) y para
+  [iPhone / iOS](https://apps.apple.com/fr/app/google-authenticator/id388497605)
+  * [2FAS](https://2fas.com/) es una aplicación Open Source, disponible para Android y Apple
+  * [Aegis Authenticator](https://getaegis.app/) es una aplicación Open Source, disponible solo en Android
+
+<Image
+    src="/img/docs/espace-client/auth/2fa-qrcode.png"
+    title="QRCode para activar la autenticación de dos factores"
+    caption="El QRCode debe ser escaneado desde una aplicación de autenticación de dos factores"
+    alt="Captura de pantalla del formulario que muestra el QRCode a escanear para la 2FA"
+/>
+
+Después de escanear el QRCode desde su aplicación, debe hacer clic en `Activar mi código secreto`, luego debe
+introducir el código proporcionado por la aplicación y hacer clic en `Verificar el código` para validar la configuración.
+
+<Image
+    src="/img/docs/espace-client/auth/activation-2fa-o2switch.png"
+    title="Validación de la activación de la autenticación multifactor"
+    caption="Debe introducir uno de los códigos generados por la aplicación para validar la activación de la 2FA"
+    alt="Captura de pantalla de la pantalla de confirmación de la activación de la 2FA"
+/>
+
+Le recomendamos guardar sus ajustes de doble autenticación en su teléfono. En caso de pérdida de
+su teléfono o cambio de dispositivo, podrá reimportar todas sus preferencias de doble
+autenticación y no quedará bloqueado.
+
+## Desactivar la doble autenticación
+
+La autenticación multifactor puede ser desactivada desde su área de cliente.
+
+Si no puede conectarse a su área de cliente, debido a que la doble autenticación se ha vuelto
+bloqueante *(debido a una pérdida de teléfono, por ejemplo)*, entonces la única solución será contactar al soporte
+técnico.
+
+El soporte técnico deberá ser contactado desde la misma dirección de correo electrónico que la registrada en la ficha de cliente.
+
+El soporte puede solicitar documentos adicionales, como un documento de identidad, para proceder a la
+desactivación de la autenticación múltiple.

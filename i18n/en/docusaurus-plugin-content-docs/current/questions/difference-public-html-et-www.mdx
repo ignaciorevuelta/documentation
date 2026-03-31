@@ -1,0 +1,40 @@
+---
+title: What is the difference between the public_html and WWW directory on an o2switch hosting?
+sidebar_label: public_html vs www
+description: This page explains the difference between the public_html and www folder on an o2switch web hosting
+hide_table_of_contents: true
+tags:
+  - www
+  - public_html
+  - questions
+---
+
+# What is the difference between the public_html and www folder?
+
+On the **[o2switch web hosting](https://www.o2switch.fr/hebergement-illimite/)**, two folders have exactly
+the same content: **public_html** and **www**. What is the difference between these two folders?
+
+In reality, these folders are not very different, the `www` folder can even be forgotten.
+
+On cPanel, the main folder (the one that contains your main domain name) is the `public_html` folder.
+
+The `www` directory is not really a directory but a symbolic link to the public_html folder. In short,
+`www` is a shortcut to the `public_html` folder.
+
+That is why the folders display the same content and any action in the public_html folder is replicated
+in www (and vice versa).
+
+<Image
+    src="/img/docs/questions/cpanel-www-public_html-difference.png"
+    title="www is a shortcut, a symbolic link to public_html"
+    caption="Properties of the www folder which is actually a shortcut"
+    alt="Illustration of the difference between public_html and www"
+/>
+
+This shortcut exists for historical and compatibility reasons: some (old) software systematically publishes
+to the `www` directory at the FTP root.
+
+Since the software does not accept other folders, adding a symbolic link (shortcut) allows the software
+to work correctly.
+
+**To simplify**: Forget `www` and publish your files in `public_html`

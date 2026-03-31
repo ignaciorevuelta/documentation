@@ -1,0 +1,196 @@
+---
+title: Instalación de Composer en un alojamiento web o2switch
+sidebar_label: Instalar Composer
+description: Este tutorial explica cómo instalar Composer en un alojamiento web o2switch
+image: /img/docs/guides/php/sortie-composer-o2switch.png
+tags:
+  - guides
+  - php
+---
+
+# ¿Cómo instalar la última versión de Composer en el alojamiento o2switch?
+
+Composer es una herramienta libre, escrita en PHP, que permite gestionar e instalar de forma automática las dependencias de un
+proyecto web.
+
+Es una herramienta muy utilizada en proyectos que usan Frameworks PHP como Symfony, Laravel, etc.
+
+En los proyectos que utilizan Composer, un archivo `composer.json` contiene la lista de dependencias necesarias para el buen
+funcionamiento del proyecto. Composer lee este archivo y recupera las dependencias de forma automática, realizando además
+controles adicionales para verificar que el entorno PHP sea correcto (módulos necesarios).
+
+**Composer está instalado y es accesible por defecto** en un alojamiento o2switch. Sin embargo, a veces puede ser
+necesario instalar una versión diferente a la instalada por defecto.
+
+Esta guía explica **cómo instalar Composer en un [servicio de alojamiento web
+o2switch](https://www.o2switch.fr/hebergement-illimite/)** y cómo personalizar la instalación para utilizarlo de una
+forma más sencilla en el día a día.
+
+## Prerrequisitos - SSH
+
+Para instalar y utilizar Composer, un **acceso SSH es altamente recomendado**. Esta guía explica cómo instalar
+Composer por SSH.
+
+La instalación y el uso de Composer sin SSH es teóricamente posible pero no es realmente recomendable
+y es incluso más complejo de utilizar de esta manera.
+
+Para tener un acceso SSH en un alojamiento o2switch, hay que añadir su dirección IP a la lista blanca del cortafuegos del
+servidor con la ayuda de la herramienta [Autorización SSH](/cpanel/outils/exception-parefeu).
+Detallamos esto en la guía: [Acceso SSH en un alojamiento o2switch](/guides/webmastering/connexion-ssh)
+
+## Instalar Composer
+
+En primer lugar, hay que **conectarse por SSH al alojamiento**.
+
+Para ello, hay que usar el mismo usuario/contraseña que cPanel, en la dirección de su alojamiento (comunicada
+en el correo "Bienvenido a o2switch"), en el puerto estándar SSH (22).
+
+Si utiliza Windows, puede usar un software como
+[PuTTy](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html).
+
+En Mac y Linux, puede abrir una nueva terminal, un cliente SSH está instalado de forma nativa.
+
+También puede utilizar [la herramienta Terminal](/cpanel/outils-avances/terminal-ssh-web) para hacer esto directamente
+desde su navegador web en cPanel.
+
+
+Luego, hay que crear una carpeta `bin` que servirá para almacenar el **archivo binario de Composer**, ir a esa
+carpeta y mostrar la ruta completa hacia ella.
+
+```bash title="Preparación de la instalación"
+# Conexión SSH al alojamiento
+ssh identifiantcPanel@monserveur.tld
+
+# Creación del directorio bin, si ya existe, no hay problema
+mkdir bin
+
+cd bin
+pwd
+```
+
+Después, hay que ir al sitio de Composer y a la [página de descarga](https://getcomposer.org/download/)
+y copiar/pegar el código proporcionado por Composer.
+
+```bash title="Descarga de Composer"
+php -r "copy('https://getcomposer.org/installer', 'composer-setup.php');"
+php composer-setup.php
+php -r "unlink('composer-setup.php');"
+```
+
+Esto genera un archivo `composer.phar`. Tal como está, es utilizable de esta manera, pero no es práctico ya que
+hay que escribir comandos de este tipo:
+
+```bash title="Ejemplo de uso"
+php ~/bin/composer.phar [comando composer]
+# o
+~/bin/composer.phar [comando composer]
+```
+
+Para que el comando sea más fácil de usar, hay que renombrar el archivo generado y luego añadir el directorio "bin"
+al `PATH`.
+
+Esto permite usar `composer` en línea de comandos, sin indicar la ruta completa y sin poner "php" delante del
+comando.
+
+```bash title="Mejora de la instalación"
+# Renombramos el archivo para usar "composer" en lugar de "composer.phar"
+mv composer.phar composer
+
+# Mostramos la ruta completa con PWD, la guardamos
+pwd
+
+# Editamos el archivo ~/.bashrc con vi (si sabemos hacerlo)
+# para añadir: export PATH="$PATH:/home/user/bin/"
+# el /home/user siendo el resultado del comando pwd
+vi ~/.bashrc
+
+# De lo contrario, sin VI, puede ejecutar el siguiente comando:
+echo "export PATH=\"\$PATH:$(pwd)/bin\"" >> ~/.bashrc
+# Recargamos el archivo para forzar la aplicación de las modificaciones
+
+source ~/.bashrc
+# Ahora podemos usar composer directamente
+
+composer -v
+```
+
+## Ejemplo de uso
+
+Para este ejemplo de uso, vamos a instalar el esqueleto de desarrollo del
+[Framework Silex](https://silex.symfony.com/).
+
+Esto permitirá ver un ejemplo de uso de GIT y de Composer para la instalación de dependencias.
+
+Comenzamos por recuperar los archivos fuente del proyecto con GIT en una carpeta "squelette-silex":
+
+```bash title="Recuperación de los archivos fuente"
+git clone https://github.com/silexphp/Silex-Skeleton.git squelette-silex
+```
+
+Luego instalamos las dependencias del proyecto con Composer:
+
+```bash title="Instalación de las dependencias"
+cd squelette-silex
+composer install
+```
+
+La salida del comando es bastante detallada e interesante. Se puede ver que el esqueleto de Silex tiene numerosas
+dependencias.
+
+Composer se encarga de todo, esto permite evitar hacerlo manualmente (tedioso) y también aligera el proyecto,
+ya que las dependencias no están incluidas.
+
+<Image
+    src="/img/docs/guides/php/sortie-composer-o2switch.png"
+    title="Instalación de las dependencias con Composer"
+    caption="Salida del comando composer"
+    alt="Captura de pantalla de la salida de ejecución de Composer"
+/>
+
+Todas las dependencias están almacenadas en el archivo `composer.json` que tiene este aspecto:
+
+```json title="composer.json"
+{
+    "name": "fabpot/silex-skeleton",
+    "description": "A pre-configured skeleton for the Silex microframework",
+    "license": "MIT",
+    "type": "project",
+    "require": {
+        "php": ">=5.5.9",
+        "silex/silex": "~2.0",
+        "silex/web-profiler": "~2.0",
+        "symfony/asset": "~2.8|^3.0",
+        "symfony/browser-kit": "~2.8|^3.0",
+        "symfony/class-loader": "~2.8|^3.0",
+        "symfony/config": "~2.8|^3.0",
+        "symfony/console": "~2.8|^3.0",
+        "symfony/css-selector": "~2.8|^3.0",
+        "symfony/debug": "~2.8|^3.0",
+        "symfony/finder": "~2.8|^3.0",
+        "symfony/form": "~2.8|^3.0",
+        "symfony/monolog-bridge": "~2.8|^3.0",
+        "symfony/process": "~2.8|^3.0",
+        "symfony/security": "~2.8|^3.0",
+        "symfony/translation": "~2.8|^3.0",
+        "symfony/twig-bridge": "~2.8|^3.0",
+        "symfony/validator": "~2.8|^3.0"
+    },
+    "autoload": {
+        "psr-0": { "": "src/" }
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-master": "2.0.x-dev"
+        }
+    },
+    "scripts": {
+        "run": [
+            "echo 'Started web server on http://localhost:8888'",
+            "php -S localhost:8888 -t web"
+        ]
+    }
+}
+```
+
+Desde el punto de vista del desarrollo, también es muy interesante ya que mecanismos de autoload están integrados en
+Composer.

@@ -1,0 +1,85 @@
+---
+title: Diferencias entre una conexion SSL/TLS y no SSL/TLS
+sidebar_label: Cifrada vs. no cifrada
+description: Este tutorial explica las diferencias entre una conexion cifrada SSL/TLS y no cifrada en el caso de una configuracion de correo
+image: /img/docs/guides/emails/email_non_ssl.png
+tags:
+  - guides
+  - email
+---
+
+# Diferencias entre una conexion cifrada y no cifrada
+
+Cuando configura un cliente de correo, en [su alojamiento seguro](https://www.o2switch.fr/nos-serveurs/)
+tiene la opcion entre una conexion segura (cifrada) y no segura.
+
+Generalmente, es una opcion disponible en forma de casilla de verificacion en su software de correo (conexion
+cifrada o activar "TLS/SSL").
+
+Las dos configuraciones funcionan con nuestras ofertas de alojamiento, pero ¿cual es la diferencia entre una conexion
+cifrada y no cifrada? ¿Que implica?
+
+## Conexion no cifrada
+
+Cuando utiliza una conexion no cifrada (sin TLS/SSL), su cliente de correo se conecta al servidor
+remoto con la siguiente informacion:
+  * Puerto IMAP : 143
+  * Puerto POP : 110
+  * Puerto SMTP : 25 (o 26 si tiene un cortafuegos)
+  * Conexion no cifrada
+
+Una conexion no cifrada no significa que no deba autenticarse (con un login/contrasena). Significa
+que la informacion transita en texto claro entre su ordenador y el servidor de correo.
+
+Cuando la informacion transita en texto claro, es potencialmente interceptable por un individuo malicioso que
+posea el equipo y los conocimientos necesarios.
+
+<Image
+    src="/img/docs/guides/emails/email_non_ssl.png"
+    title="Esquema explicativo de una conexion de correo no cifrada"
+    caption="Con una conexion no cifrada, un pirata puede potencialmente interceptar y leer el trafico de correo"
+    alt="Esquema explicativo de una conexion de correo no cifrada"
+/>
+
+## Conexion cifrada
+
+Cuando utiliza una conexion cifrada (SSL/TLS), su cliente de correo se conecta al servidor remoto con
+la siguiente informacion:
+  * Puerto IMAP : 993
+  * Puerto POP : 995
+  * Puerto SMTP : 465
+  * Conexion cifrada
+
+La conexion entre su ordenador y el servidor remoto esta cifrada, lo que significa que si una persona logra
+interceptar los datos, seran ilegibles, ya que necesitan una especie de "contrasena" conocida por su
+ordenador y el servidor para ser leidos.
+
+Esto no impide que una persona intercepte los datos, pero impide que pueda leerlos y ver el contenido
+de sus mensajes por ejemplo.
+
+<Image
+    src="/img/docs/guides/emails/email_ssl.png"
+    title="Esquema explicativo de una conexion de correo cifrada SSL/TLS"
+    caption="Con una conexion cifrada, el trafico interceptado no es legible"
+    alt="Esquema explicativo de una conexion de correo cifrada SSL/TLS"
+/>
+
+## ¿Que elegir?
+
+En la medida de lo posible, siempre hay que **privilegiar una conexion cifrada** y mas aun si trabaja
+a menudo en WiFi o si se desplaza frecuentemente.
+
+### Direccion de conexion para una conexion cifrada
+
+La dificultad al configurar su cliente de correo con los parametros para una conexion cifrada es
+que puede tener un error del tipo "**certificado SSL invalido**".
+
+Para evitar este mensaje de error, debe indicar la direccion **base** del servidor en el que esta
+alojado. Esta direccion se puede encontrar en su area de cliente en los detalles de su prestacion de alojamiento, o en
+el correo `Bienvenue chez o2switch`. La direccion tiene la forma `algo.o2switch.net`.
+
+Debe especificar esta direccion `nombreServidor.o2switch.net`, ya que todos los servidores poseen un certificado SSL valido. Este
+certificado esta instalado en la direccion en "o2switch.net".
+
+Si desea utilizar su propio nombre de dominio, es posible, pero primero debe generar e instalar
+un [certificado SSL gratuito Let's Encrypt](/cpanel/securite/lets-encrypt-ssl-gratuit).

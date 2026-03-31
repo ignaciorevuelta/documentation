@@ -1,0 +1,185 @@
+---
+title: Instalacion de PhpMyAdmin con permisos limitados
+sidebar_label: PhpMyAdmin independiente
+description: Este tutorial explica como instalar un PhpMyAdmin con derechos limitados en una cuenta de alojamiento o2switch
+tags:
+  - guides
+  - base de datos
+  - import
+---
+
+# Instalacion de PhpMyAdmin con accesos limitados
+
+En cPanel, hay un PhpMyAdmin instalado que permite gestionar el **conjunto de bases de datos creadas** en la cuenta
+de **[alojamiento web](https://www.o2switch.fr/hebergement-illimite/)**.
+
+Sin embargo, para acceder a este PhpMyAdmin, es necesario estar **conectado a cPanel**. En algunos casos, esto no
+es practico.
+
+Por ejemplo, si desea que una tercera persona pueda trabajar en su sitio, sin que necesariamente tenga acceso
+al conjunto del alojamiento con las credenciales de cPanel.
+
+Por razones de seguridad, a veces es necesario tener una **instancia de PhpMyAdmin independiente de cPanel**
+en la que sea posible conectarse con un identificador/contrasena que de acceso unicamente a ciertas
+bases de datos, de su eleccion, de su alojamiento.
+
+## Instalacion de PhpMyAdmin
+
+La aplicacion PhpMyAdmin es simplemente un script PHP. Puede **instalarla en una carpeta de su alojamiento**
+en pocos clics.
+
+Puede instalar PhpMyAdmin de varias formas:
+  * en pocos clics y rapidamente con [Softaculous](/cpanel/outils/installateur-softaculous)
+  * o manualmente, transfiriendo PhpMyAdmin al alojamiento
+
+### Instalacion con Softaculous
+
+Para **instalar PhpMyAdmin con [Softaculous](/cpanel/outils/installateur-softaculous)**, basta con ir a
+cPanel y hacer clic en el icono `Softaculous Apps Instalar` visible en la seccion de `Software` que esta
+presente en la parte inferior de la pagina de inicio de cPanel.
+
+Luego, hay que buscar `phpmyadmin` en la barra de busqueda y hacer clic en el resultado de busqueda
+`phpmyadmin` presente en la categoria de `DB Tools`:
+
+<Image
+    src="/img/docs/guides/base-de-donnees/recherche-phpmyadmin-softaculous-2.png"
+    title="Busqueda de PhpMyAdmin en Softaculous"
+    caption="Resultado de la busqueda del termino PhpMyAdmin en Softaculous"
+    alt="Captura de pantalla del resultado de busqueda de Softaculous"
+/>
+
+En la pagina de presentacion de `phpmyadmin`, hay que hacer clic en la pestana de instalacion e indicar lo
+siguiente:
+  * `Protocolo`: puede dejar el valor por defecto, esto permite elegir entre HTTP/HTTPS y www/sin www. Si
+    desea instalarlo en HTTPS, debera [generar un certificado SSL
+    valido](/cpanel/securite/lets-encrypt-ssl-gratuit) en el dominio
+  * `Dominio`: el dominio en el que desea instalar la aplicacion
+  * `Carpeta`: la carpeta en la que estara PhpMyAdmin. Junto con el dominio, define la direccion de PhpMyAdmin. Recomendamos
+    un valor personalizado, por ejemplo `mi-phpmyadmin` y no solo `phpmyadmin` para evitar los
+    ataques de tipo fuerza bruta.
+  * `Database host`: hay que dejar el valor `localhost`
+
+<Image
+    src="/img/docs/guides/base-de-donnees/instalacion-phpmyadmin-softaculous-3.png"
+    title="Instalacion de PhpMyAdmin con Softaculous"
+    caption="Pagina de instalacion de PhpMyAdmin desde cPanel y la herramienta Softaculous"
+    alt="Captura de pantalla del formulario de instalacion de PhpMyAdmin con Softaculous"
+/>
+
+La instalacion de PhpMyAdmin ha terminado, la direccion de acceso de la herramienta depende de los parametros que haya indicado
+pero esto se recuerda al final de la instalacion:
+
+<Image
+    src="/img/docs/guides/base-de-donnees/o2switch-phpmyadmin-fin-instalacion-4.png"
+    title="PhpMyAdmin esta instalado"
+    caption="Mensaje de confirmacion de la instalacion de PhpMyAdmin con el enlace de conexion"
+    alt="Captura de pantalla del informe de instalacion de PhpMyAdmin"
+/>
+
+Ahora, para utilizarlo puede ver el capitulo sobre la autenticacion.
+
+### Instalacion manual
+
+Para **instalar manualmente PhpMyAdmin**, primero hay que obtener la ultima version de la herramienta.
+
+Para ello, hay que ir al [sitio oficial](https://www.phpmyadmin.net/) y hacer clic en el boton `Download`
+visible en la parte superior derecha del sitio:
+
+<Image
+    src="/img/docs/guides/base-de-donnees/telechargement-phpmyadmin-5.png"
+    title="Descarga de PhpMyAdmin desde el sitio oficial"
+    caption="Descargar PhpMyAdmin desde el sitio oficial"
+    alt="Captura de pantalla del sitio de PhpMyAdmin"
+/>
+
+Luego, hay que **enviar este archivo** a una carpeta de su alojamiento, para ello dos metodos:
+  * Puede extraer el archivo en su ordenador y luego enviar la carpeta extraida por FTP al alojamiento, con
+    la ayuda de [FileZilla](/guides/configuration-logiciel/filezilla) por ejemplo
+  * O, mas sencillo, puede enviar el archivo comprimido con el administrador de archivos de cPanel y extraerlo
+    directamente en el alojamiento
+
+Vamos a elegir el segundo metodo, el del [administrador de archivos](/cpanel/fichiers/gestionnaire-fichiers-web),
+que es mas sencillo y rapido.
+
+En primer lugar, hay que ir a la herramienta `administrador de archivos` de cPanel que se encuentra en la seccion de
+`archivos`.
+
+Una vez en la herramienta, hay que navegar a la carpeta en la que deseamos instalar esto, en nuestro caso
+`public_html` ya que el dominio esta asociado a esta carpeta.
+
+Luego, hay que enviar el archivo con el formulario de envio y extraerlo con el administrador de archivos:
+
+<Image
+    src="/img/docs/guides/base-de-donnees/gestionnaire-archivo-phpmyadmin-6.png"
+    title="Uso del administrador de archivos para extraer PhpMyAdmin"
+    caption="Extraccion e instalacion de PhpMyAdmin con el administrador de archivos de cPanel"
+    alt="Captura de pantalla del procedimiento con el administrador de archivos para extraer PhpMyAdmin en el alojamiento"
+/>
+
+La instalacion ha terminado, no es necesario ir mas lejos, PhpMyAdmin es funcional asi.
+
+Puede renombrar la carpeta si lo desea, la direccion de acceso sera: `el-dominio.tld/nombre-de-la-carpeta`
+
+## Autenticacion
+
+La conexion a PhpMyAdmin se realiza mediante un **identificador y contrasena**.
+
+El identificador/contrasena debe corresponder a un **usuario MySQL valido**. No necesita especificar el
+nombre de la base de datos en la que desea trabajar.
+
+Un usuario MySQL dispone de **ciertos derechos**, sobre **ciertas bases de datos**. PhpMyAdmin listara automaticamente
+las bases de datos sobre las que el usuario tiene derechos.
+
+La creacion de usuarios MySQL y la gestion de derechos *(que usuario tiene acceso a que base(s))* se realiza
+desde la herramienta [base de datos MySQL](/cpanel/bases-de-donnees/mysql) de cPanel.
+
+### Crear un usuario MySQL
+
+Para crear un usuario MySQL, hay que ir a la herramienta [base de datos MySQL](/cpanel/bases-de-donnees/mysql)
+de cPanel.
+
+En esta herramienta, hay que utilizar el segundo formulario titulado `agregar un nuevo usuario` para crear una nueva cuenta:
+  * hay que indicar un identificador, que sera prefijado con el identificador de cPanel
+  * luego una contrasena
+
+<Image
+    src="/img/docs/guides/base-de-donnees/phpmyadmin-creation-utilisateur-7.png"
+    title="Creacion de un usuario MySQL"
+    caption="Creacion de un usuario MySQL en cPanel"
+    alt="Captura de pantalla del formulario de creacion de un usuario MySQL en cPanel"
+/>
+
+### Gestion de permisos del usuario
+
+Para dar derechos a un usuario sobre una o varias bases de datos, hay que utilizar los dos ultimos menus
+desplegables de la herramienta `base de datos MySQL` de cPanel:
+  * en el primer menu, hay que elegir el usuario
+  * luego en el segundo, la base de datos sobre la que tendra derechos
+  * luego validar
+
+<Image
+    src="/img/docs/guides/base-de-donnees/phpmyadmin-gestion-droits-utilisateurs-8.png"
+    title="Seleccion del usuario y de la base de datos"
+    caption="Seleccion del usuario y la base de datos para la atribucion de permisos SQL"
+    alt="Captura de pantalla del formulario de seleccion del usuario y de la base de datos para gestionar los permisos SQL"
+/>
+
+En la pagina siguiente, hay que marcar los tipos de derechos que desea atribuir al usuario en la base en
+cuestion o marcar `todos los privilegios`:
+
+<Image
+    src="/img/docs/guides/base-de-donnees/validation-droit-mysql-cpanel-9.png"
+    title="Atribucion de permisos MySQL al usuario"
+    caption="Atribucion de derechos SQL al usuario en la base de datos"
+    alt="Captura de pantalla del formulario de atribucion de permisos MySQL en cPanel"
+/>
+
+Luego, puede conectarse a PhpMyAdmin con el identificador/contrasena del usuario MySQL creado y en
+la parte izquierda de PhpMyAdmin, apareceran todas las bases sobre las que el usuario tiene derechos.
+
+<Image
+    src="/img/docs/guides/base-de-donnees/phpmyadmin-independant-o2switch-10.png"
+    title="El usuario MySQL tiene derechos sobre la base de datos"
+    caption="En el PhpMyAdmin independiente, el usuario solo tiene permisos sobre una sola base de datos"
+    alt="Captura de pantalla de la conexion a PhpMyAdmin"
+/>

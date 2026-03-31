@@ -1,0 +1,163 @@
+---
+title: ¿Como crear un filtro de correo en el alojamiento o2switch?
+sidebar_label: Crear un filtro de correo
+description: Este tutorial explica como crear filtros de correo en una cuenta email o2switch
+image: /img/docs/guides/emails/filtre-cpanel-exemple-newsletter-1.png
+tags:
+  - guides
+  - email
+---
+
+# Creacion de filtros de correo en o2switch
+
+En su [espacio de alojamiento web](https://www.o2switch.fr/hebergement-illimite), es posible crear filtros
+para sus correos, utilizando la [herramienta filtro definido a nivel de usuario](/cpanel/emails/filtre-email) o [filtro
+definido a nivel de cuenta](/cpanel/emails/filtre-email-global).
+
+Esta pagina explica con mas detalle lo que es posible realizar con los filtros y como crearlos.
+
+## Reglas, pruebas y acciones
+
+Es posible filtrar a partir de diferentes criterios. Aqui esta la lista de los criterios posibles:
+  * Direccion de expedicion
+  * Direccion de recepcion
+  * Asunto del mensaje
+  * Cuerpo *(contenido)* del mensaje
+  * Encabezado del mensaje
+  * Puntuacion de spam *(si el mensaje se considera spam o no)*
+  * ID de lista - los boletines pueden usar esto para identificarse / ser filtrables facilmente
+
+Despues de elegir el criterio de su filtro, tambien debe probarlo a partir de un elemento. Existen varios criterios de
+prueba, aqui estan:
+  * Prueba de igualdad
+  * Expresion regular (regex)
+  * "contiene" o "no contiene" un cierto termino
+  * "empieza" o "no empieza" con un cierto termino
+  * "termina" o "no termina" por un cierto termino
+  * es inferior o superior si son pruebas sobre numeros
+
+Finalmente, cuando una condicion *(criterio + prueba)* se valida, estas son las acciones posibles a aplicar al mensaje:
+  * eliminar el mensaje
+  * redirigir a una direccion de correo
+  * enviar un mensaje de error *(fallo)*
+  * detener las reglas de procesamiento *(parar los filtros)*
+  * enviar a un archivo *(para clasificar en carpetas de su direccion de correo por ejemplo, equivalente de los
+    filtros SIEVE)*
+  * redirigir el mensaje a un script
+
+## Ejemplos de filtro
+
+### Clasificar correos en una carpeta segun el asunto
+
+En este ejemplo, crearemos un filtro que permite clasificar automaticamente todos los mensajes que contengan la palabra
+"newsletter" o "boletin" en el asunto en una carpeta "newsletter" de la direccion de correo.
+
+Esto permite ver como agregar varios criterios de filtro (newsletter O boletin) y como enviar
+los mensajes a una carpeta (util para clasificar los mensajes).
+
+<Image
+    src="/img/docs/guides/emails/filtre-cpanel-exemple-newsletter-1.png"
+    title="Creacion de un filtro para apuntar a los boletines"
+    caption="Creacion de un filtro de correo para clasificar los boletines en la carpeta spam"
+    alt="Captura de pantalla de los filtros de correo en el alojamiento o2switch"
+/>
+
+
+Para enviar el mensaje a una carpeta especifica de su direccion de correo, primero debe crear la carpeta en
+su cuenta de correo *(con un cliente de correo o el webmail)* y luego hacer clic en el boton "examinar" o "browse". La
+lista de carpetas existentes aparecera.
+
+Para agregar varias reglas de filtrado diferentes, debe hacer clic en el boton `+` lo que desbloqueara el segundo
+formulario asi como otro elemento para la prueba. Puede elegir si el mensaje debe corresponder a una `O`
+otra de las reglas para que el filtro funcione o una `Y` otra de las reglas.
+
+## Clasificar o eliminar los correos de spam en una carpeta spam
+
+En este ejemplo, veremos como eliminar o colocar en una carpeta "spam" los mensajes con una puntuacion de
+spam superior a 5 (por lo tanto muy probablemente spam).
+
+Esto corresponde a reproducir lo que realiza la [herramienta comportamiento del antispam](/cpanel/emails/filtre-antispam).
+
+<Image
+    src="/img/docs/guides/emails/filtre-cpanel-exemple-spam-2.png"
+    title="Creacion de un filtro para clasificar los spam"
+    caption="Creacion de un filtro de correo para clasificar correos spam"
+    alt="Captura de pantalla de los filtros de correo en el alojamiento o2switch"
+/>
+
+La regla `Barra de spam` permite clasificar los mensajes en funcion de la puntuacion que atribuye el filtro spam a los mensajes
+recibidos. Por ejemplo, para filtrar los mensajes:
+  * con una puntuacion superior a 5, debe crear un filtro `Barra de spam`, `contiene`, `+++++`
+  * con una puntuacion superior a 3, debe crear un filtro `Barra de spam`, `contiene`, `+++`
+
+El numero de `+` define la puntuacion dada por el filtro de spam.
+
+Por defecto, un filtro de este tipo puede crearse, con la diferencia de que la accion es "eliminar el mensaje" en lugar de
+colocarlo en una carpeta spam.
+
+## Transmitir y clasificar un correo en funcion de la direccion del remitente
+
+En este ejemplo, veremos como clasificar los mensajes en relacion a la direccion de la persona que le contacta.
+
+<Image
+    src="/img/docs/guides/emails/filtre-cpanel-exemple-tri-expediteur-3.png"
+    title="Creacion de un filtro para clasificar correos provenientes de o2switch"
+    caption="Creacion de un filtro de correo para clasificar correos provenientes de o2switch"
+    alt="Captura de pantalla de los filtros de correo en el alojamiento o2switch"
+/>
+
+## Probar los filtros
+
+Se recomienda probar sus filtros, especialmente cuando se vuelven complejos con varias reglas o acciones.
+Afortunadamente cPanel propone una herramienta para probar sus filtros, esta herramienta es directamente accesible desde la herramienta
+[filtro definido a nivel de usuario](/cpanel/emails/filtre-email) o [filtro definido a nivel de
+cuenta](/cpanel/emails/filtre-email-global).
+
+En la herramienta de prueba, debe especificar los encabezados asi como el contenido del mensaje que se supone que llega a su
+direccion de correo.
+
+Un mensaje simple se propone por defecto, pero si desea probar con encabezados mas complejos, lo mas
+sencillo es tomar ejemplo de un mensaje que haya recibido mirando el "codigo fuente del mensaje". El codigo fuente de un
+mensaje recibido puede recuperarse desde el webmail o bien su software de correo.
+
+Por ejemplo, aqui esta lo que es posible poner para probar el filtro antispam con eliminacion automatica de los
+mensajes:
+
+<Image
+    src="/img/docs/guides/emails/filtre-cpanel-test-spam-4.png"
+    title="Herramienta de prueba de los filtros de correo"
+    caption="Herramienta de prueba de los filtros de correo en cPanel"
+    alt="Captura de pantalla de la herramienta de prueba del filtro de correo"
+/>
+
+El resultado, el filtro esta bien activado y el mensaje eliminado.
+
+<Image
+    src="/img/docs/guides/emails/filtre-cpanel-test-spam-resultat-5.png"
+    title="Resultado de la prueba de los filtros de correo"
+    caption="El resultado de la prueba de los filtros de correo: un filtro se ha activado"
+    alt="Captura de pantalla de la herramienta de prueba del filtro de correo"
+/>
+
+En el resultado de la prueba, se puede ver que un filtro de correo se ha activado y que el correo sera clasificado en la carpeta
+spam.
+
+El problema es que hay que conocer algunos "encabezados" a especificar para rellenar la prueba. Lo mas sencillo es
+retomar los encabezados de mensajes reales mirando el codigo fuente, pero aqui hay algunos encabezados que puede utilizar:
+
+```
+Return-path: <adresse-expedition@site.fr>
+Envelope-to: destinataire@votre-site.fr
+Delivery-date: Sat, 17 May 2014 18:20:45 +0200
+X-Spam-Subject: ***SPAM*** viagra sex porn youporn cialis
+X-Spam-Status: Yes, score=7.4
+X-Spam-Score: 74
+X-Spam-Bar: +++++++
+X-Spam-Flag: YES
+From: Nom de la personne cherchant à vous joindre <adresse-expedition@site.fr>
+Message-ID: <CABHJVoJ-=D-AoEd6hJj1cG8bZ-jrQXOPm7fvGserfxcuevK3cg@truc.fr>
+Subject: Sujet du message
+To: Votre nom <destinataire@votre-site.fr>
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+```

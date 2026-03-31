@@ -1,0 +1,108 @@
+---
+title: Configure une email address o2switch sur Mail / macOS
+sidebar_label: Mail - macOS
+description: This tutorial explains how to configure une email address o2switch sur l'application Mail de macOS
+image: /img/docs/guides/emails/client/o2switch-mail-macos-tuto.png
+tags:
+  - guides
+  - email
+  - logiciel messagerie
+---
+
+# Configure une email address sur Mail de macOS 
+
+
+This guide explains how to configure une email address, créée sur votre [hosting account
+o2switch](https://www.o2switch.fr/hebergement-illimite/), sur le email client **Mail** sur macOS. 
+
+Cela vous permet deconsulter et gérer vos emails o2switch depuis l'application Mail sur macOS. 
+
+
+## Prérequis avant la configuration
+
+First, retrouvez l'email `Bienvenue chez o2switch`. Ce mail contient une rubrique `Créer vos emails` qui
+donne toute la configuration email et notamment l'adresse du server de la forme `qqch.o2switch.net` qui sera nécessaire
+plus tard.
+
+<Image
+    src="/img/docs/guides/emails/client/mail-bienvenue-configuration.png"
+    title="Le mail Bienvenue chez o2switch contient toute la configuration à utiliser pour les emails"
+    caption="Le mail bienvenue chez o2switch contient la configuration à utiliser"
+    alt="Screenshot de l'email envoyé par o2switch lors de l'ouverture d'un hosting account"
+/>
+
+## Configure un compte email dans l'application Mail
+
+Si c'est la première fois que vous lancez le logiciel Mail, ou que vous n'avez pas encore configuré d'email address
+dessus, alors le logiciel vous proposera d'ajouter un compte email dés l'ouverture.
+
+<Badge text="1" type="danger" /> Sinon, si vous utilisez déjà le logiciel, alors you can ajouter une nouvelle
+adresse en cliquant sur `Mail`, en haut à gauche de votre écran, à côté du Logo Apple. Then, you can cliquer sur
+`Comptes...`.
+
+<Image
+    src="/img/docs/guides/emails/client/o2switch-configure-mail-macos-1.png"
+    title="Ajouter un nouveau compte email dans Mail sur macOS"
+    caption="Configuration d'une nouvelle email address dans Mail sur macOS"
+    alt="Screenshot de macOS pour l'ajout d'un nouveau compte email dans l'application Mail"
+/>
+
+<Badge text="2" type="danger" /> L'outil des préférences s'ouvre. You need to cliquer sur `Ajouter un compte` pour ajouter
+une nouvelle email address dans l'application Mail et commencer la configuration. 
+
+<Image
+    src="/img/docs/guides/emails/client/o2switch-configure-mail-macos-2.png"
+    title="Ajout d'un nouveau compte email dans les préférences macOS"
+    caption="Ajout d'une nouvelle email address dans les préférences de macOS"
+    alt="Screenshot des préférences de macOS pour l'ajout d'une nouvelle email address"
+/>
+
+<Badge text="3" type="danger" /> Then, you need to cliquer sur `Ajouter un autre compte...`
+
+<Badge text="4" type="danger" /> Puis choisir d'ajouter un `Compte Mail`.
+
+<Image
+    src="/img/docs/guides/emails/client/o2switch-configure-mail-macos-3.png"
+    title="Ajout d'un nouveau compte email dans macOS"
+    caption="Ajout d'une email address dans les macOS pour l'application Mail"
+    alt="Screenshot des préférences de macOS pour l'ajout d'une email address"
+/>
+
+<Badge text="5" type="danger" /> Dans l'écran pour ajouter un compte email, you need to noter : 
+- `Nom` : you can noter votre nom/prénom. Cela s'affichera dans les emails que vous allez envoyer 
+- `Adresse E-mail` : l'email address complète 
+- `Password` : le password de l'email address. Vous avez choisi ce password dans l'[outil compte de
+  messagerie](/cpanel/emails/adresse-email) lorsque vous avez créé le compte email sur votre web hosting.
+
+You can valider en cliquant sur `Se connecter`
+
+<Badge text="6" type="danger" /> Un message d'erreur s'affichera et indiquera que l'application Mail ne parvient pas
+à se connecter automatiquement. Pour corriger cela, il faudra configure la configuration manuellement : 
+- `Adresse E-mail`` : votre email address complète 
+- `Username` : you can re-noter votre email address complète 
+- `Password` : le password de votre email address 
+- `Type de compte` : IMAP 
+- `Server de réception` : reprenez le server name communiqué dans le mail `Bienvenue chez o2switch`. C'est de la
+forme `qqch.o2switch.net`
+- `Server d'envoi` : le même nom que le incoming server, de la forme `qqch.o2switch.net`
+
+Puis you can valider en cliquant sur `Se connecter`. 
+
+<Badge text="7" type="danger" /> La configuration est terminée, you can finaliser l'installation en cochant les
+applications qui auront accès aux settings de configurations.
+
+<Image
+    src="/img/docs/guides/emails/client/o2switch-configure-mail-macos-4.png"
+    title="Configuration des settings IMAP et SMTP dans Mail d'Apple"
+    caption="Paramètrages des settings IMAP et SMTP dans l'application Mail sur macOS"
+    alt="Screenshot des settings IMAP et SMTP de l'application Mail"
+/>
+
+You can maintenant envoyer et recevoir des emails depuis l'application Mail sur macOS. 
+
+<Image
+    src="/img/docs/guides/emails/client/o2switch-mail-macos-tuto.png"
+    title="La configuration est terminée"
+    caption="L'email address est configuré dans l'application Mail d'Apple"
+    alt="Screenshot de l'application Mail d'Apple"
+/>

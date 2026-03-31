@@ -1,0 +1,595 @@
+---
+title: Corregir un problema de página en blanco o error 500 en un sitio web
+sidebar_label: Procedimiento de depuración
+description: Esta guía explica cómo depurar una página en blanco o un error 500 en una cuenta de alojamiento o2switch
+toc_min_heading_level: 2
+toc_max_heading_level: 4
+image: /img/docs/guides/webmastering/erreur-php-2.png
+tags:
+  - guides
+  - debug
+  - php
+  - webmastering
+---
+# Depurar una página en blanco o un error 500
+
+En este artículo, vamos a ver cómo **diagnosticar la aparición de una página en blanco** o de un **error 500** en
+una [oferta de alojamiento web o2switch](https://www.o2switch.fr).
+
+Los errores 500 y las páginas en blanco son los errores más comunes en sitios web, el diagnóstico de este
+tipo de errores puede ser muy simple si se sigue un procedimiento particular: se actúa por **iteración** y eliminación
+de las causas probables.
+  - Se mira si se trata de un error PHP o de un error 500
+  - Se activan los errores PHP en el alojamiento, con la herramienta `Seleccionar una versión de PHP de cPanel`
+  - Si esto no funciona, se activa el modo debug en el sitio
+
+## Diferencia entre una página en blanco y un error 500
+
+¿Por qué poner los **errores 500** y las páginas en blanco en la misma categoría? Los dos errores son sin embargo muy
+diferentes.
+
+La razón es simple, debido a los navegadores que a veces dan **indicaciones falsas**.
+
+Algunos navegadores (como Chrome o Internet Explorer) **muestran erróneamente un error 500** cuando encuentran una
+página vacía (página en blanco).
+
+El problema es que las páginas vacías (en blanco) están muy a menudo relacionadas con **errores PHP que no se muestran**.
+Este error no tiene nada que ver con un error 500 y los navegadores le inducen a error mostrando un falso
+error 500 (en realidad, deberían dejar la página en blanco, como lo hace Firefox por ejemplo).
+
+Los "verdaderos" errores 500 generalmente están relacionados con problemas de configuración en los archivos **.htaccess** o
+**problemas de permisos** en archivos/carpetas.
+
+<div className="row">
+    <div className="col col--6">
+        <Image
+            src="/img/docs/guides/webmastering/fausse-erreur-500-1.png"
+            title="Ejemplo de un falso error 500"
+            caption="Se trata de un falso error 500, en realidad es una página en blanco"
+            alt="Captura de pantalla de una falsa página de error 500"
+        />
+    </div>
+    <div className="col col--6">
+        <Image
+            src="/img/docs/guides/webmastering/erreur-php-2.png"
+            title="Al forzar los errores PHP, el verdadero error se muestra"
+            caption="Después de forzar la visualización de los errores PHP, el verdadero error se muestra"
+            alt="Captura de pantalla del mensaje de error correcto"
+        />
+    </div>
+</div>
+
+
+El primer paso consiste entonces en **detectar si se trata de un verdadero error 500** o de un falso error 500,
+es decir una página en blanco/vacía.
+
+### Determinar si se trata de un verdadero error 500
+
+Los verdaderos errores 500 se registran en cPanel en la herramienta `Error` que se sitúa en la parte `Métricas`. La herramienta se
+detalla en [esta página](/cpanel/mesures/erreurs-apache).
+
+Lo primero a verificar es esta herramienta, para ver si hay cosas interesantes o no. Dos casos posibles:
+  * No hay **nada en la herramienta**, o nada interesante en relación con la página que tiene el error: esto significa que
+    es **muy probablemente un error PHP y un falso error 500**
+  * O la herramienta muestra errores, sin duda en relación con el archivo .htaccess y/o los permisos: en este caso,
+    es un verdadero error 500. El mensaje de error debería ser bastante claro y permitir corregir el error
+    rápidamente.
+
+Cuando hay un verdadero error 500, la herramienta muestra algo similar a esto:
+
+<Image
+    src="/img/docs/guides/webmastering/log-erreur-500-3.png"
+    title="Log de error en caso de error 500"
+    caption="La herramienta de gestión de errores de cPanel muestra errores relacionados con el .htaccess, se trata de un verdadero
+    error 500"
+    alt="Captura de pantalla de la herramienta de registro de errores"
+/>
+
+## Forzar la visualización de los errores PHP
+
+Después de haber confirmado que se trataba de un falso error 500, el primer paso para comprender el problema consiste en
+**forzar la visualización de los errores PHP**, para tener un retorno en lugar de una página en blanco/falso error 500.
+
+Los errores PHP pueden forzarse desde la herramienta `Seleccionar una versión de PHP` presente en la categoría de
+`Software` en cPanel.
+
+La herramienta se presenta en esta página: [Configurar el entorno PHP del
+alojamiento](/cpanel/logiciels/hebergement-php-multi-version).
+En esta herramienta, hay que hacer 3 cosas:
+  - Elegir una versión personalizada de PHP, es decir una versión diferente de la `nativa`
+  - Volver a marcar los módulos PHP necesarios haciendo clic en `use defaults`
+  - Forzar el `display_error` a `on` en la parte `switch to php options`
+
+<Image
+    src="/img/docs/guides/php/forcer-affichage-erreur-php-o2switch-1.png"
+    title="Cómo forzar la visualización de los errores PHP en o2switch"
+    caption="Forzar la visualización de los errores PHP en un alojamiento o2switch"
+    alt="Captura de pantalla del procedimiento para forzar la visualización de los errores PHP en o2switch"
+/>
+
+Luego, hay que volver a la página de error que debería mostrar algo interesante. El mensaje de error
+debería ser bastante claro para corregir el problema.
+
+Si esto no cambia nada, significa que el script (o CMS) utilizado ha **desactivado la visualización de los errores PHP** en
+su código.
+
+## Activar el modo debug del sitio
+
+Si forzar los errores PHP desde cPanel no ha cambiado nada, significa que el script utilizado desactiva los errores
+PHP en su código, con la ayuda de las directivas [ini_set](http://php.net/manual/fr/function.ini-set.php) por ejemplo.
+
+Generalmente, los scripts (o CMS) que hacen esto ofrecen un **modo de debug** para desactivar este comportamiento y
+forzar la visualización de los errores PHP.
+
+La activación de este modo de debug se hace en el archivo de configuración del script y depende del tipo de script o
+CMS utilizado.
+
+Para modificar este archivo de configuración, puede recuperarlo en [FTP](/guides/configuration-logiciel/filezilla)
+y luego reenviarlo, o más simplemente, usar el [Gestor de archivos](/cpanel/fichiers/gestionnaire-fichiers-web)
+de cPanel.
+
+<Image
+    src="/img/docs/guides/webmastering/exemple-edition-fichier-gestionnaire-cpanel.png"
+    title="Ejemplo de edición del archivo wp-config.php de WordPress"
+    caption="Ejemplo de edición de un archivo de configuración para WordPress con el gestor de archivos de cPanel"
+    alt="Captura de pantalla del gestor de archivos de cPanel"
+/>
+
+### Activar el modo debug de WordPress
+
+En un sitio basado en WordPress, la activación del modo debug se efectúa editando el archivo `wp-config.php` que se sitúa
+en la raíz del sitio web.
+
+En este archivo, hay que:
+  * modificar la constante `WP_DEBUG` para pasarla a `true`
+  * asegurarse de que `WP_DEBUG_DISPLAY` no esté definida o si lo está, pasarla a `true` también (algunos plugins
+    de seguridad, como SecuPress pueden añadir este ajuste)
+  * `WP_DEBUG_LOG` también puede definirse, esto registrará los errores en `wp-content/debug.log`
+  * todas estas modificaciones deben hacerse **antes** del comentario `C'est tout, ne touchez pas à ce qui suit ! Bon
+    blogging !`
+
+Esto es lo que debería contener el archivo **wp-config.php**, con fines de depuración:
+
+```php title="Activer le mode DEBUG de WordPress"
+// Active le mode debug, force l'affichage des erreurs PHP
+define( 'WP_DEBUG', true );
+
+// Optionnel : enregistre les erreurs dans wp-content/debug
+define( 'WP_DEBUG_LOG', true );
+
+// Optionnel : affiche les erreurs sur le site
+define( 'WP_DEBUG_DISPLAY', true);
+```
+
+
+### Activar el modo debug de Prestashop
+
+Para Prestashop, la activación del modo de debug pasa por la edición del siguiente archivo: `config/defines.inc.php`.
+
+En este archivo, hay que:
+  * modificar la constante `_PS_MODE_DEV_` para pasarla a `true`
+  * eventualmente, modificar la constante `_PS_DEBUG_PROFILING_` para activar el modo profiling de prestashop, que
+    permite tener más información
+
+El archivo `defines.inc.php` debería contener lo siguiente para activar el debug:
+
+```php title="Activer le mode DEBUG de PrestaShop"
+// Active le mode debug
+define('_PS_MODE_DEV_', true);
+
+// Optionnel : active le mode de profiling
+define('_PS_DEBUG_PROFILING_', true);
+```
+
+### Activar el modo debug de Joomla
+
+Para Joomla, hay que editar el archivo `configuration.php` para activar el modo de debug.
+
+En este archivo, hay que:
+  * pasar la variable `$debug` a 1
+  * cambiar la variable `$error_reporting` a `maximum` (muestra todos los errores / avisos / advertencias)
+
+El archivo de configuración debería entonces contener lo siguiente:
+
+```php title="Activer le mode DEBUG de Joomla"
+// Active le debug
+public $debug = '1';
+// Force l'affichage de toutes les erreurs  et avertissements
+public $error_reporting = 'maximum';
+```
+
+### Otros casos
+
+Para los scripts o CMS que no están listados aquí, hay varios enfoques.
+
+Si utiliza un CMS conocido, haga una búsqueda con las palabras clave: `nombre del CMS + debug`
+Generalmente, esto le permite llegar al sitio del CMS en cuestión, que explica cómo activar el modo de debug.
+
+Si no encuentra nada, busque en el archivo de configuración del CMS, es decir el archivo que contiene los
+parámetros de conexión a la base de datos (generalmente) para ver si hay cosas relacionadas con los errores
+PHP (display_error, error_reporting) o un modo de debug.
+
+Otro enfoque, más avanzado, consiste en hacer una búsqueda en todos los archivos PHP del sitio web, buscando
+la directiva `ini_set` de PHP que permite forzar o no parámetros PHP (como los errores).
+
+Si la visualización de los errores PHP desde cPanel no ha funcionado, es muy probable que el sitio haga una llamada a un
+`ini_set` en el código. Para ello, lo más simple es [trabajar en SSH](/guides/webmastering/connexion-ssh) y luego
+lanzar el siguiente comando:
+
+```bash title="Rechercher les fichier PHP qui utilisent ini_set"
+cd repertoire_du_site
+find . -name "*.php" -exec fgrep ini_set {} /dev/null \;
+# alternative
+find . -name "*.php" -exec fgrep ini_set {} /dev/null \; | fgrep -i display_error
+```
+
+Este comando debería mostrar:
+  * la ruta hacia el archivo
+  * seguida de la porción de código que hace la llamada a `ini_set`
+
+El segundo comando (alternativa) permite filtrar los resultados anteriores conservando solo las entradas que tienen
+también la palabra clave `display_error`.
+
+Finalmente, el último enfoque consiste en añadir el siguiente código, al principio del archivo de configuración del sitio o el
+archivo `index.php` del sitio en cuestión:
+
+```php title="Forcer l'affichage des erreurs PHP"
+error_reporting(E_ALL);
+ini_set('display_errors', 1);
+```
+
+## Comprender los errores PHP
+
+Los errores PHP no son muy difíciles de comprender, a menudo son los mismos errores que se repiten.
+Aquí tiene una pequeña guía de los errores más comunes.
+
+
+### Parse error - syntax error
+
+Los errores de tipo **parse error** indican que la sintaxis del archivo PHP no es correcta: en otras palabras, hay
+un error de programación en el código. Es un error muy común y muy simple de depurar a condición de
+conocer las reglas de desarrollo PHP.
+
+Estos errores se componen de varias partes:
+  * Parse error: indica que se trata de un error de sintaxis
+  * Un mensaje, en inglés, proporciona más información sobre la naturaleza del error (hay varios errores de sintaxis
+    posibles)
+  * Seguido de la ruta hacia el archivo que contiene el error así como el número de línea.
+
+Aquí tiene un resumen rápido de las reglas y los errores generados.
+
+
+#### Parse error: syntax error, unexpected end of file, expecting
+
+El siguiente código generará un error:
+
+```php title="Code PHP en erreur de syntaxe"
+<?php
+// Il manque le ; à la fin de l'instruction
+echo "Hello !"
+```
+
+El error generado es el siguiente:
+
+```php
+Parse error: syntax error, unexpected end of file, expecting ',' or ';' in
+/home/faqo2/public_html/fichiers/demonstration-erreurs-php/syntaxe-1.php on line 4
+```
+
+El mensaje de error indica que PHP espera ver una coma o un punto y coma que no encuentra. Este
+punto y coma debería encontrarse al final de la instrucción que comienza por `echo`.
+
+Cuando encuentra este tipo de error, hay que ir a la línea mencionada en el error (en el caso presente
+4, el final del archivo) y luego subir las instrucciones para ver si no falta algo, como un `;`.
+
+
+#### Parse error: syntax error, unexpected end of file
+
+El siguiente código generará un error:
+
+```php title="Code PHP en erreur de syntaxe"
+<?php
+
+$a = 1;
+// il manque un } à la fin du fichier
+if($a == 1){
+	echo "$a : 1";
+} else {
+	echo "$b != 1";
+```
+
+El error generado es el siguiente:
+
+```php
+Parse error: syntax error, unexpected end of file in
+/home/faqo2/public_html/fichiers/demonstration-erreurs-php/syntaxe-2.php on line 9
+```
+
+El error es similar al error anterior. PHP indica que falta algo, que no esperaba
+ver el final del archivo.
+
+En efecto, falta una llave de cierre `}` en la última línea, para terminar la instrucción `if`.
+
+
+#### Parse error: syntax error, unexpected (T_STRING), expecting ',' or ';'
+
+El siguiente código genera un error:
+
+```php title="Code PHP en erreur de syntaxe"
+<?php
+// Attention aux guillemets !
+echo 'Cette ligne génère un message d'erreur';
+```
+
+El error generado es el siguiente:
+
+```php
+Parse error: syntax error, unexpected 'erreur' (T_STRING), expecting ',' or ';' in
+/home/faqo2/public_html/fichiers/demonstration-erreurs-php/syntaxe-3.php on line 3
+```
+
+Es un error muy común, en PHP, hay que prestar mucha atención a las comillas. El error está relacionado con
+la comilla contenida en el mensaje (`d'erreur`). Esta comilla cierra la cadena de caracteres de PHP y genera un error
+porque PHP espera ver un `;` para terminar la instrucción.
+
+Cuando se edita texto, hay que prestar atención a las comillas. Hay que escaparlas, poniendo un carácter
+antislash `\` delante o alternar entre la sintaxis de comillas simples y comillas dobles.
+
+Ejemplo de sintaxis válidas:
+
+```php title="Exemples d'erreurs"
+echo 'Cette ligne génère un message d\'erreur';
+echo "Cette ligne génère un message d'erreur";
+echo 'Du texte avec des "guillemets doubles"';
+echo "Du texte avec des \"guillemets doubles\"";
+```
+
+
+### Fatal error
+
+Los errores de tipo `fatal` son errores graves, que provocan una parada del script PHP. De la misma manera que los
+'parse error', el error se compone de varias partes:
+  * Fatal error: indica que se trata de un error fatal, bloqueante
+  * Seguido de un mensaje de error, en inglés, que explica lo que pasa
+  * Seguido de una ruta hacia el archivo PHP afectado con el número de la línea de código que causa el problema
+
+#### Fatal error : call to undefined function
+
+
+Este mensaje de error indica que una página hace una llamada a una **función PHP que no está definida**. Aquí tiene un ejemplo de
+código, seguido del error generado:
+
+```php title="Erreur PHP : la fonction n'existe pas"
+<?php
+// Ce code génère une erreur, la fonction n'est pas définie
+ma_fonction();
+```
+
+```php
+Fatal error: Uncaught Error: Call to undefined function ma_fonction() in
+/home/faqo2/public_html/fichiers/demonstration-erreurs-php/fatal-1.php:3
+
+Stack trace: #0 \{main\} thrown in /home/faqo2/public_html/fichiers/demonstration-erreurs-php/fatal-1.php on line 3
+```
+
+Generalmente, este tipo de error viene de dos cosas:
+  * un error en el nombre de la función llamada
+  * o un problema de dependencia: el archivo PHP que contiene el código de la función no está cargado. Esto puede venir
+    de un problema de inclusión (falta una directiva `include`, `require`, `require_once`) o el archivo que contiene
+    la función faltante no existe. En este caso, puede reenviar los archivos del sitio / vigilar los
+    errores durante el envío.
+
+
+#### Fatal error: cannot redeclare
+
+
+El mensaje de error indica que una función se define una segunda vez, esto no es posible en PHP. Aquí tiene un
+ejemplo de código seguido del error generado:
+
+```php title="Erreur PHP : double déclaration"
+<?php
+
+function ma_fonction(){
+	echo "test";
+}
+
+// Génère une erreur, la fonction est déjà définie
+function ma_fonction(){
+	echo "test2";
+}
+
+ma_fonction();
+```
+
+```php
+Fatal error: Cannot redeclare ma_fonction() (previously declared in
+/home/faqo2/public_html/fichiers/demonstration-erreurs-php/fatal-2.php:4) in
+/home/faqo2/public_html/fichiers/demonstration-erreurs-php/fatal-2.php on line 10
+```
+
+Para evitar este error, hay que:
+  * o bien cambiar el nombre de la función redefinida, para llamarla "ma_fonction2" por ejemplo.
+  * o bien es un problema de `namespace` PHP, en ese caso, hay que verificar el namespace actual e indicar la ruta
+    completa hacia la función (es más frecuente con las clases que con las funciones PHP)
+
+
+#### Fatal error: allowed memory size exhausted
+
+
+El mensaje de error indica que el script PHP consume demasiada memoria y excede el valor máximo posible, definido
+en el `memory_limit` de PHP.
+
+En este caso, puede aumentar progresivamente la memoria con la ayuda de la herramienta
+[Seleccionar una versión de PHP](/cpanel/logiciels/hebergement-php-multi-version) de cPanel.
+
+Si continúa, a pesar de un aumento progresivo de la memoria, esto también puede significar que el script PHP
+contiene un bug, por ejemplo un bucle infinito. En este caso, aumentar la memoria no será la solución. Un análisis
+con la herramienta [uso de recursos](/cpanel/mesures/suivi-usage-ressources) de cPanel puede revelar a partir de qué
+momento surgió el problema, permitiendo identificar qué cambió en el sitio.
+
+
+#### Fatal error: Maximum execution time exceeded
+
+
+Este mensaje de error indica que el script PHP excede el tiempo de ejecución autorizado y definido por la directiva
+`max_execution_time` de PHP.
+
+En este caso, hay que aumentar el valor del `max_execution_time` de PHP, con la ayuda de la herramienta
+[Seleccionar una versión de PHP](/cpanel/logiciels/hebergement-php-multi-version).
+
+En el caso de las tareas cron, un cambio de formato puede ser interesante, es decir lanzar la tarea planificada con
+un comando `php /ruta/hacia/archivo/cron.php` en lugar de `wget http://direccion.com/cron.php`.
+
+La tarea planificada lanzada de esta manera dispondrá de un tiempo de ejecución infinito.
+
+#### Fatal error: Uncaught Error: Call to undefined function mysql_connect()
+
+Esto significa que el módulo `mysql` no está cargado en el entorno PHP utilizado. Esto puede venir de dos cosas:
+  * utiliza PHP 7 pero su sitio no es compatible con PHP 7 (este ya no ofrece las funciones
+    `mysql*`)
+  * utiliza PHP 5.X pero el módulo MySQL no está cargado
+
+En ambos casos, el error se corrige desde la herramienta [Seleccionar una versión de
+PHP](/cpanel/logiciels/hebergement-php-multi-version) de cPanel.
+
+En esta herramienta, hay que:
+  * elegir una versión PHP 5.X de PHP. No una versión de la rama 7, puede tomar PHP 5.6 por ejemplo
+  * asegurarse de que el módulo `mysql` esté bien marcado
+
+Aquí tiene un ejemplo de código, tomado de la [documentación PHP](http://php.net/manual/fr/mysql.examples-basic.php), seguido del error:
+
+```php
+<?php
+// Connexion et sélection de la base
+$link = mysql_connect('mysql_host', 'mysql_user', 'mysql_password')
+    or die('Impossible de se connecter : ' . mysql_error());
+echo 'Connected successfully';
+mysql_select_db('my_database') or die('Impossible de sélectionner la base de données');
+
+// Exécution des requêtes SQL
+$query = 'SELECT * FROM my_table';
+$result = mysql_query($query) or die('Échec de la requête : ' . mysql_error());
+```
+
+```php
+Fatal error: Uncaught Error: Call to undefined function mysql_connect() in
+/home/faqo2/public_html/fichiers/demonstration-erreurs-php/mysql-1.php:3
+
+Stack trace: #0 \{main\} thrown in /home/faqo2/public_html/fichiers/demonstration-erreurs-php/mysql-1.php on line 3
+```
+
+### Permission denied
+
+Este error indica que PHP no tiene los permisos para acceder a un archivo o una carpeta. Aquí tiene un ejemplo de código
+seguido del error PHP:
+
+```bash
+# El archivo que PHP va a editar está en chmod 000 lo que bloquea el acceso en lectura/escritura/ejecución para todos
+faqo2@mammouth [~/public_html/fichiers/demonstration-erreurs-php]# ls -lh wrong.txt
+---------- 1 faqo2 faqo2 4  2 janv. 15:46 wrong.txt
+```
+
+```php
+<?php
+// Le fichier wrong.txt est en chmod 000
+file_put_contents(__DIR__ . '/wrong.txt', 'test');
+```
+
+```php
+Warning: file_put_contents(/home/faqo2/public_html/fichiers/demonstration-erreurs-php/wrong.txt): failed to open
+stream: Permission denied in /home/faqo2/public_html/fichiers/demonstration-erreurs-php/permission-1.php on line 3
+```
+
+En este caso, hay que mirar los permisos del archivo afectado (mencionado en el error) y aplicar el chmod correcto:
+  * chmod 644 para un archivo
+  * chmod 755 para una carpeta
+
+Este cambio puede hacerse desde el [gestor de archivos](/cpanel/fichiers/gestionnaire-fichiers-web) de cPanel
+o en [FTP](/guides/configuration-logiciel/filezilla)
+
+#### No such file or directory
+
+Este error indica que PHP necesita incluir o trabajar con un archivo que no existe. Aquí tiene un ejemplo de
+código seguido de los mensajes de error:
+
+```php
+<?php
+// Génère une erreur, le fichier n'existe pas
+require_once(__DIR__ . '/existe_pas.php');
+```
+
+```php
+Warning: require_once(/home/faqo2/public_html/fichiers/demonstration-erreurs-php/existe_pas.php): failed to open
+stream: No such file or directory in /home/faqo2/public_html/fichiers/demonstration-erreurs-php/permission-2.php on
+line 3
+
+Fatal error: require_once(): Failed opening required
+'/home/faqo2/public_html/fichiers/demonstration-erreurs-php/existe_pas.php'
+(include_path='.:/opt/alt/php70/usr/share/pear') in
+/home/faqo2/public_html/fichiers/demonstration-erreurs-php/permission-2.php on line 3
+```
+
+
+En este caso, hay que verificar el archivo afectado, mencionado en el mensaje de error:
+  * el archivo quizás no existe, en ese caso, hay que reenviar los datos del sitio / verificar que el archivo
+    existe en el proyecto original
+  * verificar que el archivo es accesible, con los permisos correctos
+  * verificar que no es un error de ruta (ruta relativa / absoluta)
+
+### Warning: session_start(): Cannot send session cookie headers already sent
+
+Este mensaje de error significa que un flujo ya se ha generado hacia el cliente y que por consiguiente, ya no es posible
+usar la función `session_start` que necesita manipular datos antes del envío del flujo.
+
+En resumen, algo se ha mostrado antes de que esta función fuera llamada. Aquí tiene un ejemplo de código seguido del error
+generado:
+
+```php
+<?php
+echo 'test';
+session_start();
+```
+
+```php
+Warning: session_start(): Cannot send session cookie - headers already sent by (output started at
+/home/faqo2/public_html/fichiers/demonstration-erreurs-php/session-1.php:2) in
+/home/faqo2/public_html/fichiers/demonstration-erreurs-php/session-1.php on line 3
+
+Warning: session_start(): Cannot send session cache limiter - headers already sent (output started at
+/home/faqo2/public_html/fichiers/demonstration-erreurs-php/session-1.php:2) in
+/home/faqo2/public_html/fichiers/demonstration-erreurs-php/session-1.php on line 3
+```
+
+Para corregir el error, hay que encontrar qué provoca el envío de la página antes del acceso a la función `session_start`.
+Generalmente, esto se indica en el mensaje de error (output started at).
+
+Varias cosas pueden provocar el envío de la página antes de la llamada a la función `session_start`:
+  * algo que muestra texto o un trozo de página (`echo` en el caso presente)
+  * caracteres BOM-UTF8 en las cabeceras de archivos. Es menos evidente ya que estos caracteres son invisibles en los
+    editores clásicos, para este tipo de error, siempre se sitúa en la primera línea del archivo PHP afectado
+  * la visualización de errores o warnings PHP
+
+
+#### Error !: SQLSTATE[28000] [1045] Access denied for user
+
+Este mensaje de error indica que la conexión SQL no es posible. El mensaje de error completo se parece a esto:
+
+```php
+Erreur !: SQLSTATE[28000] [1045] Access denied for user 'invalid'@'localhost' (using password: YES)
+Impossible de se connecter : Access denied for user 'mysql_user'@'localhost' (using password: YES)
+Error establishing a database connection
+```
+
+
+Todos estos mensajes de error indican lo mismo: la aplicación afectada no consigue conectarse a la base
+de datos.
+
+En el 90% de los casos, esto viene del archivo de configuración de la aplicación en cuestión: el identificador, la dirección de la
+base de datos, el nombre de la base de datos o la contraseña es inválida.
+
+Para corregir el problema, hay que empezar por conectarse en cPanel y luego ir a la herramienta `Base de datos MySQL`
+([documentación aquí](/cpanel/bases-de-donnees/mysql)) para verificar:
+  * que existe una base de datos y que es el mismo nombre en el archivo de configuración del sitio
+  * que existe un usuario (y que está correctamente escrito en el archivo de configuración)
+  * que el usuario tiene los permisos sobre la base de datos
+  * que la contraseña del usuario es válida (hay que forzarla en cPanel)

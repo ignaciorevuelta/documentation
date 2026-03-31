@@ -1,0 +1,214 @@
+---
+title: Guia de inicio en o2switch
+sidebar_label: Para empezar
+description: Descubra como empezar con o2switch, guia completa para configurar su alojamiento web y lanzar su sitio con total facilidad.
+tags:
+  - guides
+---
+# Para empezar en o2switch
+
+¿Acaba de contratar un alojamiento o2switch y se siente un poco perdido? Con todas estas herramientas y ese largo
+correo de instrucciones, es normal preguntarse por donde empezar. Esta en el lugar indicado para obtener ayuda.
+
+Esta guia responde a la mayoria de las preguntas que puede tener como nuevo cliente.
+
+Esta guia parte del principio de que ya ha **contratado un espacio de alojamiento**. Por lo tanto, ya deberia haber recibido el
+correo titulado `Bienvenue chez o2switch` que proporciona todos los codigos de acceso al alojamiento.
+
+Si no es el caso, entonces debe [realizar el pedido de un espacio de alojamiento](https://clients.o2switch.fr/commander).
+
+## Distincion entre cPanel y el area de cliente
+
+Lo primero que debe saber, y que a menudo genera confusion, es que o2switch distingue **el espacio tecnico** de
+gestion del alojamiento del **espacio administrativo**.
+
+Esto significa que tiene **dos interfaces de gestion**. **Estas dos interfaces son distintas** una de la otra.
+Esto significa que tiene **dos identificadores y dos contrasenas diferentes**.
+
+<Badge text="A" /> **El area de cliente** corresponde a [clients.o2switch.fr](https://clients.o2switch.fr). Se trata del
+espacio administrativo.
+
+<Image
+    src="/img/docs/espace-client/dashboard-client.png"
+    title="Inicio del area de cliente o2switch"
+    alt="Pagina de inicio de sesion del area de cliente o2switch"
+    caption="La pagina de inicio del area de cliente o2switch"
+/>
+
+En el area de cliente puede gestionar todo lo administrativo y la facturacion. Por ejemplo, desde ahi
+puede:
+* contratar nuevos productos (nombres de dominio, alojamientos)
+* renovar productos existentes
+* contactar con el soporte mediante la interfaz de tickets
+* recuperar sus facturas
+
+Usted elige su identificador y contrasena cuando crea su cuenta.
+
+<Badge text="B" /> **El espacio tecnico**, o el espacio de alojamiento, corresponde a lo que ha recibido en el correo
+`Bienvenue chez o2switch`. Tambien se le llama espacio cPanel o cuenta cPanel.
+
+<Image
+    src="/img/docs/cpanel/interface-o2switch-cpanel.png"
+    alt="Captura de pantalla de cPanel"
+    caption="Captura de pantalla de la pagina de inicio de cPanel con las diferentes categorias y herramientas"
+    title="Pagina de inicio de la interfaz tecnica" />
+
+En el espacio tecnico, cPanel, puede gestionar todo lo tecnico. Por ejemplo, en cPanel
+puede:
+* crear cuentas de correo electronico
+* crear una cuenta FTP o bases de datos
+* configurar un dominio (la compra se realiza en el area de cliente)
+* publicar su sitio web
+* instalar WordPress, etc.
+
+Los codigos se generan automaticamente y se envian en el correo `Bienvenue chez o2switch`. La direccion de conexion para
+cPanel tiene el siguiente formato: https://xxxx.o2switch.net:2083. El xxxx debe reemplazarse por el nombre del servidor en
+el que se encuentra su alojamiento.
+
+<Image
+    src="/img/docs/guides/cpanel/mail-bienvenue-o2switch.png"
+    title="El correo Bienvenue chez O2switch con los codigos para cPanel"
+    caption="El correo Bienvenue chez o2switch contiene todos los codigos de acceso para cPanel"
+    alt="Captura de pantalla del correo Bienvenue chez o2switch"
+/>
+
+## Descubrimiento de cPanel
+
+Gracias a sus credenciales recibidas por correo, puede [conectarse a cPanel](/guides/cpanel/comment-se-connecter).
+
+Le recomendamos hacer un recorrido completo de cPanel, explorar las diferentes funcionalidades para ver
+todo lo que puede hacer con su espacio de alojamiento.
+
+La pagina de inicio de cPanel esta organizada en **varias categorias** y en cada categoria hay una lista
+de herramientas.
+
+Si tiene alguna pregunta sobre una herramienta presente en cPanel, puede [consultar la documentacion de las
+herramientas](/cpanel). Cada herramienta dispone de una pagina que explica para que sirve y como utilizarla.
+
+Si lo necesita, tambien puede consultar [el canal de Youtube de o2switch](https://www.youtube.com/@o2switch), que
+contiene una serie de videos que explican como utilizar las herramientas.
+
+## Publicar su sitio web
+
+El primer paso es instalar su sitio web en su alojamiento o2switch. Hay varios casos posibles:
+  * Su sitio esta actualmente en linea en otro proveedor de alojamiento, por lo que debe transferir el sitio hacia
+    el alojamiento o2switch
+  * Su sitio ya esta disenado, tiene los archivos en su ordenador
+  * Aun no tiene un sitio, desea crear un nuevo sitio directamente en su alojamiento
+
+### Cambiar de proveedor, transferir su sitio web
+
+Si acaba de **cambiar de proveedor de alojamiento** para venir a o2switch, entonces debe **transferir su sitio web a
+o2switch**.
+
+Le recomendamos consultar [las guias de migracion](/guides/migrations/) que explican como hacerlo
+en detalle.
+
+Si lo necesita, puede solicitar la asistencia del soporte tecnico. De hecho, uno de los gestos comerciales ofrecidos es
+que nos encargamos de la [migracion de un sitio web](https://www.o2switch.fr/changer-hebergeur-web/) por cada
+alojamiento contratado.
+
+Para aprovecharlo, basta con contactar al soporte tecnico.
+
+### Publicar un sitio existente
+
+Si ya ha creado un sitio web y tiene los archivos en su ordenador, solo queda publicarlo
+en linea.
+
+El procedimiento es similar al de cambiar de proveedor pero con menos pasos ya que ya tiene los
+archivos de su sitio.
+
+Para publicar su sitio en su alojamiento o2switch, debera:
+
+<Badge text="1" /> Subir los archivos de su sitio web a su alojamiento o2switch.
+
+Para ello, necesitara:
+- [conectarse a la interfaz tecnica](/guides/cpanel/comment-se-connecter) de su alojamiento
+- [descargar y configurar un software de transferencia de datos](/guides/configuration-logiciel/filezilla)
+
+<Badge text="2" /> Crear una base de datos, asi como un usuario MySQL
+
+Para ello, necesitara utilizar [la herramienta Bases de datos MySQL](/cpanel/bases-de-donnees/) del alojamiento.
+
+<Badge text="3" /> Exportar y luego reimportar una copia de la base de datos utilizada por su sitio.
+
+Para ello, necesitara [utilizar PhpMyAdmin para realizar una copia de seguridad seguida de una importacion de
+datos](/cpanel/bases-de-donnees/phpmyadmin).
+
+<Badge text="4" /> Actualizar el archivo de configuracion de su sitio web
+
+Puede hacerlo con la ayuda de [la herramienta Administrador de archivos](/cpanel/fichiers/gestionnaire-fichiers-web) en
+su alojamiento. La herramienta permite editar archivos en su alojamiento sin necesidad de realizar una transferencia
+FTP.
+
+Para saber que debe modificar, puede [consultar la seccion `Actualizacion del archivo de configuracion del sitio`
+de esta guia de migracion](/guides/migrations/changer-hebergeur#mise-à-jour-du-fichier-de-configuration-du-site).
+
+<Badge text="5" /> Configurar el nombre de dominio en su alojamiento.
+
+La adicion y configuracion de un nombre de dominio se realiza con [la herramienta Dominios
+Configurados](/cpanel/domaines/configuration-domaine).
+
+Si ha comprado el nombre de dominio en otro registrador, debera [apuntar el dominio hacia o2switch cambiando
+los servidores DNS](/nom-de-domaine).
+
+### Crear un nuevo sitio web
+
+Si aun no ha creado su sitio web y busca soluciones para crearlo,
+puede **instalar un CMS** (script predefinido) con [la herramienta Softaculous](/cpanel/outils/installateur-softaculous)
+
+<Image
+    src="/img/docs/tools/softaculous.png"
+    title="Softaculous permite instalar mas de 300 scripts"
+    caption="Softaculous permite instalar rapidamente mas de 300 scripts diferentes"
+    alt="Captura de pantalla de Softaculous"
+/>
+
+Softaculous es una herramienta que permite **facilitar la instalacion de scripts predefinidos** en su alojamiento.
+
+La herramienta ofrece mas de 300 scripts y CMS en instalacion automatica, se encarga de toda la parte tecnica
+(despliegue de archivos, creacion de la base de datos, etc.).
+
+Por ejemplo, puede instalar WordPress en 2-3 clics y algunos segundos con Softaculous. Luego, puede
+crear su sitio con WordPress. Se trata del CMS mas utilizado en el mundo para crear sitios web.
+
+Estos scripts predefinidos responden a necesidades diversas y variadas, puede explorar las diferentes categorias de
+Softaculous. Por su parte, solo tiene que elegir sus ajustes y preferencias, como el identificador y la contrasena.
+Softaculous instala luego el script de su eleccion y puede utilizar el script en cuestion.
+
+Para **crear un nuevo sitio web**, **recomendamos el uso de WordPress** que es relativamente facil de
+manejar. Sobre todo, es el CMS mas utilizado, lo que significa que es facil encontrar ayuda o
+recursos para WordPress.
+
+Si necesita ayuda para crear y aprender a administrar un sitio WordPress, recomendamos:
+  * [El sitio de WPMarmite](https://wpmarmite.com/), un sitio de referencia en el ambito
+  * [La formacion de WPChef](https://wpchef.fr/)
+
+## Gestion de correos electronicos
+
+Sin duda necesita tener direcciones de correo electronico en su espacio de alojamiento. En su cuenta de alojamiento,
+puede crear tantas direcciones de correo como desee, no tenemos limite en el numero ni en el tamano
+de las cuentas de correo.
+
+### Crear cuentas de correo
+
+Puede crear cuentas de correo con la herramienta [Cuentas de correo](/cpanel/emails/adresse-email).
+
+El formulario de creacion de cuenta de correo es sencillo, debe indicar la direccion a crear asi como la contrasena
+deseada.
+
+No tiene limite en el numero de cuentas de correo que puede crear. En cuanto al tamano de los buzones de correo,
+puede elegir aplicar una cuota o dejarlo ilimitado.
+
+### Uso de las direcciones de correo
+
+Puede utilizar sus direcciones de correo de varias maneras diferentes.
+
+Lo mas sencillo es conectarse al **[Webmail](/guides/emails/webmail/) de su alojamiento**. La direccion del
+webmail se comunica en el correo `bienvenue chez o2switch`. El webmail le permite consultar y enviar
+correos desde su navegador web.
+
+La otra solucion consiste en **configurar un software de correo** o la aplicacion de correo en su telefono.
+En ese caso, puede consultar la pagina que referencia [todos los tutoriales de configuracion de software de
+correo](/guides/emails/client/). Encontrara guias de configuracion para: Smartphone Android y Apple,
+Outlook, Thunderbird, Mail (macOS)

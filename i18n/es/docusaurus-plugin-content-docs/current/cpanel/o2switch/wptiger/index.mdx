@@ -1,0 +1,773 @@
+---
+title: WP Tiger, la caja de herramientas WordPress
+sidebar_label: WPTiger
+description: WPTiger es una suite de herramientas que permite facilitar la gestión de los sitios WordPress alojados en o2switch
+image: /img/docs/tools/o2switch-wp-tiger.png
+tags:
+  - cpanel
+  - alojamiento compartido
+  - oferta única
+  - oferta scale'up
+  - servidores gestionados
+  - wptiger
+  - WordPress
+---
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+# WPTiger, la caja de herramientas WordPress
+
+WP Tiger propone una suite de herramientas que permiten **gestionar fácilmente tus sitios WordPress**, desde tu
+[alojamiento o2switch](https://www.o2switch.fr/hebergement-illimite/).
+
+WP Tiger permite vincular la potencia de tu alojamiento cPanel con las funciones de WordPress, para permitirte
+gestionar simplemente tu sitio WordPress.
+
+<PreviewToolCard tool='o2switch-wp-tiger' />
+
+## Funcionalidades de WPTiger
+
+WPTiger es una caja de herramientas para gestionar más fácilmente los sitios WordPress. A continuación un resumen de lo que permite hacer
+WPTiger:
+  * crear un nuevo sitio WordPress desde cero eligiendo extensiones a instalar y un tema
+  * crear preproduciones (clones) de sitios WordPress existentes
+  * conectarse rápidamente a la administración de un sitio WordPress, sin contraseñas, a partir de un enlace de conexión rápida
+  * acceder rápidamente a la base de datos asociada al sitio web con [phpMyAdmin](http://localhost:3000/cpanel/bases-de-donnees/phpmyadmin)
+  * forzar el sitio en HTTPS correctamente, la herramienta se encargará de cambiar las referencias al sitio en HTTP en la base de datos
+  * optimizar la base de datos del sitio y limpiar la base de datos para aligerarla
+  * actualizar el núcleo de WordPress, extensiones y temas
+  * ayudar en la depuración de sitios rotos proporcionando una herramienta para interceptar y ayudar a la comprensión de los errores
+  * crear/gestionar fácilmente los usuarios WordPress
+  * instalar, actualizar, activar/desactivar extensiones
+  * degradar (o actualizar) una extensión a una versión específica
+  * verificar la integridad de las extensiones instaladas y del núcleo de WordPress
+  * instalar, actualizar, activar/desactivar, degradar los temas
+  * activar reglas de seguridad para fortalecer WordPress
+  * crear copias de seguridad del sitio
+  * listar y analizar las consultas SQL realizadas por el sitio durante la carga de una página
+  * visualizar el orden y el tiempo de ejecución del código (Flamegraph) para depurar problemas de rendimiento o tiempo de carga
+  * activar rápidamente una caché de objetos Redis
+  * activar rápidamente la caché de servidor LiteSpeed
+  * desactivar las tareas cron nativas de WordPress y reemplazarlas por el sistema de cron del alojamiento
+  * cambiar la dirección del sitio web correctamente (incluyendo los cambios de URL en la base de datos)
+  * vaciar la caché de WordPress rápidamente en 1 clic
+  * lanzar una consulta SQL de tipo buscar/reemplazar en las tablas de la base de datos de WordPress
+
+## Listar los sitios WordPress
+
+La página de inicio de WPTiger lista todos los sitios WordPress detectados en tu alojamiento web.
+
+Para detectar los sitios WordPress, WPTiger va a listar todos los [dominios](/cpanel/domaines/configuration-domaine) y
+[subdominios](/cpanel/domaines/configuration-sous-domaine) configurados en tu alojamiento y luego verificar si los
+archivos del sitio corresponden a WordPress.
+
+<Image
+    src="/img/docs/cpanel/o2switch/wptiger-accueil.png"
+    alt="Captura de pantalla de la página de inicio de WPTiger con la lista de sitios WordPress instalados en el alojamiento web"
+    caption="La página de inicio de WPTiger lista los sitios WordPress detectados en el alojamiento"
+    title="Página de inicio de WPTiger en el alojamiento o2switch"/>
+
+La herramienta distingue **dos tipos de instalaciones de WordPress**:
+
+<span className="badge badge--danger">1</span> Los sitios llamados de **producción**: corresponden a los sitios web
+que has instalado
+<span className="badge badge--danger">2</span> Los sitios de **preproducción**: corresponden a las preproduciones, a los
+sitios clonados, creados con WPTiger
+
+En la parte superior de la página de inicio de WPTiger, tienes:
+
+<span className="badge badge--danger">3</span> Un botón que permite crear un nuevo sitio WordPress
+
+<span className="badge badge--danger">4</span> Una barra de búsqueda para acceder rápidamente a un sitio WordPress
+específico.
+
+Luego, para cada sitio WordPress detectado, tienes **un bloque** que contiene:
+
+<span className="badge badge--danger">5</span> Información sobre el sitio web, la carpeta en la que el sitio
+web está instalado en el alojamiento. El enlace hacia la carpeta es clicable y lleva al
+[Gestor de Archivos](/cpanel/fichiers/gestionnaire-fichiers-web).
+
+El número de extensiones instaladas y una mención sobre las actualizaciones posibles.
+
+<span className="badge badge--danger">6</span> El enlace hacia la página de gestión del sitio. Al hacer clic en este botón
+**Gestionar el sitio**, te llevará a una página con todas las herramientas de gestión organizadas en diferentes pestañas.
+
+<span className="badge badge--danger">7</span> Un enlace **phpmyadmin** permite acceder rápidamente a
+[phpMyAdmin](/cpanel/bases-de-donnees/phpmyadmin). El enlace te redirigirá a la página de gestión de la base de datos
+del sitio WordPress en phpMyAdmin.
+
+
+<span className="badge badge--danger">8</span> El botón **Administración** permite conectarse rápidamente a una
+cuenta administrador del sitio WordPress. La conexión se realiza sin contraseña, la herramienta te conectará con la
+primera cuenta administrador encontrada.
+
+<span className="badge badge--danger">9</span> El icono en forma de papelera <FAIcon icon="fa-solid fa-trash" size="1x" /> permite eliminar el sitio.
+
+## Crear un nuevo sitio WordPress
+
+Al hacer clic en el botón **Crear un sitio WordPress**, la herramienta te redirige a la página de instalación de WordPress.
+
+La instalación de WordPress es un proceso en 6 pasos:
+  1. Selecciona el tipo de sitio que deseas crear
+  2. Selecciona el nombre de dominio en el que instalar WordPress
+  3. Define una cuenta administrador
+  4. Nombra tu sitio, dale una descripción
+  5. Elige extensiones a instalar
+  6. Elige un tema
+
+
+
+<Tabs>
+    <TabItem value="step1" label="Paso 1" default>
+        <Image
+            src="/img/docs/cpanel/o2switch/wptiger-installer-wordpress-1.png"
+            alt="Captura de pantalla del paso 1 de la instalación de WordPress"
+            caption="Elige tu tipo de sitio, esta elección permite afinar las recomendaciones de plugins/temas"
+            title="Paso 1 de la instalación de WordPress con WPTiger"/>
+    </TabItem>
+    <TabItem value="step2" label="Paso 2">
+        <Image
+            src="/img/docs/cpanel/o2switch/wptiger-installer-wordpress-2.png"
+            alt="Captura de pantalla del paso 2 de la instalación de WordPress"
+            caption="Selección del nombre de dominio en el que instalar WordPress"
+            title="Paso 2 de la instalación de WordPress con WPTiger"/>
+    </TabItem>
+    <TabItem value="step3" label="Paso 3">
+        <Image
+            src="/img/docs/cpanel/o2switch/wptiger-installer-wordpress-3.png"
+            alt="Captura de pantalla del paso 3 de la instalación de WordPress"
+            caption="Creación de la cuenta administrador"
+            title="Paso 3 de la instalación de WordPress con WPTiger"/>
+    </TabItem>
+    <TabItem value="step4" label="Paso 4">
+        <Image
+            src="/img/docs/cpanel/o2switch/wptiger-installer-wordpress-4.png"
+            alt="Captura de pantalla del paso 4 de la instalación de WordPress"
+            caption="Es el momento de elegir el eslogan y la descripción de tu sitio"
+            title="Paso 4 de la instalación de WordPress con WPTiger"/>
+    </TabItem>
+    <TabItem value="step5" label="Paso 5">
+        <Image
+            src="/img/docs/cpanel/o2switch/wptiger-installer-wordpress-5.png"
+            alt="Captura de pantalla del paso 5 de la instalación de WordPress"
+            caption="Puedes elegir desde ahora extensiones a instalar"
+            title="Paso 5 de la instalación de WordPress con WPTiger"/>
+    </TabItem>
+    <TabItem value="step6" label="Paso 6">
+        <Image
+            src="/img/docs/cpanel/o2switch/wptiger-installer-wordpress-6.png"
+            alt="Captura de pantalla del paso 6 de la instalación de WordPress"
+            caption="Elige un tema a instalar con tu sitio o conserva el tema por defecto"
+            title="Paso 6 de la instalación de WordPress con WPTiger"/>
+    </TabItem>
+    <TabItem value="step7" label="Fin">
+        <Image
+            src="/img/docs/cpanel/o2switch/wptiger-installer-wordpress-7.png"
+            alt="WordPress está instalado"
+            caption="La instalación de WordPress ha terminado"
+            title="WordPress está instalado correctamente"/>
+    </TabItem>
+</Tabs>
+
+
+
+## Administrar un sitio WordPress
+
+Al hacer clic en el botón **Gestionar el sitio**, la herramienta te redirige hacia la página de gestión de un sitio WordPress. En
+esta página encontrarás todas las herramientas organizadas en diferentes pestañas.
+
+La gestión de una instancia de WordPress es una página dividida en varias pestañas:
+  * **Info** : la página de inicio de la página de gestión de una instalación de WordPress. Muestra información sobre el sitio.
+  * **Usuarios** : las herramientas para gestionar los usuarios WordPress del sitio
+  * **Extensiones** : la página para instalar/gestionar/eliminar/activar/desactivar extensiones WordPress
+  * **Temas** : página para instalar/gestionar/eliminar/activar/desactivar temas WordPress
+  * **Seguridad** : esta página agrupa diferentes reglas de seguridad activables para fortalecer el sitio
+  * **Preproducción** : la página para gestionar y crear preproduciones del sitio
+  * **Rendimiento** : agrupa herramientas que permiten depurar problemas de rendimiento y activar diferentes sistemas de caché
+  * **Acciones Avanzadas** : agrupa herramientas más avanzadas, como el cambio de dirección del sitio web
+
+### Información sobre el sitio
+
+La página de inicio de la herramienta de gestión de una instancia de WordPress, accesible después de haber hecho clic en **Gestionar el sitio**
+muestra diferente información sobre WordPress y permite algunas acciones rápidas.
+
+<Image
+    src="/img/docs/cpanel/o2switch/wptiger-info-wordpress.png"
+    alt="Captura de pantalla de la página de gestión de una instancia WordPress donde se muestra la información del sitio"
+    caption="La información del sitio WordPress se muestra en la página de inicio de gestión de una instancia"
+    title="Página de información de la herramienta WPTiger de un sitio WordPress alojado en o2switch"/>
+
+<span className="badge badge--success">1</span> El botón **Volver a la página de inicio** en la esquina superior derecha
+permite volver a la lista de todos los sitios WordPress instalados en el alojamiento.
+
+<span className="badge badge--success">2</span> El botón <FAIcon icon="fa-solid fa-refresh" size="1x" /> en forma
+de flecha circular permite actualizar la información del sitio.
+
+Para acelerar la velocidad de carga, WPTiger utiliza un sistema de caché. Este botón permite actualizar los
+datos.
+
+<span className="badge badge--success">3</span> El botón **Debug** permite lanzar una herramienta que te asistirá en
+caso de problemas en el sitio web.
+
+La herramienta de **Debug** va a forzar el registro de errores PHP y forzar la activación del log de errores de WordPress.
+Luego la herramienta te pedirá reproducir el comportamiento que causa un problema en el sitio / reproducir el error.
+La herramienta consultará entonces los logs recopilados, los mostrará y te ayudará a interpretarlos proponiendo soluciones.
+
+<span className="badge badge--success">4</span> El botón **phpMyAdmin** te redirigirá hacia la página phpMyAdmin de
+gestión de la base de datos para el sitio correspondiente. Esto abre directamente la base de datos correcta en phpMyAdmin.
+
+<span className="badge badge--success">5</span> El botón **Administración** te conectará a una cuenta
+administrador del sitio WordPress, sin contraseña. La herramienta te conecta con la primera cuenta de tipo
+administrador que encuentra.
+
+<span className="badge badge--success">6</span> En la parte de **Información técnica** se muestra la carpeta
+en la que está instalado el sitio web. El enlace es clicable y redirige hacia el gestor de archivos del
+alojamiento.
+
+También indica si el sitio está en HTTP o HTTPS.
+
+<span className="badge badge--success">7</span> El botón **Forzar el sitio en HTTPS** permite forzar correctamente el
+HTTPS en WordPress. La herramienta cambiará correctamente la dirección del sitio en la base de datos (incluyendo los artículos y los
+datos serializados) y luego forzará una redirección hacia HTTPS editando el archivo `.htaccess`.
+
+<span className="badge badge--success">8</span> En la sección de **bases de datos** se muestra el nombre de la base de
+datos utilizada por el sitio así como el usuario MySQL correspondiente.
+
+<span className="badge badge--success">9</span> El botón **Optimizar la base de datos** optimiza la base de datos
+lanzando una consulta SQL `OPTIMIZE TABLE` en las tablas del sitio. Es útil lanzar esto después de grandes cambios
+en la base de datos, como inserciones o eliminaciones masivas de datos.
+
+<span className="badge badge--success">10</span> La sección de **Información sobre WordPress** muestra la versión de
+WordPress, muestra si hay una actualización disponible y el número de extensiones instaladas / extensiones a actualizar.
+
+### Gestionar los usuarios WordPress
+
+La página de **gestión de usuarios WordPress** es accesible después de haber hecho clic en la pestaña **Usuarios** de la página
+de gestión de un sitio.
+
+Esta página permite crear/eliminar/gestionar los usuarios del sitio WordPress. También permite conectarse
+rápidamente a una cuenta.
+
+<Image
+    src="/img/docs/cpanel/o2switch/wptiger-gestion-utilisateur.png"
+    alt="Captura de pantalla de la página de gestión de usuarios WordPress en WPTiger"
+    caption="WPTiger permite gestionar los usuarios de un sitio WordPress"
+    title="Página de gestión de usuarios WordPress en la herramienta WPTiger"/>
+
+<span className="badge badge--warning">1</span> La **barra de búsqueda** permite buscar un usuario específico
+para administrarlo. Esto es particularmente útil en los sitios E-Commerce donde no es raro tener cientos
+de cuentas de usuario.
+
+<span className="badge badge--warning">2</span> El menú desplegable **Seleccionar un rol** permite filtrar la lista
+de usuarios por Roles. Es práctico para encontrar rápidamente todas las cuentas administrador por ejemplo.
+
+<span className="badge badge--warning">3</span> En la gestión de un usuario, es posible cambiar el
+rol de un usuario haciendo clic en el menú desplegable **Roles**. Puedes pasar una cuenta a administrador
+a través de este menú desplegable, o degradar una cuenta existente.
+
+<span className="badge badge--warning">4</span> El campo **Nueva contraseña** permite cambiar la contraseña
+de una cuenta de usuario.
+
+<span className="badge badge--warning">5</span> El botón **Conexión rápida** permite conectarse rápidamente
+a una cuenta de usuario WordPress, sin necesidad de la contraseña.
+
+<span className="badge badge--warning">6</span> El icono en forma de papelera <FAIcon icon="fa-solid fa-trash" size="1x" />
+permite eliminar un usuario del sitio WordPress.
+
+<span className="badge badge--warning">7</span> El botón **Crear una cuenta WordPress** permite crear un nuevo
+usuario en el sitio WordPress. Se mostrará un formulario pidiendo el identificador, la dirección de correo electrónico, la contraseña y
+el rol del usuario a crear.
+
+### Gestionar las extensiones WordPress
+
+La página de **gestión de extensiones WordPress** es accesible después de haber hecho clic en la pestaña **Extensiones** de la página
+de gestión de un sitio.
+
+Esta página permite crear/eliminar/gestionar las extensiones del sitio WordPress. También permite actualizar o
+volver atrás (degradar) la versión de una extensión.
+
+<Image
+    src="/img/docs/cpanel/o2switch/wptiger-gestion-extension.png"
+    alt="Captura de pantalla de la página de gestión de extensiones WordPress en WPTiger"
+    caption="WPTiger permite gestionar las extensiones instaladas en un sitio WordPress"
+    title="Página de gestión de extensiones WordPress en la herramienta WPTiger"/>
+
+
+<span className="badge badge--danger">A</span> El campo **Buscar una extensión** permite buscar una extensión
+específica en la lista de extensiones instaladas en el sitio web.
+
+<span className="badge badge--danger">C</span> La **casilla** situada debajo de la imagen de la extensión permite activar
+o desactivar una extensión WordPress en el sitio
+
+<span className="badge badge--danger">D</span> El menú de selección **Versión** y el botón que se encuentra al lado permite
+actualizar una extensión WordPress o volver atrás a una versión anterior de la extensión.
+
+Es posible elegir precisamente la versión de la extensión. Esto puede resultar práctico cuando la actualización
+de una extensión causa problemas y hay que volver atrás. Esto permite revertir la actualización
+de una extensión, rápidamente, sin necesidad de [restaurar una copia de seguridad](/cpanel/fichiers/sauvegarde-jetbackup).
+
+<span className="badge badge--danger">E</span> El botón **Verificar la integridad** verificará la firma de los archivos
+de la extensión respecto a las firmas conservadas en el repositorio oficial.
+
+Esto permite detectar si archivos de la extensión han sido alterados, eliminados o añadidos.
+
+Si piensas que tu sitio ha sido pirateado o que tienes dudas, esto puede ser práctico para verificarlo.
+
+<span className="badge badge--danger">F</span> El botón en forma de papelera <FAIcon icon="fa-solid fa-trash" size="1x" />
+permite eliminar totalmente una extensión del sitio.
+
+<span className="badge badge--danger">B</span> El botón **Añadir extensiones** permite instalar una nueva
+extensión WordPress. Después de hacer clic en el botón, se muestra una ventana emergente con una herramienta que permite seleccionar
+una extensión entre las extensiones disponibles en wordpress.org.
+
+<Image
+    src="/img/docs/cpanel/o2switch/wptiger-installer-extension-wp.png"
+    alt="Captura de pantalla de la herramienta que permite buscar y seleccionar extensiones WordPress a instalar"
+    caption="La herramienta que permite buscar una extensión WordPress a instalar"
+    title="Herramienta para instalar una extensión WordPress en un sitio"/>
+
+:::info Extensiones de pago
+Ciertas funcionalidades solo funcionarán para las extensiones que están públicamente accesibles en
+WordPress.org, el repositorio oficial.
+
+Para extensiones de pago, cierta información no será accesible públicamente. Por ejemplo las firmas
+para verificar la integridad de las extensiones o la lista de las diferentes versiones. Puede por tanto haber menos
+funcionalidades en extensiones de pago o no disponibles en el repositorio oficial.
+:::
+
+### Gestionar los temas WordPress
+
+La página de **gestión de temas WordPress** es accesible después de haber hecho clic en la pestaña **Temas** de la página
+de gestión de un sitio.
+
+Esta página permite crear/eliminar/gestionar los temas del sitio WordPress. También permite actualizar o
+volver atrás (degradar) la versión de un tema.
+
+<Image
+    src="/img/docs/cpanel/o2switch/wptiger-gestion-theme.png"
+    alt="Captura de pantalla de la página de gestión de Temas WordPress en WPTiger"
+    caption="WPTiger permite gestionar los temas en un sitio WordPress"
+    title="Página de gestión de temas WordPress en la herramienta WPTiger"/>
+
+<span className="badge badge--success">A</span> El campo **Buscar un tema** permite buscar un tema
+específico en la lista de temas instalados en el sitio web.
+
+
+<span className="badge badge--success">C</span> El menú de selección **Versión** y el botón que se encuentra al lado permite
+actualizar un tema WordPress o volver atrás a una versión anterior del tema.
+
+Esto es útil cuando la actualización de un tema causa problemas e introduce errores. Esto permite volver
+atrás en el cambio sin tener que restaurar una copia de seguridad.
+
+
+<span className="badge badge--success">D</span> El botón **Activar** permite activar el tema en el sitio. Activar
+un tema implica que el tema anteriormente utilizado será desactivado.
+
+<span className="badge badge--success">E</span> El botón en forma de papelera <FAIcon icon="fa-solid fa-trash" size="1x" />
+permite eliminar totalmente un tema del sitio.
+
+<span className="badge badge--success">B</span> El botón **Añadir temas** permite instalar un nuevo
+tema WordPress. Después de hacer clic en el botón, se muestra una ventana emergente con una herramienta que permite seleccionar
+un tema entre los temas disponibles en wordpress.org.
+
+<Image
+    src="/img/docs/cpanel/o2switch/wptiger-theme-installer.png"
+    alt="Captura de pantalla de la herramienta que permite buscar y seleccionar Temas WordPress a instalar"
+    caption="La herramienta que permite buscar un Tema WordPress a instalar"
+    title="Herramienta para instalar un Tema WordPress en un sitio"/>
+
+### Mejorar la seguridad de WordPress
+
+La página **seguridad** es accesible después de haber hecho clic en la pestaña **Seguridad** de la página de gestión de un sitio.
+
+Esta página permite activar medidas de seguridad adicionales para fortalecer WordPress. También hay herramientas
+para verificar la integridad de los archivos de todas las extensiones instaladas y del núcleo de WordPress.
+
+<Image
+    src="/img/docs/cpanel/o2switch/wptiger-securite.png"
+    alt="Captura de pantalla de la herramienta que permite activar medidas de seguridad adicionales en WordPress"
+    caption="La herramienta permite activar medidas de seguridad adicionales para fortalecer WordPress"
+    title="Herramienta para activar medidas de seguridad"/>
+
+La herramienta se divide en tres partes.
+
+<span className="badge badge--warning">A</span> Las **reglas .htaccess** corresponden a reglas que se añadirán
+en el archivo `.htaccess` de WordPress.
+  * *Desactivar el listado de archivos en carpetas sin index* : esta opción te permite desactivar el listado
+de archivos "index of" en los directorios web en el caso en que los archivos a mostrar por defecto (por ejemplo index.html, index.php)
+no existan.\
+Al activar esta opción, reduces la visibilidad del acceso a tus archivos y esto te permitirá asegurar tus
+datos sensibles (copias de seguridad de base de datos, archivos personales, listas de direcciones de correo, contraseñas, etc.)
+desactivando la lista de archivos que se muestran cuando se accede a una carpeta sin index.
+  * *Ocultar el identificador de los autores* : esta opción permite dificultar la tarea de un pirata que busca
+encontrar tu contraseña a través de tu identificador.
+  * *Bloquear el acceso a la página de comentarios para navegadores sin UserAgent o Referer* : Permite evitar el
+spam y los abusos en los comentarios, bloqueando ciertas solicitudes mal formadas o realizadas por robots.
+  * *Añadir las reglas de seguridad Block Bad Queries* : El BBQ (Block Bad Queries) es un cortafuegos que asegura el sitio
+añadiendo reglas de seguridad en el .htaccess para bloquear ciertos ataques comunes y conocidos, por ejemplo en
+busca de una vulnerabilidad o de un plugin o tema que no esté actualizado.
+  * *Bloquear la descarga de archivos .sql* : Los archivos .sql contienen información sensible que no
+debería ser accesible. Bloquear su descarga permite evitar cualquier ataque malicioso.
+  * *Bloquear el acceso al archivo error_log que contiene los errores PHP* : Un error PHP puede ser fuente de una vulnerabilidad de
+seguridad. Al bloquear el acceso al archivo que registra los errores, aseguras tu sitio web.
+  * *Bloquear el acceso a los archivos readme y licence* : Estos archivos situados en la raíz de tu sitio y/o plugins,
+contienen información explotable (como su versión) y orientan a los piratas sobre las vulnerabilidades que
+pueden explotar. Bloquear este acceso permite por tanto aumentar tu seguridad.
+  * *Bloquear el acceso al archivo xmlrpc.php* : XML-RPC es un protocolo que permite conectarse a distancia a WordPress.
+Su archivo puede ser explotado con fines maliciosos y debería ser bloqueado si no se utiliza en el sitio.
+  * *Prohibir la ejecución de PHP en la carpeta uploads* : Tu carpeta uploads contiene el conjunto de medios
+descargados y diversos archivos creados por ciertas extensiones. Esta opción te permite prohibir la ejecución de
+archivos PHP, por tanto la escritura o la descarga, en esta carpeta que, por definición, no está prevista para ello.
+  * *Forzar una redirección hacia la versión HTTPS del sitio* : Atención, antes de hacer clic en esta opción, asegúrate de
+haber generado un certificado SSL con la herramienta [Let's Encrypt](/cpanel/securite/lets-encrypt-ssl-gratuit). Una vez generado
+tu certificado, puedes utilizar esta opción para que en caso de llamada a tu sitio en versión HTTP,
+el usuario sea automáticamente redirigido a su versión HTTPS.
+
+<span className="badge badge--warning">B</span> Las **reglas Snippets** son porciones de código que se aplicarán
+a través de un plugin (extensión) WordPress. Cuando activas una o varias de estas opciones, se generará una extensión llamada
+o2s-wp-tiger que aparecerá en la parte "Gestión de Extensiones". A continuación encontrarás las
+explicaciones de las diferentes opciones.
+
+  * *Forzar la autenticación en las llamadas a la API REST de WordPress* : La API REST de WordPress permite la
+comunicación de datos entre tu sitio y otro sitio y/o aplicación. El hecho de forzar la autenticación
+permite aumentar tu seguridad y evitar una comunicación de datos no deseada.
+  * *Ocultar la versión de WordPress* : Conocer la versión actual de tu WordPress orienta a un potencial pirata
+en su búsqueda de vulnerabilidades. Ocultar esta versión refuerza tu seguridad añadiendo una dificultad adicional
+a las personas malintencionadas.
+  * *Desactivar XML-RPC de WordPress* : Una regla htaccess te permite bloquear el archivo XML-RPC, protocolo
+que permite conectarse a distancia a WordPress, lo que no consume recursos. Otro método en
+reemplazo o como complemento, consiste en desactivar este protocolo. El hecho de desactivarlo, y no de bloquearlo,
+generará errores 404 o 403 que consumirán recursos.
+  * *Ocultar el mensaje de error de conexión* : Cuando te conectas a la administración de tu sitio, WordPress
+te indica si cometes un error en tu identificador o en tu contraseña, lo que da una pista y
+facilita el trabajo de los piratas. Al activar esta opción, en caso de error tanto en el identificador como en la
+contraseña, no se mostrará nada.
+
+<span className="badge badge--warning">C</span> En la sección **Otras acciones** están presentes:
+  * **Verificar la integridad del núcleo de WordPress** : permite verificar que los archivos de WordPress no han sido
+alterados. Permite también verificar si faltan archivos o se han añadido.
+  * **Verificar la integridad de las extensiones** : verificar la integridad de las extensiones WordPress instaladas, para detectar
+las extensiones modificadas.
+  * **Cambiar los salts del archivo de configuración** : Permite regenerar los salts del archivo de configuración de WordPress
+
+### Hacer una copia de seguridad de un sitio WordPress
+
+La herramienta de **copia de seguridad** de WPTiger es accesible haciendo clic en la pestaña **Copias de seguridad** en la página de gestión
+de uno de los sitios.
+
+La herramienta permite crear una copia de seguridad del sitio y enviarla a un servidor remoto. Esta copia de seguridad se conservará
+durante 220 días como máximo. Será posible descargar la copia de seguridad o restaurarla.
+
+<Image
+    src="/img/docs/cpanel/o2switch/wptiger-sauvegarde.png"
+    alt="Captura de pantalla de la herramienta de copia de seguridad de sitios WordPress de WPTiger"
+    caption="La herramienta permite realizar una copia de seguridad y la almacena en un servidor remoto durante 220 días"
+    title="Herramienta de copia de seguridad"/>
+
+Varias acciones son posibles en la herramienta de copia de seguridad:
+
+<span className="badge badge--danger">1</span> El botón **Restaurar** permite restaurar la copia de seguridad. El sitio del
+alojamiento será reemplazado por esta copia de seguridad.
+
+<span className="badge badge--danger">2</span> El botón **Descargar** permite descargar una copia de la
+copia de seguridad.
+
+El formato del archivo de copia de seguridad es simple: se trata de un archivo `.tar.gz` del sitio web. La copia de seguridad
+de la base de datos está incluida en el archivo, se trata de un archivo `.sql`.
+
+<span className="badge badge--danger">3</span> El botón en forma de papelera <FAIcon icon="fa-solid fa-trash" size="1x" />
+permite eliminar la copia de seguridad.
+
+<span className="badge badge--danger">4</span> El botón **Crear una copia de seguridad** lanza el proceso de creación de una
+nueva copia de seguridad.
+
+La creación de una copia de seguridad es un proceso en 4 pasos que puede tardar tiempo, en función del tamaño del sitio
+web y del número de archivos a guardar.
+
+El último paso del proceso es el envío a un servidor remoto. La copia de seguridad no se almacena en tu
+alojamiento.
+
+Solo es posible lanzar una copia de seguridad a la vez. Hay que esperar a que un proceso de copia de seguridad termine
+antes de poder lanzar uno nuevo.
+
+### Crear una preproducción WordPress
+
+La herramienta de **preproducción** de WPTiger es accesible haciendo clic en la pestaña **Preproducción** en la página de gestión
+de uno de los sitios.
+
+Esta herramienta permite crear un clon del sitio web en una dirección técnica de la forma: `algo.wptiger.fr`
+
+Si necesitas hacer modificaciones en tu sitio web, pero no estás seguro de los impactos que
+puede tener en tu sitio, entonces puedes crear una preproducción y luego probar tus modificaciones en el sitio
+clonado. Así no corres el riesgo de dañar el sitio web principal.
+
+<Image
+    src="/img/docs/cpanel/o2switch/wptiger-preproduction.png"
+    alt="Captura de pantalla de la herramienta de creación de preproduciones en WPTiger"
+    caption="La herramienta de preproducción permite clonar el sitio en una dirección técnica"
+    title="Herramienta de staging"/>
+
+<span className="badge badge--success">1</span> El botón **Cambiar la contraseña** permite cambiar la contraseña
+que protege el acceso a la preproducción.
+
+La preproducción siendo un clon del sitio web, para evitar que esta dirección de clon sea indexada en Google,
+se añade una protección por contraseña. Esto permite evitar los problemas de contenido duplicado en Google.
+
+Esto te permite probar funcionalidades en el sitio de preproducción de manera privada también.
+
+<span className="badge badge--success">2</span> El botón **Eliminar la contraseña** permite quitar la protección
+por contraseña de la preproducción. Útil si deseas hacer la preproducción visible / públicamente accesible.
+
+<span className="badge badge--success">3</span> El botón **Publicar** permite publicar la preproducción. El sitio
+de producción es reemplazado por el sitio de preproducción y luego la preproducción será eliminada.
+
+El antiguo sitio de producción no se conservará. Será totalmente reemplazado por la preproducción.
+
+<span className="badge badge--success">4</span> El botón **Crear una preproducción** permite lanzar el proceso de
+creación de una preproducción.
+
+Es una operación en 4 pasos que va a clonar el sitio web. Puede tardar tiempo, en función del volumen de
+datos a duplicar y del número de archivos.
+
+### Mejorar el rendimiento de WordPress
+
+Las herramientas de análisis y mejora del rendimiento están disponibles haciendo clic en la pestaña **Rendimiento** en
+la página de gestión de un sitio WordPress.
+
+Esta página agrupa varias herramientas que permiten analizar el rendimiento del sitio, perfilar el código, analizar las
+consultas SQL y actuar activando sistemas de caché.
+
+<Image
+    src="/img/docs/cpanel/o2switch/wptiger-performance.png"
+    alt="Captura de pantalla de la página de rendimiento de WPTiger con las diferentes herramientas de análisis"
+    caption="La pestaña de rendimiento de WPTiger agrupa varias herramientas para analizar el rendimiento de tu sitio WordPress"
+    title="Herramienta de seguimiento de rendimiento"/>
+
+#### Flamegraph
+
+La primera herramienta <span className="badge badge--warning">1</span> visible es una herramienta que permite realizar
+**Flamegraph**. Los Flamegraph fueron popularizados por [Brendan Gregg](https://www.brendangregg.com/flamegraphs.html).
+
+Un Flamegraph es un gráfico que permite visualizar de manera jerárquica las trazas de llamadas para que los caminos
+de ejecución más frecuentemente seguidos se identifiquen rápidamente.
+
+En resumen, permite comprender qué es lo que toma tiempo en la ejecución del código, qué hace un
+proceso PHP en curso de ejecución.
+
+<Image
+    src="/img/docs/cpanel/o2switch/wptiger-flamegraph.png"
+    alt="Ejemplo de Flamegraph en la ejecución de WordPress"
+    caption="Ejemplo de un Flamegraph generado por la herramienta. Se puede ver que de los 580ms de procesamiento, la parte render_block tomó 114ms"
+    title="Flamegraph WordPress"/>
+
+#### Análisis de consultas SQL
+
+La segunda herramienta <span className="badge badge--warning">2</span> es el análisis de consultas SQL durante la carga de una
+página.
+
+Si tienes la página de inicio del sitio que es lenta de cargar y sospechas que puede estar relacionado
+con las consultas SQL, entonces puedes utilizar esta herramienta para recuperar la lista de consultas SQL realizadas
+por WordPress durante la carga de la página de inicio.
+
+Tendrás el detalle de cada consulta SQL, incluyendo el tiempo de ejecución, la consulta SQL completa. Dispondrás
+también de una herramienta para volver a ejecutar las consultas SQL para comprender mejor qué hacen / devuelven. Y
+otra herramienta permite lanzar un `EXPLAIN` MySQL, para comprender cómo MySQL procesa la consulta y si está
+optimizada.
+
+<Image
+    src="/img/docs/cpanel/o2switch/wptiger-performance-sql.png"
+    alt="Análisis de consultas MySQL de un sitio WordPress con WPTiger"
+    caption="Resultados de análisis de consultas MySQL de una página WordPress con WPTiger"
+    title="Informe de consultas SQL"/>
+
+#### Perfil de rendimiento
+
+La herramienta **Perfil de rendimiento** <span className="badge badge--warning">3</span> permite generar un gráfico, con un nivel de detalle más o menos importante,
+del camino de ejecución del código. Permite comprender visualmente de qué manera se ejecuta el código y ver
+si un trozo de código se llama varias veces.
+
+<Image
+    src="/img/docs/cpanel/o2switch/wptiger-performance-path.png"
+    alt="Perfil de rendimiento con WPTiger"
+    caption="Resultado de análisis del perfil de rendimiento con WPTiger: genera un gráfico que muestra el árbol de ejecución"
+    title="Perfil de rendimiento"/>
+
+#### Caché de objetos
+
+La herramienta **Caché de objetos** <span className="badge badge--warning">4</span> te permite activar e instalar
+automáticamente una caché de objetos Redis o Memcached en el sitio web.
+
+Si eliges Redis, entonces la herramienta va a:
+  * Crear una [instancia privada de Redis](/cpanel/o2switch/redis) si aún no existe con la herramienta Redis del alojamiento
+  * Si ya tienes la extensión LiteSpeed instalada, la herramienta configurará la caché de objetos Redis en la extensión
+  * Si la extensión LiteSpeed no está instalada entonces la herramienta instalará y configurará la extensión WordPress [Redis Cache Object](https://fr.wordpress.org/plugins/redis-cache/)
+
+Si eliges Memcached, entonces la herramienta va a:
+  * Crear una [instancia privada de Memcached](/cpanel/o2switch/memcached)
+  * Instalar y configurar la extensión LiteSpeed para WordPress con la caché Memcached
+
+#### Caché HTTP
+
+La herramienta **Caché HTTP**  <span className="badge badge--warning">5</span> va a activar la
+[caché de servidor LiteSpeed](/cpanel/o2switch/litespeed-cache-webadc) en tu sitio web.
+
+Luego la herramienta instalará y activará la extensión [LiteSpeed](https://fr.wordpress.org/plugins/litespeed-cache/) para
+WordPress. Es la extensión que permite controlar el funcionamiento del servidor de caché con el sitio web.
+
+#### Optimizar las tareas CRON
+
+La herramienta **Optimizar las tareas CRON** <span className="badge badge--warning">6</span> desactivará el sistema nativo de
+Cron de WordPress.
+
+En su lugar, la herramienta configurará la ejecución de las tareas cron del sitio con la herramienta
+[tareas cron](/cpanel/outils-avances/tache-planifiee-cron) del alojamiento.
+
+#### Desactivar Pingback y Trackback
+
+Las herramientas <span className="badge badge--warning">7</span> y <span className="badge badge--warning">8</span>
+desactivan los pingback y trackback en WordPress.
+
+Son métodos que permiten alertar a otros sitios/blogs de que has realizado un enlace hacia su contenido
+en tu sitio.
+
+#### Transients
+
+La herramienta **Transients** <span className="badge badge--warning">9</span> permite hacer limpieza en la base de datos
+de tu sitio, borrando los **transients** de WordPress.
+
+Los transients corresponden a datos temporales que se almacenan en la base de datos. Cuando estos datos
+no se purgan regularmente, pueden sobrecargar innecesariamente tu base de datos.
+
+La herramienta te da la opción de eliminar todos los transients o únicamente los que han expirado.
+
+#### Optimización de la base de datos
+
+La herramienta **Optimización de la base de datos** lanzará la consulta SQL `OPTIMIZE` en cada tabla de tu sitio.
+
+Es útil lanzar esto después de grandes cambios en la base de datos, como una inserción o eliminación masiva
+de datos.
+
+La consulta OPTIMIZE permite indicar al servidor SQL que revise el archivo que sirve para el almacenamiento de tu base de datos,
+para que sea lo más eficiente posible.
+
+### Acciones avanzadas
+
+La sección de **acciones avanzadas** es accesible haciendo clic en la pestaña **Acciones avanzadas** en la página de gestión
+de una instancia de WordPress en WPTiger.
+
+Esta sección dispone de diferentes herramientas.
+
+<Image
+    src="/img/docs/cpanel/o2switch/wptiger-action-avancees.png"
+    alt="La sección de acciones avanzadas de WPTiger"
+    caption="La sección avanzada de WPTiger dispone de varias herramientas"
+    title="Herramientas de la sección avanzada de WPTiger en el alojamiento o2switch"/>
+
+#### Cambiar la dirección del sitio
+
+La herramienta **Cambiar la dirección del sitio** <span className="badge badge--danger">A</span> permite cambiar la dirección de un
+sitio WordPress correctamente.
+
+Por ejemplo, tu sitio web está bajo el nombre `ejemplo.fr` y deseas cambiar de nombre hacia `ejemplo.com`.
+
+La herramienta realizará este cambio haciendo varias operaciones de buscar y reemplazar en la totalidad
+de la base de datos de WordPress e incluyendo los datos serializados.
+
+Para todo el contenido del sitio (artículos, páginas etc...), la herramienta realizará un buscar/reemplazar en los términos
+: `ejemplo.fr` => `www.ejemplo.com`
+
+Así, todo el contenido del sitio se actualiza correctamente, en lugar de simplemente cambiar la configuración en WordPress.
+
+#### SSL / HTTPS
+
+La herramienta **SSL / HTTPS**  <span className="badge badge--danger">B</span>  permite forzar el paso a **HTTPS** de un sitio web correctamente.
+
+El funcionamiento es similar al funcionamiento de la herramienta de cambio de dirección. La herramienta realizará varias
+operaciones de buscar/reemplazar en el conjunto de la base de datos (incluyendo los datos serializados, sin
+corromperlos).
+
+La herramienta buscará/reemplazará lo siguiente:
+  * `http://www.ejemplo.fr` => `https://www.ejemplo.fr`
+  * `http://ejemplo.fr` => `https://ejemplo.fr`
+
+La herramienta también modificará el archivo `.htaccess` del sitio web para forzar una redirección hacia la versión HTTPS.
+
+Así, esto permite forzar el HTTPS limitando muy fuertemente los problemas de contenido mixto.
+
+#### Caché WordPress
+
+La herramienta **Caché WordPress** <span className="badge badge--danger">C</span>  permite vaciar los transients de WordPress así como la caché de objetos (si está activada) en
+1 clic.
+
+#### Buscar/reemplazar
+
+La herramienta **Buscar y reemplazar un valor en la base de datos** <span className="badge badge--danger">D</span>
+te permite buscar un valor en el conjunto de la base de datos del sitio y reemplazarlo por otro valor de tu elección.
+
+En segundo plano, es esta herramienta la que utilizan las herramientas "cambiar la dirección del sitio" y "ssl/https".
+
+La búsqueda y el reemplazo se realizan también en los datos serializados, sin corromperlos.
+
+## Errores
+
+### Instancia de WordPress no detectada
+
+
+Actualmente, la detección de instancias de WordPress en el alojamiento se realiza de **manera optimizada**.
+
+Concretamente, *en lugar de revisar el conjunto de archivos* y carpetas del alojamiento (lo que toma
+tiempo y genera IO en un alojamiento con miles de archivos), la herramienta va a:
+  - Listar todos los dominios y subdominios configurados en el alojamiento
+  - Hacer una lista de todas las carpetas que están asociadas a esos dominios
+  - Hacer una lista de todas las carpetas, con dos niveles de profundidad, contenidas en la lista de carpetas anterior.
+Por tanto todas las carpetas (con dos niveles de profundidad máximo) contenidas en los dominios/subdominios configurados en
+el alojamiento serán recuperadas.
+  - Con esta lista de carpetas extendida, la herramienta verificará si los archivos contenidos corresponden a una instancia de WordPress.
+  - Para saber si se parece a una instalación WordPress, la herramienta busca tres cosas: wp-settings.php, wp-admin, wp-includes
+
+Esto va a **detectar el 99% de las instancias de WordPress** de un alojamiento, pero es posible que en casos raros,
+ciertas instancias no sean detectadas:
+  * son instancias que están instaladas en subcarpetas "profundas" (sub-sub-subcarpeta de un dominio por ejemplo),
+  * o instancias que están en el alojamiento, pero sin que un dominio/subdominio apunte a ellas
+
+### Error de instancia corrupta
+
+
+A veces, se muestra el siguiente mensaje de error: "**Se ha producido un error, la instancia de WordPress parece estar corrupta.**"
+
+Este error se muestra si:
+  * La instancia de WordPress está efectivamente corrupta (por ejemplo, pirateada), lo que significa concretamente que el
+**núcleo de WordPress ya no funciona**.
+  * También puede estar relacionado con un problema de configuración en el `wp-config.php` del sitio que provoca un problema de
+conexión a la base de datos.
+  * Siempre en el `wp-config.php`, errores, warnings o notices PHP pueden ser el origen del problema.
+(Ejemplo: carácter [BOM-UTF8](https://fr.wikipedia.org/wiki/Indicateur_d%27ordre_des_octets), constantes definidas
+en doble)
+  * Si la herramienta **no consigue recuperar cierta información**, como la dirección del sitio, la base de datos utilizada
+etc... Esto puede ocurrir en WordPress muy personalizados y diferentes de una instancia *clásica*.
+  * WordPress **multisite** está activado. Por el momento, **la herramienta no gestiona las instancias multisite de WordPress**.
+
+### Datos incoherentes
+
+La **detección** de una instancia de WordPress en el alojamiento y la recuperación de información sobre esta
+instancia es un **proceso largo**. Se estima entre 1 y 2 segundos por instancia de WordPress.
+
+Para acelerar la carga de la herramienta (por ejemplo, en el caso en que varias instancias estén instaladas), se ha implementado un
+**mecanismo de caché**. La primera carga será más larga que las cargas y actualizaciones
+siguientes.
+
+La **herramienta invalida la caché de manera inteligente**, cuando se realizan modificaciones a través de la herramienta. Sin embargo,
+la herramienta **no tiene visibilidad** de lo que se ha hecho en WordPress "manualmente" por el usuario por lo que es
+posible, en casos bastante raros, que la herramienta muestre información obsoleta.
+
+Ejemplo:
+  * La herramienta se carga por primera vez, detecta una instancia de WordPress en versión 5. Se crean datos de caché
+para mejorar la velocidad de carga de la herramienta.
+  * El usuario actualiza WordPress a la versión 5.1 desde el panel de administración de WordPress.
+  * Unos instantes más tarde, el usuario vuelve a la herramienta. Esta mostrará, erróneamente, que WordPress está en
+versión 5.
+  * El usuario actualiza los parámetros del sitio a través de la herramienta, la caché será purgada y la información mostrada
+será válida.
+
+Es posible **forzar la eliminación de la caché** haciendo clic en el icono ![Icono de actualización](/img/docs/cpanel/o2switch/wptiger/wptiger-refresh-icon.png), esto permite iniciar una nueva detección de las instancias presentes en el alojamiento. Esto puede ser útil
+en el caso en que WP Tiger no consiga acceder a una de tus instancias después de una depuración manual.

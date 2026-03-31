@@ -1,0 +1,84 @@
+---
+title: "Gestor de archivos: enviar y recuperar archivos"
+sidebar_label: Gestor de archivos
+description: El gestor de archivos permite enviar, recibir y modificar fácilmente archivos desde una interfaz web
+image: /img/docs/tools/file_manager.png
+tags:
+  - cpanel
+  - hébergement mutualisé
+  - offre unique
+  - offre scale'up
+  - fichiers
+  - gestionnaire de fichiers
+---
+import ToolCard from '@site/src/components/ToolCard';
+import Image from '@site/src/components/Image';
+import CpanelIcon from '@site/src/components/CpanelIcon';
+import PreviewToolCard from '@site/src/components/PreviewToolCard';
+import YoutubeVideo from "@site/src/components/YoutubeVideo";
+
+# Gestor de archivos: enviar y recuperar archivos
+
+El gestor de archivos del [alojamiento o2switch](https://www.o2switch.fr/) es una herramienta que permite navegar
+y editar los archivos presentes en su espacio de alojamiento web.
+
+Este editor es muy práctico para operaciones de mantenimiento o edición rápida de archivos. Esto permite evitar
+tener que iniciar y [configurar un cliente FTP](/guides/configuration-logiciel).
+
+<PreviewToolCard tool='file_manager' />
+
+## Tutorial en vídeo
+
+En este tutorial en vídeo, descubrimos rápidamente las diferentes funcionalidades del gestor de archivos de cPanel con la ayuda de un ejemplo práctico.
+
+<YoutubeVideo id='g-pIGriDfl0' title="¿Cómo utilizar el gestor de archivos?"/>
+
+## Presentación del gestor de archivos
+
+Cuando abre por primera vez el gestor de archivos, un menú le propone elegir en qué carpeta
+será colocado automáticamente.
+
+Si desea modificar los archivos de un sitio web en particular, puede elegir la dirección del sitio en
+la lista desplegable, esto le colocará directamente en la raíz del sitio en cuestión.
+
+También hay una opción para mostrar los archivos ocultos (los que comienzan por un "." como el .htaccess).
+
+Para volver a encontrar este menú, puede hacer clic arriba a la derecha en los parámetros.
+
+<Image
+    src="/img/docs/cpanel/fichiers/gestionnaire-fichiers-parametres.png"
+    title="Ajustes del gestor de archivos"
+    caption="Parámetros del gestor de archivos"
+    alt="Captura de pantalla de los ajustes del gestor de archivos"
+/>
+
+Luego, el gestor de archivos se abre. Este está organizado en varias partes:
+
+En la parte superior del gestor, tiene una barra de herramientas que le permite realizar varias acciones como:
+  * comprimir/descomprimir archivos,
+  * enviar archivos,
+  * descargar archivos,
+  * editar archivos directamente desde el navegador web: práctico para editar rápidamente un archivo de configuración,
+  * mover o renombrar archivos
+  * eliminar archivos
+
+En la parte izquierda, tiene toda la estructura de directorios de su espacio de alojamiento que le permite recorrer su espacio y cambiar de carpeta
+
+En la parte derecha, tiene la lista de archivos presentes en la carpeta actual
+
+<Image
+    src="/img/docs/cpanel/fichiers/gestionnaire-fichiers-zones.png"
+    title="Las diferentes zonas del gestor de archivos"
+    caption="Las zonas principales del gestor de archivos"
+    alt="Captura de pantalla del gestor de archivos del alojamiento mostrando las diferentes zonas de la herramienta"
+/>
+
+:::warning
+Las operaciones de compresión y descompresión de archivos deben realizarse en carpetas pequeñas.
+
+Para carpetas más grandes, hágalo directamente en su ordenador, no utilice la herramienta de descompresión
+para desplegar un sitio web grande en forma de archivo comprimido, prefiera el uso de un cliente FTP.
+
+Si no tiene otra solución, contacte con el soporte que puede descomprimir carpetas grandes sin que esto
+ralentice su espacio de alojamiento.
+:::

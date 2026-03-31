@@ -1,0 +1,187 @@
+---
+title: ipXtender, the tool for Multi IP SEO hosting
+sidebar_label: IpXtender
+description: The ipXtender tool gives you the ability to change the IP address linked to your website. Useful for a network of sites and SEO hosting
+image: /img/docs/tools/o2switch-ipxtender.png
+tags:
+  - cpanel
+  - shared hosting
+  - unique offer
+  - scale'up offer
+  - managed servers
+  - ipxtender
+  - seo
+  - multi ip
+---
+
+# Change the IP address of your website with ipXtender
+
+The **ipXtender** tool is an exclusive tool, developed by o2switch, that allows you to change the IP address associated with your websites, **for free**.
+
+The tool can be used for SEO purposes, allowing you to have [multi IP hosting](https://www.o2switch.fr/hebergement-illimite/) at low cost.
+
+On each o2switch hosting account, using the ipXtender tool, you have the ability to customize the IP address of your hosted websites.
+
+You have a **choice** of IP addresses, **several IP ranges** are offered, across multiple classes and **different countries**. This is the tool to use if you are looking for an **SEO host** or a **PBN site host** (PBN site network).
+
+<PreviewToolCard tool='o2switch-ipxtender' />
+
+## IP address choices
+
+The choice of IP addresses is varied, the IP addresses are on **different ranges** (several different A, B, C classes) and you also have the choice of the country where the server is located (and the country associated with the IP address).
+If you are on a Cloud or Pro plan, you have the tool in its **"Advanced"** version. This gives you access to additional "Premium" IPs.
+
+Currently, there are:
+  * **1280 different IP addresses** offered
+  * the **279 hosting IP addresses** are distributed across:
+    * *<ins>A.</ins>B.C.D* : **26** completely different *A.*
+    * *<ins>A.B.</ins>C.D* : **38** completely different *A.B.*
+    * *<ins>A.B.C.</ins>D* : **75** completely different *A.B.C.*
+    * **1001** evolving "Premium" IPs over time
+
+This is therefore perfect for **SEO hosting**.
+
+Regarding IP addresses, there are three types:
+  * the majority of proposed IP addresses belong to o2switch (these are all the French IPs). These are internal IPs.
+  * the other IP addresses do not belong to o2switch and provide more diversity. However, this adds an additional technical intermediary. These are external IPs.
+  * The **"Premium"** IPs correspond to addresses from o2switch shared servers used by sites with normal, legitimate traffic. They are not exclusively dedicated to IPXtender but are considered cleaner, as they are associated with normal and stable activity.
+  New IPs will regularly be added to the service, at a rate of about fifteen per month.
+
+:::info But are only SEO sites using these IP addresses?
+Some people think that only SEO / PBN sites are hosted on these IP addresses.
+
+**This is not the case**. Activating ipXtender is a prerequisite for activating cache systems like [xtremCache](/cpanel/o2switch/xtremcache-varnish) or [Litespeed](/cpanel/o2switch/litespeed-cache-webadc). An IP is randomly selected in this case.
+
+So for those who worry that these IP addresses are only used for SEO purposes, rest assured, there is a large proportion of "regular" sites as well, corresponding to cache activations.
+:::
+
+## Changing the IP address of a website
+
+The ipXtender tool is divided into two parts.
+
+In the first part of the tool, you have the list of IP addresses offered by o2switch as well as the list of domains configured on the hosting.
+
+The IP address description contains several elements:
+  * the proposed IP address,
+  * if the IP address is geolocated, the country associated with the IP address,
+  * the AS number of the IP address owner ([AS50474](https://bgp.he.net/AS50474) for o2switch),
+  * the mention "internal" if it is an IP address managed and owned by o2switch, or "external" if it goes through a third-party entity,
+  * if the IP address has already been used, a mention "already used" will be displayed followed by the first domain found associated with the IP in question
+
+Two shortcuts are available as buttons:
+  * **Choose a free internal IP**: randomly selects a free internal IP address (belonging to o2switch) not associated with another domain on the account
+  * **Choose a free IP**: the same thing, but across both internal and external IPs (all available IPs)
+
+To change the IP address of a site, simply choose an IP address from the list of proposed addresses, then choose one of the domains configured on the hosting and validate.
+
+<Image
+    src="/img/docs/cpanel/o2switch/ipxtender-changer-adresse-ip.png"
+    alt="Screenshot of the ipXtender tool on the IP address change form"
+    caption="ipXtender tool form for changing the website IP address"
+    title="Change the IP address of the domain name"/>
+
+When the tool changes the IP address of the website, it performs several checks. In summary, it will:
+  * verify that the ipXtender infrastructure is functional / not under maintenance, to avoid partial activation
+  * detect the MX configuration of the domain and make the necessary adjustments to not break the email part of the domain
+  * change the IP address of the domain
+
+The IP address change can take time. For a few minutes, the website may display an error message (503 error, error with the default cPanel page, o2switch powerboost error). In this case, wait a few minutes and/or follow the recommendations detailed in the common errors section to save some time.
+
+:::info DNS servers
+If you use o2switch DNS servers, then the change in the DNS zone is done automatically.
+
+However, if you use third-party DNS servers, you will need to manually replicate the change in the domain's DNS zone, as o2switch will not be able to do it for you.
+
+If you use a CDN service like CloudFlare, then ipXtender is completely useless, as CloudFlare's IP addresses will remain visible.
+:::
+
+When the IP address change is effective, the tool updates the list of domain names in the summary table.
+
+<Image
+    src="/img/docs/cpanel/o2switch/ipxtender-adresse-ip-changee.png"
+    alt="Screenshot of the ipXtender tool with the list of domain names and IP addresses"
+    caption="The site's IP address has been changed correctly"
+    title="The IP address is changed"/>
+
+## Bulk change
+
+By clicking the **Enable multiple selection** button, you can change the IP address of several domain names at once.
+
+<Image
+    src="/img/docs/cpanel/o2switch/ipxtender-changer-plusieurs-ips.png"
+    alt="Screenshot of the ipXtender tool for changing the IP address of multiple sites"
+    caption="Bulk mode allowing you to change the IP address of multiple sites"
+    title="Bulk IP address change"/>
+
+With this mode, the tool will iterate over all domains and assign IP addresses randomly.
+
+## Errors
+
+### Change delay
+
+The IP address change takes time, generally in the order of a few minutes.
+
+There are two important types of delays.
+
+The first delay is the time for the configuration to be applied on the server. On average, this takes one minute.
+
+Then there is the delay related to the IP address update for the domain. This delay is random, it depends on your environment, but you can try to speed up the process by following these tips:
+  * You can clear your local DNS cache. The simplest way is to follow [this tutorial](https://korben.info/comment-nettoyer-votre-cache-dns-sous-windows-linux-et-mac.html).
+  * You can clear your browser's DNS cache.
+    * On Chrome, you can do this by going to `chrome://net-internals/#dns` then clicking on `Clear host cache`
+    * On Firefox, the DNS cache can be disabled by going to `about:config` then setting `network.dnsCacheExpiration` to 0 or by installing an additional extension like [dns flusher](https://addons.mozilla.org/fr/firefox/addon/dns-flusher)
+  * You can clear the list of established connections (socket pools)
+    * On Chrome, you can do this by going to `chrome://net-internals/#sockets` then `Flush socket pools`
+  * obviously, you should also clear your browser cache
+  * and test in private browsing mode
+
+### Third-party DNS servers
+
+If the configured domain uses third-party DNS servers, meaning DNS servers different from ns1.o2switch.net and ns2.o2switch.net, then the DNS configuration must be done manually.
+
+Indeed, cPanel and the ipXtender tool cannot change the IP address associated with the domain name if it uses third-party DNS, which are outside our control.
+
+Several settings need to be made:
+  1. Point the domain and www to **the IP address selected in the ipXtender tool**
+  2. Create (or modify if it already exists) the mail subdomain (mail.the-domain.tld) to point to **the original IP address**
+  3. Create (or modify) the MX entries to have only **a single entry**, with priority 0, that **points to the mail subdomain** created/modified in the previous step
+
+### 503 errors
+
+If the server returns a 503 error with a short text message, it means the domain points to the ipXtender server but something is wrong.
+
+<Image
+    src="/img/docs/cpanel/o2switch/ipxtender-503.png"
+    alt="Screenshot of the 503 error displayed when there is a configuration problem"
+    caption="503 error displayed when there is a configuration problem"
+    title="The domain is unknown and rejected"/>
+
+First, the server returns a 503 error to prevent the error message from being indexed instead of your website in search engines.
+
+This is not an error related to the server itself but a configuration problem. The text that appears explains the reason for the error.
+
+> No configuration for domain 'domain.tld' (ipxtender/lscache/xtremcache active/configured?)
+
+This error indicates that the domain name points to the ipXtender server but the ipXtender server is not aware of your domain name; it has not been configured to accept it.
+
+Solution: associate the domain with the IP address in the ipXtender tool on cPanel
+
+> A server configuration exists for 'domain.tld' but the domain points to the wrong IP address: 'xxx.xxx.xxx.xxx' instead of 'yyy.yyy.yyy.yyy'
+
+This error indicates that the domain is configured on the ipXtender server but the domain name does not point to the correct IP address. This can happen in several cases:
+  * you recently changed the IP address linked to the domain, while your DNS cache clears, you will temporarily have this error. This indicates you are accessing the domain with the wrong IP address (the old address)
+  * you use a third-party DNS server, you have not pointed the domain to the correct IP address
+
+Solutions:
+  * point the domain to the correct IP address (yyy.yyy.yyy.yyy)
+  * or, redo the association in ipXtender to choose the IP address to which the domain currently points (xxx.xxx.xxx.xxx)
+
+### CloudFlare or other CDNs
+
+**Do not enable CloudFlare** (or similar CDNs) in addition to ipXtender, this is **completely useless**, and even counterproductive. By enabling Cloudflare, CloudFlare's IP addresses will be associated with the domain name so the IP chosen in ipXtender will not be publicly displayed (therefore no effect).
+
+It is even counterproductive, as it adds an intermediate server and an additional step in the lifecycle of an HTTP request to your website.
+
+### Subdomains
+
+ipXtender is not compatible with subdomains; you cannot enable it on them.

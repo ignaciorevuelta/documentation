@@ -1,0 +1,70 @@
+---
+title: Settings de configuration FTP
+sidebar_label: Configuration FTP
+description: This tutorial explains how to configure un logiciel FTP pour se connecter à un web hosting o2switch
+tags:
+  - guides
+  - ftp
+---
+
+# Configuration FTP
+
+Cette page donne les settings nécessaires pour la configuration d'un client FTP sur un **[hosting site
+web](https://www.o2switch.fr/hebergement-illimite/)** o2switch ou un logiciel de création de site WYSIWYG,
+
+Cette page est générique et devrait convenir pour tous les clients FTP, however il existe des guides plus précis.
+
+import DocCardList from '@theme/DocCardList';
+
+<DocCardList />
+
+## Compte FTP principal
+
+Pour votre compte FTP principal, voici les settings que vous devez préciser sur votre client FTP :
+
+  * `Hôte de connection / Adresse de connection / Server` : votre domain name, par exemple, votre-site.fr ou l'adresse
+    temporaire que vous avez reçue dans l'email intitulé "Bienvenue chez o2switch" si jamais le domaine ne pointe pas
+    encore sur votre espace. De manière générale, you need to simplement une adresse qui pointe vers votre espace
+    d'hosting *(donc un de vos sites hosteds ou sous-domaine convient)*. Il est conseillé d'utiliser le nom du
+    server *(node)* indiqué dans le mail de Bienvenue.
+  * `Login / Identifiant` : votre login cPanel
+  * `Password` : le password de votre compte cPanel
+  * `Port` : 21
+  * `Protocole` : FTP
+  * `Authentification` : normale, password *(pas "anonyme")*
+
+La plupart de ces informations, comme votre login/password cPanel sont disponibles dans le mail "Bienvenue chez
+o2switch" que vous avez reçu après la création de votre offre. Si vous n'avez plus ces accès ou ce mail, you can
+contacter le [support o2switch](https://www.o2switch.fr/support-hebergeur/) pour demander de nouveaux accès.
+
+## Compte FTP secondaire
+
+Sur votre compte cPanel, you can créer des comptes FTP secondaires via l'outil [Comptes
+FTP](/cpanel/fichiers/comptes-ftp). La création de comptes FTP secondaires permet de restreindre l'accès FTP à un
+folder de votre choix. 
+
+Les configurations sont identiques que pour la configuration du compte principal à la différences du login et du mot de
+passe. Concernant le login, ce dernier ressemble à une email address, il est de la forme
+`ceQueVousVoulez@un-domaine.tld`. 
+
+Lors de vos configurations, précisez bien `ceQueVousVoulez@un-domaine.tld`.  et pas seulement la première partie
+`ceQueVousVoulez` sinon cela ne fonctionnera pas. 
+
+Malheureusement il n'est pas possible d'enlever la deuxième partie de ce login, c'est-à-dire le
+"@un-domaine.tld", cPanel impose ce mode de fonctionnement.
+
+## Particularités
+
+You can également configure votre client FTP pour utiliser une connection FTPS ou même SFTP pour chiffrer la
+connection entre votre ordinateur et le server.
+
+Si vous souhaitez configure votre client avec l'une ou l'autre de ces options, vous devrez obtenir le déblocage de
+votre adresse IP et des accès en faisant une demande sur l'[outil Autorisation SSH](/cpanel/outils/exception-parefeu) du
+cPanel.
+
+Then, you need to adapter les configurations de votre logiciel :
+  * pour SFTP, précisez le protocole SFTP et le port 22
+  * pour FTPS, précisez le protocole FTPS en mode explicite en laissant les ports by default sur votre logiciel
+
+Pour une connection SFTP, you need to impérativement utiliser le compte principal : donc le même identifiant et password
+que cPanel. 

@@ -1,0 +1,183 @@
+---
+title: ¿Cómo instalar la aplicación nodeJS Etherpad en un alojamiento o2switch?
+sidebar_label: Desplegar Etherpad
+description: Este tutorial de o2switch explica cómo instalar la aplicación Etherpad en un alojamiento o2switch con la herramienta setup nodejs app.
+image: /img/docs/guides/nodejs/o2switch-nodejs-etherpad-1.png
+tags:
+  - guides
+  - nodejs
+---
+# ¿Cómo instalar la aplicación nodeJS Etherpad?
+
+
+[Etherpad](https://etherpad.org/) es un editor de texto en línea que permite a **varias personas trabajar en
+un mismo texto simultáneamente**. Es una solución de trabajo colaborativo.
+
+La aplicación está desarrollada en NodeJS. Es posible **instalar Etherpad en un
+[alojamiento web o2switch](https://www.o2switch.fr/hebergement-illimite/)** con
+la [herramienta Setup NodeJS App](/cpanel/logiciels/hebergement-nodejs-multi-version). Es la herramienta que permite crear un
+**entorno nodeJS virtual** y que sirve para desplegar aplicaciones desarrolladas con nodeJS.
+
+La instalación de Etherpad es desafortunadamente bastante complicada ya que hay muchos problemas relacionados con las rutas. Por lo tanto,
+es necesario utilizar algunos trucos y, en particular, enlaces simbólicos para conseguirlo. Esta guía lo explica todo de la A a la Z
+así que debería orientarse fácilmente.
+
+## Descarga de Etherpad
+
+El primer paso es **descargar los archivos fuente de la aplicación Etherpad** y colocarlos en una
+carpeta en la raíz del alojamiento.
+
+Un archivo con los archivos fuente se puede encontrar en la página principal del proyecto [Etherpad](https://etherpad.org/).
+Hay que tomar la versión `Linux/Mac`.
+
+Haremos esto por [SSH](/guides/webmastering/connexion-ssh) (o con la ayuda de la [herramienta Terminal de
+cPanel](/cpanel/outils-avances/terminal-ssh-web) si lo prefiere).
+
+Si no se siente cómodo con SSH, también puede descargar el archivo en su ordenador y [enviarlo por
+FTP](/guides/configuration-logiciel/) o con el [gestor de archivos de
+cPanel](/cpanel/fichiers/gestionnaire-fichiers-web).
+
+Colocaremos los archivos fuente de la aplicación en una carpeta en la raíz del alojamiento llamada
+`appEtherpad`.
+
+```bash title="Descarga de Etherpad por SSH"
+# Nos ubicamos en nuestra carpeta principal
+cd
+
+# Descargamos Etherpad. Tomar el enlace del sitio oficial (puede cambiar regularmente)
+wget https://github.com/ether/etherpad-lite/archive/1.8.0-beta.1.zip
+
+# Extraemos los datos en una carpeta
+unzip 1.8.0-beta.1.zip
+
+# Renombramos la carpeta a appEtherpad
+mv etherpad-lite-1.8.0-beta.1/ appEtherpad
+```
+
+## Creación del entorno nodeJS
+
+El siguiente paso consiste en **crear nuestro entorno Virtual nodeJS** creando la aplicación en la
+[herramienta Setup NodeJS App](/cpanel/logiciels/hebergement-nodejs-multi-version).
+
+Esto nos **permitirá trabajar por SSH** en el entorno nodeJS pero también tener acceso a los comandos
+que permiten instalar las dependencias del proyecto, como `npm` por ejemplo.
+
+<Image
+    src="/img/docs/guides/nodejs/o2switch-nodejs-etherpad-1.png"
+    title="Creación de un entorno nodeJS en o2switch"
+    caption="Formulario de creación del entorno virtual nodeJS para instalar Etherpad"
+    alt="Captura de pantalla de la herramienta Setup NodeJS para crear un entorno nodeJS en o2switch"
+/>
+
+En el formulario de creación de nuestro entorno nodeJS, hay que definir lo siguiente:
+  - `Node Version`: elegimos la versión 10 de NodeJS, es la versión recomendada por Etherpad (en el momento de la
+    redacción de este artículo)
+  - `Application mode`: production ya que queremos instalar la aplicación para usarla y no para hacer pruebas
+    o desarrollo
+  - `Application root`: es el directorio que contiene los archivos fuente de la aplicación, anteriormente
+    los colocamos en `appEtherpad`
+  - `Application URL`: elegimos el dominio/URL en el que la aplicación responderá
+  - `Application startup file`: en el caso de Etherpad, es el archivo `src/node/server.js` que sirve para iniciar
+    Etherpad
+  - Finalmente, solo queda validar haciendo clic en `Create`
+
+Una vez **creada la aplicación, esto nos da acceso al comando `source`** que permite entrar en el entorno
+SSH.
+
+<Image
+    src="/img/docs/guides/nodejs/o2switch-nodejs-etherpad-ssh-2.png"
+    title="Comando a ejecutar para entrar en el entorno virtual NodeJS"
+    caption="El comando source permite entrar en el entorno nodeJS por SSH"
+    alt="Captura de pantalla de la herramienta Setup NodeJS que muestra el comando a ejecutar para entrar en el entorno"
+/>
+
+## Instalación de las dependencias
+
+El entorno virtual está creado, podemos conectarnos por SSH, ejecutar el comando `source` proporcionado por la herramienta
+y luego **instalar las dependencias** con `npm`. Es en este paso donde habrá que realizar varias manipulaciones
+con enlaces simbólicos para corregir problemas de rutas.
+
+Estos problemas de rutas están relacionados esencialmente con tres cosas:
+  * los archivos fuente y el `package.json` se encuentran en un subdirectorio `src` dentro de la aplicación
+  * la aplicación etherpad necesita un enlace simbólico en `ep_etherpad-lite` que apunte hacia `src`
+  * hay otros archivos de dependencias en `src/static` que son requeridos por la aplicación y sin crear un enlace
+    simbólico, la aplicación no los encuentra ya que los buscará en `node_modules`
+
+```bash title="Instalación de las dependencias"
+# Entramos en el entorno nodeJS virtual
+source /home/o3dev/nodevenv/appEtherpad/10/bin/activate && cd /home/o3dev/appEtherpad
+
+# Para poder ejecutar el comando npm directamente en appEtherpad, creamos un enlace simbólico hacia el archivo de dependencias en src
+# Es necesario ejecutar npm en appEtherpad directamente, para que la carpeta node_modules se gestione correctamente (enlace simbólico, especificidad de setup nodejs app)
+ln -s src/package.json package.json
+
+# Luego creamos el enlace necesario para etherpad
+ln -s src ep_etherpad-lite
+
+# Ahora podemos instalar las dependencias
+npm install
+
+# En cuanto termine, se crea un enlace simbólico node_modules en la raíz del proyecto
+# Obtener la ruta hacia la carpeta a la que apunta este enlace con
+# ¡Atención, sin / después de node_modules!
+# Debería obtener una ruta similar a /home/o3dev/nodevenv/appEtherpad/10/lib/node_modules
+ls -lh node_modules
+
+# El siguiente enlace a crear está en la carpeta src, hacia la carpeta encontrada en el paso anterior
+cd src
+ln -s /home/o3dev/nodevenv/appEtherpad/10/lib/node_modules node_modules
+cd ..
+
+# Queda un enlace por hacer en node_modules hacia la carpeta src
+# Esto para que Etherpad encuentre sus archivos de dependencias que están fuera de node_modules
+cd node_modules
+ln -s /home/o3dev/appEtherpad/src ep_etherpad-lite
+
+# Nota: si no conoce la ruta completa, como /home/o3dev/appEtherpad/src en el ejemplo
+# Antes de hacer cd node_modules, ejecute el comando pwd
+# Esto le indicará la ruta completa hacia su aplicación, solo queda añadir /src al final de esta ruta
+```
+
+Para resumir todos los enlaces simbólicos que debería tener al final, su proyecto debería verse así:
+
+```
+# En la carpeta principal de la aplicación
+[appEtherpad (10)] [o3dev@californie appEtherpad]$ pwd
+/home/o3dev/appEtherpad
+[appEtherpad (10)] [o3dev@californie appEtherpad]$ ls -lh ep_etherpad-lite node_modules package.json
+lrwxrwxrwx 1 o3dev o3dev  3 Mar 26 11:59 ep_etherpad-lite -> src
+lrwxrwxrwx 1 o3dev o3dev 52 Mar 26 11:59 node_modules -> /home/o3dev/nodevenv/appEtherpad/10/lib/node_modules
+lrwxrwxrwx 1 o3dev o3dev 16 Mar 26 11:55 package.json -> src/package.json
+
+# En la carpeta src
+[appEtherpad (10)] [o3dev@californie src]$ pwd
+/home/o3dev/appEtherpad/src
+[appEtherpad (10)] [o3dev@californie src]$ ls -lh node_modules
+lrwxrwxrwx 1 o3dev o3dev 52 Mar 26 12:06 node_modules -> /home/o3dev/nodevenv/appEtherpad/10/lib/node_modules
+
+# En la carpeta node_modules
+[appEtherpad (10)] [o3dev@californie node_modules]$ pwd
+/home/o3dev/appEtherpad/src/node_modules
+[appEtherpad (10)] [o3dev@californie node_modules]$ ls -lh ep_etherpad-lite
+lrwxrwxrwx 1 o3dev o3dev 27 Mar 26 12:02 ep_etherpad-lite -> /home/o3dev/appEtherpad/src
+```
+
+## Inicio de la aplicación
+
+Solo queda iniciar la aplicación haciendo clic en el botón `restart` de la herramienta **Setup NodeJS App**.
+
+<Image
+    src="/img/docs/guides/nodejs/o2switch-etherpad-nodejs-3.png"
+    title="Inicio de la aplicación nodeJS Etherpad"
+    caption="La herramienta Setup NodeJS permite iniciar la aplicación"
+    alt="Captura de pantalla de la herramienta Setup NodeJS para iniciar la aplicación"
+/>
+
+La aplicación está iniciada y es funcional.
+
+<Image
+    src="/img/docs/guides/nodejs/o2switch-etherpad-4.png"
+    title="La aplicación Etherpad funciona correctamente"
+    caption="La aplicación Etherpad es funcional"
+    alt="Captura de pantalla de Etherpad"
+/>

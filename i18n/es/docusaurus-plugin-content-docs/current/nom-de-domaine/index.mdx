@@ -1,0 +1,133 @@
+---
+title: Nombre de dominio
+sidebar_label: Nombre de dominio
+description: Esta página explica algunas nociones esenciales sobre el funcionamiento de los nombres de dominio en el alojamiento o2switch
+tags:
+  - nombre de dominio
+---
+# Nombre de dominio
+
+Esta página reúne diferentes informaciones sobre los nombres de dominio, comenzando por la definición de un nombre de
+dominio seguida de los aspectos técnicos (servidores DNS y zona).
+
+En cPanel, las herramientas principales relacionadas con los dominios son:
+- [Dominios configurados](/cpanel/domaines/configuration-domaine) - para listar y configurar dominios en
+  el alojamiento
+- [Subdominio](/cpanel/domaines/configuration-sous-domaine) - para listar/crear subdominios
+- [Zone Editor](/cpanel/domaines/editeur-zone-dns) - para visualizar y modificar la zona DNS de un nombre de dominio
+
+Como complemento, puede consultar las siguientes páginas y categorías.
+
+import DocCardList from '@theme/DocCardList';
+
+<DocCardList />
+
+## ¿Qué es un nombre de dominio? ¿Cómo funciona?
+
+Un nombre de dominio es la dirección que introduce un usuario para acceder a un sitio web y, de manera más
+general, para acceder a una máquina conectada a internet. Por ejemplo, "o2switch.fr" es un nombre de dominio.
+
+Un nombre de dominio es un nombre fácil de recordar que permite hacer el enlace con una dirección IP, una sucesión de
+números menos fácil de recordar.
+
+Cada máquina conectada a internet posee una dirección IP, que es una especie de número de identificación asignado a
+cada máquina conectada a internet. Por ejemplo, "109.234.160.6" es una dirección IP, en este caso la de
+o2switch.fr.
+
+### Las diferentes partes de un nombre de dominio
+
+Un nombre de dominio está compuesto por varias partes:
+  * un nombre, que representa la "primera" parte de un nombre de dominio, por ejemplo **o2switch**,
+  * y un sufijo, también llamado extensión o TLD, por ejemplo **.FR**
+  * los dos forman un nombre de dominio: o2switch.fr
+
+Existen varias extensiones de dominio. Cuando compra un nombre de dominio, el precio del dominio así como su
+renovación dependen de la extensión de dominio. Puede encontrar [la lista de precios en su espacio
+cliente](https://clients.o2switch.fr/domaine/prix-domaines).
+
+Después de reservar un nombre de dominio, puede configurarlo en su alojamiento con
+[la herramienta Dominios Configurados](/cpanel/domaines/configuration-domaine).
+
+También existen los subdominios, es decir, partes que se añaden antes del nombre, por ejemplo:
+  * **test**.o2switch.fr es un subdominio
+  * **www**.o2switch.fr también es un subdominio. Este es un poco particular porque es más o menos una
+    "norma" en internet prefijar un nombre de dominio con **www**, pero no es una obligación y sigue siendo un
+    subdominio.
+
+Cuando compra un dominio, por ejemplo `toto.com`, tiene la libertad de crear todo lo que precede al dominio.
+Por ejemplo `algo.toto.com`.
+
+Se trata de un subdominio y puede crear subdominios desde su alojamiento con [la herramienta
+Subdominio](/cpanel/domaines/configuration-sous-domaine).
+
+### ¿Qué es un servidor DNS? ¿Cuál es su función?
+
+Un servidor DNS es un directorio. Es el servicio que responde con la dirección IP que se esconde detrás de un nombre de dominio.
+
+Una `consulta DNS` corresponde a una pregunta: ¿cuál es la dirección IP asociada a un nombre de dominio?
+
+<Image
+    src="/img/docs/nom-de-domaine/explications_serveur_dns.png"
+    title="Esquema explicativo sobre un servidor DNS"
+    caption="Ejemplo de funcionamiento de un servidor DNS durante una consulta a un sitio web como o2switch.fr"
+    alt="Esquema de funcionamiento de un servidor DNS con el ejemplo de una consulta DNS"
+/>
+
+Cuando un visitante accede a un sitio web, como en la imagen anterior, hay varias etapas invisibles para el
+visitante pero que es útil comprender cuando se tienen nombres de dominio:
+
+1. Primero, hay que recuperar la dirección IP del servidor que aloja o2switch.fr. Para ello, se envía una consulta DNS
+   a uno de los servidores DNS asociados al nombre de dominio
+
+2. El servidor DNS responde al cliente proporcionando la dirección IP de o2switch.fr. Almacena las asociaciones "nombre de dominio =
+   dirección IP" en archivos de zonas DNS. En cPanel, hay que utilizar la herramienta "[Zone
+   Editor](/cpanel/domaines/editeur-zone-dns)" para modificar estas zonas y los apuntamientos.
+3. El visitante consulta entonces el servidor web que aloja o2switch.fr utilizando la dirección IP. En el esquema
+   anterior, el visitante solicita la página index.
+
+4. El servidor responde al cliente proporcionándole la página (index.html) que el navegador del visitante interpretará y
+   mostrará.
+
+En realidad, hay etapas adicionales, por ejemplo cómo conoce el visitante la dirección IP del servidor DNS
+que aloja o2switch.fr (ns1.o2switch.net). Pero eso va más allá del alcance de esta guía.
+
+## Servidores DNS
+
+Cuando tiene un nombre de dominio, al menos dos servidores DNS deben estar asociados a su nombre de dominio. La
+definición de los servidores DNS para un nombre de dominio se realiza directamente en el registrador donde ha contratado el
+nombre de dominio.
+
+### Servidores DNS de o2switch
+
+Cuando contrata un nombre de dominio en o2switch, por defecto configuramos el nombre de dominio con nuestros servidores
+DNS, por lo que no tiene que preocuparse por ello.
+
+Si contrata el nombre de dominio con otro proveedor, es probable que este proveedor configure el nombre de
+dominio con sus servidores. En ese caso, hay que cambiarlos para indicar nuestros servidores que son los siguientes:
+  * DNS primario: **ns1.o2switch.net** (109.234.160.5)
+  * DNS secundario: **ns2.o2switch.net** (109.234.161.5)
+
+### ¿Cómo modificar los servidores DNS para poner los de o2switch en mi registrador?
+
+A continuación encontrará enlaces a guías que explican cómo cambiar los servidores en diferentes proveedores, con el fin de hacer
+apuntar los dominios hacia su alojamiento:
+  * [Cambiar los servidores DNS cuando el dominio está en Bookmyname](/nom-de-domaine/changer-dns/bookmyname)
+  * [Cambiar los servidores DNS cuando el dominio está en OVH](/nom-de-domaine/changer-dns/ovh)
+  * [Cambiar los servidores DNS cuando el dominio está en 1&1](/nom-de-domaine/changer-dns/ionos-1and1)
+  * [Cambiar los servidores DNS cuando el dominio está en Online.net](/nom-de-domaine/changer-dns/online)
+  * [Cambiar los servidores DNS cuando el dominio está en Gandi.net](/nom-de-domaine/changer-dns/gandi)
+
+## ¿Qué es una zona DNS?
+
+Los archivos de zonas DNS son los archivos de configuración presentes en el servidor DNS (ns1.o2switch.net por ejemplo)
+que contienen todas las asociaciones "nombre de dominio ⇔ dirección IP".
+
+En su alojamiento, puede consultar y modificar las zonas DNS con [la herramienta Zone
+Editor](/cpanel/domaines/editeur-zone-dns).
+
+<Image
+    src="/img/docs/cpanel/domaines/edition-zone-dns.png"
+    title="La herramienta de edición de zona DNS con las diferentes zonas"
+    caption="Presentación de la herramienta Zone Editor de cPanel que permite gestionar la zona DNS de los dominios configurados en el alojamiento"
+    alt="Captura de pantalla mostrando las diferentes zonas de la herramienta de edición de zona DNS"
+/>

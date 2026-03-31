@@ -1,0 +1,126 @@
+---
+title: Contacto técnico
+sidebar_label: Contacto técnico
+description: Información sobre el sistema de contactos técnicos en el área de cliente o2switch
+image: /img/docs/espace-client/gestion-contact/o2switch-demande-contact-technique.png
+tags:
+  - área de cliente
+  - contacto
+---
+
+# Contacto técnico
+
+En el área de cliente o2switch, existe una gestión de contactos técnicos y de contactos administrativos.
+
+Este modo de gestión se ha implementado para las agencias web, o los webmasters, cuando necesitan poder
+pedir y gestionar servicios para sus clientes.
+
+Cuando una persona *(generalmente un webmaster o una agencia web)* está definida como **contacto técnico** en
+un servicio o2switch *(perteneciente por tanto a otro cliente)*, esto le permite:
+  * tener visibilidad sobre el servicio en cuestión, en la parte `Gestión de contactos` de su área de cliente.
+  * puede por ejemplo renovar el servicio, desde su área de cliente, en lugar del propietario.
+  * recibe una copia de los correos electrónicos enviados sobre este servicio. Por ejemplo, una copia del correo `Bienvenido a
+    O2switch` que contiene los códigos de acceso al alojamiento durante la apertura de la cuenta. O también una copia de
+    los correos de alertas de expiración.
+  * está autorizado a contactar al soporte o2switch sobre este servicio. El soporte o2switch le responderá
+    como si se tratara del propietario del servicio. Puede por ejemplo solicitar cambiar los códigos de acceso
+    para un alojamiento cPanel.
+
+El sistema de contacto técnico establece por tanto un vínculo entre un cliente A *(el webmaster)* y un servicio *(un dominio,
+un alojamiento)* perteneciente a un cliente B *(el cliente final, el propietario)*.
+
+
+## Impacto en la facturación
+
+El sistema de contacto técnico y administrativo es independiente del sistema de facturación.
+
+Una regla simple a recordar es que **la factura siempre se emitirá a nombre de la persona que es el origen del
+pago**. Es decir, a nombre de la ficha de cliente que está conectada y que realiza el pago.
+
+La única excepción a esta regla se refiere a los **enlaces de renovación rápida**. Son los enlaces que se envían
+en los correos electrónicos de alertas de expiración y que permiten renovar rápidamente un servicio de alojamiento, sin
+conectarse.
+
+Cuando un pago se efectúa a partir de un **enlace de renovación rápida, la factura siempre se emite con los
+datos de la persona propietaria** de la cuenta de alojamiento.
+
+Aquí algunos ejemplos para ilustrar bien este principio.
+
+**Caso n.°1**: Usted es el webmaster, está conectado en su ficha de cliente. Va a su área de cliente
+a la parte `Gestión de contactos` para renovar un servicio para el cual está definido como
+`contacto técnico`. Por lo tanto, no es el propietario de este servicio pero tiene derecho de acceso.
+La **factura se emitirá a su nombre** (el webmaster) porque ha pagado estando conectado desde **su área de
+cliente**.
+
+**Caso n.°2**: Usted es el cliente final, el propietario de un servicio. Está conectado a su área de cliente y
+renueva uno de sus servicios visibles en la parte `Gestionar mis servicios`. Ha definido un contacto
+técnico para este servicio, un webmaster está vinculado a este servicio también. La factura **se emitirá a su
+nombre** (el propietario) porque está conectado en **su área de cliente** y es el origen del pago.
+
+**Caso n.°3**: Usted es el webmaster, se conecta en la ficha de cliente del propietario del alojamiento porque
+tiene estos códigos de acceso. Paga el servicio estando conectado desde esa cuenta (la del propietario). La
+factura se emitirá con los datos de la persona propietaria del alojamiento porque el pago se ha lanzado desde
+su cuenta de cliente.
+
+Normalmente este caso n.°3 no debería ocurrir. El webmaster no debería conectarse en el área de cliente del
+propietario del alojamiento, el sistema de contacto está precisamente para evitar este tipo de cosas.
+
+**Caso n.°4**: Usted es el webmaster, renueva un servicio sin estar conectado a su área de cliente, usando
+un enlace de renovación rápida comunicado por correo electrónico. La factura se emitirá con los datos del
+propietario del servicio.
+
+Normalmente este caso n.°4 no debería producirse porque no enviamos enlaces de renovación rápida a los contactos
+técnicos. Solo los clientes propietarios de los servicios tienen este enlace de renovación rápida.
+
+## ¿Cómo crear una relación de contacto técnico?
+
+Para crear una relación de contacto técnico, el webmaster debe iniciar la solicitud desde su área de cliente yendo
+a `Gestión de contactos` y luego a la pestaña `Solicitud de contacto`.
+
+Debe luego anotar el `UUID` del servicio para el cual desea convertirse en contacto técnico.
+
+Siempre es el webmaster o el cliente que va a convertirse en contacto técnico quien inicia la solicitud. No es
+posible hacer lo contrario.
+
+<Image
+    src="/img/docs/espace-client/gestion-contact/o2switch-demande-contact-technique.png"
+    title="Cómo iniciar una solicitud de contacto técnico en o2switch"
+    caption="Formulario para iniciar una solicitud de contacto técnico en o2switch"
+    alt="Captura de pantalla del formulario para iniciar la solicitud de contacto técnico en o2switch"
+/>
+
+:::info[¿Cómo recupero este UUID?]
+Este `UUID` debe ser proporcionado por el propietario de la oferta.
+
+El propietario de la oferta puede encontrar esta información en su ficha de cliente, en los detalles de su servicio.
+
+Esto es accesible yendo a `Gestionar mis servicios` y luego haciendo clic en los `...` frente al servicio
+y luego `Detalles del servicio`. El `UUID` se muestra en la pestaña `Contacto`.
+
+<Image
+    src="/img/docs/espace-client/gestion-contact/comment-recuperer-uuid-o2switch.png"
+    title="Cómo recuperar el UUID de servicio en o2switch"
+    caption="Procedimiento para recuperar el UUID de un servicio en o2switch"
+    alt="Procedimiento que muestra cómo recuperar el UUID de un servicio en o2switch"
+/>
+:::
+
+Después de iniciar la solicitud de contacto técnico, el propietario del servicio debe aceptarla navegando en su
+área de cliente a `Gestión de contactos`.
+
+
+<Image
+    src="/img/docs/espace-client/gestion-contact/acceptation-contact-technique.png"
+    title="Aceptación de la solicitud de contacto técnico"
+    caption="El propietario del servicio debe aceptar la solicitud de contacto técnico"
+    alt="Captura de pantalla de la página que muestra cómo aceptar la solicitud de contacto técnico"
+/>
+
+Cuando la relación está validada, el estado cambia y el contacto técnico tiene más permisos sobre el servicio gestionado.
+
+<Image
+    src="/img/docs/espace-client/gestion-contact/gestion-technique.png"
+    title="El contacto técnico puede gestionar él mismo el servicio"
+    caption="El contacto técnico tiene ahora más permisos y puede gestionar el servicio"
+    alt="Captura de pantalla de la página de gestión de servicios en gestión técnica"
+/>

@@ -1,0 +1,80 @@
+---
+title: Instalar WordPress en un alojamiento web o2switch
+sidebar_label: Instalar WordPress
+description: Este tutorial explica cómo instalar WordPress en un alojamiento o2switch con la ayuda de Softaculous
+image: /img/docs/guides/wordpress/installer-wordpress-o2switch-softaculous.png
+tags:
+  - guides
+  - wordpress
+  - softaculous
+---
+# ¿Cómo instalar WordPress en un alojamiento web o2switch?
+
+WordPress se puede instalar muy rápida y fácilmente en [las ofertas de alojamiento web
+o2switch](https://www.o2switch.fr/hebergement-illimite/).
+
+Para **instalar WordPress** en una cuenta de alojamiento o2switch, hay que:
+
+<Badge text="1" /> [Conectarse a la interfaz de administración](/guides/cpanel/comment-se-connecter) del alojamiento
+
+<Badge text="2" /> Hacer clic en "WordPress" que aparece en la barra de
+[Softaculous](/cpanel/outils/installateur-softaculous)
+
+<Image
+    src="/img/docs/guides/wordpress/installer-wordpress-o2switch-softaculous.png"
+    title="Primer paso de la instalación de WordPress en o2switch"
+    caption="Instalar WordPress con Softaculous"
+    alt="Captura de pantalla de la herramienta Softaculous para instalar WordPress"
+/>
+
+
+<Badge text="3" /> Hacer clic en el botón `Instalar` visible en el menú superior
+
+<Image
+    src="/img/docs/guides/wordpress/installation-wordpress-hebergement-o2switch.png"
+    title="Inicio del asistente de instalación"
+    caption="Inicio del asistente de instalación de WordPress"
+    alt="Captura de pantalla de la herramienta Softaculous para instalar WordPress"
+/>
+
+<Badge text="4" /> Luego, hay que rellenar el formulario indicando sus preferencias de instalación.
+* `Versión de WordPress`: se recomienda dejar la última versión por defecto
+* `Protocolo`: elija lo que prefiera. Si elige HTTPS, recuerde
+  [instalar gratuitamente un certificado Let's Encrypt](/cpanel/securite/lets-encrypt-ssl-gratuit) antes.
+* `Dominio`: elija el nombre de dominio en el que se instalará WordPress
+* `En el directorio`: déjelo vacío si desea instalar WordPress en la raíz de su dominio
+* `Nombre del sitio`: lo que desee, es lo que se mostrará en el título del sitio en un navegador web o Google
+* `Descripción`: lo que quiera, esto se mostrará en Google más adelante, pero se puede cambiar en WordPress
+* `Nombre de usuario`: el identificador que servirá para conectarse a la administración de WordPress más adelante. Indique
+  lo que desee y recuérdelo
+* `Contraseña`: elija una contraseña suficientemente compleja
+* `Idioma`: deje "Français" por defecto
+
+:::warning[No se encontró ningún certificado SSL de confianza]
+Si aparece el mensaje de advertencia "No se encontró ningún certificado SSL de confianza", significa que no ha
+instalado un certificado SSL en su nombre de dominio.
+
+Puede instalar un certificado SSL gratuitamente con la ayuda de [la herramienta Let's
+Encrypt](/cpanel/securite/lets-encrypt-ssl-gratuit) en su alojamiento.
+
+La generación del certificado SSL y su instalación tardan unos minutos, el procedimiento está simplificado. La única
+condición es que el nombre de dominio debe apuntar hacia el alojamiento o2switch.
+:::
+
+<Badge text="5" /> Después de rellenar las preferencias, hay que hacer clic en `Instalar` al final de la página
+
+<Image
+    src="/img/docs/guides/wordpress/installer-wordpress-o2switch.png"
+    title="Formulario de instalación de WordPress"
+    caption="El formulario de instalación de WordPress le pide todas sus preferencias"
+    alt="Captura de pantalla de la herramienta Softaculous para instalar WordPress"
+/>
+
+<Badge text="6" /> Se muestra un pequeño resumen, anote bien la dirección del sitio y la dirección de la página de administración
+
+<Image
+    src="/img/docs/guides/wordpress/installation-wordpress-fin.png"
+    title="WordPress está instalado"
+    caption="WordPress está instalado, ¡puede comenzar a utilizarlo!"
+    alt="Captura de pantalla de la herramienta Softaculous para instalar WordPress"
+/>

@@ -1,0 +1,174 @@
+---
+title: Administrative contact
+sidebar_label: Administrative contact
+description: Information about the administrative contact system on the o2switch client area
+image: /img/docs/espace-client/gestion-contact/selection-proprietaire-offre-commandee.png
+tags:
+  - client area
+  - contact
+---
+
+# Administrative contact
+
+On the o2switch client area, there is a management system for technical contacts and administrative contacts.
+
+This management mode was implemented for web agencies, or webmasters, when they need to be able to order and manage services for their clients.
+
+When a client, usually a webmaster or a web agency, is defined as an **administrative contact** on
+another o2switch client account, this allows them to:
+  * order a new service, on behalf of this other person *(who will be the final owner)*,
+  * the webmaster will automatically be set as the technical contact for services ordered this way since they
+    originated the order
+
+The administrative contact system therefore establishes a link between a client record A *(the webmaster)* and a client record B
+*(the end client, the owner)*.
+
+This authorizes client A *(webmaster)* to order services that will belong to client B *(end
+client)*. Client A will automatically be set as the technical contact for services ordered this way.
+
+## Impact on billing
+
+The technical and administrative contact system is independent of the billing system.
+
+A simple rule to remember is that **the invoice will always be issued in the name of the person who initiated the
+payment**. That is, in the name of the client record that is logged in and making the payment.
+
+The only exception to this rule concerns **quick renewal links**. These are links sent
+in expiration alert emails that allow quick renewal of a hosting service without
+logging in.
+
+When a payment is made from a **quick renewal link, the invoice is always issued with the
+details of the hosting account owner**.
+
+Here are some examples to illustrate this principle well.
+
+**Case #1**: You are the webmaster, you are logged into your client record. You go to your client area
+in the `Contact management` section to renew a service for which you are defined as a
+`technical contact`. You are therefore not the owner of this service but you have access rights.
+The **invoice will be issued in your name** (the webmaster) because you paid while logged in from **your client
+area**.
+
+**Case #2**: You are the end client, the owner of a service. You are logged into your client area and
+you renew one of your services visible in the `Manage my services` section. You have defined a technical
+contact for this service, a webmaster is linked to this service as well. The invoice **will be issued in your
+name** (the owner) because you are logged into **your client area** and you initiated the payment.
+
+**Case #3**: You are the webmaster, you log into the client record of the hosting owner because you
+have their access credentials. You pay for the service while logged in from that account (the owner's). The
+invoice will be issued with the details of the hosting owner because the payment was initiated from
+their client account.
+
+Normally this case #3 should not happen. The webmaster is not supposed to log into the client area of
+the hosting owner, the contact system is precisely designed to avoid this kind of thing.
+
+**Case #4**: You are the webmaster, you renew a service without being logged into your client area, using
+a quick renewal link sent by email. The invoice will be issued with the details of the
+service owner.
+
+Normally this case #4 should not occur because we do not send quick renewal links to technical
+contacts. Only client owners of the services have this quick renewal link.
+
+## How to create an administrative contact relationship?
+
+To create an administrative contact link between two client records, there are two solutions:
+  * from your client area, you can create a new contact, i.e., a new o2switch client record.
+  You will automatically be set as the administrative contact of this client record because you created it.
+  * you can request to be the administrative contact of an existing client account that you did not create
+
+### Create a new contact
+
+You can create a new contact by navigating to `Contact management` <Badge type="danger" text="1" />
+then to the `Create a contact` tab <Badge type="danger" text="2" />.
+
+The form to create a new contact will be displayed <Badge type="danger" text="3" />.
+
+<Image
+    src="/img/docs/espace-client/gestion-contact/creer-contact.png"
+    title="Create a new o2switch contact"
+    caption="Form to create a new o2switch client record"
+    alt="Screenshot of the contact creation form"
+/>
+
+By validating the form, this will:
+  * create a new o2switch client record
+  * you will be defined as the administrative contact of this newly created client record
+
+This will allow you to order plans on behalf of this client record.
+
+### Request to be the administrative contact of an existing account
+
+You can request to be the administrative contact of an existing client account.
+
+To do this, navigate to `Contact management` then to the `Contact request` tab.
+
+In the form to be the administrative contact of a client, you need to enter:
+  * the email address of the other client record
+  * the client code of the other client account (this can be found in the `Personal information` section)
+
+<Image
+    src="/img/docs/espace-client/gestion-contact/demande-contact-technique.png"
+    title="Administrative contact request form"
+    caption="Form to request to be the administrative contact of another client account"
+    alt="Screenshot of the administrative contact request form at o2switch"
+/>
+
+When the administrative contact request is initiated, the other client must validate it from their client area by
+navigating to `Contact management` then `Administrative contacts`.
+
+The administrative contact request will be displayed, by clicking on the `...` button, it will be possible to accept or
+reject the request.
+
+<Image
+    src="/img/docs/espace-client/gestion-contact/validation-contact-administratif-o2switch.png"
+    title="Validation of the o2switch administrative contact request"
+    caption="The end client can validate the administrative contact request from their client account"
+    alt="Screenshot of the page to validate administrative contact requests"
+/>
+
+## How to order on behalf of another person?
+
+When the administrative contact relationship is properly validated, it is possible to order on behalf of one of the managed
+contacts.
+
+To do this, you need to activate the advanced ordering mode, by navigating to `Contact management` then clicking on
+the `Activate advanced mode` button.
+
+<Image
+    src="/img/docs/espace-client/gestion-contact/activer-mode-commande-avance.png"
+    title="Activating advanced ordering mode"
+    caption="You need to activate the advanced ordering mode from the client area"
+    alt="Screenshot of the page to activate advanced ordering mode at o2switch"
+/>
+
+When the advanced ordering mode is activated, it adds an additional step in the ordering process,
+the selection of the owner for the ordered plan.
+
+<Image
+    src="/img/docs/espace-client/gestion-contact/selection-proprietaire-offre-commandee.png"
+    title="Selection of the ordered plan owner"
+    caption="With advanced ordering mode, it is possible to choose the owner of an ordered plan"
+    alt="Screenshot of the additional step to select the owner of the ordered plan"
+/>
+
+The last step of the order cart highlights who will own the ordered service and with what
+details the invoice will be issued.
+
+<Image
+    src="/img/docs/espace-client/gestion-contact/contact-technique-recap-commande.png"
+    title="Order summary"
+    caption="The order summary clearly displays the service owner and billing details"
+    alt="Screenshot of the last order step, the summary"
+/>
+
+A technical contact relationship is automatically created and validated on services ordered with
+the advanced mode.
+
+This means that the administrative contact has visibility on the accounts ordered this way from their client area,
+in the `Contact management` section then `Technical Contact`.
+
+<Image
+    src="/img/docs/espace-client/gestion-contact/administratif-technique.png"
+    title="A technical contact relationship is automatically created"
+    caption="A technical contact relationship is automatically created"
+    alt="Screenshot of the technical contacts page listing managed services"
+/>

@@ -1,0 +1,174 @@
+---
+title: Contacto administrativo
+sidebar_label: Contacto administrativo
+description: Información sobre el sistema de contactos administrativos en el área de cliente o2switch
+image: /img/docs/espace-client/gestion-contact/selection-proprietaire-offre-commandee.png
+tags:
+  - área de cliente
+  - contacto
+---
+
+# Contacto administrativo
+
+En el área de cliente o2switch, existe una gestión de contactos técnicos y de contactos administrativos.
+
+Este modo de gestión se ha implementado para las agencias web, o los webmasters, cuando necesitan poder pedir y gestionar servicios para sus clientes.
+
+Cuando un cliente, generalmente un webmaster o una agencia web, está definido como **contacto administrativo** en
+otra cuenta de cliente o2switch, esto le permite:
+  * pedir un nuevo servicio, en nombre de esta otra persona *(que será el propietario final)*,
+  * el webmaster será automáticamente establecido como contacto técnico de los servicios contratados de esta forma ya que
+    es el origen del pedido
+
+El sistema de contacto administrativo establece por tanto un vínculo entre una ficha de cliente A *(el webmaster)* y una ficha de cliente B
+*(el cliente final, el propietario)*.
+
+Esto autoriza al cliente A *(webmaster)* a pedir servicios que pertenecerán al cliente B *(cliente
+final)*. El cliente A será automáticamente establecido como contacto técnico de los servicios contratados de esta forma.
+
+## Impacto en la facturación
+
+El sistema de contacto técnico y administrativo es independiente del sistema de facturación.
+
+Una regla simple a recordar es que **la factura siempre se emitirá a nombre de la persona que es el origen del
+pago**. Es decir, a nombre de la ficha de cliente que está conectada y que realiza el pago.
+
+La única excepción a esta regla se refiere a los **enlaces de renovación rápida**. Son los enlaces que se envían
+en los correos electrónicos de alertas de expiración y que permiten renovar rápidamente un servicio de alojamiento, sin
+conectarse.
+
+Cuando un pago se efectúa a partir de un **enlace de renovación rápida, la factura siempre se emite con los
+datos de la persona propietaria** de la cuenta de alojamiento.
+
+Aquí algunos ejemplos para ilustrar bien este principio.
+
+**Caso n.°1**: Usted es el webmaster, está conectado en su ficha de cliente. Va a su área de cliente
+a la parte `Gestión de contactos` para renovar un servicio para el cual está definido como
+`contacto técnico`. Por lo tanto, no es el propietario de este servicio pero tiene derecho de acceso.
+La **factura se emitirá a su nombre** (el webmaster) porque ha pagado estando conectado desde **su área de
+cliente**.
+
+**Caso n.°2**: Usted es el cliente final, el propietario de un servicio. Está conectado a su área de cliente y
+renueva uno de sus servicios visibles en la parte `Gestionar mis servicios`. Ha definido un contacto
+técnico para este servicio, un webmaster está vinculado a este servicio también. La factura **se emitirá a su
+nombre** (el propietario) porque está conectado en **su área de cliente** y es el origen del pago.
+
+**Caso n.°3**: Usted es el webmaster, se conecta en la ficha de cliente del propietario del alojamiento porque
+tiene estos códigos de acceso. Paga el servicio estando conectado desde esa cuenta (la del propietario). La
+factura se emitirá con los datos de la persona propietaria del alojamiento porque el pago se ha lanzado desde
+su cuenta de cliente.
+
+Normalmente este caso n.°3 no debería ocurrir. El webmaster no debería conectarse en el área de cliente del
+propietario del alojamiento, el sistema de contacto está precisamente para evitar este tipo de cosas.
+
+**Caso n.°4**: Usted es el webmaster, renueva un servicio sin estar conectado a su área de cliente, usando
+un enlace de renovación rápida comunicado por correo electrónico. La factura se emitirá con los datos del
+propietario del servicio.
+
+Normalmente este caso n.°4 no debería producirse porque no enviamos enlaces de renovación rápida a los contactos
+técnicos. Solo los clientes propietarios de los servicios tienen este enlace de renovación rápida.
+
+## ¿Cómo crear una relación de contacto administrativo?
+
+Para crear un vínculo de contacto administrativo entre dos fichas de clientes, hay dos soluciones:
+  * desde su área de cliente, puede crear un nuevo contacto, es decir, una nueva ficha de cliente o2switch.
+  Será automáticamente establecido como contacto administrativo de esta ficha de cliente ya que la ha creado.
+  * puede solicitar ser el contacto administrativo de una cuenta de cliente existente, que no ha creado
+
+### Crear un nuevo contacto
+
+Puede crear un nuevo contacto navegando a `Gestión de contactos` <Badge type="danger" text="1" />
+y luego a la pestaña `Crear un contacto` <Badge type="danger" text="2" />.
+
+Se mostrará el formulario para crear un nuevo contacto <Badge type="danger" text="3" />.
+
+<Image
+    src="/img/docs/espace-client/gestion-contact/creer-contact.png"
+    title="Crear un nuevo contacto o2switch"
+    caption="Formulario para crear una nueva ficha de cliente o2switch"
+    alt="Captura de pantalla del formulario de creación de un contacto"
+/>
+
+Al validar el formulario, esto va a:
+  * crear una nueva ficha de cliente o2switch
+  * usted será definido como contacto administrativo de esta nueva ficha de cliente creada
+
+Esto le permitirá pedir ofertas en nombre de esta ficha de cliente.
+
+### Solicitar ser el contacto administrativo de una cuenta existente
+
+Puede solicitar ser el contacto administrativo de una cuenta de cliente existente.
+
+Para ello, debe navegar a `Gestión de contactos` y luego a la pestaña `Solicitud de contacto`.
+
+En el formulario para ser el contacto administrativo de un cliente, debe indicar:
+  * la dirección de correo electrónico de la otra ficha de cliente
+  * el código de cliente de la otra cuenta de cliente (esto se puede encontrar en la parte `Información personal`)
+
+<Image
+    src="/img/docs/espace-client/gestion-contact/demande-contact-technique.png"
+    title="Formulario de solicitud de contacto administrativo"
+    caption="Formulario para solicitar ser el contacto administrativo de otra cuenta de cliente"
+    alt="Captura de pantalla del formulario de solicitud de contacto administrativo en o2switch"
+/>
+
+Cuando se lanza la solicitud de contacto administrativo, el otro cliente debe validarla desde su área de cliente
+navegando a `Gestión de contactos` y luego `Contactos administrativos`.
+
+La solicitud de contacto administrativo se mostrará, al hacer clic en el botón `...`, será posible aceptar o
+rechazar la solicitud.
+
+<Image
+    src="/img/docs/espace-client/gestion-contact/validation-contact-administratif-o2switch.png"
+    title="Validación de la solicitud de contacto administrativo o2switch"
+    caption="El cliente final puede validar la solicitud de contacto administrativo desde su cuenta de cliente"
+    alt="Captura de pantalla de la página para validar las solicitudes de contactos administrativos"
+/>
+
+## ¿Cómo pedir en nombre de otra persona?
+
+Cuando la relación de contacto administrativo está bien validada, es posible pedir en nombre de uno de los contactos
+gestionados.
+
+Para ello, debe activar el modo de pedido avanzado, navegando a `Gestión de contactos` y luego haciendo clic en
+el botón `Activar el modo avanzado`.
+
+<Image
+    src="/img/docs/espace-client/gestion-contact/activer-mode-commande-avance.png"
+    title="Activación del modo de pedido avanzado"
+    caption="Debe activar el modo de pedido avanzado desde el área de cliente"
+    alt="Captura de pantalla de la página para activar el modo de pedido avanzado en o2switch"
+/>
+
+Cuando el modo de pedido avanzado está activado, esto añade una etapa adicional en el proceso de pedido,
+la selección del propietario para la oferta contratada.
+
+<Image
+    src="/img/docs/espace-client/gestion-contact/selection-proprietaire-offre-commandee.png"
+    title="Selección del propietario de la oferta contratada"
+    caption="Con el modo de pedido avanzado, es posible elegir el propietario de una oferta contratada"
+    alt="Captura de pantalla de la etapa adicional para seleccionar el propietario de la oferta contratada"
+/>
+
+La última etapa del carrito de pedido destaca a quién pertenecerá el servicio contratado y con qué
+datos se emitirá la factura.
+
+<Image
+    src="/img/docs/espace-client/gestion-contact/contact-technique-recap-commande.png"
+    title="Resumen de pedido"
+    caption="El resumen de pedido muestra claramente el propietario del servicio y la facturación"
+    alt="Captura de pantalla de la última etapa de pedido, el resumen"
+/>
+
+Se crea y valida automáticamente una relación de contacto técnico en los servicios que se han contratado con
+el modo avanzado.
+
+Esto significa que el contacto administrativo tiene visibilidad sobre las cuentas contratadas así desde su área de cliente,
+en la sección `Gestión de contactos` y luego `Contacto Técnico`.
+
+<Image
+    src="/img/docs/espace-client/gestion-contact/administratif-technique.png"
+    title="Se crea automáticamente una relación de contacto técnico"
+    caption="Se crea automáticamente una relación de contacto técnico"
+    alt="Captura de pantalla de la página de contactos técnicos listando los servicios gestionados"
+/>

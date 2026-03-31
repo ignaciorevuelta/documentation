@@ -1,0 +1,236 @@
+---
+title: ipXtender, la herramienta para un alojamiento SEO Multi IP
+sidebar_label: IpXtender
+description: La herramienta ipXtender te ofrece la posibilidad de cambiar la dirección IP asociada a tu sitio web. Útil para una red de sitios y un alojamiento SEO
+image: /img/docs/tools/o2switch-ipxtender.png
+tags:
+  - cpanel
+  - alojamiento compartido
+  - oferta única
+  - oferta scale'up
+  - servidores gestionados
+  - ipxtender
+  - seo
+  - multi ip
+---
+
+# Cambiar la dirección IP de tu sitio web con ipXtender
+
+La herramienta **ipXtender** es una herramienta exclusiva, desarrollada por o2switch, que te permite cambiar la dirección IP asociada
+a tus sitios web, **de forma gratuita**.
+
+La herramienta puede utilizarse con fines de posicionamiento, te permite tener un
+[alojamiento multi IP](https://www.o2switch.fr/hebergement-illimite/) a bajo coste.
+
+En cada cuenta de alojamiento o2switch, con la ayuda de la herramienta ipXtender, tienes la posibilidad de personalizar
+la dirección IP de tus sitios web alojados.
+
+Tienes la **elección** de direcciones IP, se ofrecen **varios rangos de IP**, en varias clases y
+**países diferentes**. Es la herramienta a utilizar si buscas un **alojamiento SEO** o un **alojamiento de
+sitios PBN** (red de sitios PBN).
+
+<PreviewToolCard tool='o2switch-ipxtender' />
+
+## Elección de direcciones IP
+
+La elección de direcciones IP es variada, las direcciones IP están en **rangos diferentes** (varias clases A, B,
+C diferentes) y también tienes la elección del país en el que se encuentra el servidor (y el país asociado a
+la dirección IP).
+Si tienes una oferta Cloud. o Pro. dispones de la herramienta en versión **"Advanced"**.
+Esto te permite disponer de IPs "Premium" adicionales.
+
+A día de hoy, hay:
+  * **1280 direcciones IP** diferentes propuestas
+  * las **279 direcciones IP de alojamiento** están repartidas en:
+    * *<ins>A.</ins>B.C.D* : **26** *A.* totalmente diferentes
+    * *<ins>A.B.</ins>C.D* : **38** *A.B.* totalmente diferentes
+    * *<ins>A.B.C.</ins>D* : **75** *A.B.C.* totalmente diferentes
+    * **1001** IP "Premium" evolutivas en el tiempo
+
+Es por tanto perfecto para un **alojamiento SEO**.
+
+En cuanto a las direcciones IP, hay tres tipos de direcciones:
+  * la mayoría de las direcciones IP propuestas pertenecen a o2switch (son todas las IPs francesas). Son las
+IPs internas.
+  * las otras direcciones IP no pertenecen a o2switch y permiten ofrecer más diversidad. Sin embargo, esto
+añade un intermediario técnico adicional. Son las IPs externas.
+  * Las IP **"Premium"** corresponden a direcciones provenientes de servidores compartidos de o2switch, utilizados por sitios
+   con tráfico normal y legítimo. No están exclusivamente dedicadas a IPXtender, pero se consideran
+    más limpias, ya que están asociadas a una actividad normal y estable.
+  Nuevas IP vendrán regularmente a enriquecer el servicio, a razón de unas quince por mes aproximadamente.
+
+:::info Pero, ¿solo los sitios SEO utilizan estas direcciones IP?
+Algunas personas piensan que solo los sitios SEO / PBN están alojados en estas direcciones IP.
+
+**No es el caso**. La activación de ipXtender es un prerrequisito para la activación de los sistemas de caché como
+[xtremCache](/cpanel/o2switch/xtremcache-varnish) o [Litespeed](/cpanel/o2switch/litespeed-cache-webadc). Se selecciona una IP
+aleatoriamente en este caso.
+
+Así que para las personas que se preocuparían por el hecho de que estas direcciones IP se utilizan únicamente con fines SEO,
+pueden estar tranquilas, hay una gran proporción de sitios "normales" también, que corresponden a las activaciones de caché.
+:::
+
+## Cambiar la dirección IP de un sitio web
+
+La herramienta ipXtender se divide en dos partes.
+
+En la primera parte de la herramienta, tienes la lista de direcciones IP propuestas por o2switch así como la lista de
+dominios configurados en el alojamiento.
+
+La descripción de la dirección IP contiene varios elementos:
+  * la dirección IP propuesta,
+  * si la dirección IP está geolocalizada, el país que está asociado a la dirección IP,
+  * el número de AS del propietario de la dirección IP ([AS50474](https://bgp.he.net/AS50474) para o2switch),
+  * la mención "interna" si se trata de una dirección IP gestionada y perteneciente a o2switch, o "externa" si pasa por
+una entidad tercera,
+  * si la dirección IP ya ha sido utilizada, habrá una mención "ya utilizada" que se mostrará seguida del primer dominio
+encontrado que está asociado a la IP en cuestión
+
+Dos accesos rápidos están presentes en forma de botones:
+  * **Elegir una IP interna libre**: elige al azar una dirección IP interna (perteneciente a o2switch) libre
+(no asociada a otro dominio de la cuenta)
+  * **Elegir una IP libre**: lo mismo, pero sobre las IPs internas y externas (por tanto en el rango de todas
+las IPs disponibles)
+
+Para cambiar la dirección IP de un sitio, basta con elegir una dirección IP en la lista de direcciones propuestas y luego
+elegir uno de los dominios configurados en el alojamiento y validar.
+
+<Image
+    src="/img/docs/cpanel/o2switch/ipxtender-changer-adresse-ip.png"
+    alt="Captura de pantalla de la herramienta ipXtender en el formulario de cambio de dirección IP"
+    caption="Formulario de la herramienta ipXtender que permite cambiar la dirección IP del sitio web"
+    title="Cambiar la dirección IP del nombre de dominio"/>
+
+Cuando la herramienta va a cambiar la dirección IP del sitio web, realizará varias verificaciones. En resumen, va a:
+  * verificar que la infraestructura ipXtender está funcionando correctamente / no está en mantenimiento, para evitar una activación parcial
+  * detectar la configuración MX del dominio y hacer los ajustes necesarios para no afectar la parte de correo electrónico del dominio
+  * cambiar la dirección IP del dominio
+
+El cambio de dirección IP puede tardar un tiempo. Durante unos minutos, el sitio web puede mostrar un mensaje
+de error (error 503, error con la página por defecto de cPanel, error o2switch powerboost). En este caso, hay que
+esperar unos minutos y/o seguir las recomendaciones detalladas en la sección de errores comunes para ganar
+algo de tiempo.
+
+:::info Servidores DNS
+Si utilizas los servidores DNS de o2switch, entonces el cambio en la zona DNS se realiza automáticamente.
+
+En cambio, si utilizas servidores DNS de terceros, entonces deberás replicar manualmente el cambio en
+la zona DNS del dominio, ya que o2switch no podrá hacerlo por ti.
+
+Si utilizas un servicio de CDN, como CloudFlare, entonces ipXtender es totalmente inútil, ya que serán las direcciones
+IP de CloudFlare las que permanecerán visibles.
+:::
+
+Cuando el cambio de dirección IP es efectivo, la herramienta actualiza la lista de nombres de dominio en la tabla
+resumen.
+
+<Image
+    src="/img/docs/cpanel/o2switch/ipxtender-adresse-ip-changee.png"
+    alt="Captura de pantalla de la herramienta ipXtender con la lista de nombres de dominio y direcciones IP"
+    caption="La dirección IP del sitio ha sido cambiada correctamente"
+    title="La dirección IP ha sido cambiada"/>
+
+## Cambio masivo
+
+Al hacer clic en el botón **Activar la selección múltiple** puedes cambiar la dirección IP de varios nombres de
+dominio de una sola vez.
+
+<Image
+    src="/img/docs/cpanel/o2switch/ipxtender-changer-plusieurs-ips.png"
+    alt="Captura de pantalla de la herramienta ipXtender para cambiar la dirección IP de varios sitios"
+    caption="Modo masivo que permite cambiar la dirección IP de varios sitios"
+    title="Cambio de dirección IP masivo"/>
+
+Con este modo, la herramienta iterará sobre todos los dominios y asignará direcciones IP aleatoriamente.
+
+## Errores
+
+### Tiempo de cambio
+
+
+El cambio de dirección IP toma tiempo, generalmente es del orden de unos minutos.
+
+Hay dos tipos de tiempos importantes.
+
+El primer tiempo es el de la toma en cuenta de la configuración en el servidor. En promedio, toma un minuto.
+
+Luego, está el tiempo relacionado con la actualización de la dirección IP del dominio. Este tiempo es aleatorio, depende de
+tu entorno, pero puedes intentar acelerar el proceso siguiendo los siguientes consejos:
+  * Puedes vaciar tu caché DNS local. Lo más sencillo para hacerlo es seguir [este tutorial](https://korben.info/comment-nettoyer-votre-cache-dns-sous-windows-linux-et-mac.html).
+  * puedes vaciar la caché DNS de tu navegador.
+    * En Chrome, puedes hacerlo accediendo a `chrome://net-internals/#dns` y luego haciendo clic en
+    `Clear host cache`
+    * En Firefox, la caché DNS puede desactivarse yendo a `about:config` y poniendo
+    `network.dnsCacheExpiration` en 0 o instalando una extensión adicional como [dns flusher](https://addons.mozilla.org/fr/firefox/addon/dns-flusher)
+  * Puedes vaciar la lista de conexiones establecidas (sockets pools)
+    * En Chrome, puedes hacerlo yendo a `chrome://net-internals/#sockets` y luego `Flush socket pools`
+  * obviamente, también hay que vaciar la caché de tu navegador
+  * y probar en modo de navegación privada
+
+### Servidores DNS de terceros
+
+Si el dominio configurado utiliza servidores DNS de terceros, es decir servidores DNS diferentes de ns1.o2switch.net
+y ns2.o2switch.net, entonces habrá que hacer la configuración DNS manualmente.
+
+En efecto, cPanel y la herramienta ipXtender no podrán cambiar la dirección IP asociada al nombre de dominio si este
+utiliza DNS de terceros, que están fuera de nuestro control.
+
+Hay que hacer varios ajustes:
+  1. Apuntar el dominio y los www hacia **la dirección IP seleccionada en la herramienta ipXtender**
+  2. Crear (o modificar si ya existe) el subdominio mail (mail.el-dominio.tld) para apuntarlo hacia
+**la dirección IP original**
+  3. Crear (o modificar) las entradas MX para tener solo **una única entrada**, en prioridad 0, que **apunte hacia el
+subdominio mail** creado/modificado en el paso anterior
+
+### Errores 503
+
+
+Si el servidor devuelve un error 503 con un mensaje de texto corto, esto significa que el dominio apunta al servidor
+de ipXtender pero que algo no va bien.
+
+<Image
+    src="/img/docs/cpanel/o2switch/ipxtender-503.png"
+    alt="Captura de pantalla del error 503 que se muestra en caso de problema de configuración"
+    caption="Error 503 que se muestra cuando hay un problema de configuración"
+    title="El dominio es desconocido y rechazado"/>
+
+En primer lugar, el servidor devuelve un error 503 para evitar que el mensaje de error sea indexado en lugar
+de tu sitio web en los motores de búsqueda.
+
+No es un error relacionado con el servidor en sí mismo sino un problema de configuración. El texto que se muestra
+a continuación explica la razón del error.
+
+> No hay configuración para el dominio 'domain.tld' (¿ipxtender/lscache/xtremcache activo/configurado?)
+
+Este error indica que el nombre de dominio apunta al servidor de ipXtender pero el servidor ipXtender no
+tiene conocimiento de tu nombre de dominio, no ha sido configurado para aceptarlo.
+
+Solución: hacer la asociación del dominio y la dirección IP en la herramienta ipXtender en cPanel
+
+> Existe una configuración de servidor para 'dominio.tld' pero el dominio apunta a la dirección IP incorrecta:
+'xxx.xxx.xxx.xxx' en lugar de 'yyy.yyy.yyy.yyy'
+
+Este error indica que el dominio está configurado en el servidor ipXtender pero el nombre de dominio no apunta hacia la
+dirección IP correcta. Esto puede ocurrir en varios casos:
+  * has cambiado la dirección IP asociada al dominio recientemente, mientras esperas a que tu caché DNS se vacíe, tendrás
+este error temporalmente. Esto indica que estás accediendo al dominio con la dirección IP incorrecta (la antigua dirección)
+  * utilizas un servidor DNS de terceros, no has apuntado el dominio a la dirección IP correcta
+
+Soluciones:
+  * apuntar el dominio hacia la dirección IP correcta (yyy.yyy.yyy.yyy)
+  * o, rehacer la asociación en ipXtender para elegir la dirección IP hacia la que apunta actualmente el dominio
+(xxx.xxx.xxx.xxx)
+
+### CloudFlare u otros CDN
+
+
+**No actives CloudFlare** (u otros CDN similares) junto con ipXtender, esto es **totalmente inútil**,
+e incluso contraproducente. Al activar Cloudflare, serán las direcciones IP de Cloudflare las que estarán asociadas al nombre
+de dominio, por lo que la IP elegida en ipXtender no se mostrará públicamente (sin efecto alguno).
+
+Es incluso contraproducente, ya que añade un servidor intermediario y un paso adicional en el ciclo de vida
+de una solicitud HTTP hacia tu sitio web.
+
+### Subdominios
+
+ipXtender no es compatible con los subdominios, no podrás activarlo en ellos.

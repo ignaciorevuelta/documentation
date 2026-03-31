@@ -1,0 +1,198 @@
+---
+title: Instancia privada de Memcached
+sidebar_label: Memcached
+description: La herramienta Memcached permite activar una instancia privada de Memcached en el alojamiento o2switch
+image: /img/docs/tools/o2switch-memcached-manager.png
+tags:
+  - cpanel
+  - alojamiento compartido
+  - oferta única
+  - servidores gestionados
+  - memcached
+  - caché de objetos
+  - cache
+---
+
+# Instancia privada de Memcached
+
+La herramienta **Memcached** permite activar una instancia privada de Memcached en tu
+[alojamiento web](https://www.o2switch.fr/hebergement-illimite/) o2switch.
+
+Memcached es un **sistema de caché** en el que los datos se almacenan directamente en memoria RAM (lo más rápido).
+Esto se utiliza a menudo para aumentar la velocidad de respuesta de los sitios web, poniendo en caché el resultado de operaciones
+complejas y largas, por ejemplo resultados de consultas SQL.
+
+Memcached puede ser utilizado por ciertos CMS, como WordPress, para servir de **caché de objetos** y mejorar el
+rendimiento de los sitios alojados. Otros usos son posibles, como el almacenamiento de sesiones.
+
+O2switch también propone [Redis](/cpanel/o2switch/redis) que es una herramienta similar, pero mucho más completa.
+
+<PreviewToolCard tool='o2switch-memcached-manager' />
+
+## Crear una instancia privada de Memcached
+
+Cuando se accede a la herramienta por primera vez, la herramienta Memcached propone la creación de una instancia privada de
+Memcached. La instancia no se crea automáticamente, hay que solicitarla con la herramienta.
+
+<Image
+    src="/img/docs/cpanel/o2switch/memcached-installation.png"
+    alt="Captura de pantalla de la herramienta para instalar Memcached en el alojamiento o2switch"
+    caption="Instalación de una instancia privada de Memcached en un alojamiento o2switch"
+    title="Activación de Memcached"/>
+
+En este momento, solo se propone la versión 1.6 de Memcached. Esto puede evolucionar en el futuro, en función de las nuevas
+versiones que puedan salir.
+
+:::danger ¡Los datos son efímeros!
+Los datos almacenados en Memcached son **efímeros**. ¡En cuanto el servidor se reinicia, los datos se pierden!
+
+Los datos en Memcached **no se respaldan**. Memcached no debe utilizarse como una base de datos, no
+debe utilizarse para almacenar datos que deban conservarse o respaldarse.
+
+Memcached debe **servir únicamente para almacenar datos de caché**. Es decir, debes esperar que estos
+datos puedan desaparecer repentinamente (si el servidor se reinicia por ejemplo).
+:::
+
+## Gestión de la instancia Memcached
+
+Después de haber instalado Memcached en el alojamiento, el servidor Memcached se lanza automáticamente. Se muestra una página con
+toda la información de configuración necesaria.
+
+<Image
+    src="/img/docs/cpanel/o2switch/memcached-gestion-o2switch.png"
+    alt="Captura de pantalla de la herramienta Memcached en el alojamiento web o2switch"
+    caption="Página de gestión de la instancia privada de Memcached con todas las configuraciones"
+    title="Página de gestión de Memcached en o2switch"/>
+
+La herramienta Memcached contiene mucha información.
+
+<span className="badge badge--danger">1</span> En la parte **Estado del servidor**, se indica si el servidor
+Memcached está activo y en funcionamiento.
+
+En efecto, es posible detener el servidor Memcached temporalmente si es necesario. El servidor puede estar en funcionamiento o
+en pausa.
+
+<span className="badge badge--danger">2</span> La línea **Versión** precisa la versión de Memcached que está instalada
+y activa. En este momento, solo se propone la versión 1.6 pero esto puede evolucionar en el futuro.
+
+<span className="badge badge--danger">3</span> El **Modo de conexión** indica de qué manera se ha lanzado el servidor
+Memcached y cómo conectarse a él. En este momento, solo el modo **Socket** está soportado, ya que Memcached no soporta
+nativamente autenticación. El modo **Socket** permite mantener el servidor Memcached aislado en tu alojamiento.
+
+<span className="badge badge--danger">4</span> El **PID** corresponde al identificador del proceso Memcached lanzado en
+tu alojamiento. Esto es útil únicamente con fines de depuración.
+
+<span className="badge badge--danger">5</span> El botón **detener** permite parar el servidor Memcached. Si
+detienes el servidor, tendrás más tarde la opción de desinstalarlo totalmente de tu alojamiento también.
+
+<span className="badge badge--danger">6</span> La opción **Reiniciar** permite detener el servidor Memcached y luego
+relanzarlo inmediatamente. Esto puede resultar útil si el servidor Memcached está bloqueado / en espera.
+
+<span className="badge badge--danger">7</span> La opción **Purgar** permite eliminar todos los datos contenidos en
+la caché Memcached.
+
+<span className="badge badge--danger">8</span> Al hacer clic en el enlace **Configurar Memcached en WordPress**
+se lanzará un pequeño tutorial que explica cómo activar la caché de objetos en WordPress con Memcached. Esto tiene como
+efecto mejorar el rendimiento del sitio.
+
+<span className="badge badge--danger">9</span> El **Archivo de logs** contiene los registros de Memcached. Este archivo no
+contiene mucho en tiempos normales, puede ser útil en caso de problema, para depuración.
+
+<span className="badge badge--danger">10</span> El **Archivo de socket** es muy importante. Es a través de este archivo de
+socket que te comunicarás con el servidor Memcached. Siempre es necesario utilizar este archivo en las
+configuraciones.
+
+
+:::warning Si varias aplicaciones utilizan Memcached
+
+Si varias aplicaciones utilizan Memcached, entonces asegúrate de que las aplicaciones utilicen **prefijos de claves**
+de caché para evitar conflictos.
+
+Ejemplo de conflictos: tienes dos sitios WordPress, en dos dominios diferentes, ambos configurados con la
+caché Memcached.
+
+El primer sitio (site1.com) registrará en su caché su propia dirección site1.com con la clave "adresse_site".
+El segundo sitio (site2.com) utiliza la misma base de datos y la misma clave ya que se trata de la misma aplicación
+(WordPress). Cuando cargue el elemento "adresse_site", recuperará el valor de site1.com, lo que causará
+errores extraños (se muestra la dirección de sitio incorrecta).
+
+Para evitar esto, es imprescindible utilizar un prefijo de claves. Es decir, todos los sitios que utilizan la
+misma instancia de Memcached deben prefijar sus claves con un elemento único del sitio.
+
+Retomando el ejemplo, el primer sitio puede utilizar el prefijo "site1_" y el segundo "site2_".
+
+Así el primer sitio buscará la clave "site1_adresse_site" y el valor será correcto.
+
+El segundo sitio buscará la clave "site2_adresse_site" y el valor será correcto también, sin conflicto.
+:::
+
+## Utilizar Memcached en WordPress
+
+Hay varias maneras de utilizar Memcached en WordPress, pero todo comienza por instalar una extensión de caché
+que soporte Memcached.
+
+El método de instalación recomendado es utilizar WPTiger para
+[activar Memcached en 1 clic](/cpanel/o2switch/wptiger/#cache-objet).
+
+Si deseas instalar Memcached manualmente, entonces puedes instalar una extensión de caché que soporte
+Memcached. Tienes por ejemplo:
+  * [LiteSpeed Cache](https://fr.wordpress.org/plugins/litespeed-cache/) (recomendado)
+  * [W3 Total Cache](https://wordpress.org/plugins/w3-total-cache/)
+  * [Speed Optimizer](https://fr.wordpress.org/plugins/sg-cachepress/)
+
+Recomendamos el uso de [LiteSpeed Cache](https://fr.wordpress.org/plugins/litespeed-cache/), ya que la extensión
+es completa y permite también activar la [caché HTTP LiteSpeed](/cpanel/o2switch/litespeed-cache-webadc) que es
+eficaz/sencilla de implementar.
+
+### Extensión PHP Memcached
+
+Uno de los prerrequisitos para todas estas herramientas es activar la extensión PHP **Memcached** que añade las funcionalidades de
+comunicación con un servidor Memcached a PHP.
+
+Para activar la extensión, hay que ir a la herramienta [Seleccionar una versión de PHP](/cpanel/logiciels/hebergement-php-multi-version) presente en la categoría
+de [Software](http://localhost:3000/cpanel/logiciels/) del alojamiento.
+
+En esta herramienta, hay que elegir una versión **Personalizada** de PHP, luego hacer clic en **Extensiones** y marcar
+**memcached**. Atención, también existe **memcache** (sin la `d` final), no es lo mismo.
+
+<Image
+    src="/img/docs/cpanel/o2switch/memcached-php.png"
+    alt="Captura de pantalla de la herramienta de selección de PHP explicando cómo activar el módulo Memcached"
+    caption="Activación del módulo PHP Memcached en la herramienta de selección de versión de PHP"
+    title="Activación del módulo PHP Memcached"/>
+
+### Configuración con la extensión LiteSpeed Cache
+
+Recomendamos el uso de la extensión LiteSpeed Cache, ya que la extensión es completa y permite también
+gestionar la caché de servidor LiteSpeed (que es otro tipo de caché, activable como complemento).
+
+Para configurar Memcached en esta extensión, hay que empezar por instalar la extensión yendo a
+la administración de WordPress y luego a "Extensiones > Añadir una extensión > Buscar extensiones", y luego
+haciendo clic en el botón de instalación.
+
+Luego, hay que activar la extensión haciendo clic en el botón de activación.
+
+<Image
+    src="/img/docs/cpanel/o2switch/litespeed-installation-wordpress.png"
+    alt="Captura de pantalla del proceso de instalación de la extensión LiteSpeed en WordPress"
+    caption="Instalación de la extensión LiteSpeed en WordPress"
+    title="Instalación de LiteSpeed"/>
+
+Luego, hay que configurar Memcached en la extensión LiteSpeed.
+
+<Image
+    src="/img/docs/cpanel/o2switch/memcached-wordpress-o2switch.png"
+    alt="Captura de pantalla de la configuración de Memcached en WordPress"
+    caption="Configuración de Memcached en un sitio WordPress alojado en o2switch"
+    title="Configuración de Memcached en un sitio WordPress en un alojamiento o2switch"/>
+
+Para configurar Memcached, hay que ir a la administración y luego acceder a: LiteSpeed Cache > Cache > Objeto.
+
+Luego, hay que **Activar la caché de objetos**, y elegir el método **Memcached**.
+
+En la casilla **Host**, hay que copiar/pegar la ruta hacia el socket de conexión, comunicada en la parte
+**Archivo de Socket** de la herramienta Memcached del alojamiento.
+
+En **Puerto** hay que indicar el valor `0`.
+
+Luego, hay que guardar los cambios, el **Test de conexión** debería indicar que todo está bien.

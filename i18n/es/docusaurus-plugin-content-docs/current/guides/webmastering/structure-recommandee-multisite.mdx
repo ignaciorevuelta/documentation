@@ -1,0 +1,59 @@
+---
+title: Estructura recomendada para alojar varios sitios
+sidebar_label: Organización de los sitios
+description: Cómo organizar el alojamiento de varios sitios web en una sola oferta de alojamiento o2switch
+image: /img/docs/guides/webmastering/ajout-domaine-o2switch.png
+tags:
+  - guides
+  - webmastering
+  - https
+---
+# Organización recomendada para alojar varios sitios web
+
+Puede **alojar varios sitios web** en su espacio de alojamiento web. No hay límite, la oferta
+única de o2switch es un [alojamiento multisitio, multidominio](https://www.o2switch.fr/hebergement-illimite/).
+
+Para alojar varios sitios en la misma oferta de alojamiento, basta con configurar todos los dominios con
+la [herramienta Dominios Configurados](/cpanel/domaines/configuration-domaine)
+
+Para evitar problemas de [contenido duplicado](https://support.google.com/webmasters/answer/66359?hl=fr), recomendamos
+seguir una cierta estructura.
+
+## Configuración recomendada
+
+En primer lugar, cuando sea posible, recomendamos aislar los sitios en cuentas separadas. Puede
+hacer esto gratuitamente con la [herramienta de creación de subcuentas lunes](/cpanel/o2switch/univers-web-sous-comptes).
+
+Sin embargo, si necesita alojar varios sitios en el mismo alojamiento, aquí está la estructura de carpetas que
+recomendamos, es decir tener una carpeta por sitio directamente en la raíz de su alojamiento:
+  * `public_html`: su sitio principal, sitio-principal.fr
+  * `sitiob.com`: su segundo sitio, sitiob.com
+  * `sitioc.fr`: su tercer sitio, sitioc.fr
+  * `algo`: su subdominio "algo.sitioc.com" por ejemplo
+
+Es normalmente la configuración por defecto que propone cPanel al añadir un dominio adicional.
+
+<Image
+    src="/img/docs/guides/webmastering/ajout-domaine-o2switch.png"
+    title="Configuración recomendada para alojar varios dominios"
+    caption="Elección de la carpeta que contendrá los archivos del sitio web en la herramienta dominios configurados
+    de cPanel"
+    alt="Captura de pantalla de la configuración recomendada en la herramienta Dominios Configurados"
+/>
+
+Además de evitar un problema de contenido duplicado, esto también evita problemas con las reglas de
+redirección de los archivos `.htaccess`. Cuando tiene sitios anidados unos dentro de otros, las reglas
+`.htaccess` de los sitios padre actúan sobre los sitios hijo. Esto causa numerosos problemas, a veces difíciles de
+encontrar.
+
+## Dominio de referencia
+
+Cuando contrata un espacio de alojamiento, le atribuimos una dirección de referencia con formato
+`identificador.odns.fr`. Se trata de una dirección técnica, que permite identificar una cuenta de alojamiento.
+
+Este dominio temporal también puede ser una fuente de contenido duplicado si no tiene cuidado. En efecto, este
+dominio apunta hacia la carpeta "public_html", la misma carpeta que su sitio principal.
+
+Cuando su nombre de dominio apunte a su espacio de alojamiento, recuerde configurar una redirección del dominio
+temporal "identificador.odns.fr" hacia "su-sitio.fr", de lo contrario su sitio será accesible desde ambas direcciones. Puede
+hacer esto con la herramienta [redirecciones](/cpanel/domaines/redirection-domaine) de cPanel.

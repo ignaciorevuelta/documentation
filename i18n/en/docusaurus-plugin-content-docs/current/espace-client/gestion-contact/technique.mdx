@@ -1,0 +1,126 @@
+---
+title: Technical contact
+sidebar_label: Technical contact
+description: Information about the technical contact system on the o2switch client area
+image: /img/docs/espace-client/gestion-contact/o2switch-demande-contact-technique.png
+tags:
+  - client area
+  - contact
+---
+
+# Technical contact
+
+On the o2switch client area, there is a management system for technical contacts and administrative contacts.
+
+This management mode was implemented for web agencies, or webmasters, when they need to be able to
+order and manage services for their clients.
+
+When a person *(usually a webmaster or a web agency)* is defined as a **technical contact** on
+an o2switch service *(belonging to another client)*, this allows them to:
+  * have visibility over the service in question, in the `Contact management` section of their client area.
+  * they can for example renew the service, from their client area, on behalf of the owner.
+  * they receive a copy of emails sent regarding this service. For example, a copy of the `Welcome to
+    O2switch` email containing the hosting access credentials when the account is opened. Or a copy of
+    the expiration alert emails.
+  * they are authorized to contact o2switch support regarding this service. O2switch support will respond to them
+    as if they were the owner of the service. They can for example request to change the access credentials
+    for a cPanel hosting.
+
+The technical contact system therefore establishes a link between a client A *(the webmaster)* and a service *(a domain,
+a hosting)* belonging to a client B *(the end client, the owner)*.
+
+
+## Impact on billing
+
+The technical and administrative contact system is independent of the billing system.
+
+A simple rule to remember is that **the invoice will always be issued in the name of the person who initiated the
+payment**. That is, in the name of the client record that is logged in and making the payment.
+
+The only exception to this rule concerns **quick renewal links**. These are links sent
+in expiration alert emails that allow quick renewal of a hosting service without
+logging in.
+
+When a payment is made from a **quick renewal link, the invoice is always issued with the
+details of the hosting account owner**.
+
+Here are some examples to illustrate this principle well.
+
+**Case #1**: You are the webmaster, you are logged into your client record. You go to your client area
+in the `Contact management` section to renew a service for which you are defined as a
+`technical contact`. You are therefore not the owner of this service but you have access rights.
+The **invoice will be issued in your name** (the webmaster) because you paid while logged in from **your client
+area**.
+
+**Case #2**: You are the end client, the owner of a service. You are logged into your client area and
+you renew one of your services visible in the `Manage my services` section. You have defined a technical
+contact for this service, a webmaster is linked to this service as well. The invoice **will be issued in your
+name** (the owner) because you are logged into **your client area** and you initiated the payment.
+
+**Case #3**: You are the webmaster, you log into the client record of the hosting owner because you
+have their access credentials. You pay for the service while logged in from that account (the owner's). The
+invoice will be issued with the details of the hosting owner because the payment was initiated from
+their client account.
+
+Normally this case #3 should not happen. The webmaster is not supposed to log into the client area of
+the hosting owner, the contact system is precisely designed to avoid this kind of thing.
+
+**Case #4**: You are the webmaster, you renew a service without being logged into your client area, using
+a quick renewal link sent by email. The invoice will be issued with the details of the
+service owner.
+
+Normally this case #4 should not occur because we do not send quick renewal links to technical
+contacts. Only client owners of the services have this quick renewal link.
+
+## How to create a technical contact relationship?
+
+To create a technical contact relationship, the webmaster must initiate the request from their client area by going
+to `Contact management` then to the `Contact request` tab.
+
+They must then note the `UUID` of the service for which they wish to become the technical contact.
+
+It is always the webmaster or the client who will become the technical contact who initiates the request. It is not
+possible to do the reverse.
+
+<Image
+    src="/img/docs/espace-client/gestion-contact/o2switch-demande-contact-technique.png"
+    title="How to initiate a technical contact request at o2switch"
+    caption="Form to initiate a technical contact request at o2switch"
+    alt="Screenshot of the form to initiate the technical contact request at o2switch"
+/>
+
+:::info[How do I retrieve this UUID?]
+This `UUID` must be provided by the plan owner.
+
+The plan owner can find this information in their client record, in the details of their service.
+
+This is accessible by going to `Manage my services` then clicking on the `...` next to the service
+then `Service details`. The `UUID` is displayed in the `Contact` tab.
+
+<Image
+    src="/img/docs/espace-client/gestion-contact/comment-recuperer-uuid-o2switch.png"
+    title="How to retrieve the service UUID at o2switch"
+    caption="Procedure to retrieve the UUID of a service at o2switch"
+    alt="Procedure showing how to retrieve the UUID of a service at o2switch"
+/>
+:::
+
+After initiating the technical contact request, the service owner must accept it by navigating in their
+client area to `Contact management`.
+
+
+<Image
+    src="/img/docs/espace-client/gestion-contact/acceptation-contact-technique.png"
+    title="Acceptance of the technical contact request"
+    caption="The service owner must accept the technical contact request"
+    alt="Screenshot of the page showing how to accept the technical contact request"
+/>
+
+When the relationship is validated, the status changes and the technical contact has more permissions on the managed service.
+
+<Image
+    src="/img/docs/espace-client/gestion-contact/gestion-technique.png"
+    title="The technical contact can manage the service themselves"
+    caption="The technical contact now has more permissions and can manage the service"
+    alt="Screenshot of the services management page in technical management"
+/>

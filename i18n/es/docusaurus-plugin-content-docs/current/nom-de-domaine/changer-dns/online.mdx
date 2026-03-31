@@ -1,0 +1,58 @@
+---
+title: Cambiar los servidores DNS de un nombre de dominio en Online
+sidebar_label: Online
+description: Este tutorial explica cómo cambiar los servidores DNS de un nombre de dominio gestionado en Online.net
+image: /img/docs/nom-de-domaine/changer-dns/changement-serveur-de-noms-online.net-3.png
+tags:
+  - nombre de dominio
+  - dns
+  - online
+---
+# Modificar los servidores DNS en Online.net
+
+Esta guía explica cómo cambiar los **servidores DNS** de un nombre de dominio reservado en Online.net. Este procedimiento
+permite apuntar un nombre de dominio hacia un [sitio web alojado en
+o2switch](https://www.o2switch.fr/hebergement-illimite/).
+
+Primero, hay que conectarse a la interfaz de cliente de Online (consola) siguiendo [este
+enlace](https://console.online.net/fr/login).
+
+A continuación, hay que ir a la gestión de dominios haciendo clic en el enlace `Dominio` del menú superior:
+
+<Image
+    src="/img/docs/nom-de-domaine/changer-dns/changer-dns-online.net-1.png"
+    title="Consola de gestión de Online.net"
+    caption="Consola de gestión de Online.net. Hay que navegar a la pestaña de dominios"
+    alt="Captura de pantalla de la consola de gestión de Online.net"
+/>
+
+Luego, hay que hacer clic en el enlace `configurar el nombre de dominio` para acceder a la página de gestión del dominio.
+
+<Image
+    src="/img/docs/nom-de-domaine/changer-dns/changer-nameservers-online.net-2.png"
+    title="Configuración del nombre de dominio en Online"
+    caption="Configuración del dominio en Online.net para cambiar los DNS"
+    alt="Captura de pantalla de la consola de gestión de Online.net"
+/>
+
+
+En la siguiente página, hay que hacer clic en la pestaña `Gestión de servidores DNS` e indicar los siguientes servidores DNS:
+  * `ns1.o2switch.net`
+  * `ns2.o2switch.net`
+
+<Image
+    src="/img/docs/nom-de-domaine/changer-dns/changement-serveur-de-noms-online.net-3.png"
+    title="Cambio de DNS de un dominio reservado en Online"
+    caption="Formulario de cambio de DNS para un nombre de dominio en gestión en Online.net"
+    alt="Captura de pantalla de la consola de gestión de Online.net"
+/>
+
+
+Aparecerá un mensaje indicando que la modificación ha sido registrada.
+
+Hay que esperar aproximadamente 24h antes de que este cambio de DNS sea efectivo y visible.
+
+Durante este tiempo, los visitantes de su sitio web llegarán ya sea a su antiguo proveedor o a su
+espacio o2switch de manera aleatoria. Si su sitio está instalado en "ambos lados", ningún corte será visible.
+
+Puede seguir la propagación de los DNS con una herramienta como [What's my DNS](https://www.whatsmydns.net/).

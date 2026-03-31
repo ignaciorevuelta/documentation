@@ -1,0 +1,314 @@
+---
+title: Tutorial para cambiar de proveedor de alojamiento web, transferir su sitio
+sidebar_label: Cambiar de proveedor
+description: Este tutorial explica cómo migrar un sitio web de un proveedor de alojamiento a otro alojamiento web. Procedimiento de transferencia de dominio incluido.
+image: /img/docs/guides/migrations/migration-configurer-domaine.png
+tags:
+  - guides
+  - migration
+---
+#  ¿Cómo cambiar de proveedor de alojamiento web y transferir su sitio?
+
+Si tiene un alojamiento en otro proveedor y desea **migrar su sitio web hacia su
+alojamiento o2switch**, para cambiar de proveedor de alojamiento web, evitando una interrupción del servicio, puede seguir esta
+guía.
+
+El tutorial parte del principio de que usted **ya ha contratado una cuenta de alojamiento** y que ya ha recibido todos los
+códigos de acceso a su alojamiento en el correo `bienvenue chez o2switch`. Si aún no es el caso, entonces el
+primer paso es [contratar un alojamiento web o2switch](https://clients.o2switch.fr/commander).
+
+:::info[Versiones más precisas de esta guía]
+Existen versiones más precisas y exhaustivas de esta guía:
+* [Transferir un sitio WordPress de OVH a o2switch](/guides/migrations/transferer-site-wordpress-ovh-vers-o2switch)
+:::
+
+## Los pasos para transferir un sitio web
+
+Para transferir un sitio web de un alojamiento a otro, evitando una interrupción del servicio, la idea principal
+es **realizar la transferencia de los datos del sitio** y reinstalar el sitio **antes de apuntar el dominio hacia
+el nuevo espacio de alojamiento**.
+
+La operación de apuntar el dominio hacia su alojamiento, o la transferencia completa del dominio **debe ser el último
+paso del proceso de migración**.
+
+En resumen, hay que seguir los siguientes pasos.
+
+<Badge text="1" /> Contrate un espacio de alojamiento, si desea transferir su nombre de dominio, elija
+la oferta con dominio e indique su dominio existente
+
+<Badge text="2" /> Recupere todos sus datos, con la ayuda de un [software FTP](/guides/configuration-logiciel/filezilla),
+de su antiguo proveedor
+
+<Badge text="3" /> Recupere una copia de sus bases de datos, realizando una exportación con
+[PhpMyAdmin](/cpanel/bases-de-donnees/phpmyadmin) por ejemplo
+
+<Badge text="4" /> Suba sus datos en su espacio de alojamiento o2switch, en la carpeta "public_html"
+si es su dominio principal
+
+<Badge text="5" /> Cree una base de datos, un usuario y otorgue los permisos al usuario sobre la base de datos
+(con la [herramienta bases de datos mysql](/cpanel/bases-de-donnees/mysql))
+
+<Badge text="6" /> Importe una copia de su base de datos con [PhpMyAdmin](/cpanel/bases-de-donnees/phpmyadmin)
+
+<Badge text="7" /> [Modifique el archivo de configuración](/cpanel/fichiers/gestionnaire-fichiers-web) de su sitio, por
+ejemplo el `wp-config.php` para WordPress, para especificar los nuevos parámetros de conexión a la base de datos
+
+<Badge text="8" /> Compruebe que el sitio reinstalado funciona correctamente ayudándose de la dirección técnica proporcionada
+con el alojamiento (la dirección con formato `identificador.odns.fr`)
+
+<Badge text="9" /> Si tiene cuentas de correo, recree las cuentas de email que tenía mediante la herramienta
+[cuentas de mensajería](/cpanel/emails/adresse-email) de cPanel
+
+<Badge text="10" /> [Configure sus clientes de correo](/guides/configuration-logiciel/) (outlook, thunderbird)
+
+<Badge text="11" /> Realice un [cambio de DNS](/nom-de-domaine/changer-dns) en su proveedor para indicar
+nuestros servidores `ns1.o2switch.net` y `ns2.o2switch.net`. 24h después el dominio apuntará hacia su alojamiento
+
+<Badge text="12" /> Asegúrese de que todo funciona correctamente y corrija (desde el principio) si es necesario
+
+<Badge text="13" /> Realice la solicitud de [transferencia de dominio](/nom-de-domaine/code-transfert) si lo desea
+
+
+## Transferir sus sitios web
+
+El primer paso consiste en **preinstalar sus sitios web en su alojamiento o2switch**, con la ayuda de sus accesos
+y de la dirección temporal que recibió en el correo `bienvenue chez o2switch`. La dirección temporal o la dirección
+técnica es la dirección con formato `su-identificador.odns.fr`.
+
+<Image
+    src="/img/docs/guides/cpanel/mail-bienvenue-o2switch.png"
+    title="El correo Bienvenido a O2switch con los códigos para cPanel"
+    caption="El correo Bienvenido a o2switch contiene todos los códigos de acceso para cPanel"
+    alt="Captura de pantalla del correo Bienvenido a o2switch"
+/>
+
+El proceso de migración de un sitio web varía en función del tipo de sitios que tenga:
+  * ¿Es un CMS, un sitio desarrollado a mano?
+  * ¿O bien un sitio desarrollado con un software o CMS como WordPress?
+
+A continuación **el procedimiento genérico** para transferir un sitio web, un poco más adelante en esta guía encontrará
+procedimientos más específicos (para WordPress, Joomla y otros sistemas conocidos).
+
+### Configurar el dominio en cPanel
+
+El primer paso para la instalación de su sitio web consiste en **configurar su nombre de dominio** en su
+espacio cPanel. Son posibles dos casos:
+  * se trata de su nombre de dominio principal, indicado durante su pedido, en este caso no necesita hacer
+    nada ya que este nombre de dominio ya está asociado en su espacio cPanel
+  * se trata de un dominio adicional o de un pedido "oferta única sola, sin dominio". En este caso, hay que
+    usar la [herramienta dominios configurados](/cpanel/domaines/configuration-domaine) de su cuenta cPanel para
+    **asociar su nombre de dominio a un directorio de su espacio de alojamiento**.
+
+<Image
+    src="/img/docs/guides/migrations/migration-configurer-domaine.png"
+    title="Configuración del nombre de dominio en cPanel"
+    caption="Hay que configurar el nombre de dominio en cPanel con la herramienta Dominios Configurados"
+    alt="Captura de pantalla de la herramienta Dominios Configurados en cPanel"
+/>
+
+Hay que prestar atención a la `raíz del documento`: corresponde a la carpeta en la que habrá que subir los
+archivos de su sitio web.
+
+### Recupere y reenvíe sus datos
+
+Luego debe **recuperar todos los datos** que están actualmente en su proveedor actual. Para ello, debe
+usar un software FTP para conectarse a su servidor remoto.
+
+Un **software FTP** es un programa que le permite conectarse a un servidor de alojamiento, mediante el protocolo
+FTP y **le permite enviar y recuperar archivos de forma masiva**.
+
+Le recomendamos [Filezilla](https://filezilla-project.org/download.php?type=client) que es un cliente FTP muy
+conocido, fácil de usar y fiable.
+
+Comience por **conectarse a su proveedor actual con Filezilla**, el software le pedirá 3 parámetros,
+normalmente proporcionados por su proveedor (busque en los primeros mensajes recibidos o solicite nuevos accesos):
+  * El host: generalmente la dirección de su sitio, o ftp.suSitio.fr
+  * El login: un identificador de conexión
+  * Contraseña: una contraseña para su cuenta FTP
+
+Una vez conectado, habrá que recuperar todos los archivos de su sitio web en su ordenador. Habrá que hacer un
+arrastrar y soltar de los archivos del sitio desde el servidor remoto (parte derecha en Filezilla) hacia su ordenador (parte
+izquierda en Filezilla).
+
+Luego hay que realizar la operación inversa, es decir **enviar los archivos de su ordenador hacia su
+alojamiento o2switch**. Para ello, añada un nuevo sitio en Filezilla con los parámetros de o2switch esta vez.
+Estos parámetros se comunican en el correo `bienvenue chez o2switch`. Puede consultar la guía
+[Configurar y comprender Filezilla](/guides/configuration-logiciel/filezilla).
+
+Luego hay que hacer un arrastrar y soltar de izquierda a derecha esta vez.
+
+<Image
+    src="/img/docs/guides/configuration-logiciel/filezilla-transfert-complet.png"
+    title="Ilustración de las diferentes zonas en Filezilla"
+    caption="Explicaciones sobre las diferentes zonas en el software FTP Filezilla"
+    alt="Captura de pantalla anotada del software FTP Filezilla mostrando las diferentes zonas"
+/>
+
+### Reimportar las bases de datos MySQL
+
+Si tiene un sitio moderno, que utiliza un CMS como Joomla o WordPress, necesitará **recuperar sus bases de
+datos** y luego **reimportarlas en su espacio de alojamiento o2switch**.
+
+Para recuperar sus bases de datos, busque una herramienta PhpMyAdmin en su proveedor actual. Esta herramienta permite
+gestionar sus bases de datos y exportarlas para obtener una copia de seguridad.
+
+Una vez que haya accedido a esta herramienta, conéctese *(con los accesos que le habrá proporcionado su proveedor)* luego
+seleccione la base en el menú izquierdo y haga clic en `exportar` en el menú presente en la parte superior de la pantalla.
+Debería tener algo similar a:
+
+<Image
+    src="/img/docs/cpanel/bases-de-donnees/sauvegarder-base-de-donnees-phpmyadmin.png"
+    title="Cómo exportar una base de datos con phpmyadmin"
+    caption="Primer paso del proceso de copia de seguridad con phpmyadmin"
+    alt="Captura de pantalla de phpmyadmin explicando cómo hacer una copia de seguridad"
+/>
+
+Si no tiene la herramienta "phpmyadmin", seguramente tiene un equivalente, busque una opción para recuperar una
+copia de seguridad, un dump de la base. Si tiene un archivo .sql o .sql.tar.gz o incluso .dump, debería funcionar.
+
+En su espacio de alojamiento o2switch, ahora hay que:
+  * Crear una nueva base de datos
+  * Crear un usuario MySQL con una contraseña
+  * Asignar los permisos al usuario sobre la base de datos.
+
+Todo esto se hace con la herramienta [Bases de datos MySQL del alojamiento](/cpanel/bases-de-donnees/mysql).
+
+Luego hay que importar la copia de seguridad de su base de datos (la recuperada en el paso anterior) en la
+nueva base de datos vacía que acaba de crear en cPanel.
+
+Esto se hace con la herramienta [PhpMyAdmin](/cpanel/bases-de-donnees/phpmyadmin) en su alojamiento cPanel. Esta vez,
+habrá que hacer clic en el nombre de la base de datos y luego usar la opción `importar`.
+
+<Image
+    src="/img/docs/cpanel/bases-de-donnees/phpmyadmin-import-base-de-donnees.png"
+    title="Importación de un archivo SQL en phpmyadmin"
+    caption="Importación de la copia de seguridad de la base de datos en phpmyadmin"
+    alt="Captura de pantalla de phpmyadmin explicando cómo importar un archivo de copia de seguridad"
+/>
+
+### Actualización del archivo de configuración del sitio
+
+Seguramente deberá modificar los archivos de configuración de su sitio web, como la información de
+conexión a su base de datos.
+
+Atención, esta configuración depende del sistema de gestión de contenido que utilice para su sitio web:
+
+<Badge text="A" /> Si tiene un sitio WordPress, deberá modificar el archivo `wp-config.php` presente en la raíz
+de su sitio y modificar los parámetros de conexión a la base de datos. Por ejemplo:
+
+```php
+define('DB_NAME', 'loginCpanel_nombreDeSuBase');
+define('DB_USER', 'loginCpanel_nombreDeSuUsuario');
+define('DB_PASSWORD', 'contraseña');
+define('DB_HOST', 'localhost');
+```
+
+<Badge text="B" /> Si tiene un sitio Joomla, deberá modificar el archivo `configuration.php` presente en la raíz
+del sitio. Por ejemplo:
+
+```php
+// indispensable modificar los siguientes elementos
+public $dbtype = 'mysql';
+public $host = 'localhost';
+public $user = 'loginCpanel_nombreDeSuUsuario';
+public $password = 'contraseña';
+public $db = 'loginCpanel_nombreDeSuBase';
+public $dbprefix = 'jos_';
+
+// ruta absoluta de los directorios logs y tmp de joomla
+// si no es correcta, puede obtener un error 500
+public $log_path = '/home/loginCpanel/public_html/logs';
+public $tmp_path = '/home/loginCpanel/public_html/joomla16/tmp';
+
+// facultativo (puede dejar por defecto, vacío)
+// no ponga su login/contraseña de cPanel aquí
+// si desea rellenar esto, cree un acceso FTP secundario
+// con la herramienta "cuentas FTP"
+public $ftp_host = '127.0.0.1';
+public $ftp_port = '21';
+public $ftp_user = 'loginFTP';
+public $ftp_pass = 'contraseñaFTP';
+public $ftp_root = 'directorioDelSitio';
+```
+
+<Badge text="C" /> En su defecto, busque un archivo `config.php` o bien `settings.php` o incluso `connexion.php` (o algo
+similar).
+
+Para ayudarle a encontrar este archivo, puede abrir cualquier archivo PHP de su sitio web
+y mirar las primeras líneas. Muy a menudo, encontrará un `include(conf.php)` indicándole dónde se encuentra el
+archivo de configuración (que debe cargarse en la mayoría de sus páginas, en las cabeceras).
+
+### Probar el funcionamiento del sitio
+
+El depósito de su sitio web y la configuración de este han terminado normalmente. Puede probar que
+funciona correctamente con la ayuda de la dirección temporal proporcionada en su correo de bienvenida.
+
+:::warning
+Atención, no todos los sitios o CMS funcionarán con la dirección temporal proporcionada ya que estos
+detectan que no es la "verdadera" dirección del sitio y hacen una redirección.
+
+Por ejemplo, solo podrá probar
+la página de inicio de un sitio WordPress, los enlaces secundarios apuntando hacia su dominio real (que aún no apunta
+hacia su espacio de alojamiento).
+
+Si realmente desea probar esto, puede [modificar su archivo
+hosts](http://www.commentcamarche.net/faq/5993-modifier-son-fichier-hosts) en su ordenador para "hacerle creer"
+que su sitio está alojado en nuestros servidores (antes de hacer la transferencia real).
+:::
+
+## Configuración de los correos electrónicos
+
+Una vez que su sitio esté en línea y antes de hacer el apuntamiento DNS final, puede crear todas sus direcciones de correo,
+por adelantado, en su cuenta cPanel para generar las configuraciones del lado del servidor y no perder ningún correo durante el proceso
+de cambio de DNS.
+
+Para ello, puede consultar estos tutoriales:
+  * [Crear direcciones de correo en el alojamiento o2switch](/cpanel/emails/adresse-email)
+  * [Configurar su cliente de correo](/guides/emails/client/)
+
+## Apuntamiento del nombre de dominio
+
+Cuando haya preinstalado su sitio web, comprobado que funciona correctamente y creado sus direcciones de correo
+por adelantado en su espacio cPanel, hay que apuntar el nombre de dominio hacia su espacio de alojamiento. Le
+recomendamos hacerlo en dos pasos:
+  - primero un cambio de DNS para apuntar el dominio hacia nuestros servidores (tarda 24h de media)
+  - luego (si lo desea), una transferencia completa del nombre de dominio (puede tardar entre 5 y 7 días, plazo que depende
+    de su proveedor de dominio que debe confirmar la operación).
+
+Durante una u otra de estas operaciones, su sitio permanece siempre accesible. Durante la etapa del cambio de DNS,
+los visitantes (y correos) llegarán de manera aleatoria durante 24h a su antiguo proveedor o a o2switch
+(pero si los correos y sitios están configurados "en ambos lados", no hay pérdida o muy poca).
+
+Durante la transferencia completa del dominio, este apunta donde está configurado, la operación es más administrativa
+que técnica.
+
+### Cambio de los servidores DNS
+
+Para el cambio de DNS, debe indicar nuestros servidores DNS que son `ns1.o2switch.net` y `ns2.o2switch.net`. La
+mayoría de los proveedores ofrecen una herramienta accesible directamente desde el área de cliente para hacer este cambio
+(busque una herramienta "cambiar los servidores DNS").
+
+Puede consultar la página de documentación que explica cómo hacer este cambio en la mayoría de los proveedores
+conocidos (ovh, 1&1, bookmyname, etc.): [¿Cómo cambiar los servidores DNS en mi registrar?](/nom-de-domaine/changer-dns/)
+
+### Transferencia completa del nombre de dominio
+
+Para la transferencia completa del nombre de dominio, basta con responder al correo "transferencia de dominio" que recibió de
+parte de o2switch durante su pedido con su `código de transferencia` y la confirmación de que su dominio está
+desbloqueado.
+
+Puede encontrar esta información en su ficha de cliente en su proveedor de dominio o bajo demanda.
+
+Puede consultar nuestra guía que explica este procedimiento en la mayoría de los proveedores conocidos: [¿Cómo
+desbloquear y recuperar el código de transferencia?](/nom-de-domaine/code-transfert/)
+
+Si no ha recibido su correo "transferencia de dominio", asegúrese de que el nombre de dominio está contratado en
+su ficha de cliente o asociado a su oferta de alojamiento.
+
+## Conclusión
+
+La transferencia de su sitio web, de sus direcciones de correo y de su nombre de dominio ha terminado. Si ha
+seguido esta guía y comprobado por adelantado que todo funciona, no debería tener problemas.
+
+Si tiene dificultades para hacer la transferencia de su sitio o si cree que falta información en esta guía,
+no dude en [contactar con el soporte](https://www.o2switch.fr/support-hebergeur/).

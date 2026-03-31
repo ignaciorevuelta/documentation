@@ -1,0 +1,201 @@
+---
+title: ¿Cuáles son los lenguajes soportados en el alojamiento web o2switch?
+sidebar_label: Lenguajes
+description: Los alojamientos web o2switch soportan varias versiones de PHP, NodeJS, Python y Ruby
+tags:
+  - guides
+---
+# ¿Cuáles son los lenguajes de programación soportados?
+
+En un **[alojamiento web](https://www.o2switch.fr/hebergement-illimite/)** o2switch, varios lenguajes /
+entornos de ejecución están soportados:
+  * **Alojamiento PHP**. Usted tiene el **control de todo el entorno PHP**, el php.ini y la versión de PHP desde
+    la herramienta [seleccionar una versión de PHP](/cpanel/logiciels/hebergement-php-multi-version)
+
+    <ToolCard tool="lvephpsel" />
+
+  * **Alojamiento Ruby**. Puede **desplegar una aplicación web ruby** con la [herramienta setup ruby
+    app](/cpanel/logiciels/hebergement-ruby-multi-version). La herramienta permite crear un entorno virtual en el que
+    puede **elegir su versión de ruby** e instalar sus dependencias con **gem** y **bundler**
+
+    <ToolCard tool="lverubysel" />
+
+  * **Alojamiento NodeJS**. Puede instalar una aplicación web nodeJS con la [herramienta setup nodejs
+    app](/cpanel/logiciels/hebergement-nodejs-multi-version). Puede crear su entorno virtual nodeJS y
+    **elegir la versión de nodeJS** a utilizar, así como **instalar dependencias con npm**
+
+    <ToolCard tool="lvenodejssel" />
+
+  * **Alojamiento Python**. Puede poner en línea una aplicación web python con la [herramienta setup python
+    app](/cpanel/logiciels/hebergement-python-multi-version). Se creará un entorno virtual python, tendrá el
+    control sobre la **versión de python a utilizar** y puede usar **pip** para gestionar las dependencias
+
+    <ToolCard tool="lvepythonsel" />
+
+## Tabla resumen
+
+| Lenguaje | Gestión de dependencias | Versiones disponibles | Descripción |
+|---|---|---|---|
+| NodeJS<br/>[Setup Nodejs App](/cpanel/logiciels/hebergement-nodejs-multi-version) | [npm, yarn, bun](/guides/nodejs/utiliser-binaire-nodejs-npm-yarn) | 6, 8, 9, 10, 11, 12, 14, 16, 18, 20, 22  | Permite poner en línea una aplicación web nodeJS. Crea un entorno virtual. Utilizable por SSH |
+| Python<br/>[Setup Python App](/cpanel/logiciels/hebergement-python-multi-version) | pip | 2.7, 3.3, 3.4, 3.5, 3.6, 3.7, 3.8, 3.9, 3.10, 3.11, 3.12 | Permite instalar una aplicación web desarrollada en Python. Crea un entorno virtual python. Utilizable por SSH. PIP instalado. |
+| Ruby<br/>[Setup Ruby App](/cpanel/logiciels/hebergement-ruby-multi-version) | gem, bundler | 1.8, 1.9, 2.0, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 3.0, 3.1, 3.2, 3.3 | Permite instalar una aplicación web desarrollada en Ruby. Crea un entorno ruby. Gem instalado. |
+| PHP<br/>[Seleccionar una versión de PHP](/cpanel/logiciels/hebergement-php-multi-version) | [composer](/guides/php/installer-composer) | todas las versiones de 4.4 a 8.3 incluida| Permite elegir la versión de PHP a utilizar, los módulos cargados y la configuración del php.ini |
+
+## Ruta hacia las diferentes versiones de los ejecutables
+
+Si necesita utilizar los comandos nodeJS, Python o Ruby en una versión específica, encontrará
+a continuación la ubicación de los diferentes ejecutables.
+
+Todas las versiones presentadas aquí deberían estar instaladas, por defecto, en todos los alojamientos. Si tiene un
+error, si falta una versión, no dude en contactar con el soporte (actualizado el 12/08/2023)
+
+### Versiones de NodeJS
+
+En la oferta de alojamiento o2switch, todas las versiones estables de NodeJS están disponibles, desde **nodeJS 6 hasta nodeJS
+22 incluido** (ACT: 20/04/25).
+
+```bash title="Ruta hacia las diferentes versiones de los ejecutables NodeJS"
+# En la carpeta de node, también encontrará otros ejecutables como
+# gyp, npm, npx
+/opt/alt/alt-nodejs6/root/usr/bin/node
+/opt/alt/alt-nodejs8/root/usr/bin/node
+/opt/alt/alt-nodejs10/root/usr/bin/node
+/opt/alt/alt-nodejs12/root/usr/bin/node
+/opt/alt/alt-nodejs14/root/usr/bin/node
+/opt/alt/alt-nodejs16/root/usr/bin/node
+/opt/alt/alt-nodejs18/root/usr/bin/node
+/opt/alt/alt-nodejs20/root/usr/bin/node
+/opt/alt/alt-nodejs22/root/usr/bin/node
+```
+
+### Versiones de Python
+
+En la Oferta única o2switch, todas las versiones de Python, desde **Python 2.7 hasta Python 3.13 están instaladas**.
+(ACT: 20/04/25)
+
+```bash title="Ruta hacia las diferentes versiones de los ejecutables Python"
+# En la carpeta de python, también encontrará otros ejecutables como
+# pip, pydoc, pyjwt
+/opt/alt/python27/bin/python2
+/opt/alt/python33/bin/python3
+/opt/alt/python34/bin/python3
+/opt/alt/python35/bin/python3
+/opt/alt/python36/bin/python3
+/opt/alt/python37/bin/python3
+/opt/alt/python38/bin/python3
+/opt/alt/python39/bin/python3
+/opt/alt/python310/bin/python3
+/opt/alt/python311/bin/python3
+/opt/alt/python312/bin/python3
+/opt/alt/python313/bin/python3
+```
+
+### Versiones de Ruby
+
+En la oferta de alojamiento web o2switch, todas las versiones de Ruby, desde **Ruby 1.8 hasta Ruby 3.3** están disponibles.
+(ACT: 20/04/25)
+
+```bash title="Ruta hacia las diferentes versiones de los ejecutables Ruby"
+# En la carpeta de Ruby también encontrará otros ejecutables como
+# bundle, bundler, erc, gem, rake, rdoc
+/opt/alt/ruby18/bin/ruby
+/opt/alt/ruby19/bin/ruby
+/opt/alt/ruby20/bin/ruby
+/opt/alt/ruby21/bin/ruby
+/opt/alt/ruby22/bin/ruby
+/opt/alt/ruby23/bin/ruby
+/opt/alt/ruby24/bin/ruby
+/opt/alt/ruby25/bin/ruby
+/opt/alt/ruby26/bin/ruby
+/opt/alt/ruby27/bin/ruby
+/opt/alt/ruby30/bin/ruby
+/opt/alt/ruby31/bin/ruby
+/opt/alt/ruby32/bin/ruby
+/opt/alt/ruby33/bin/ruby
+```
+
+### Versiones de PHP
+
+En la Oferta única de alojamiento o2switch, todas las versiones de PHP, desde **PHP 4.4 hasta PHP 8.3** están instaladas.
+(ACT: 20/04/25)
+
+```bash title="Ruta hacia las diferentes versiones de los ejecutables PHP"
+/opt/alt/php44/usr/bin/php
+/opt/alt/php51/usr/bin/php
+/opt/alt/php52/usr/bin/php
+/opt/alt/php53/usr/bin/php
+/opt/alt/php54/usr/bin/php
+/opt/alt/php55/usr/bin/php
+/opt/alt/php56/usr/bin/php
+/opt/alt/php70/usr/bin/php
+/opt/alt/php71/usr/bin/php
+/opt/alt/php72/usr/bin/php
+/opt/alt/php73/usr/bin/php
+/opt/alt/php74/usr/bin/php
+/opt/alt/php80/usr/bin/php
+/opt/alt/php81/usr/bin/php
+/opt/alt/php82/usr/bin/php
+/opt/alt/php83/usr/bin/php
+```
+
+## ¿Cómo añadir un ejecutable al $PATH?
+
+Concretamente, ¿cómo se utilizan todas estas rutas proporcionadas anteriormente? En resumen, puede:
+
+  * utilizar la ruta completa hacia uno de estos ejecutables. Es decir, escribir cada vez
+    `/opt/alt/php82/usr/bin/php` por ejemplo.
+  * añadirlo a su `$PATH`. Esto es lo que permite utilizar `php` en lugar de `/opt/alt/php82/usr/bin/php`
+    por ejemplo
+
+Puede consultar [cómo utilizar el ejecutable nodeJS](/guides/nodejs/utiliser-binaire-nodejs-npm-yarn) para tener
+un ejemplo de integración en el `$PATH`.
+
+El `$PATH` es una variable de entorno que contiene una lista de carpetas, separadas por `:`, en las que se
+encuentran los archivos ejecutables. Modificando el `$PATH` puede añadir carpetas adicionales, para hacer
+accesibles más comandos sin tener que escribir sus rutas completas.
+
+Hay varias maneras de añadir una ruta con prioridad en el `$PATH`.
+
+Puede hacerlo de forma temporal, permanecerá activo en su sesión SSH / Terminal actual, así:
+
+```bash title="Modificación del $PATH"
+# Atención: ¡es la ruta hacia la **carpeta** que contiene el ejecutable lo que hay que indicar!
+# Es decir /opt/alt/php82/usr/bin/
+# Y no /opt/alt/php82/usr/bin/php
+export PATH="/opt/alt/php82/usr/bin/:$PATH"
+php -v
+
+# Lo mismo para los otros comandos, no funciona solo con PHP
+export PATH="/opt/alt/ruby31/bin/:$PATH"
+ruby -v
+
+export PATH="/opt/alt/python311/bin/:$PATH"
+python --version
+
+export PATH="/opt/alt/alt-nodejs20/root/usr/bin/:$PATH"
+node -v
+
+# Es posible añadir varias rutas a la vez en el PATH
+# Para por ejemplo elegir una versión específica de Node Y Python
+# Las rutas deben estar separadas por :
+export PATH="/opt/alt/alt-nodejs20/root/usr/bin/:/opt/alt/python311/bin/:$PATH"
+node -v
+python -v
+```
+
+También puede añadir esta línea en el archivo `.bashrc` que se encuentra en la raíz de su alojamiento. Esto
+se ejecutará en cada inicio de su shell y por lo tanto hará permanente la adición.
+
+```bash title="Modificación persistente del $PATH mediante el .bashrc"
+# .bashrc
+
+# Source global definitions
+if [ -f /etc/bashrc ]; then
+	. /etc/bashrc
+fi
+
+# User specific aliases and functions
+
+# A continuación, la línea a añadir
+export PATH="/opt/alt/alt-nodejs20/root/usr/bin/:$PATH"
+```

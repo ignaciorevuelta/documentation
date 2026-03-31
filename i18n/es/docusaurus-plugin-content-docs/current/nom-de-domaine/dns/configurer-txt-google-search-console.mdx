@@ -1,0 +1,80 @@
+---
+title: ¿Cómo instalar el registro TXT solicitado por Google Search Console?
+sidebar_label: TXT Google Search Console
+description: Cómo crear el registro TXT solicitado durante la activación de Google Search Console
+image: /img/docs/nom-de-domaine/dns/o2switch-console-search-txt-1.png
+tags:
+  - nombre de dominio
+  - zona dns
+---
+# ¿Cómo proceder a la validación TXT solicitada por Google Search Console?
+
+La herramienta Google Search Console le permite obtener más información sobre su sitio web y su posicionamiento.
+
+Cuando activa esta herramienta, Google necesitará **verificar** que usted es el propietario del sitio web.
+Para ello, propone varios métodos de validación y uno de estos métodos de validación consiste en **crear un
+registro de tipo TXT** en su nombre de dominio.
+
+Vamos a ver cómo implementar este registro con la ayuda de la [herramienta Zone
+Editor](/cpanel/domaines/editeur-zone-dns) de cPanel en un [espacio de alojamiento de
+sitio](https://www.o2switch.fr/hebergement-illimite/) o2switch.
+
+El primer paso es solicitar la adición de una nueva propiedad de tipo `Dominio` en Google Search Console y luego
+validar.
+
+La siguiente pantalla muestra el **valor de la entrada DNS a añadir**. Hay que copiar esto, lo necesitaremos más adelante.
+Deje también esta ventana activa, habrá que validar haciendo clic en `Validar` cuando el registro esté
+instalado.
+
+<Image
+    src="/img/docs/nom-de-domaine/dns/o2switch-console-search-txt-1.png"
+    title="Procedimiento de validación para Google Search Console"
+    caption="La entrada DNS a implementar para validar su configuración de Google Search Console"
+    alt="Captura de pantalla de la interfaz de Google Search Console para el paso de validación"
+/>
+
+:::info
+Asegúrese de elegir una validación de tipo dominio y de copiar el valor del registro DNS.
+:::
+
+A continuación, hay que añadir esta entrada DNS de tipo TXT con la ayuda de la [herramienta Zone Editor](/cpanel/domaines/editeur-zone-dns). Hay que:
+
+<Badge text="1" /> Navegar a la [herramienta Zone
+Editor](https://faq.o2switch.fr/hebergement-mutualise/tutoriels-cpanel/editeur-zone-dns-zone-editor). Se encuentra en
+la categoría de dominios en cPanel.
+
+<Badge text="2" /> Hacer clic en `Gestionar` junto al dominio en el que desea añadir este registro. Si
+solo tiene un dominio, este paso no debería ser necesario, la zona DNS se abre automáticamente.
+
+<Badge text="3" /> En la siguiente página, se muestran las entradas de la zona DNS del dominio. Hay que hacer clic en la flecha
+del botón `Añadir un registro` y elegir un registro de `Tipo TXT`.
+
+<Badge text="4" /> Por último, hay que añadir el registro de tipo TXT y validar. Respecto a los valores:
+* El `Nombre` debe corresponder a su nombre de dominio
+* Puede dejar el `TTL` en el valor por defecto
+* Y el `Valor` debe corresponder a lo que le indica Google
+
+<Image
+    src="/img/docs/nom-de-domaine/dns/o2switch-validation-txt-google-console-search.png"
+    title="Creación del registro TXT para Google Search Console"
+    caption="Instalación de la entrada DNS TXT para la validación de Google Search Console desde la herramienta Zone Editor"
+    alt="Captura de pantalla de la herramienta Zone Editor para la implementación de la validación TXT de Google Search Console"
+/>
+
+Por último, después de validar la creación del registro, hay que esperar unos minutos y luego volver a la página
+de confirmación en la **Search Console** y validar haciendo clic en `Validar`.
+
+Si la validación falla, verifique varias cosas:
+  * **espere unos minutos más** y pruebe de nuevo, todas las operaciones DNS tardan un tiempo en implementarse
+  * verifique que no haya un **error en el valor** del registro (error de copiar/pegar, un espacio que
+    se haya añadido en alguna parte por ejemplo)
+  * también puede proceder a una **verificación rápida con una herramienta como [nslookup
+    kloth.net](http://www.kloth.net/services/nslookup-fr.php)**, consultando las entradas de tipo TXT en su nombre de dominio.
+  * puede haber varias entradas TXT, esto no es un problema. Pero la entrada solicitada por Google debe estar presente. Si aún no es visible, es posible que haya que esperar un poco más.
+
+<Image
+    src="/img/docs/nom-de-domaine/dns/o2switch-verification-entree-txt.png"
+    title="Consulta DNS con kloth para verificar que la entrada DNS TXT está correctamente instalada"
+    caption="Se puede hacer una consulta DNS con el sitio de kloth para verificar que la entrada TXT está creada"
+    alt="Captura de pantalla de kloth.net mostrando cómo verificar que la entrada TXT existe"
+/>

@@ -1,0 +1,157 @@
+---
+title: Comment configure le logiciel FTP Filezilla ?
+sidebar_label: Filezilla
+description: This tutorial explains how to configure le logiciel FTP Filezilla sur un web hosting o2switch pour envoyer et récupérer des données
+image: /img/docs/guides/configuration-logiciel/filezilla-gestionnaire-site.png
+tags:
+  - guides
+  - ftp
+---
+
+# Configuration du logiciel FTP Filezilla 
+
+This guide explains how to **configure le logiciel FTP
+[Filezilla](https:`filezilla-project.org/download.php?type=client)** sur l'[hosting plan
+web](https:`www.o2switch.fr/hebergement-illimite/) o2switch. 
+
+Un logiciel FTP comme Filezilla vous permet : 
+  * **d'envoyer des files** sur votre hosting. You can envoyer des folders entiers, avec des milliers de
+    files.
+  * **récupérer des files** présent sur votre hosting, les download sur votre ordinateur. You can
+    récupérer massivement des folders entiers de votre hosting o2switch.
+
+En résumé, you need to utiliser un client FTP comme Filezilla lorsque vous avez besoin d'envoyer/récupérer massivement des
+files sur votre hosting. 
+
+## Présentation vidéo
+
+Dans ce tutorial vidéo, nous voyons **comment configure Filezilla** sur un hosting o2switch.
+
+<YoutubeVideo id='A6buIXBLXko' title="Comment configure Filezilla ?"/>
+
+## Install Filezilla
+
+Commencez par download le logiciel directement depuis le site officiel en suivant ce lien :
+[download Filezilla](https://filezilla-project.org/download.php?type=client). 
+
+Le logiciel est compatible avec Windows, Linux et Mac OS. 
+
+Si vous êtes sur un système linux, préférez le gestionnaire de paquet de votre système. Lancez l'interface graphique de
+gestion de paquet ou l'une de ces lignes de commande en fonction du système que vous utilisez `apt-get install
+filezilla` ou `yum install filezilla`.
+
+
+## Configure Filezilla
+
+First, retrouvez l'email `Bienvenue chez o2switch`. Ce mail contient une rubrique `Accès FTP` qui
+donne toute la configuration. 
+
+<Image
+    src="/img/docs/guides/configuration-logiciel/mail-bienvenue-o2switch.png"
+    title="Le mail Bienvenue chez O2switch donne la configuration FTP"
+    caption="Le mail Bienvenue chez o2switch contient une rubrique FTP avec tous les éléments de configuration"
+    alt="Screenshot du mail Bienvenue chez o2switch"
+/>
+
+Then , lancez le logiciel Filezilla et ouvrez le gestionnaire de sites en allant dans `File` puis `Gestionnaire de
+sites`. 
+
+<Image
+    src="/img/docs/guides/configuration-logiciel/filezilla-gestionnaire-site.png"
+    title="Ouverture du gestionnaire de site Filezilla"
+    caption="Ajout d'une nouvelle connection FTP dans Filezilla avec le gestionnaire de site"
+    alt="Screenshot du logiciel FTP Filezilla montrant l'ouverture du gestionnaire de site"
+/>
+
+Sur la fenêtre suivante, ajoutez un site et configurez-le avec les settings suivants que you can retrouver dans
+l'email `Bienvenue chez o2switch` que vous avez dû recevoir :
+  * **Hôte** : votre domain name *(ou l'adresse `qqch.o2switch.net` précisée dans votre mail de bienvenue si votre
+    domaine n'était pas disponible)*
+  * **Protocole** : FTP
+  * **Chiffrement** : aucun *(si vous en avez besoin, référez-vous au cas particulier plus bas dans cette page)*
+  * **Type d'authentification** : normale
+  * **Identifiant** : votre identifiant cPanel
+  * **Password** : votre password cPanel
+
+<Image
+    src="/img/docs/guides/configuration-logiciel/filezilla-gestionnaire-site.png"
+    title="Settings de configuration FTP pour Filezilla"
+    caption="Configuration du client FTP avec les settings de votre hosting space"
+    alt="Screenshot de la configuration FTP du logiciel Filezilla"
+/>
+
+Click on le bouton `Valider` pour confirmer le tout.
+
+Then, il suffit de sélectionner le site dans la liste de vos sites configurés visible dans le menu de gauche puis de
+click on "connection". 
+
+Si tout se passe bien, vous devriez voir la liste de vos files présents sur votre hosting space dans la partie
+droite du logiciel. 
+
+:::info[En cas d'erreur]
+En cas de problème, des messages d'erreur en rouge apparaîtront dans la partie "log" du logiciel. 
+
+Dans ce cas, revoyez votre configuration et assurez-vous que les login/password sont corrects en vous
+[connectant sur cPanel](/guides/cpanel/comment-se-connecter) par exemple *(les accès étant identiques)*.
+:::
+
+:::info[Connection FTP chiffrée]
+Si vous souhaitez établir une connection FTP chiffrée, alors :
+- ajoutez une exception SSH pour votre adresse IP depuis l'[outil d'autorisation SSH](/cpanel/outils/exception-parefeu)
+  dans cPanel
+- choisissez le protocole `SFTP` à la place de `FTP` dans Filezilla
+- utilisez le port `22` à la place de `21`
+- you need to impérativement utiliser votre identifiant et password cPanel. La connection FTP n'est pas possible sur
+un compte FTP secondaire.
+:::
+
+## Transférer des files
+
+Le logiciel est découpé en plusieurs zones que you can voir sur la capture d'écran suivante :
+  * Une zone de logs qui affiche tout ce que fait le logiciel, cette partie *(illustrée en vert below)* est utile
+    en cas de problème *(connection impossible par exemple)*
+  * Une zone représentant les files présents sur votre ordinateur *(illustrée en bleu sur la capture)*
+  * Une zone pour les files présents côté server, donc sur votre hosting space *(illustrée en violet/rose)*
+  * Une file d'attente qui permet de suivre l'état de votre transfert et voir les transferts qui ont échoués *(partie en
+    Orange sur la capture)*
+
+Pour faire un transfert de données, il suffit de faire des "glisser-déposer" des files :
+  * de la gauche vers la droite pour transférer des files présents sur votre ordinateur sur votre espace
+    d'hosting *(flèche en rouge sur la capture)*
+  * de la droite vers la gauche pour récupérer des files présents sur votre hosting sur votre ordinateur *(non
+    illustré)*
+
+<Image
+    src="/img/docs/guides/configuration-logiciel/filezilla-transfert-complet.png"
+    title="Illustration des différentes zones dans Filezilla"
+    caption="Explications sur les différentes zones dans le logiciel FTP Filezilla"
+    alt="Screenshot annotée du logiciel FTP Filezilla montrant les différentes zones"
+/>
+
+
+Pour publier votre site "principal", you need to envoyer l'ensemble des files constituant votre website dans le
+directory "public_html". 
+
+
+## Cas particuliers
+
+La configuration FTP expliquée précédemment convient pour la plupart des usages et permet d'envoyer des files sur
+votre hosting space pour mettre online votre website.
+
+However, d'autres configurations qui répondent à des besoins plus spécifiques existent. 
+
+You can configure Filezilla pour une connection **SFTP**, pour cela :
+  * vous devez choisir le protocole SFTP sur Filezilla
+  * précisez le port 22
+  * ajoutez une exception SSH avec l'[outil d'autorisation SSH](/cpanel/outils/exception-parefeu)
+  * you need to impérativement utiliser l'identifiant / password de cPanel. Le SFTP n'est pas possible sur des comptes 
+  FTP secondaire
+
+You can configure Filezilla pour une connection **FTPS**, pour cela :
+  * nous devons débloquer votre adresse IP via l'[outil d'autorisation SSH](/cpanel/outils/exception-parefeu) du cPanel,
+    sinon vous ne pourrez que lister vos files *(même procédure que pour la demande d'accès SSH)*
+  * vous devez configure Filezilla pour une connection FTPS explicite
+
+You can configure Filezilla avec des comptes FTP secondaires que vous avez pu créer sur votre compte cPanel. Dans
+ce cas, les configurations restent identiques, à l'exception du login et du password. Une particularité concernant
+le login de connection, ce dernier ressemble à une email address, il est de la forme `qqch@votre-domaine-principal.tld`. 

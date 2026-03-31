@@ -1,0 +1,46 @@
+---
+title: Manage your PostgreSQL databases with phpPgAdmin
+sidebar_label: phpPgAdmin
+description: "The phpPgAdmin tool allows you to work on your PostgreSQL databases: backup, restore, run SQL queries"
+image: /img/docs/tools/php_pg_admin.png
+tags:
+  - cpanel
+  - shared hosting
+  - unique offer
+  - scale'up offer
+  - postgresql
+  - phpPgAdmin
+  - databases
+---
+import ToolCard from '@site/src/components/ToolCard';
+import Image from '@site/src/components/Image';
+import CpanelIcon from '@site/src/components/CpanelIcon';
+import PreviewToolCard from '@site/src/components/PreviewToolCard';
+import YoutubeVideo from "@site/src/components/YoutubeVideo";
+
+The **phpPgAdmin** tool allows you to easily work on your PostgreSQL databases on your
+[hosting plan](https://www.o2switch.fr/hebergement-illimite/), it is the tool you will need to use to:
+  * modify database entries
+  * empty/delete information
+  * perform backups and restore downloaded backups
+  * run specific SQL queries on a database
+
+The tool **cannot be used to create new databases and users**, you need to use
+the [PostgreSQL database](/cpanel/bases-de-donnees/postgresql) tool for that.
+
+It is not possible to access phpPgAdmin other than by connecting through cPanel, there is no direct
+link to the tool.
+
+
+<PreviewToolCard tool='php_pg_admin' />
+
+:::danger
+It is likely that we will **stop offering PostgreSQL databases** (and phpPgAdmin) in the future. For
+several reasons:
+  * these databases are very little used/requested by our clients
+  * the offered version is old (9.6) and we do not have the ability to update it as it depends on cPanel
+  * cPanel does not wish to [offer/maintain a version different from the one provided by the OS used](https://support.cpanel.net/hc/en-us/articles/360052941573-Can-I-upgrade-PostgreSQL-on-my-server)
+  * but most importantly the cPanel editor plans to [remove PostgreSQL support](https://features.cpanel.net/c/63-sunset-support-for-postgresql)
+
+If cPanel removes PostgreSQL support, we will be forced to do the same.
+:::

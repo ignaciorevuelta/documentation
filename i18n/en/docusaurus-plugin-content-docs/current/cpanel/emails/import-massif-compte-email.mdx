@@ -1,0 +1,160 @@
+---
+title: Importation en masse d'email addresses
+sidebar_label: Importation d'adresses
+description: The tool d'importation d'adresses allows you to create rapidement des email accounts à partir d'un fichier CSV contenant la liste des comptes à create.
+image: /img/docs/tools/address_importer.png
+tags:
+  - cpanel
+  - shared hosting
+  - unique offer
+  - scale'up offer
+  - emails
+  - redirecteurs
+---
+import ToolCard from '@site/src/components/ToolCard';
+import Image from '@site/src/components/Image';
+import CpanelIcon from '@site/src/components/CpanelIcon';
+import PreviewToolCard from '@site/src/components/PreviewToolCard';
+import YoutubeVideo from "@site/src/components/YoutubeVideo";
+
+# Importation de email accounts et redirecteurs
+
+L'Outil d'**importation d'adresses** allows you to create des **email addresses** et des **redirections de mails** à partir
+d'un fichier CSV.
+
+Cela est très utile pour create en masse des email addresses et renvois, on your
+[web hosting](https://www.o2switch.fr/hebergement-illimite/), afin pour éviter de le faire manuellement via
+the tool email account.
+
+In summary, c'est the tool à use si vous souhaitez **create des email accounts en masse** et que vous avez la
+possibilité d'obtenir la liste d'adresse à create sous forme d'un fichier tableur.
+
+<PreviewToolCard tool='address_importer' />
+
+## Importation d'email addresses
+
+### Depuis un fichier CSV ou XLS
+
+Le fichier CSV doit être un fichier brut que you can ouvrir avec un éditeur de texte classique (notepad).
+Si vous l'ouvrez avec un éditeur de texte, vous devez voir ce genre de chose :
+
+```csv title="import.csv"
+Email,Password,Quota
+alex@votre-site.fr,1234,10
+joe@votre-site.fr,4567,8
+lea@votre-site.fr,8910,10
+```
+
+Faites donc très warning si vous enregistrez ce fichier avec un logiciel comme Excel, ce dernier a tendance à add
+des entêtes inutiles qui pourront faire planter l'importation.
+
+Here are le format nécessaire pour les colonnes de votre fichier :
+  * **Première ligne**  : contient la définition des colonnes
+  * **Première colonne** : contient l'email address à create
+  * **Deuxième colonne** : le password voulu pour l'email address (facultatif)
+  * **Dernière colonne** : le quota (facultatif)
+  * You can également préciser le domaine dans une colonne si vous le voulez (facultatif)
+
+<Image
+    src="/img/docs/cpanel/emails/cpanel-import-csv.png"
+    title="Exemple de formatage pour l'import CSV"
+    caption="Exemple de format pour l'import CSV"
+    alt="Screenshot d'un tableau avec le format requis pour l'import CSV"
+/>
+
+:::info
+Préférez un fichier CSV à la place d'un fichier XLS. Les fichiers XLS sont plus complexes et contiennent des
+méta-données qui peuvent perturber l'interprétation du fichier.
+:::
+
+### Importation dans cPanel
+
+Pour importer votre liste d'emails, you need to vous rendre sur la home page de the tool **importation d'adresses* puis
+cocher la case pour l'**importation d'email**, choisir votre fichier, faire warning au séparateur
+(by default une virgule dans les fichiers csv) et continuer.
+
+<Image
+    src="/img/docs/cpanel/emails/import-email-csv.png"
+    title="Create des email addresses à partir d'un fichier CSV"
+    caption="Création d'email addresses à partir d'un fichier CSV"
+    alt="Screenshot de l'import d'email address à partir d'un fichier CSV"
+/>
+
+Then, vous avez une confirmation visuelle des adresses trouvées, vérifiez rapidement que les colonnes sont
+bien détectées, choisissez le domaine by default puis click on **Suivant**.
+
+<Image
+    src="/img/docs/cpanel/emails/import-adresse-email-csv.png"
+    title="Deuxième étape de l'import d'email address"
+    caption="Deuxième étape de la création d'email address depuis un fichier CSV"
+    alt="Screenshot de la deuxième étape de création d'email addresses à partir d'un CSV"
+/>
+
+Une dernière confirmation est demandée puis les email addresses sont créées.
+
+<Image
+    src="/img/docs/cpanel/emails/creation-massive-adresse-email.png"
+    title="Confirmation avant la création des comptes"
+    caption="Dernières confirmations avant la création des email accounts"
+    alt="Screenshot de la dernière étape de création de email accounts en masse"
+/>
+
+Les email addresses sont finalement créées, you can avoir un message d'erreur si le password choisi
+est trop faible et ne correspond pas aux normes imposées.
+
+:::info
+Évitez de mettre des caractères accentués ou des virgules dans vos passwords, cela risque de causer des
+problèmes lors du parsage du fichier CSV.
+
+Restez simple dans le choix de vos passwords (caractères alphanumériques) et demandez aux personnes possédant
+les email addresses de changer cela plus tard via le webmail for example.
+:::
+
+## Importation de redirections emails
+
+### Depuis un fichier CSV
+
+Le fichier doit être constitué d'au moins deux colonnes :
+  * **La source** : l'adresse à rediriger
+  * **La destination** : l'adresse à laquelle doivent être transmis les messages
+
+<Image
+    src="/img/docs/cpanel/emails/cpanel-import-redirection-email.png"
+    title="Format du fichier pour l'import de redirection email"
+    caption="Format du fichier CSV pour l'import des redirections emails"
+    alt="Screenshot du format du fichier pour importer des redirections mails massivement"
+/>
+
+### Importation dans cPanel
+
+Pour importer votre liste de redirecteurs de mails, you need to vous rendre sur la home page de the tool
+**importation d'adresses** puis cocher la case pour l'importation de renvois automatiques, choisir votre fichier,
+faire warning au séparateur (by default une virgule dans les fichiers csv) et continuer.
+
+<Image
+    src="/img/docs/cpanel/emails/import-redirection-email.png"
+    title="Create des redirections emails à partir d'un fichier CSV"
+    caption="Création de redirections emails à partir d'un fichier CSV"
+    alt="Screenshot de l'import de redirections emails à partir d'un fichier CSV"
+/>
+
+Then, you need to check que les colonnes sont bien détectées puis poursuivre.
+
+<Image
+    src="/img/docs/cpanel/emails/importation-redirection-mail-csv.png"
+    title="Deuxième étape de l'import de redirection de mail"
+    caption="Deuxième étape de la création de redirecteur mail depuis un fichier CSV"
+    alt="Screenshot de la deuxième étape de redirections emails à partir d'un CSV"
+/>
+
+Enfin, you need to confirmer une dernière fois tous les renvois d'emails détectés et qui vont être générés.
+
+<Image
+    src="/img/docs/cpanel/emails/import-csv-redirecteur-mail.png"
+    title="Confirmation avant la création des redirections mail"
+    caption="Dernières confirmations avant la création des redirecteur"
+    alt="Screenshot de la dernière étape de création des redirecteurs mail en masse"
+/>
+
+Si tout se passe bien, tous les renvois sont créés.
+

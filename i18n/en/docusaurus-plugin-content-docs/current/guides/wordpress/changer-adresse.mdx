@@ -1,0 +1,119 @@
+---
+title: Change the address of a WordPress site at o2switch with WPTiger
+sidebar_label: Change site address
+description: This tutorial explains how to change the address of a WordPress site hosted at o2switch using WPTiger
+image: /img/docs/guides/wordpress/changer-adresse-site-wordpress-wptiger.png
+tags:
+  - guides
+  - wordpress
+  - wptiger
+---
+# How to change the address of a WordPress site?
+
+You may want to change the address of your WordPress site, for example to adopt a new domain name. However, your site already contains content, perhaps years of articles and images, and you don't want to start over from scratch.
+
+This guide explains how to properly change the address of your WordPress site [hosted on your o2switch account](https://www.o2switch.fr/), simply and without too much effort.
+
+The first thing to know is that WordPress **stores many things in the site database** including **the full site address**, hardcoded, in several places.
+
+This means that if you want to properly change your site address, you need to perform a **search/replace** across the entire site database. You must **search for the old site address** and **replace it with the new address**.
+
+This operation is not simple, but fortunately everything is simplified with the [WPTiger tool, the WordPress toolkit](/cpanel/o2switch/wptiger/).
+
+## Register the new domain
+
+The first step is to **register your new domain name**. You can [order a new domain name](https://clients.o2switch.fr/acheter-nom-de-domaine) from your client area.
+
+If you have already done this, you can skip this step.
+
+If your domain is with another provider, make sure to point it to your o2switch hosting by [changing the DNS servers](/nom-de-domaine) to `ns1.o2switch.net` and `ns2.o2switch.net`.
+
+## Configure the domain on the web hosting
+
+Next, you need to **configure the new domain name** on the web hosting and **point it to the folder containing the website files**.
+
+If you don't know **which folder on your hosting** contains your current site, you can find out by following this procedure:
+  - [Connect to your o2switch hosting](/guides/cpanel/comment-se-connecter)
+  - Navigate to [the Configured Domains tool](/cpanel/domaines/configuration-domaine) on your hosting. If your domain is listed in the summary table, you can find the associated folder by looking at the `document root` column
+  - If your domain is not listed in [the Configured Domains tool](/cpanel/domaines/configuration-domaine), do the same check with [the Subdomain tool](/cpanel/domaines/configuration-sous-domaine)
+  - Otherwise, it means it is your main domain and in that case it is the `public_html` folder
+
+The new domain configuration on the hosting is done with the [Configured Domains tool](/cpanel/domaines/configuration-domaine) on cPanel.
+
+<Image
+    src="/img/docs/guides/wordpress/changer-adresse-site-wordpress.png"
+    title="Configure the new domain in the same folder as the old domain"
+    caption="Configure the new domain in the existing site folder"
+    alt="Screenshot of the Configured Domains tool explaining how to configure the new domain at the same location as the old one"
+/>
+
+:::info
+In the screenshot, it may seem a bit odd to point `new-domain.com` to the folder of the old domain still named `old-domain.fr`.
+
+In reality, this doesn't matter at all. If it bothers you, you can rename the folder to match the new domain. The only important thing is that the new domain name must point to the folder containing the WordPress site files.
+:::
+
+## Change the WordPress site address
+
+The next step is to change the WordPress site address. This means searching for all occurrences of the old site address in the database and replacing them with the new address.
+
+To do this, go to the [WPTiger tool](/cpanel/o2switch/wptiger/) located in the `Exclusive Tools` section of cPanel.
+
+Then click on `Manage site` next to the block corresponding to your website on WPTiger.
+
+When you are on the site management page in WPTiger, go to the `Advanced` section then use the `Change site address` form and submit.
+
+You must enter the full site address (with HTTP or HTTPS in front) and be careful not to **add a space at the end** or an **extra `/`** at the end of the address. This is very important.
+
+<Image
+    src="/img/docs/guides/wordpress/changer-adresse-site-wordpress-wptiger.png"
+    title="Change the address of a WordPress site with WPTiger"
+    caption="WPTiger allows you to change the address of a WordPress site very easily"
+    alt="Screenshot of the o2switch WPTiger tool showing how to change a WordPress site address"
+/>
+
+## Add a redirect
+
+Finally, although not mandatory, you can add a redirect with the [cPanel Redirects tool](/cpanel/domaines/redirection-domaine): from the old domain to the new one.
+
+This will prevent your visitors from being confused and is also beneficial for SEO to avoid duplicate content.
+
+<Image
+    src="/img/docs/guides/wordpress/changer-adresse-site-wp-redirection.png"
+    title="Redirect from old domain to new domain"
+    caption="Adding a redirect from the old domain to the new domain to avoid SEO duplicate content"
+    alt="Screenshot of the cPanel Redirect tool explaining how to add a redirect from the old domain to the new one"
+/>
+
+## Change not applied
+
+### Check wp-config.php
+
+If you use a security extension on your site, such as SecuPress, the change may not apply correctly.
+
+In that case, check your site's `wp-config.php` file because some extensions force the URL and prevent the change.
+
+Check if this type of code is present:
+
+```php title="Excerpt from wp-config.php"
+define( 'WP_HOME', 'https://exemple.com' );
+define( 'WP_SITEURL', 'https://exemple.com' );
+```
+
+If you see this type of code, you can modify it by entering the new address of your WordPress site.
+
+### Cache system
+
+On WordPress, there are several cache systems that can be enabled, operating at different layers:
+- HTTP caches that store HTML pages in memory
+- Object caches that store results of heavy operations or SQL queries in memory
+
+Unfortunately, in the case of a site address change, these cache systems can be problematic.
+
+If you have an HTTP cache system (Litespeed, WPRocket, W3 Total cache), make sure to clear the cache from your site's administration. Or you can try manually deleting the `wp-content/cache` folder if it exists.
+
+If you have an object cache system using Redis, Memcached or APCu, you need to clear it as well. You should be able to do this from the site's administration.
+
+For Redis and Memcache, you can also clear the cache directly from your cPanel, in the tool management there is a `Purge` option:
+- [Memcached Purge at o2switch](/cpanel/o2switch/memcached#gestion-de-linstance-memcached)
+- [Redis Purge at o2switch](/cpanel/o2switch/redis#gestion-de-linstance-redis)

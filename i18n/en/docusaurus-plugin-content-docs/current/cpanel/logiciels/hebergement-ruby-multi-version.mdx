@@ -1,0 +1,384 @@
+---
+title: Déployer une application Ruby / ROR sur un hosting o2switch
+sidebar_label: Ruby
+description: The tool Setup Ruby App allows you to create un environnement virtuel Ruby et allows you to déployer une application web Ruby ou Ruby On Rails
+image: /img/docs/tools/lverubysel.png
+tags:
+  - cpanel
+  - shared hosting
+  - unique offer
+  - scale'up offer
+  - ruby
+  - ruby on rails
+---
+
+# Déployer une application Ruby sur un o2switch hosting
+
+The tool **Setup Ruby App** allows you to create un **environnement Ruby** on your hosting afin de **mettre en ligne
+une application web conçu avec Ruby** (ou Ruby on Rails - RoR). The tool allows you to :
+  * **Choisir la version de Ruby** qui sera utilisée dans le projet. \
+À cet instant les versions suivantes de Ruby sont proposées : *1.8, 1.9, 2.0, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 3.0, 3.1* (mis à jour le 10/2024)
+  * The tool va également faire le lien entre votre application Ruby/RoR et un domain name de votre hosting. En arrière-plan [Phusion Passenger](https://www.phusionpassenger.com/docs/tutorials/what_is_passenger/) est utilisé pour faire ce lien.
+  * You can également manage/installer vos dépendances avec the tool **gem** (**bundler** est également installable et utilisable)
+  * Un **environnement virtuel Ruby** sera créé par the tool. Une commande spéciale est donné par the tool afin de travailler dans cet environnement virtuel lorsque vous travaillez en SSH for example.
+
+In summary, c'est the tool à use si vous souhaitez **installer une application web ruby** on your
+[offre d'web hosting](https://www.o2switch.fr/hebergement-illimite/) o2switch. L'offre o2switch supporte également
+d'autres [langages comme PHP, Python et NodeJS](/guides/langages-supportes-php-node-ruby-python).
+
+<PreviewToolCard tool='lverubysel' />
+
+## Découverte de the tool Setup Ruby App
+
+The tool est assez simple, il ne contient qu'une seule page découpée en deux parties :
+  * une partie allowing to **create une nouvelle application Ruby** (1 à 4 dans la capture)
+  * l'autre partie allows you to **lister et manage les applications Ruby** qui sont déjà déployées (5 à 11 dans la capture)
+
+La home page de the tool contient ces deux parties.
+
+<Image
+    src="/img/docs/cpanel/logiciels/ruby-accueil.png"
+    alt="Installer une application Ruby/RoR sur un o2switch hosting"
+    caption="Home page de the tool de création et de gestion d'une application Ruby"
+    title="Screenshot de the tool Setup Ruby App permettant d'installer une application ruby chez o2switch" />
+
+The tool contient plusieurs éléments.
+
+<span className="badge badge--danger">1</span>  **Ruby Version** permet de **choisir la version de Ruby** à utiliser
+lors de la création d'un nouveau projet Ruby.
+
+À cet instant les versions *1.8, 1.9, 2.0, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 3.0, 3.1 de Ruby sont proposées.*
+(mis à jour le 10/2024)
+
+<span className="badge badge--danger">2</span>  **App Directory** correspond au **répertoire dans lequel va se trouver
+les fichiers sources de l'application Ruby**.
+
+Généralement, il s'agit d'un dossier qui se situe à la racine de l'hosting (recommandé). À ne pas confondre avec le
+dossier qui est associé au domain name (cf. la note plus bas dans cet article)
+
+<span className="badge badge--danger">3</span>  **App Domain/URI** permet de choisir sur quel nom de domaine va être
+déployée l'application et si cela sera publié dans un sous dossier
+
+<span className="badge badge--danger">4</span>  **Setup** est le bouton de confirmation permettant de lancer la création
+du nouveau projet
+
+<span className="badge badge--danger">5</span>  **App Directory** situé dans la partie des applications déjà installées
+indique dans quel dossier de l'hosting se trouvent les fichiers sources de l'application en place.
+
+Il est recommandé de ne pas modify ce dossier une fois l'application créée, c'est mieux de delete/recreate
+l'application.
+
+<span className="badge badge--danger">6</span>  **App URI** dans la partie des applications installées indique sous quel
+domaine/URL répond l'application
+
+<span className="badge badge--danger">7</span>  **Ruby Version** dans la partie des applications installées permet de
+changer la version de Ruby d'un projet existant
+
+<span className="badge badge--danger">8</span>  **Modules** permet de lister et d'installer les dépendances **gems** de
+l'application. Pour une installation de dépendance, on recommande plutôt de faire cela en
+[SSH](/guides/webmastering/connexion-ssh) ou avec l'[outil Terminal](/cpanel/outils-avances/terminal-ssh-web) c'est
+plus pratique.
+
+<span className="badge badge--danger">9</span>  **Execute command** permet de lancer une commande dans votre
+environnement Ruby, utile pour dépanner si vous ne souhaitez pas travailler en [SSH](/guides/webmastering/connexion-ssh)
+ou avec l'[outil Terminal](/cpanel/outils-avances/terminal-ssh-web)
+
+<span className="badge badge--danger">10</span>  **Command for entering to virutal environnement** est la commande à
+lancer lorsque vous travaillez SSH ou avecthe tool Terminal pour **entrer dans votre environnement virtuel Ruby** et
+travailler on your projet
+
+<span className="badge badge--danger">11</span>  **Update**, **Reset**, **Restart**, **Remove** permet de gérer
+l'application en la mettant à jour, en remettant les réglages by default, en relançant l'application ou en la supprimant
+totalement
+
+:::info App Directory et racine du document du nom de domaine
+Il ne faut pas confondre le **App Directory**, qui est le répertoire dans lequel se trouve les fichiers sources de votre
+application et la **racine du document** du domain name qui est le dossier dans lequel pointe votre domain name.
+
+Exemple : les fichiers sources de votre application vont se trouver dans le dossier **/monAppRuby** et votre nom de
+domaine va pointer dans **/domaine.tld**. Il n'y aura pas grand-chose dans le dossier **/domaine.tld** et c'est normal.
+
+C'est the tool **Setup Ruby App** qui fait le lien entre ces deux dossiers. We recommend à ce que ces deux dossiers
+restent séparés.
+:::
+
+:::info SSH et Terminal
+Lorsque vous travaillez [SSH](/guides/webmastering/connexion-ssh) ou avec
+l'[outil Terminal](/cpanel/outils-avances/terminal-ssh-web), you need to absolument commencer par lancer la commande qui est
+donnée dans la partie **Command for entering to virutal environnement**. C'est très important.
+
+Si vous ne faites pas cela, vous n'allez pas travailler dans votre environnement Ruby virtuel, donc vous n'aurez pas
+accès à la version de Ruby que vous avez choisie, ni aux dépendances que vous avez pu installer !
+:::
+
+## Exemple de déploiement : Redmine
+
+Afin de prendre un exemple concret de déploiement d'application Ruby, nous allons voir how to installer l'application
+de gestion de projet [Redmine](https://www.redmine.org/) sur un web hosting o2switch.
+
+C'est une application Ruby complète et reconnue, ça allows you to voir l'installation d'une application réelle.
+
+Pour cela, nous allons suivre la [procédure d'installation générique](https://www.redmine.org/projects/redmine/wiki/RedmineInstall).
+In summary, nous allons :
+  1. Create un projet Ruby vide pour commencer, afin d'avoir accès à un environnement Ruby
+  2. Nous allons récupérer les sources de l'application et les mettre dans le dossier du projet, puis create/configure
+la database.
+  3. Then, il faudra installer les dépendances de l'application, nous allons faire cela en ligne de commande, car
+c'est bien plus pratique.
+  4. Après, il faudra lancer quelques commandes allowing to remplir la database de Redmine avec des données et
+faire 2-3 configurations.
+  5. Enfin, il ne restera plus qu'a relancer l'application dans the tool **Setup Ruby App**
+
+### Accès aux compilateurs
+
+Si cela n'est pas déjà fait, you need to contacter le support o2switch pour demander le **déblocage des accès aux
+compilateurs**.
+
+Si vous ne faites pas cela, vous allez avoir une erreur lors de l'installation des dépendances de Redmine, l'étape avec
+`bundler`. Un message d'erreur indiquera que `gcc` n'est pas accessible.
+
+By default, l'accès aux compilateurs est bloqués sur les hostings, pour des raisons de security et parce qu'il
+s'agit d'une feature avancée, rarement demandée. Il suffit de contacter le support pour demander le déblocage.
+
+### Création de l'environnement Ruby
+
+En premier, nous allons create un projet Ruby afin que the tool **Setup Ruby App** génère un **environnement Ruby Virtuel**.
+
+<Image
+    src="/img/docs/cpanel/logiciels/ruby-redmine-creation-environnement.png"
+    alt="Screenshot de the tool Setup Ruby App montrant la création d'un environnement virtuel Ruby"
+    caption="Création d'un environnement virtuel Ruby pour installer Redmine sur l'o2switch hosting"
+    title="Création d'un environnement virtuel ruby" />
+
+Il n'y a pas grand-chose à renseigner :
+<span className="badge badge--danger">1</span> **Ruby Version** : la version de Ruby sélectionnée. Nous choisissons
+la version 3.11 de Ruby car elle est actuellement supportée par Redmine.
+
+Cela n'est pas gravé dans le marbre, you need to regarder la [grille de compatibilité](https://www.redmine.org/projects/redmine/wiki/RedmineInstall#Ruby-interpreter-and-supported-databases)
+de Redmine, il est probable que cela évolue à l'avenir.
+
+<span className="badge badge--danger">2</span> **App Directory** : le dossier dans lequel se trouveront les fichiers de
+Redmine. On respecte les recommandations et on créé un dossier à la racine de l'hosting, dossier qui est différent
+du dossier dans lequel pointe le domain name.
+
+<span className="badge badge--danger">3</span> **App Domain** : le nom de domaine sur lequel l'application Redmine
+répondra. On choisi le [subdomain](/cpanel/domaines/configuration-sous-domaine) que l'on a créé pour ce projet
+
+Une fois que le projet est créé, deux choses :
+  * By default, the tool met en place un **Hello World** donc si vous naviguez sur le domaine, un
+**Its Work** s'displaya avec la version de Ruby. Cela génère aussi quelques fichiers dans le dossier **App Directory**
+et notamment le code qui sert à display ce **It works**.
+  * Mais surtout, on peut se connecter en SSH et use la commande **source** fourni par the tool pour
+**entrer dans l'environnement Ruby**
+
+### Récupération des fichiers de Redmine
+
+Étape suivante, on se connecte en [SSH](/guides/webmastering/connexion-ssh) (ou avec
+l'[outil Terminal](/cpanel/outils-avances/terminal-ssh-web)) puis on lance la commande `source` permettant d'entrer
+dans l'environnement Ruby.
+
+<Image
+    src="/img/docs/cpanel/logiciels/ruby-redmine-commande-source.png"
+    alt="Screenshot de the tool Setup Ruby App montrant la commande source pour entrer dans l'environnement virtuel Ruby"
+    caption="La commande `source` allows you to travailler dans l'environnement virtuel ruby"
+    title="Commande permettant d'entrer dans l'environnement Ruby" />
+
+Après avoir lancé la commande, on constate que le **prompt SSH** change. C'est à cela que l'on reconnaît que l'on est
+bien **dans l'environnement virtuel**.
+
+<Image
+    src="/img/docs/cpanel/logiciels/ruby-redmine-prompt-ssh.png"
+    alt="Screenshot du terminal SSH montrant que le prompt SSH change après avoir lancé la commande source"
+    caption="Le prompt SSH change après avoir lancé la commande `source`"
+    title="Le prompt SSH change lorsqu'on se trouve dans l'environnement Ruby" />
+
+Then, on peut lancer nos commandes SSH pour récupérer les sources de l'application et le mettre dans le bon dossier
+de l'hosting.
+
+```bash title="Téléchargement des fichiers source de Redmine"
+# On se place à la racine de l'hébergement
+cd
+
+# On télécharge les sources
+# Prenez une version récente sur
+# https://www.redmine.org/projects/redmine/wiki/Download
+wget -q https://www.redmine.org/releases/redmine-5.1.3.tar.gz
+
+# On extrait les sources
+tar -xf redmine-?.?.?.tar.gz
+
+# On supprime le dossier de l'application créé par cPanel
+# Ce n'est qu'un Hello World à ce stade
+rm -fr app-redmine
+
+# Et on met Redmine à la place
+mv redmine-?.?.? app-redmine
+
+# On supprime l'archive, elle n'est plus utile
+rm -f redmine-?.?.?.tar.gz
+
+# On entre dans le dossier de l'application
+cd app-redmine
+
+# On copie le fichier de configuration d'exemple pour la base de données
+cp -a config/database.yml.example config/database.yml
+
+# On va également mettre à jour le fichier de configuration
+vi config/database.yml
+```
+
+<Image
+    src="/img/docs/cpanel/logiciels/ruby-redmine-telechargement-source.png"
+    alt="Screenshot des commandes à lancer pour télécharger les fichiers de Redmine"
+    caption="Les commandes à lancer pour télécharger les fichiers de Redmine sur l'hosting"
+    title="Téléchargement des fichiers de Redmine" />
+
+Pour les modifications à apporter dans le fichier de configuration `config/database.yml`, you need to modify
+l'environnement de `production` pour use une database sqlite.
+
+```yaml title="Modification à apporter dans config/database.yml"
+production:
+  adapter: sqlite3
+  database: db/redmine.sqlite3
+```
+
+<Image
+    src="/img/docs/cpanel/logiciels/ruby-redmine-database-config.png"
+    alt="Screenshot des modifications à apporter dans le fichier de configuration de redmine"
+    caption="Les modifications à apporter dans le fichier de configuration database.yml de Redmine"
+    title="Modification du fichier database.yml" />
+
+:::info Espace dans les fichiers yaml
+Les espaces sont très importants dans les fichiers `.yaml`. Faites très warning au nombres d'espaces que vous
+ajoutez devant les lignes de configurations et n'utilisez pas de tabulations.
+
+Les lignes `adapter` et `database` sont préfixés de deux espaces.
+:::
+
+### Installation des dépendances
+
+Then, on suit le guide d'installation de Redmine et on installe les dépendances de l'application.
+
+```bash title="Installation des dépendances de Redmine
+# On installe Bundler qui est nécessaire à l'installation de toutes les dépendances de Redmine
+gem install bundler
+
+# Puis les dépendances
+bundle install --without development test
+```
+
+<Image
+    src="/img/docs/cpanel/logiciels/ruby-redmine-installation-dependances.png"
+    alt="Screenshot des commandes à lancer pour installer les dépendances avec bundler"
+    caption="Les commandes à lancer pour installer les dépendances de Redmine"
+    title="Installation des dépendances pour Redmine" />
+
+### Configuration et mise en place des données
+
+Maintenant, you need to que Redmine remplisse la database à commencer par les tables et le schéma de la base de
+données (migration) puis il faudra également installer quelques données d'exemples pour que Redmine ne soit pas vide.
+You need to aussi faire quelques configurations comme la génération de clés secrètes.
+
+```bash title="Configuration de Redmine et import des données de test"
+# Génération de clés secrètes
+bundle exec rake generate_secret_token
+
+# Création du schéma de la base de données
+RAILS_ENV=production bundle exec rake db:migrate
+
+# Chargement des données par défaut
+# Répondez "fr" à la question de sélection du langage
+RAILS_ENV=production bundle exec rake redmine:load_default_data
+
+# Création de dossiers
+mkdir -p tmp tmp/pdf public/plugin_assets
+
+# A présent, il ne reste plus qu'à éditer le fichier .htaccess  qui se trouve
+# à la racine du site internet afin d'indiquer que l'application doit
+# être lancée en mode de production, sinon cela va générer une erreur au lancement
+echo 'PassengerAppEnv production' >> $HOME/redmine.o2tuto.fr/.htaccess
+```
+
+<Image
+    src="/img/docs/cpanel/logiciels/ruby-redmine-migration.png"
+    alt="Screenshot des commandes pour finaliser l'installation de Redmine"
+    caption="Les commandes à lancer pour finaliser l'installation de Redmine"
+    title="Finalisation de l'installation de Redmine" />
+
+### Lancement de l'application
+
+Il ne reste plus qu'à retourner dans the tool **Setup Ruby App** puis à faire un **Restart** de l'application.
+
+<Image
+    src="/img/docs/cpanel/logiciels/ruby-redmine-restart.png"
+    alt="Screenshot de the tool Setup Ruby App pour lancer Redmine"
+    caption="Lancement de l'application Redmine"
+    title="Lancement de l'application Redmine sur un o2switch hosting" />
+
+On peut se connecter avec les accès by default : **admin** / **admin**, on sera invité à changer de password.
+
+<Image
+    src="/img/docs/cpanel/logiciels/ruby-redmine-o2switch.png"
+    alt="Screenshot de l'administration de Redmine"
+    caption="L'espace d'administration de Redmine"
+    title="Administration de Redmine" />
+
+
+## Usages avancés
+
+### Environnement
+
+Il est possible d'indiquer à l'application web (`RAILS_ENV`) qu'elle est en mode de `production` ou de `développement`
+en ajoutant la ligne suivante dans le .htaccess à la racine du domain name :
+
+```apacheconf title=".htaccess"
+# Valeurs possibles : production, developpement
+PassengerAppEnv production
+```
+
+### Mode debug
+
+En cas d'erreurs, la page qui s'affiche dans le navigateur ne contient pas d'informations.
+
+Il est possible d'enable un mode d'erreur "friendly" en éditant le fichier `.htaccess` qui se trouve à la racine du
+domain name :
+
+```apacheconf title=".htaccess"
+PassengerAppEnv development
+PassengerFriendlyErrorPages on
+```
+
+Les erreurs sont également loguées dans the tool [the tool erreurs](/cpanel/mesures/erreurs-apache) de cPanel.
+
+
+### Déploiement en CLI
+
+It is possible to déployer intégralement une application Ruby en ligne de commande. Cela dépasse le cadre de cette
+documentation, mais you can use la commande `cloudlinux-selector` qui est [documentée ici](https://docs.cloudlinux.com/command-line_tools/#python-selector).
+
+Cela peut être utilisé lors d'un déploiement automatique, via GIT for example.
+
+### Chemins vers les différentes versions de Ruby
+
+Plusieurs versions de Ruby sont installées, il est parfois nécessaire de connaitre le chemin vers les différentes
+versions des fichiers exécutables Ruby, notamment lorsque Ruby est utilisée comme une commande CLI, indépendante d'un
+projet web complet Ruby.
+
+Pour un exemple d'utilisation, voir le [How to modify le $PATH ?](/guides/langages-supportes-php-node-ruby-python).
+
+```apacheconf title="Chemin vers les exécutables de Ruby"
+# Dans le dossier de ruby se trouvent d'autres exécutables comme :
+# bundle, bundler, erc, gem, rake, rdoc
+/opt/alt/ruby18/bin/ruby
+/opt/alt/ruby19/bin/ruby
+/opt/alt/ruby20/bin/ruby
+/opt/alt/ruby21/bin/ruby
+/opt/alt/ruby22/bin/ruby
+/opt/alt/ruby23/bin/ruby
+/opt/alt/ruby24/bin/ruby
+/opt/alt/ruby25/bin/ruby
+/opt/alt/ruby26/bin/ruby
+/opt/alt/ruby27/bin/ruby
+/opt/alt/ruby30/bin/ruby
+/opt/alt/ruby31/bin/ruby
+```

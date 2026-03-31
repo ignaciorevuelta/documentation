@@ -1,0 +1,632 @@
+---
+title: Mover un sitio web de un alojamiento a otro
+sidebar_label: Mover un sitio
+description: Este tutorial explica cómo mover un sitio web de un alojamiento o2switch hacia otro alojamiento
+image: /img/docs/guides/migrations/migration-configuration-ftp-o2switch.png
+toc_min_heading_level: 2
+toc_max_heading_level: 4
+tags:
+  - guides
+  - migration
+---
+# ¿Cómo mover un sitio de un alojamiento o2switch a otro?
+
+Este tutorial explica cómo **migrar un sitio web** de un alojamiento o2switch a otro alojamiento o2switch.
+
+Este procedimiento es útil en varios casos:
+- Tiene muchos sitios en un alojamiento y desea **transferir** una parte de los sitios hacia otro
+  alojamiento para aligerar la primera cuenta.
+- Desea aprovechar el [sistema de subcuentas Lunes](/cpanel/o2switch/univers-web-sous-comptes) para mejorar
+  la seguridad y el aislamiento de sus sitios. Desea por tanto **mover sitios hacia subcuentas**.
+- Es un webmaster y aloja los sitios de sus clientes en un alojamiento a su nombre. Uno de sus clientes
+  pide ser independiente y ha contratado una cuenta a su nombre. Desea **mover su sitio** hacia su
+  alojamiento.
+
+En resumen, hay varias razones válidas para querer **mover un sitio web** de un alojamiento hacia otro
+alojamiento.
+
+Existen varios métodos para **mover un sitio web**. Estos métodos dependen también del tipo de sitio a migrar.
+En este tutorial, vamos a ver dos métodos diferentes:
+- El método manual de la **transferencia en FTP o Rsync**. Es el método que funciona para todo tipo de sitio, pero
+  también es el más largo y tedioso.
+- Para los sitios WordPress, vamos a ver cómo **transferir un sitio con Duplicator**. Este método solo funciona
+  para los sitios WordPress (de tamaño pequeño o mediano), pero es mucho más rápido y sencillo.
+
+## Requisitos previos antes de empezar
+
+Antes de empezar, tenga a mano los accesos cPanel para sus dos alojamientos. Puede encontrar esta información
+en los correos `Bienvenue chez o2switch` que se envían durante la apertura de las cuentas de alojamiento.
+
+<Image
+    src="/img/docs/guides/cpanel/mail-bienvenue-o2switch.png"
+    title="El correo Bienvenido a o2switch con los códigos para cPanel"
+    caption="El correo Bienvenido a o2switch contiene todos los códigos de acceso para cPanel"
+    alt="Captura de pantalla del correo Bienvenido a o2switch"
+/>
+
+Si ha [creado una subcuenta de alojamiento (llamada una Luna)](/cpanel/o2switch/univers-web-sous-comptes),
+debería tener ya la contraseña ya que usted la eligió.
+
+## Mover un sitio de alojamiento a otro manualmente
+
+Para mover un sitio web de un alojamiento a otro alojamiento, hay varios pasos:
+
+<Badge text="1" /> En primer lugar, hay que **recuperar los archivos del sitio web** para **copiarlos** del
+primer alojamiento al segundo alojamiento. Existen varios métodos para ello:
+- **En FTP**: es el método más simple, pero también el más largo. En FTP, hay que primero recuperar los
+  archivos en su ordenador, y luego retransferirlos de su ordenador al segundo alojamiento. Hay por tanto una
+  doble transferencia de datos, y su ordenador sirve de intermediario. Está potencialmente limitado por la velocidad
+  de su conexión a internet.
+- **De servidor a servidor en SSH**: este método es más complejo ya que requiere conectarse en SSH al
+  alojamiento y lanzar líneas de comandos. Sin embargo, es **mucho más rápido** ya que la transferencia de
+  datos se hace de servidor a servidor, sin necesidad de un intermediario. Además, generalmente es más
+  fiable.
+
+<Badge text="2" /> Luego, hay que hacer lo mismo con la base de datos que utiliza el sitio web. Hay que
+**exportar la base de datos** de la primera cuenta de alojamiento para recrearla, y luego **importarla** en la segunda
+cuenta.
+
+<Badge text="3" /> El siguiente paso consiste en **reconfigurar el sitio web**. El archivo de configuración del sitio
+web deberá ser actualizado, especialmente para configurar el acceso a su nueva base de datos.
+
+<Badge text="4" /> Finalmente, hay que **reconfigurar el nombre de dominio**. Esto implica eliminar el dominio de la primera
+cuenta de alojamiento, y luego reconfigurarlo en la segunda cuenta. Es en este momento cuando el sitio web apuntará
+hacia la nueva cuenta.
+
+
+### Copiar los archivos del sitio
+
+Antes de empezar a copiar los archivos del sitio, hay que **identificar dónde se encuentran los archivos del sitio** en su
+alojamiento. Para ello, puede navegar a la [herramienta Dominios Configurados](/cpanel/domaines/configuration-domaine).
+
+En esta herramienta, navegue en la tabla resumen y luego use la barra de búsqueda para buscar su nombre de
+dominio. Si tiene un resultado, anote la `Raíz del documento`.
+
+<Image
+    src="/img/docs/guides/migrations/identifier-dossier-domaine.png"
+    title="Identificar en qué carpeta del alojamiento está configurado un nombre de dominio"
+    caption="Encontrar en qué carpeta del alojamiento está configurado un nombre de dominio"
+    alt="Captura de pantalla de la herramienta dominios configurados para encontrar la carpeta vinculada a un dominio"
+/>
+
+Si no tiene resultado, siga el mismo procedimiento pero con la [herramienta
+subdominio](/cpanel/domaines/configuration-sous-domaine). Y si sigue sin tener resultado, es probable
+que su sitio se encuentre en `public_html`.
+
+Luego, para copiar los archivos del sitio de la primera cuenta de alojamiento a la segunda, tiene la opción entre dos
+métodos:
+
+<Badge text="A" /> **En FTP**. Es el método más simple, pero también es largo y tedioso. Requiere
+descargar los datos en su ordenador para reenviarlos al otro alojamiento. Está por tanto
+limitado por la velocidad de su conexión a internet.
+
+<Badge text="B" /> **En SSH**, de servidor a servidor. Es el método más rápido, pero es un poco más
+complicado ya que requiere conectarse en SSH al alojamiento y lanzar comandos *(los comandos serán
+proporcionados)*.
+
+
+#### Método A: Copiar los archivos del sitio en FTP
+
+Antes de empezar, le recomendamos leer el tutorial sobre la [configuración del software FTP
+Filezilla](/guides/configuration-logiciel/filezilla). Este tutorial será más exhaustivo que lo que se explicará aquí.
+
+Lance Filezilla y luego haga clic en `Archivo` y luego `Gestor de sitios`. Añada un nuevo sitio que corresponda al
+**alojamiento de origen**. Luego repita el procedimiento pero con el **alojamiento de destino** esta vez.
+
+Ayúdese de la información contenida en el correo `Bienvenue chez o2switch`. Como recordatorio, hay que usar los siguientes ajustes:
+- `Protocolo`: FTP
+- `Host`: la dirección con formato `algo.o2switch.net` que se comunica en el correo o que puede encontrar desde su espacio
+  de cliente en los detalles de la prestación de alojamiento
+- `Cifrado`: conexión FTP simple. Si desea usar un método diferente, consulte el [tutorial sobre
+  Filezilla](/guides/configuration-logiciel/filezilla)
+- `Tipo de autenticación`: normal
+- `Usuario`: su identificador cPanel
+- `Contraseña`: la contraseña de cPanel
+
+<Image
+    src="/img/docs/guides/migrations/migration-configuration-ftp-o2switch.png"
+    title="Configuración FTP Filezilla"
+    caption="Configuración FTP del alojamiento de origen y destino en Filezilla"
+    alt="Captura de pantalla de la ventana de configuración de Filezilla para o2switch"
+/>
+
+Conéctese al alojamiento de origen, es decir el alojamiento que contiene los datos del sitio a recuperar.
+
+Luego, navegue a la carpeta del sitio a transferir con Filezilla y descargue los datos con un
+arrastrar y soltar hacia una carpeta de su ordenador.
+
+<Image
+    src="/img/docs/guides/migrations/o2switch-filezilla-recuperer-fichiers.png"
+    title="Descarga de los datos hacia su ordenador"
+    caption="Descarga de los archivos del sitio hacia su ordenador con Filezilla"
+    alt="Captura de pantalla de Filezilla para la recuperación de los datos de un sitio o2switch"
+/>
+
+Cuando haya recuperado todos los datos, hay que hacer lo mismo pero en sentido contrario para enviar los
+archivos al alojamiento de destino. Conéctese al alojamiento de destino con Filezilla y luego:
+- En el alojamiento de destino, cree una carpeta que tendrá el mismo nombre que el sitio web. No use espacios,
+  nombre la carpeta usando el nombre de dominio del sitio.
+- Transfiera los datos del sitio a esta carpeta con un arrastrar y soltar en Filezilla.
+
+<Image
+    src="/img/docs/guides/migrations/o2switch-filezilla-envoyer-fichiers.png"
+    title="Envío de los archivos hacia el alojamiento de destino con Filezilla"
+    caption="Transferencia de los archivos hacia el alojamiento de destino con Filezilla"
+    alt="Captura de pantalla de Filezilla para el envío de los datos hacia el alojamiento de destino"
+/>
+
+Los archivos están transferidos, ahora puede pasar al siguiente paso para recuperar y reimportar la base de
+datos.
+
+#### Método B: Copiar los archivos del sitio de servidor a servidor con SSH
+
+Puede transferir los datos **de servidor a servidor en SSH**. La transferencia de archivos con este método es
+mucho más rápida y fiable.
+
+[Conéctese al cPanel](/guides/cpanel/comment-se-connecter) de su alojamiento de origen, y luego navegue a
+la herramienta Terminal. La [herramienta Terminal](/cpanel/outils-avances/terminal-ssh-web) permite acceder a su alojamiento en
+SSH desde su navegador web, esto le evita tener que descargar y [configurar un cliente SSH como
+PuTTy](/guides/webmastering/connexion-ssh).
+
+En SSH, navegue hasta la carpeta que contiene los archivos de su sitio y deténgase un nivel antes. Para
+navegar en las carpetas de su alojamiento en línea de comandos, o listar sus archivos, puede usar los
+siguientes comandos:
+
+
+```bash
+# El comando "ls" permite listar los archivos
+ls
+# El comando "cd" permite navegar a una carpeta
+# El comando "cd miCarpeta" permite entrar en la carpeta "miCarpeta"
+cd monDossier
+# El comando "cd .." permite volver atrás
+cd ..
+# El comando "pwd" muestra la carpeta en la que se encuentra actualmente
+pwd
+```
+
+<Image
+    src="/img/docs/guides/migrations/o2switch-navigation-ssh-simple.png"
+    title="Ejemplo de navegación en las carpetas en SSH"
+    caption="Ejemplo de uso de los comandos ls, cd y pwd. Hay que navegar a la carpeta padre de la carpeta del sitio web"
+    alt="Captura de pantalla de la herramienta Terminal en cPanel con un ejemplo de manipulación SSH"
+/>
+
+Para transferir el contenido del sitio web del alojamiento de origen al alojamiento de destino, hay que usar
+el comando `rsync`.
+
+Ejemplo de comando a lanzar:
+
+
+```bash
+# Al lanzar el comando "ls", la carpeta a transferir (aquí public_html) debe mostrarse
+ls
+
+# El comando para transferir los datos
+rsync -av public_html/ o2tuto@greek.o2switch.net:/home/o2tuto/tutoriel-o2switch.fr
+```
+
+Algunas explicaciones sobre el comando anterior:
+  * `rsync`: el comando que permite transferir datos de un origen a un destino.
+  * `public_html/`: la carpeta en el alojamiento de origen a transferir. La `/` es importante. Indica que hay que
+    transferir el contenido de la carpeta, pero no recrear una carpeta `public_html` en el destino.
+  * `-av`: opciones que permiten conservar los permisos y fechas de los archivos y activar el modo verboso.
+  * `o2tuto@greek.o2switch.net`: el identificador del alojamiento remoto, seguido de un `@`, seguido del nombre del servidor
+    remoto.
+  * `/home/o2tuto/tutoriel-o2switch.fr`: la ruta hacia la que transferir los datos en el servidor remoto. Note
+    bien `/home` seguido de `/suIdentificadorCpanel` seguido de `/el-nombre-del-sitio.fr`.
+
+<Image
+    src="/img/docs/guides/migrations/explication-rsync-ssh.png"
+    title="Explicación del comando Rsync para transferir los datos de un alojamiento a otro"
+    caption="Explicación del comando Rsync para transferir una carpeta de un alojamiento a otro"
+    alt="Esquema anotado del comando Rsync de transferencia de datos"
+/>
+
+Después de lanzar el comando, habrá que responder a dos preguntas:
+  * Si es la primera vez que se conecta al servidor remoto, la herramienta le pedirá validar la firma
+    del servidor; basta con responder `yes`.
+  * Luego, habrá que introducir la contraseña de su alojamiento de destino para autenticarse.
+
+Después de introducir su contraseña, la herramienta comenzará a transferir los archivos. La lista de archivos transferidos
+se mostrará en el terminal SSH.
+
+Hay que dejar que el comando se ejecute hasta que termine.
+
+<Image
+    src="/img/docs/guides/migrations/o2switch-transfert-rsync.png"
+    title="Lanzamiento del comando Rsync para transferir los datos"
+    caption="Lanzamiento del comando Rsync para transferir la carpeta public_html hacia el alojamiento de destino"
+    alt="Captura de pantalla de la herramienta Terminal con el comando Rsync de transferencia de datos"
+/>
+
+Si el comando se interrumpe, por una razón X o Y, entonces puede simplemente relanzarlo, retomará la
+transferencia: es la ventaja de Rsync, es capaz de retomar una transferencia fallida.
+
+Puede pasar al siguiente paso para copiar los datos.
+
+### Copiar la base de datos
+Es probable que su sitio web utilice una base de datos. Esta base de datos debe ser copiada. Para ello,
+hay que:
+  - encontrar el nombre de la base de datos que utiliza el sitio web;
+  - exportar una copia de esta base de datos, hacer una copia de seguridad;
+  - recrear una base de datos así como un usuario MySQL en el alojamiento de destino;
+  - reimportar la base de datos en el destino.
+
+#### Identificar el nombre de la base de datos
+
+El primer paso es **identificar el nombre de la base de datos** que utiliza el sitio web, ya que habrá
+que hacer una copia de ella.
+
+Para ello, hay que abrir el archivo de configuración del sitio web, con una herramienta como el [gestor de
+archivos](/cpanel/fichiers/gestionnaire-fichiers-web). El archivo de configuración del sitio va a contener la información
+de conexión para la base de datos.
+
+El archivo a abrir depende del CMS utilizado. Entre los más comunes, tiene:
+- `wp-config.php` para WordPress, hay que buscar una línea con `DB_NAME`;
+- `configuration.php` para Joomla, hay que buscar una línea con `$db = `;
+- `config/settings.inc.php` para PrestaShop 1.6 e inferior, hay que buscar `DB_NAME`;
+- `app/config/parameters.php` para PrestaShop 1.7 y superior, hay que buscar `database_name`;
+- `.env` para proyectos Symfony o Laravel, puede buscar `DATABASE_URL`.
+
+<Image
+    src="/img/docs/guides/migrations/o2switch-trouver-base-donnees.png"
+    title="Cómo encontrar la base de datos utilizada por un sitio WordPress"
+    caption="Se puede encontrar la base de datos utilizada por un sitio WordPress abriendo el archivo de configuración"
+    alt="Captura de pantalla del archivo wp-config.php de WordPress para encontrar el nombre de la base de datos"
+/>
+
+
+#### Exportar la base de datos
+
+Para exportar la base de datos, hay que navegar a la [herramienta phpmyadmin en
+cPanel](/cpanel/bases-de-donnees/phpmyadmin).
+
+Luego, hay que hacer clic en el nombre de la base de datos en el menú izquierdo, y luego hacer clic en `Exportar` en
+el menú superior, y luego validar dejando la configuración por defecto haciendo clic en el botón `Exportar`.
+
+Esto propondrá un archivo `.sql` para descargar. Habrá que conservar este archivo, será necesario más tarde para
+reimportar la base de datos.
+
+<Image
+    src="/img/docs/guides/migrations/o2switch-phpmyadmin-exporter.png"
+    title="Exportar una copia de la base de datos con phpmyadmin"
+    caption="Realizar una exportación de base de datos con phpmyadmin"
+    alt="Captura de pantalla del procedimiento en phpmyadmin para hacer una exportación de la base de datos"
+/>
+
+#### Recrear una base de datos en el destino
+
+En el alojamiento de destino, conéctese a cPanel y luego navegue a la [herramienta Bases de datos
+MySQL](/cpanel/bases-de-donnees/mysql).
+
+En esta herramienta, hay que hacer tres cosas:
+1. Crear una nueva base de datos - con el primer formulario
+2. Crear un usuario MySQL y asignarle una contraseña - segundo formulario
+3. Asignar todos los permisos al usuario sobre la base de datos - con las dos últimas listas desplegables de
+   la herramienta
+
+<Image
+    src="/img/docs/guides/migrations/o2switch-creation-base-donnees.png"
+    title="Crear una base de datos y usuario mysql"
+    caption="Creación de una base de datos y de un usuario MySQL desde cPanel"
+    alt="Captura de pantalla del procedimiento para crear una base de datos y un usuario en cPanel"
+/>
+
+#### Importar la base de datos
+
+La base de datos creada en el paso actual está vacía. Hay que importar la copia de seguridad del archivo realizada anteriormente.
+
+Para ello, hay que navegar a la [herramienta PhpMyAdmin del alojamiento](/cpanel/bases-de-donnees/phpmyadmin), y luego
+hacer clic en la base de datos en el menú izquierdo, y luego ir a la pestaña "Importar".
+
+<Image
+    src="/img/docs/guides/migrations/o2switch-importer-base-donnees.png"
+    title="Importar la copia de la base de datos"
+    caption="Importación de la base de datos con phpmyadmin"
+    alt="Captura de pantalla del procedimiento para importar una base de datos en phpmyadmin"
+/>
+
+### Reconfigurar el sitio web
+
+Los datos del sitio han sido transferidos al nuevo alojamiento. La base de datos ha sido recreada y reimportada.
+Ahora, hay que reconfigurar el sitio web modificando su archivo de configuración ya que el nombre de la base de
+datos, el nombre de usuario y la contraseña han cambiado.
+
+El archivo a editar depende del CMS utilizado:
+- `wp-config.php` para WordPress
+- `configuration.php` para Joomla
+- `config/settings.inc.php` para Prestashop 1.6 e inferior
+- `app/config/parameters.php` para Prestashop 1.7 y superior
+- `.env` para proyectos Symfony o Laravel
+
+Puede abrir el archivo con la [herramienta gestor de archivos de
+cPanel][/cpanel/fichiers/gestionnaire-fichiers-web].
+
+<Image
+    src="/img/docs/guides/migrations/o2switch-mise-a-jour-config.png"
+    title="Actualización del archivo de configuración del sitio web"
+    caption="Actualización del archivo de configuración del sitio con los nuevos códigos de acceso para la base de datos"
+    alt="Captura de pantalla del procedimiento para actualizar el archivo de configuración del sitio"
+/>
+
+Se acabó para el sitio web. El sitio está preinstalado en el alojamiento de destino y debería ser funcional.
+
+Solo queda reconfigurar el nombre de dominio para que apunte al alojamiento de destino.
+
+### Reconfigurar el dominio
+
+Ahora, hay que ajustar el apuntamiento del nombre de dominio. Para ello, hay que:
+- desconfigurar el dominio del alojamiento de origen, eliminándolo de la [herramienta Dominios
+  Configurados](/cpanel/domaines/configuration-domaine).
+- esperar 10-15 minutos, el tiempo que la supresión sea efectiva (la supresión de las zonas DNS puede tomar
+  algunos minutos)
+- reconfigurar el dominio en el alojamiento de destino, teniendo cuidado de apuntar bien el dominio a la
+  carpeta en la que se encuentran los archivos del sitio
+
+Para eliminar el dominio del alojamiento de origen, conéctese al cPanel del alojamiento de origen, y luego navegue
+a la [herramienta Dominios Configurados](/cpanel/domaines/configuration-domaine).
+
+En la tabla resumen de los dominios configurados, haga clic en `Eliminar`.
+
+<Image
+    src="/img/docs/guides/migrations/o2switch-supprimer-domaine.png"
+    title="Desconfiguración de un nombre de dominio o2switch"
+    caption="Hay que desconfigurar el nombre de dominio del alojamiento de origen"
+    alt="Captura de pantalla del procedimiento para desconfigurar un nombre de dominio o2switch"
+/>
+
+Espere 10-15 minutos. La supresión de la zona DNS puede tomar algunos instantes. Si no espera, corre
+el riesgo de tener un error durante la reconfiguración del dominio en el alojamiento de destino.
+
+Conéctese al alojamiento de destino, y luego navegue a la [herramienta Dominios
+Configurados](/cpanel/domaines/configuration-domaine). Reconfigure el nombre de dominio teniendo cuidado de asociarlo bien
+con la carpeta que contiene los archivos del sitio web.
+
+<Image
+    src="/img/docs/guides/migrations/o2switch-reconfiguration-domaine.png"
+    title="Reconfiguración del nombre de dominio en el alojamiento"
+    caption="Reconfiguración del nombre de dominio en el alojamiento de destino"
+    alt="Captura de pantalla del procedimiento para reconfigurar el dominio en el alojamiento o2switch"
+/>
+
+Hay que esperar un poco más mientras los cachés DNS expiran. Durante un tiempo, corre el riesgo de tener una página
+de error que proviene del antiguo alojamiento de origen (ya no reconoce el dominio). Es temporal.
+
+Más tarde, habrá que regenerar también un certificado SSL con la [herramienta Let's Encrypt de su alojamiento
+web](/cpanel/securite/lets-encrypt-ssl-gratuit).
+
+La transferencia ha terminado. Puede eliminar los archivos del sitio y la base de datos en el alojamiento de origen.
+
+## Mover un sitio WordPress con Duplicator
+
+Para mover un sitio WordPress con la [extensión Duplicator](https://fr.wordpress.org/plugins/duplicator/) hay que:
+- instalar Duplicator en el sitio de origen y generar un archivo
+- reconfigurar el dominio en el alojamiento de destino
+- recrear una base de datos así como un usuario MySQL vacío
+- depositar el archivo Duplicator así como el archivo de reinstalación en la raíz del dominio reconfigurado y lanzar la
+  reinstalación
+
+### Crear el archivo del sitio con Duplicator
+
+Conéctese a la administración de su sitio WordPress, y luego navegue a `Extensiones` y luego `Añadir una extensión`.
+
+Luego busque la extensión `Duplicator`, instálela y actívela.
+
+<Image
+    src="/img/docs/guides/migrations/o2switch-installer-duplicator.png"
+    title="Instalación de Duplicator"
+    caption="Procedimiento para instalar Duplicator en WordPress"
+    alt="Captura de pantalla del procedimiento para instalar Duplicator en WordPress"
+/>
+
+Luego navegue al menú `Duplicator` en el menú izquierdo y luego `Copias de seguridad`. Haga clic en `Crear un paquete` en
+la parte superior derecha.
+
+<Image
+    src="/img/docs/guides/migrations/o2switch-duplicator-creer-paquet.png"
+    title="Creación de un paquete Duplicator"
+    caption="Procedimiento para crear un paquete en Duplicator"
+    alt="Captura de pantalla del procedimiento para crear un paquete en Duplicator"
+/>
+
+Se muestra un formulario de creación de copia de seguridad (llamado paquete). Puede dejar todas las opciones por defecto,
+y luego hacer clic en `Siguiente`.
+
+<Image
+    src="/img/docs/guides/migrations/o2switch-duplicator-archive-1.png"
+    title="Primer paso de la creación de un archivo con Duplicator"
+    caption="Primer paso para crear una copia de seguridad Duplicator"
+    alt="Captura de pantalla de duplicator en el primer paso de creación de un archivo"
+/>
+
+Duplicator lanzará una serie de pruebas, llamada un escaneo, para verificar que el entorno de ejecución es correcto.
+
+Todos los puntos deberían estar en verde, puede hacer clic en `Crear`.
+
+<Image
+    src="/img/docs/guides/migrations/o2switch-duplicator-archive-2.png"
+    title="Segundo paso de la creación de un archivo con Duplicator"
+    caption="Segundo paso para crear una copia de seguridad Duplicator"
+    alt="Captura de pantalla de duplicator en el segundo paso de creación de un archivo"
+/>
+
+Duplicator generará el archivo. Esto puede tomar tiempo, el plazo de creación del archivo dependerá del tamaño
+de su sitio web y del número de archivos contenidos en su sitio.
+
+Al final de este proceso de creación de archivo, Duplicator le propondrá dos archivos para descargar:
+- el archivo que contiene los datos de su sitio. Se trata de un archivo ZIP.
+- un archivo que permite reinstalar el archivo. Se trata de un archivo `installer.php`.
+
+<Image
+    src="/img/docs/guides/migrations/o2switch-duplicator-archive-3.png"
+    title="Último paso de la creación de un archivo con Duplicator"
+    caption="Último paso, descarga del archivo Duplicator y del archivo de reinstalación"
+    alt="Captura de pantalla de duplicator en el último paso de creación de un archivo"
+/>
+
+### Reconfigurar el nombre de dominio
+
+Ahora, hay que ajustar el apuntamiento del nombre de dominio. Para ello, hay que:
+- desconfigurar el dominio del alojamiento de origen, eliminándolo de la [herramienta Dominios
+  Configurados](/cpanel/domaines/configuration-domaine).
+- esperar 10-15 minutos, el tiempo que la supresión sea efectiva (la supresión de las zonas DNS puede tomar
+  algunos minutos)
+- reconfigurar el dominio en el alojamiento de destino, teniendo cuidado de apuntar bien el dominio a la
+  carpeta en la que se encuentran los archivos del sitio
+
+Para eliminar el dominio del alojamiento de origen, conéctese al cPanel del alojamiento de origen, y luego navegue
+a la [herramienta Dominios Configurados](/cpanel/domaines/configuration-domaine).
+
+En la tabla resumen de los dominios configurados, haga clic en `Eliminar`.
+
+<Image
+    src="/img/docs/guides/migrations/o2switch-supprimer-domaine.png"
+    title="Desconfiguración de un nombre de dominio o2switch"
+    caption="Hay que desconfigurar el nombre de dominio del alojamiento de origen"
+    alt="Captura de pantalla del procedimiento para desconfigurar un nombre de dominio o2switch"
+/>
+
+Espere 10-15 minutos. La supresión de la zona DNS puede tomar algunos instantes. Si no espera, corre
+el riesgo de tener un error durante la reconfiguración del dominio en el alojamiento de destino.
+
+Conéctese al alojamiento de destino, y luego navegue a la [herramienta Dominios
+Configurados](/cpanel/domaines/configuration-domaine). Reconfigure el nombre de dominio teniendo cuidado de asociarlo bien
+con la carpeta que contiene los archivos del sitio web.
+
+<Image
+    src="/img/docs/guides/migrations/o2switch-reconfiguration-domaine.png"
+    title="Reconfiguración del nombre de dominio en el alojamiento"
+    caption="Reconfiguración del nombre de dominio en el alojamiento de destino"
+    alt="Captura de pantalla del procedimiento para reconfigurar el dominio en el alojamiento o2switch"
+/>
+
+Hay que esperar un poco más mientras los cachés DNS expiran. Durante un tiempo, corre el riesgo de tener una página
+de error que proviene del antiguo alojamiento de origen (ya no reconoce el dominio). Es temporal.
+
+Más tarde, habrá que regenerar también un certificado SSL con la [herramienta Let's Encrypt de su alojamiento
+web](/cpanel/securite/lets-encrypt-ssl-gratuit).
+
+### Recrear una base de datos en el destino
+
+En el alojamiento de destino, conéctese a cPanel y luego navegue a la [herramienta Bases de datos
+MySQL](/cpanel/bases-de-donnees/mysql).
+
+En esta herramienta, hay que hacer tres cosas:
+1. Crear una nueva base de datos - con el primer formulario
+2. Crear un usuario MySQL y asignarle una contraseña - segundo formulario
+3. Asignar todos los permisos al usuario sobre la base de datos - con las dos últimas listas desplegables de
+   la herramienta
+
+<Image
+    src="/img/docs/guides/migrations/o2switch-creation-base-donnees.png"
+    title="Crear una base de datos y usuario mysql"
+    caption="Creación de una base de datos y de un usuario MySQL desde cPanel"
+    alt="Captura de pantalla del procedimiento para crear una base de datos y un usuario en cPanel"
+/>
+
+
+### Importar el archivo del sitio con Duplicator
+
+Conéctese al cPanel del alojamiento de destino.
+
+Con la ayuda de la [herramienta Gestor de Archivos](/cpanel/fichiers/gestionnaire-fichiers-web), deposite los dos archivos
+proporcionados por Duplicator (el archivo `installer.php` y el archivo `.zip`) en la carpeta que está vinculada al nombre de dominio
+en el alojamiento.
+
+<Image
+    src="/img/docs/guides/migrations/o2switch-envoi-duplicator.png"
+    title="Transferencia de los archivos de Duplicator al alojamiento de destino"
+    caption="Transferencia de los archivos de Duplicator con el gestor de archivos al alojamiento de destino"
+    alt="Captura de pantalla del gestor de archivos para el envío de los archivos duplicator"
+/>
+
+Luego, desde su navegador web, abra el archivo `installer.php` de Duplicator para lanzarlo. Puede
+hacer esto abriendo una página que debería parecerse a esto: `https://su-nombre-de-dominio.fr/installer.php`
+
+:::info[Error de seguridad o de certificado SSL]
+Si tiene un error de seguridad o de certificado SSL, puede corregir esto generando un certificado SSL
+gratuitamente con la [herramienta Let's Encrypt de su alojamiento](/cpanel/securite/lets-encrypt-ssl-gratuit).
+:::
+
+Será redirigido hacia otra página `/dup-installer/main.installer.php`. Se mostrará una página con un asistente
+de instalación.
+
+En esta página, rellene la parte `Setup` indicando:
+- el nombre de la base de datos
+- el nombre del usuario
+- su contraseña
+
+Esto corresponde a lo que ha realizado en el paso anterior, durante la creación de una base de datos vacía.
+
+Haga clic en `Validate`. La página debería refrescarse e indicar que todo es correcto.
+
+<Image
+    src="/img/docs/guides/migrations/o2switch-duplicator-import-1.png"
+    title="Asistente de reinstalación de Duplicator"
+    caption="El asistente de reinstalación de Duplicator pide códigos de acceso para la base de datos"
+    alt="Captura de pantalla del asistente de reinstalación Duplicator"
+/>
+
+
+Marque la casilla `I have read and accept all terms & notices*` y luego haga clic en `Next`. Otra ventana pedirá
+confirmar la operación, haga clic en `OK`.
+
+<Image
+    src="/img/docs/guides/migrations/o2switch-duplicator-import-2.png"
+    title="Validación de la configuración Duplicator"
+    caption="La configuración Duplicator ha sido validada, la reinstalación puede comenzar"
+    alt="Captura de pantalla de la validación del asistente de reinstalación Duplicator"
+/>
+
+En el siguiente paso, comienza la extracción de datos. Duplicator reinstala el sitio web y reimporta la base de
+datos.
+
+Cuando el sitio esté reinstalado, hay que hacer clic en `Admin Login` para finalizar la instalación. Los archivos de
+Duplicator serán eliminados durante la primera conexión a la administración.
+
+<Image
+    src="/img/docs/guides/migrations/o2switch-duplicator-import-3.png"
+    title="La reinstalación ha terminado"
+    caption="El sitio ha sido reinstalado correctamente."
+    alt="Captura de pantalla del último paso de reinstalación del sitio web con Duplicator"
+/>
+
+## Gestión de las cuentas de correo
+
+Si había cuentas de correo asociadas al nombre de dominio a transferir, entonces también es posible transferirlas
+y conservar el historial de los correos.
+
+Esta operación de transferencia debe realizarse antes del paso de apuntamiento del nombre de dominio / reconfiguración del nombre
+de dominio en el alojamiento de destino.
+
+Para conservar el historial de los correos, hay que transferir del alojamiento de origen al destino el contenido
+de las carpetas `mail/nombre-del-dominio.fr` que se encuentra en la raíz del alojamiento.
+
+La transferencia puede efectuarse en FTP, siguiendo el mismo método que la transferencia de los datos del sitio.
+
+O de servidor a servidor en SSH. El método de transferencia de servidor a servidor es recomendado para los correos ya que la
+transferencia de archivos para los correos es particularmente larga. Se trata en efecto del peor caso a transferir: un gran
+número de archivos pequeños.
+
+Para transferir el contenido de los correos en SSH, puede usar un comando como este:
+
+```bash
+# Estando conectado en SSH o con la herramienta Terminal en el alojamiento "de origen"
+
+# Vuelva a la raíz de su alojamiento con el comando "cd" sin argumento
+cd
+
+# Verifique que la carpeta existe, reemplace nombre-dominio.fr por su nombre de dominio
+ls mail/nom-domaine.fr
+
+# Transferencia de los datos con Rsync del origen al destino
+rsync -av mail/nom-domaine.fr/ compte2@destination.o2switch.net:/home/compte2/mail/nom-domaine.fr
+```
+
+Esto transferirá el historial de los correos, de servidor a servidor.
+
+Después de haber transferido el historial de los correos y después de haber reconfigurado el nombre de dominio en el alojamiento, puede
+recrear las cuentas de correo con la [herramienta Cuenta de mensajería](/cpanel/emails/adresse-email).
+
+El historial de los correos debería reaparecer automáticamente en las direcciones de correo.

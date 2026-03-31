@@ -1,0 +1,128 @@
+---
+title: Débloquer un problème d'envoi de mail
+sidebar_label: Problème d'envoi
+description: This tutorial explains how to résoudre les problèmes de mails courant sur un compte cPanel o2switch
+image: /img/docs/guides/emails/client/mail-bienvenue-configuration.png
+tags:
+  - guides
+  - email
+---
+# Débloquer un problème d'envoi d'email chez o2switch
+
+Lorsque vous configurez un email client, you can être confronté au problème suivant, vous recevez bien
+vos messages, mais n'arrivez pas à en envoyer. 
+
+Cela peut venir de deux choses différentes :
+  * d'un problème lors de la configuration de votre logiciel (les configurations possibles sont détaillées plus loin)
+  * d'un filtrage au niveau de votre réseau ou opérateur qui n'autorise pas l'utilisation de SMTP tiers
+
+## Configuration SMTP
+
+This tutorial explains how to résoudre les problèmes de mails courant sur un compte cPanel o2switch
+
+Lorsque vous avez un problème lors de l'envoi de message, le premier réflexe consiste à vérifier la configuration de
+votre server d'envoi. Voici les points qui bloquent souvent :
+
+### Authentification
+
+Est-ce que l'authentification est bien activée ? Il s'agit d'un paramètre souvent présent sous forme d'une case à cocher
+dans votre email client. Très souvent, cela se nomme `mon server requiert une authentification` ou bien
+`authentification : password`.
+
+Lorsque cette première case est cochée, vous avez d'autres options qui se débloquent. Soit :
+  * `utiliser les mêmes settings que le incoming server` dans ce cas you need to cocher cela
+  * soit vous avez deux cases qui se débloquent, l'une demandant un login *(précisez votre email address complète)* et
+    l'autre un password *(précisez le password de votre email address)*
+
+### Ports SMTP
+
+Pour le server d'envoi, you can utiliser les ports suivants :
+  * `25` : le choix by default et qui devrait fonctionner *(nécessite que SSL/TLS ou "encrypted connection" soit
+    désactivé)*
+  * `26` : un port non standard que nous proposons et qui permet de passer au travers de certains filtres. Si votre
+    configuration initiale ne fonctionne pas, essayez de changer le port pour mettre le 26 à la place *(nécessite que
+    SSL/TLS ou "encrypted connection" soit désactivée)*
+  * `465` : configuration by default si vous utilisez une encrypted connection. Si vous avez ce port, vous devez forcément
+    cocher la case "encrypted connection" ou TLS/SSL. 
+
+### Nom d'hôte ou adresse de connection
+
+Un autre paramètre est le nom d'hôte ou l'adresse du server de mail. Plusieurs choix sont possibles :
+  * votre domain name, sans www, ni HTTP devant `votre-site.fr`
+  * un sous-domaine existant `mail.votre-site.fr`
+  * l'adresse "brute" du server `kewek.o2switch.net`
+  * votre domain name temporaire `quelqueChose.odns.fr`
+  * l'adresse IP du server `109.234.161.42`
+
+En réalité, tout ce qui "pointe" vers votre hosting space est une configuration possible. Attention however
+avec les adresses suivantes qui n'existent pas by default : 
+  * `smtp.votre-domaine.fr`
+  * `out.votre-domaine.fr`
+
+Pour faire simple, si vous hébergez le website sur votre hosting space, précisez simplement
+`votre-domaine.fr`.
+
+Si vous avez une configuration avec TLS/SSL, vous devez `forcément` précisez l'adresse brute du server sur lequel vous
+êtes (`kewek.o2switch.net` par exemple). Si vous ne faites pas cela, vous risquez d'avoir un message "certificat SSL
+invalide".
+
+L'adresse du server est retrouvable dans le mail `Bienvenue chez o2switch` ou également depuis votre client area en
+allant dans le détails de votre [prestation d'web hosting](https://www.o2switch.fr/).
+
+<Image
+    src="/img/docs/guides/emails/client/mail-bienvenue-configuration.png"
+    title="Le mail Bienvenue chez o2switch contient toute la configuration à utiliser pour les emails"
+    caption="Le mail bienvenue chez o2switch contient la configuration à utiliser"
+    alt="Screenshot de l'email envoyé par o2switch lors de l'ouverture d'un hosting account"
+/>
+
+## Blocage par un firewall
+
+Si vous avez testé tous les settings précédents et que cela ne fonctionne toujours pas, c'est probablement un blocage
+au niveau de votre firewall. 
+
+Malheureusement nous ne pouvons pas faire grand-chose pour vous aider à ce sujet, le blocage n'étant pas de notre côté,
+mais voici quelques pistes à explorer :
+
+### Wifi gratuit
+
+Si vous utilisez une connection type "wifi gratuit" ou "wifi d'hôtel", les configurations qui ont le plus de chances de
+fonctionner sont celle qui utilise le port 25 et celle avec le port 465. Si ces deux configurations ne fonctionnent pas,
+ne perdez pas votre temps et passez directement sur le webmail online, car il est très probable que seul le port 80
+*(pour la consultation des pages web)* soit ouvert. 
+
+Si vous utilisez le webmail, utilisez l'adresse spéciale : `webmail.votre-domaine-principal.fr` comme expliqué dans
+[ce guide](/guides/emails/webmail/).
+
+### Connection d'entreprise
+
+Si vous êtes en entreprise et qu'un administrateur réseau gère le réseau, demandez-lui les ports qui sont débloqués. Si
+vous n'avez pas moyen de contacter cette personne, les connections sur le port 25 ou sur le port 465 ont le plus de
+chances de fonctionner. 
+
+Si nécessaire, demandez à l'administration de passer l'ensemble de votre domaine en liste blanche. 
+
+### Box internet
+
+Sur certaines Box internet, un paramétrage by default bloque l'utilisation de SMTP tiers. Pour pallier à ce problème,
+connectez-vous sur l'interface d'administration de votre box internet. Pour vous connectez sur l'administration de cette
+box :
+  * essayez d'aller sur `http://192.168.1.1`
+  * regardez au dos de votre box s'il y a un autocollant expliquant cela
+  * consultez le manuel de votre box internet
+  * récupérez l'adresse de la "passerelle by default" (en command line, avancé)
+  * contactez le support de votre opérateur pour lui demander plus d'informations (sur l'interface d'administration et
+    les emails)
+
+Lorsque vous êtes connecté(e) sur l'administration de la box internet, recherchez des settings de sécurité et regardez
+s'il y a une option de la forme "empêcher l'envoi de mail via des SMTP tiers". 
+
+Si vous n'arrivez toujours pas à enlever ce paramétrage sur votre box, contactez le support de votre opérateur ou
+configurez le server SMTP de votre opérateur dans votre email client. 
+
+### Parefeu / antivirus
+
+Si vous avez installé un firewall supplémentaire ou un antivirus, désactivez-les temporairement le temps de faire un test
+d'envoi de message. Si les messages partent bien en ayant désactivé l'antivirus/firewall, regardez dans les préférences
+du logiciel si you can ouvrir des ports (ceux cités plus haut), ajoutez un domaine en liste blanche (votre domaine)
+ou un programme (votre email client). 

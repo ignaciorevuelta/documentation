@@ -1,0 +1,151 @@
+---
+title: Configurar la recuperacion de correos en una cuenta Gmail
+sidebar_label: Webmail con Gmail
+description: Este tutorial explica como configurar la recogida de correos de una cuenta email o2switch en POP en Gmail
+image: /img/docs/guides/emails/o2switch-import-gmail-1.png
+tags:
+  - guides
+  - email
+---
+# Usar Gmail para leer y enviar correos desde una direccion o2switch
+
+:::warning[Fin anunciado de la recuperacion de correos via POP3]
+Google ha anunciado recientemente el fin de la funcionalidad que permite recoger cuentas de correo de terceros en Gmail mediante el protocolo POP3.
+
+**La extraccion de correos desde cuentas de terceros hacia una cuenta Gmail mediante acceso POP dejara de estar soportada proximamente.**
+
+Esta documentacion se volvera obsoleta, y ya no sera posible consultar, desde Gmail, los correos recibidos en una direccion alojada en nuestros servidores. Esta decision es independiente de nuestra voluntad.
+
+Para solventar esta limitacion, recomendamos el uso de un cliente de correo dedicado.
+En ordenador: **Thunderbird**
+En movil: **BlueMail**
+
+Fuente: https://support.google.com/mail/answer/16604719?hl=fr
+:::
+
+Este tutorial explica como configurar Gmail para recoger los correos de una direccion creada en su alojamiento
+o2switch.
+
+Al final, esto le permite usar Gmail como un Webmail. Su direccion Gmail recibira todos los correos de
+su direccion email o2switch. Podra consultar y enviar correos desde Gmail.
+
+## Requisitos previos antes de la configuracion
+
+En primer lugar, encuentre el correo `Bienvenue chez o2switch`. Este correo contiene una seccion `Crear sus correos` que
+proporciona toda la configuracion de correo y en particular la direccion del servidor de la forma `algo.o2switch.net` que sera necesaria
+mas adelante.
+
+<Image
+    src="/img/docs/guides/emails/client/mail-bienvenue-configuration.png"
+    title="El correo Bienvenue chez o2switch contiene toda la configuracion a usar para los correos"
+    caption="El correo bienvenue chez o2switch contiene la configuracion a utilizar"
+    alt="Captura de pantalla del correo enviado por o2switch al abrir una cuenta de alojamiento"
+/>
+
+## Configuracion de la recepcion POP en Gmail
+
+<Badge text="1" type="danger" /> Abra Gmail, luego haga clic arriba a la derecha en el icono en forma de engranaje
+<FAIcon icon="fa-solid fa-gear" />.
+
+Luego haga clic en `Ver todos los ajustes`.
+
+<Badge text="2" type="danger" /> Navegue a la pestana `Cuenta`.
+
+<Badge text="3" type="danger" /> Luego en la seccion `Consultar otras cuentas de correo`. Haga clic en `Agregar
+una cuenta de correo`
+
+<Image
+    src="/img/docs/guides/emails/o2switch-import-gmail-1.png"
+    title="Primera etapa de la configuracion de importacion de correo en una cuenta Gmail"
+    caption="Primera etapa para configurar la recuperacion de correos desde Gmail"
+    alt="Captura de pantalla de la interfaz de Gmail para agregar una cuenta de correo"
+/>
+
+<Badge text="4" type="danger" /> Se abre una nueva ventana, introduzca su direccion de correo y valide.
+
+<Badge text="5" type="danger" /> La siguiente pantalla le pide rellenar su configuracion IMAP:
+- `Nombre de usuario` : introduzca su direccion de correo completa. Atencion, el valor que se rellena por defecto en
+este campo es incorrecto.
+- `Contrasena` : introduzca la contrasena de su direccion de correo. Eligio esta contrasena al crear
+su cuenta de correo desde la [herramienta cuenta de correo](/cpanel/emails/adresse-email)
+- `Servidor POP` : retome el nombre del servidor comunicado en el correo `Bienvenue chez o2switch`. Tiene la forma
+`algo.o2switch.net`
+- `Puerto` : seleccione el puerto 995. Atencion, el valor que se rellena por defecto (110) es incorrecto para una
+conexion cifrada.
+- Le recomendamos encarecidamente marcar la casilla para conservar una copia de los mensajes en el servidor. Si no
+marca esta casilla, la unica copia de los correos estara en Gmail, ya que en cada recogida, los correos seran
+eliminados del lado o2switch
+- Marque la casilla para usar una conexion segura SSL
+
+Puede validar y pasar al siguiente menu.
+
+<Badge text="6" type="danger" /> En la siguiente pantalla, que le pregunta si desea enviar correos, marque no
+y valide.
+
+<Image
+    src="/img/docs/guides/emails/o2switch-import-gmail-2.png"
+    title="Configuracion de los ajustes POP o2switch en Gmail"
+    caption="Configuracion de Gmail para la recogida de correos o2switch en POP"
+    alt="Captura de pantalla de la interfaz de Gmail para la configuracion POP de una direccion email o2switch"
+/>
+
+Configuraremos el envio de correos en el siguiente paso.
+
+Ahora Gmail recogera periodicamente los correos de su direccion o2switch. Los correos recogidos se encontraran
+en su bandeja de Gmail.
+
+:::info[Frecuencia de recuperacion de correos en Gmail]
+Gmail determina la frecuencia de recuperacion de correos en funcion de la regularidad con la que encuentra mensajes
+en la cuenta cuando la verifica; si la cuenta rara vez recibe correos, Gmail la verificara una vez por hora.
+
+Por esta razon, hay cierta latencia antes de que los correos lleguen a Gmail.
+
+Los mensajes llegaran primero a la bandeja o2switch, luego puede tardar algunos minutos, incluso hasta 1 hora antes de
+que Gmail recoja los correos.
+
+[Fuente](https://webapps.stackexchange.com/a/2090)
+:::
+
+## Configuracion del envio POP en Gmail
+
+<Badge text="1" type="danger" /> Vuelva a los ajustes de la cuenta y luego a la pestana `Cuentas`.
+
+<Badge text="2" type="danger" /> En la seccion `Enviar correos como`, haga clic en `Agregar otra
+direccion de correo`.
+
+<Image
+    src="/img/docs/guides/emails/o2switch-envoi-gmail-1.png"
+    title="Primera etapa de la configuracion de envio de correo en una cuenta Gmail"
+    caption="Primera etapa para enviar correos de una direccion o2switch desde Gmail"
+    alt="Captura de pantalla de la interfaz de Gmail para configurar un SMTP"
+/>
+
+<Badge text="3" type="danger" /> Se abre una nueva ventana, introduzca su direccion de correo asi como el nombre.
+El nombre es importante, es lo que se mostrara en los correos que envie desde Gmail.
+
+<Badge text="4" type="danger" /> La siguiente pantalla se refiere a los ajustes del servidor de envio SMTP:
+- `Servidor SMTP` : retome el nombre del servidor comunicado en el correo `Bienvenue chez o2switch`. Tiene la forma
+`algo.o2switch.net`
+- `Puerto` : seleccione el puerto 465.
+- `Nombre de usuario` : introduzca su direccion de correo completa. Atencion, el valor que se rellena por defecto en
+este campo es incorrecto.
+- `Contrasena` : introduzca la contrasena de su direccion de correo. Eligio esta contrasena al crear
+su cuenta de correo desde la [herramienta cuenta de correo](/cpanel/emails/adresse-email)
+- Marque la casilla para usar una conexion segura SSL
+
+Puede validar los ajustes.
+
+La siguiente pantalla le informa que Gmail ha enviado un correo de confirmacion.
+
+<Badge text="5" type="danger" /> Valide el correo de confirmacion haciendo clic en el enlace contenido en el correo.
+
+<Badge text="6" type="danger" /> Valide una vez mas en la pagina que se muestra despues de hacer clic en el enlace.
+
+<Image
+    src="/img/docs/guides/emails/o2switch-envoi-gmail-2.png"
+    title="Configuracion del envio de correo con una direccion o2switch desde Gmail"
+    caption="Configuracion del envio de correo SMTP de una direccion o2switch desde Gmail"
+    alt="Captura de pantalla de la interfaz de Gmail para configurar un SMTP"
+/>
+
+Ahora puede enviar correos con su direccion o2switch desde su cuenta Gmail.

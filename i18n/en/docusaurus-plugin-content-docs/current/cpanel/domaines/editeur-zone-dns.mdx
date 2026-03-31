@@ -1,0 +1,200 @@
+---
+title: DNS Zone Editor
+sidebar_label: DNS Zone Editor
+description: The zone editor tool allows you to view and modify the entire DNS zone of domain names configured on the hosting
+image: /img/docs/tools/zone_editor.png
+tags:
+  - cpanel
+  - shared hosting
+  - unique offer
+  - scale'up offer
+  - domains
+  - DNS zone
+---
+import ToolCard from '@site/src/components/ToolCard';
+import Image from '@site/src/components/Image';
+import CpanelIcon from '@site/src/components/CpanelIcon';
+import PreviewToolCard from '@site/src/components/PreviewToolCard';
+import YoutubeVideo from "@site/src/components/YoutubeVideo";
+
+
+# DNS zone editor
+
+The **zone editor** tool on [cPanel hosting](https://www.o2switch.fr/hebergement-illimite/) allows you to manage the
+DNS zones of hosted domains.
+
+You may need to modify a DNS zone to:
+  * point the domain/subdomain elsewhere
+  * activate a third-party service that requires modifying your DNS zone. For example an email service.
+  * prove that you are the owner of the domain, for example, when [activating Google Search Console](/nom-de-domaine/dns/configurer-txt-google-search-console)
+
+<PreviewToolCard tool='zone_editor' />
+
+## Tool presentation
+
+The tool has two pages:
+  * the home page that lists all domains configured on your hosting
+  * the page for viewing and modifying the DNS zone of a specific domain
+
+### List of DNS zones
+
+On the first page of the tool, you will find the list of all domains configured on the hosting space.
+
+It is possible to act on this list by searching by domain or by changing the pagination to display
+more or fewer domains per page.
+
+For each domain, you will find 4 links:
+  * `A Record`: allows you to quickly add an A type record (domain - IP association)
+  * `CNAME Record`: allows you to quickly add a CNAME type record (domain - domain association)
+  * `MX Record`: allows you to quickly add an MX type record, which indicates who manages the domain's emails
+  * `Manage`: displays the domain's DNS zone and allows more detailed management (add, delete, etc.)
+
+:::warning
+Be careful with quick add links, they add additional entries, **this does not modify existing entries**!
+
+This is a common source of error. For example, if you want to point your domain to a third-party IP,
+you should not use the A Record link otherwise the domain will point to two IPs: the hosting IP and the one defined with the tool!
+:::
+
+<Image
+    src="/img/docs/cpanel/domaines/liste-zone-dns.png"
+    title="List of DNS zones managed on o2switch hosting"
+    caption="Home page of the cPanel zone editor tool where domains configured on the hosting are listed"
+    alt="Screenshot of the DNS zone editing tool home page with the list of managed DNS zones"
+/>
+
+### Modify a DNS zone
+
+By clicking on the `Manage` link next to one of the domain names configured on the hosting on the home page
+of the DNS zone tool, you are redirected to the DNS Zone modification page.
+
+The DNS zone is displayed as a table with different tools to manage and modify the DNS zone.
+
+<Image
+    src="/img/docs/cpanel/domaines/edition-zone-dns.png"
+    title="The DNS zone editing tool with the different zones"
+    caption="Presentation of the cPanel zone editor tool that allows managing the DNS zone of domains configured on the hosting"
+    alt="Screenshot showing the different zones of the DNS zone editing tool"
+/>
+
+In the top menu of the tool, there are all the filtering options:
+  * `Filter by name`: for example, to search for a specific subdomain
+  * `Pagination management`: allows displaying more or fewer entries, useful when you have a DNS zone with many entries
+  * `Filter by entry type`: allows hiding all DNS entries except those of the indicated type. Very useful to see things more clearly quickly.
+
+For each DNS zone entry, it is possible to:
+ * delete the entry in question
+ * or modify it, to change the record value or record type
+
+The `Add a record` button allows you to add a new entry in the domain's DNS zone.
+This button is clickable in two places: on the text add a record or on the small arrow located to the right of the button.
+
+A click on the arrow displays a dropdown menu that allows you to refine the type of record to add. The dropdown
+menu will display the following choices: `A`, `AAAA`, `CAA`, `CNAME`, `DMARC`, `MX`, `SRV`, `TXT`
+
+A click on Add a record triggers the addition of a DNS entry, the record type will not be
+pre-filled, by default, it will be an A type record.
+
+It is also possible to click several times on the button, to add multiple records at once.
+This is practical when you need to add several records, it saves time because
+saving the DNS zone can take a few seconds.
+
+<Image
+    src="/img/docs/cpanel/domaines/ajout-enregistrement-dns.png"
+    title="Adding new DNS entries to the domain's DNS zone"
+    caption="DNS entry addition form in the domain's DNS zone. Multiple entries can be saved at once"
+    alt="Screenshot of the form for adding multiple DNS entries to the domain's DNS zone"
+/>
+
+With cPanel, it is possible to add the following record types:
+  * `A`: associates the domain with an IPv4 address
+  * `AAAA`: associates the domain with an IPv6 address
+  * `CAA`: tells certificate authorities which authorities are authorized to issue a certificate for the domain. (Example: I want such domain to only have Let's Encrypt type certificates)
+  * `CNAME`: associates a domain with another (like a shortcut or an alias)
+  * `MX`: indicates who manages the domain's emails
+  * `SRV`: allows associating the domain with a service, useful for Exchange messaging services
+  * `TXT`: associates the domain with a text entry
+  * `DMARC`: DMARC is not really a standalone entry, it is a TXT type entry that allows monitoring problems related to email authentication (SPF/DKIM)
+
+The DNS entry addition form adjusts according to the record type.
+
+For example, in the case of a DMARC type record (actually TXT), the form becomes much more complete.
+
+<Image
+    src="/img/docs/cpanel/domaines/type-entree-dns.png"
+    title="The form adjusts according to the DNS entry type"
+    caption="Example of adding a DMARC and MX entry in the domain zone, the entry addition form adapts"
+    alt="Screenshot of the DNS zone addition form showing that the form adjusts according to the entry type"
+/>
+
+## Special case of MX records
+
+For a very long time, it was not possible to modify MX type entries from the DNS zone editing
+tools in cPanel.
+
+It was necessary to use a third-party tool, [MX entry/email routing](/cpanel/emails/routage-email) to make the change.
+
+Now, it is possible to edit or add MX entries directly from the tool.
+However, some precautions must be taken, as the use of the
+[MX entry/email routing](/cpanel/emails/routage-email) tool is still sometimes necessary.
+
+There are several cases, but the three most common are:
+  * The domain's emails are managed by o2switch: the MX records point to o2switch, the mail server must accept messages
+  * The domain's emails are not managed by o2switch: the MX records point elsewhere, the mail server must reject messages, emails sent from the hosting to the domain must go to a third-party server
+  * The domain's emails are managed by o2switch but the MX records must not point to o2switch (usually the case with antispam solutions)
+
+### Emails are at o2switch
+
+In the case where emails should remain on o2switch hosting, you must ensure:
+  * to have only one MX entry, at priority 0
+  * that this MX entry points to the hosting. That is, it points to the domain (or a subdomain) which itself must point to the hosting
+  * that in the cPanel [MX entry/email routing](/cpanel/emails/routage-email) tool, routing is detected or configured as local
+
+<Image
+    src="/img/docs/cpanel/domaines/email-chez-o2switch.png"
+    title="Configuration to apply when emails are at o2switch"
+    caption="Case of a domain with local MX and local email routing"
+    alt="Screenshot of the configuration to apply to have emails at o2switch"
+/>
+
+### Emails are not at o2switch
+
+In the case where emails are not at o2switch and must point to a third-party provider (example Google Apps), you need to:
+  * have only the MX entries of the third-party provider in question, one or several, but you must delete the o2switch MX entries
+  * in the [MX entry/email routing](/cpanel/emails/routage-email) tool, routing must be detected as remote or forced to remote. If this is not done, emails sent from the hosting to the domain will not be routed correctly.
+
+<Image
+    src="/img/docs/cpanel/domaines/email-pas-chez-o2switch.png"
+    title="Configuration to apply when emails are NOT at o2switch"
+    caption="Case of a domain with third-party MX and remote email routing"
+    alt="Screenshot of the configuration to apply when emails are not managed at o2switch"
+/>
+
+### Using an antispam solution
+
+For certain types of antispam solutions, you need to mix the two previous cases, i.e.:
+  * have the domain's MX servers pointing to a third-party provider
+  * but in the [MX entry/email routing](/cpanel/emails/routage-email) tool keep the routing as remote so that the hosting continues to accept the domain's emails
+
+<Image
+    src="/img/docs/cpanel/domaines/email-solution-antispam.png"
+    title="Example configuration with an antispam solution that re-routes email traffic"
+    caption="Case of a domain with third-party MX but local email routing to accept incoming emails on the hosting"
+    alt="Screenshot of the configuration to apply when using an antispam solution that re-routes emails"
+/>
+
+## Special case of DKIM and SPF
+
+The domain's SPF records should not be edited from this tool.
+
+You need to use the [Authentication](/cpanel/emails/delivrabilite-spf-dkim) tool found in the emails category.
+
+If you edit SPF entries with this tool, they will be overwritten at the next DNS zone update for the domain.
+
+However, DKIM records can be added as TXT records.
+
+## Common configurations
+
+Here are some examples of configurations that are commonly made in the DNS zone of a domain name.
+  * [How to configure Google Apps / Gsuite MX records?](/guides/emails/configurer-mx-google-apps)
+  * [How to add the DNS TXT record requested during the property validation of the Google Search Console tool?](/nom-de-domaine/dns/configurer-txt-google-search-console)

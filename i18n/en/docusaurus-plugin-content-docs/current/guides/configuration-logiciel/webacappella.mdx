@@ -1,0 +1,117 @@
+---
+title: How to configure the Webacappella software?
+sidebar_label: Webacappella
+description: This tutorial explains how to configure the Webacappella website creation software on an o2switch web hosting
+image: /img/docs/guides/configuration-logiciel/webacappella-configuration-o2switch-2bis.png
+tags:
+  - guides
+  - ftp
+---
+
+# Configuring the Webacappella website creation software
+
+[Webacappella](https://www.webacappella.com/fr/download.html) is a website editor that allows you to create
+websites in a very simple and visual way that does not require web programming knowledge. It is
+a **WYSIWYG** type software, *What You See Is What You Get*.
+
+The software is available in a free version and a paid version and is fully compatible with the
+[o2switch shared hosting plans](https://www.o2switch.fr/hebergement-illimite/)
+
+However, the software requires some configurations detailed in this documentation.
+
+## Configuring Webacappella
+
+First, find the `Welcome to o2switch` email. This email contains an `FTP Access` section that
+provides all the configuration details.
+
+<Image
+    src="/img/docs/guides/configuration-logiciel/mail-bienvenue-o2switch.png"
+    title="The Welcome to o2switch email provides the FTP configuration"
+    caption="The Welcome to o2switch email contains an FTP section with all configuration details"
+    alt="Screenshot of the Welcome to o2switch email"
+/>
+
+Then, open your software and your web project, then click on the `Advanced` section
+<Badge type="danger" text="1"/> at the top right of the screen to access the site publishing settings.
+Then click on `Open settings` <Badge type="danger" text="2"/>.
+
+<Image
+    src="/img/docs/guides/configuration-logiciel/webacappella-configuration-o2switch-1.png"
+    title="Opening Webacappella settings"
+    caption="Opening the Webacappella publishing settings"
+    alt="Screenshot of the Webacappella software when opening the publishing settings"
+/>
+
+A screen opens and displays the `Publish online` tab. In this configuration screen, you need to
+configure the FTP settings of your o2switch hosting. These settings are provided in the `Welcome to
+o2switch` email that is sent following the order of a hosting plan.
+
+In the Webacappella FTP configuration screen, you need to fill in:
+
+<Badge type="danger" text="1"/> `Website address`: Corresponds to the domain name that you must have
+requested for free with your hosting.
+
+Or a domain name that you purchased separately and configured on your hosting with the
+[Configured Domains](/cpanel/domaines/configuration-domaine) tool.
+
+We recommend entering the address with `https` in front. In order to avoid errors related to the
+SSL certificate, you must first generate a Let's Encrypt SSL certificate with the [Let's
+Encrypt tool](/cpanel/securite/lets-encrypt-ssl-gratuit) of the hosting. This is what allows you to get `HTTPS` in a
+web browser without a security error.
+
+<Badge type="danger" text="2" /> `Subfolder of your Internet address`: In the vast majority of cases, you want
+to leave this field empty.
+
+Fill it in only if you want to publish your site in a subfolder. This means having a website
+address in the following form: `mysite.com/subfolder/`.
+
+<Badge type="danger" text="3"/> `Publication type`: Choose `FTP / SFTP Synchronization`
+
+<Badge type="danger" text="4"/> `FTP Settings`: Choose an `FTP` publication.
+
+`SFTP` is also possible but more complicated to set up because it requires [unlocking your SSH
+access](/guides/webmastering/connexion-ssh) and [whitelisting](/cpanel/outils/exception-parefeu) your
+IP address.
+
+<Badge type="danger" text="5"/> `FTP Server`: You need to use what is indicated in the `Welcome to
+o2switch` email, this corresponds to the `Connection host` section in the email.
+
+It is always in the form `something.o2switch.net`.
+
+You can leave the FTP port on `21` and the mode on `passive`.
+
+<Badge type="danger" text="6"/> `Username`: Corresponds to your hosting identifier, it is the same username
+as for cPanel. It is also provided in the `Welcome to o2switch` email.
+
+<Badge type="danger" text="7"/> `Password`: Your hosting password.
+
+<Badge type="danger" text="8"/> `Remote FTP Folder`: In most cases, this will be the `/public_html/` folder.
+When you order hosting with 1 domain name, this domain name is pre-configured to be associated with
+`public_html`.
+
+If you have multiple websites on your hosting, then it changes. In that case, you need to check in
+the [Configured Domains](/cpanel/domaines/configuration-domaine) tool which folder of your hosting is associated
+with a domain name. In the [Configured Domains](/cpanel/domaines/configuration-domaine) tool, this is visible in the
+summary table in the `Document Root` column.
+
+<Image
+    src="/img/docs/guides/configuration-logiciel/racine-du-document-1.png"
+    title="Find the folder linked to a configured domain name"
+    caption="How to find which folder of your hosting is linked to a domain name"
+    alt="Screenshot of the Configured Domains tool showing how to find the folder linked to a domain"
+/>
+
+<Badge type="danger" text="9" /> `Optimizations`: you can set simultaneous uploads to 5 connections to send
+your website to your hosting more quickly.
+
+<Badge type="danger" text="10" /> Finally, all that remains is to validate by clicking on `Ok`.
+
+<Image
+    src="/img/docs/guides/configuration-logiciel/webacappella-configuration-o2switch-2bis.png"
+    title="Webacappella software configuration"
+    caption="Configuring the Webacappella publishing settings"
+    alt="Screenshot of the Webacappella configuration window"
+/>
+
+The configuration is complete, you can click the `Publish` button in Webacappella to put your
+website online.

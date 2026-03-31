@@ -1,0 +1,290 @@
+---
+title: How to host and deploy a Symfony application at o2switch?
+sidebar_label: Symfony Application
+description: This tutorial explains how to host a Symfony application on o2switch web hosting
+image: /img/docs/guides/php/TODO
+tags:
+  - guides
+  - php
+  - symfony
+---
+# Hosting a Symfony application at o2switch
+
+On this page we will see **how to host a Symfony application** on **[o2switch web hosting](https://www.o2switch.fr/hebergement-illimite/)** and answer common questions.
+
+It is of course possible to deploy an application built with the Symfony Framework on the o2switch unique offer. The hosting is fully **compatible with Symfony**.
+
+This guide should be complemented with the [Symfony deployment recommendations](https://symfony.com/doc/current/deployment.html).
+
+## Domain name configuration
+
+One of the first things to configure when deploying a Symfony application is the domain name. A common mistake is to configure the domain name in the **wrong location**, in the wrong folder of your hosting.
+
+Indeed, following the recommended structure of a Symfony application, the application entry point is generally located in the `/public` folder of your application. The domain must therefore **point to this `/public` folder** and not to the root of your project.
+
+This configuration is done with the [configured domains tool](/cpanel/domaines/configuration-domaine) in cPanel; you need to make sure to modify the `document root`, as the default pre-filled value will be incorrect.
+
+<Image
+    src="/img/docs/guides/php/symfony-racine-domaine.png"
+    title="The domain must be associated with the public directory of the Symfony application"
+    caption="The domain must be linked to the public folder of the Symfony application"
+    alt="Screenshot of the recommended configuration with the Configured Domains tool"
+/>
+
+## PHP, version and configuration
+
+In most cases, the default version and configuration of the hosting should be suitable for hosting a recent Symfony application.
+
+Nevertheless, you can use the [PHP version selector tool](/cpanel/logiciels/hebergement-php-multi-version) to:
+  * **choose the PHP version** you want to use,
+  * **choose the PHP modules** that are loaded,
+  * **modify the php.ini**
+
+If you need a specific, custom configuration, this is possible using the PHP version selector tool on the hosting.
+
+In the first tab of the PHP selector tool, you can choose the PHP version you want to use and check the modules that should be loaded in PHP.
+
+<Image
+    src="/img/docs/guides/php/symfony-version-php.png"
+    title="PHP version and module selection"
+    caption="You can choose the PHP version used and the loaded PHP modules"
+    alt="Screenshot of the PHP version selector tool"
+/>
+
+In the second tab of the PHP version selector, you can modify the PHP configuration. Most settings can be changed; if something is not available, you can ask support to add it for you (within reasonable limits).
+
+<Image
+    src="/img/docs/guides/php/symfony-configuration-php.png"
+    title="Hosting PHP configuration modification"
+    caption="It is also possible to modify the hosting php.ini configuration"
+    alt="Screenshot of the PHP version selector tool"
+/>
+
+## Databases
+
+On your hosting, you can create **MySQL databases** and **PostgreSQL databases**.
+
+Where possible, we recommend using MySQL databases which are better supported by cPanel. The PostgreSQL version offered is unfortunately quite old and may be removed in the future.
+
+In both cases, you need to:
+
+  * Create a new database, using the [MySQL databases tools](/cpanel/bases-de-donnees/mysql) on the hosting
+  * Create a user for the database, using the same tools
+  * Grant permissions to the user on the database
+
+This process is explained in detail in [this guide](/cpanel/bases-de-donnees/mysql).
+
+Then you need to update your application's configuration file, generally the `.env` at the root of your project:
+
+  * The database name will be what you chose previously
+  * Same for the username/password
+  * For the database address, it is `localhost` for MySQL and `127.0.0.1` for PostgreSQL (not localhost because it might resolve to IPv6 and cause permission issues)
+
+Regarding the database version, for MySQL we currently use **MariaDB 10.6** and for PostgreSQL **version 9.2**. *(May vary slightly from one server to another)*
+
+```yaml
+# Example configuration for MySQL
+DATABASE_URL="mysql://USERNAME:PASSWORD@127.0.0.1:3306/db_name?serverVersion=mariadb-10.3.28"
+
+# Example for PostgreSQL. Make sure to use 127.0.0.1 and not localhost
+DATABASE_URL="postgresql://USERNAME:PASSWORD@127.0.0.1:5432/db_name?serverVersion=9&charset=utf8"
+```
+
+Be careful with special characters in passwords you define in your configuration files. To avoid time-consuming errors, generate alphanumeric passwords for your database users, even if they are a bit longer.
+
+## CLI, SSH and Terminal
+
+It is possible to access an o2switch web hosting via SSH. There are even several different ways:
+
+  * With an SSH client like Putty or the native SSH client on Linux
+  * Or from the Terminal tool in cPanel, which is an SSH client that runs in the web browser
+
+### Via an SSH client
+
+If you want to connect via SSH from an SSH client like Putty, the first step is to authorize the SSH connection from your IP address.
+
+This authorization can be done directly from cPanel and the [SSH Whitelist tool](/cpanel/outils/exception-parefeu).
+
+<Image
+    src="/img/docs/guides/php/o2switch-ssh-liste-blanche-firewall.png"
+    title="Adding an IP address to the whitelist"
+    caption="The SSH authorization tool allows adding an IP address to the whitelist"
+    alt="Screenshot of the o2switch SSH authorization tool"
+/>
+
+Once the whitelist request is completed, you can connect via SSH using the **same username/password as cPanel**.
+
+Use the default port (22) and the name of the server where your account is located (provided in the `Welcome to o2switch` email). You can also use one of your domain names as long as it points directly to the hosting.
+
+```bash
+ssh cPanel-username@server-name.o2switch.net
+```
+
+Additionally, it is also possible to configure [SSH key authentication](/guides/webmastering/connexion-ssh), as explained in [this guide](/guides/webmastering/connexion-ssh).
+
+### Via the Terminal tool
+
+You can connect via SSH directly from the [Terminal tool](/cpanel/outils-avances/terminal-ssh-web) in cPanel. This can be helpful, especially if you don't have an SSH client like Putty installed; everything is done from a web browser.
+
+<Image
+    src="/img/docs/guides/php/terminal.png"
+    title="Terminal tool to access the hosting via SSH from a web browser"
+    caption="Shell access without SSH client from cPanel"
+    alt="Screenshot of the Terminal tool for SSH access from a web browser"
+/>
+
+### Installed software
+
+Most software that can be used in the Symfony ecosystem is natively installed. Some are directly included in the `PATH`, for others it may be necessary to make [a few modifications](/guides/nodejs/utiliser-binaire-nodejs-npm-yarn) (this is the case for npm, node, yarn).
+
+  * `composer` is natively installed, version 2. If you need a different version, you can [install it locally on your account](/guides/php/installer-composer).
+  * `php` used directly without the full path will use the PHP version selected via the [version selector](/cpanel/logiciels/hebergement-php-multi-version)
+  * `npm` and `node` are installed but require [an additional step](/guides/nodejs/utiliser-binaire-nodejs-npm-yarn) to be used (without having to type the full path to the executable)
+  * `yarn` is not natively installed but can be [set up very quickly by following this procedure](/guides/nodejs/utiliser-binaire-nodejs-npm-yarn)
+  * `git` is natively installed. If using SSH, remember to authorize access via the [whitelist tool](/cpanel/outils/exception-parefeu) (incoming & outgoing connection).
+
+There are some special cases:
+
+  * `symfony` (cli) the Symfony command is not installed by default. It can be installed but it is generally more oriented toward development and/or the use of Symfony Cloud, so it is not necessarily recommended to install this on production.
+
+There are a few exceptions of software that are neither installed nor installable:
+
+  * `supervisord` is not installed/installable at this time. However, it can generally be [replaced with a cron task-based system](/cpanel/outils-avances/tache-planifiee-cron#éviter-quune-commande-se-lance-plusieurs-fois).
+
+## Deployment with GIT and configuration
+
+The deployment method recommended by Symfony is Git-based deployment. There are several ways to deploy an application:
+
+  * manually, by running SSH commands, cloning data from an external GIT repository
+  * or in an automated way, in a CI/CD process (beyond the scope of this article)
+
+First, we will see how to deploy manually. The CI/CD topic will be covered later or in another article; the documentation will be updated at that time.
+
+This section can be complemented with the [Symfony recommendations](https://symfony.com/doc/current/deployment.html).
+
+In summary, to deploy a Symfony application you need to:
+
+  * Connect to the hosting via SSH using one of the methods explained above
+  * Navigate to the folder that will contain the application (or create the folder directly with `git clone`)
+  * Retrieve the project files with a `git clone`
+  * Install the project dependencies with Composer. If you get errors, try configuring the application first and then installing the dependencies.
+  * Configure the application by creating/modifying the `.env` file and possibly the files in the `config` folder. Make sure not to leave the application in development mode.
+  * If the application has a database, it may be necessary to create the tables and load data
+
+### Data retrieval
+
+In this first step, we will **retrieve the data** with `git clone`. You can use the HTTP or SSH protocol. The HTTP protocol is recommended in this specific case as it is less restrictive (no whitelist needed).
+
+```bash title="Retrieving data with GIT"
+# In my example, the application is located in /home/o2demo/my-application
+cd /home/o2demo/my-application
+git clone https://github.com/symfony/demo.git .
+
+# You can also create the folder directly during git clone
+cd /home/o2demo/
+git clone https://github.com/symfony/demo.git my-application
+
+# Nothing prevents using Git's SSH protocol instead of HTTP
+# In this case, remember the SSH whitelists for the hosting
+cd /home/o2demo/
+git clone user@remote-server.fr:xxxxxxx/yyyyyyyyy.git
+```
+
+### PHP dependency installation
+
+The next step is to install the project's **PHP dependencies** using `composer`.
+
+```bash title="Installing dependencies"
+cd /home/o2demo/my-application
+composer install
+```
+
+### Application configuration
+
+Then you need to configure the application by updating the `.env` file at the root of the project.
+
+Normally this file should be the only one to modify, however if all best practices have not been followed, it may be necessary to modify configuration files in the `config` folder of the application.
+
+```bash title="Configuring the application"
+cd /home/o2demo/my-application
+# You can edit this directly from the command line with VI
+vi .env
+```
+
+If you are not comfortable with `vi`, you can also use the [file manager](/cpanel/fichiers/gestionnaire-fichiers-web) in cPanel.
+
+Be careful with special characters in the `.env` file, especially in passwords that may be defined there.
+
+For files in the `config` directory, if they are `.yaml` files, pay attention to spaces. The number of spaces / indentation is important.
+
+Some examples of things to change in this `.env` file (this obviously depends on your application):
+
+```bash title="Example configuration"
+# Remember to switch to prod, in dev mode confidential information may be displayed!
+APP_ENV=prod
+
+# If you use a database, configure it. For MySQL & PostgreSQL, you should have created them previously
+
+# Example with sqlite
+DATABASE_URL=sqlite:///%kernel.project_dir%/data/database.sqlite
+# Example configuration for MySQL
+DATABASE_URL="mysql://USERNAME:PASSWORD@127.0.0.1:3306/db_name?serverVersion=mariadb-10.3.28"
+# Example for PostgreSQL. Make sure to use 127.0.0.1 and not localhost
+DATABASE_URL="postgresql://USERNAME:PASSWORD@127.0.0.1:5432/db_name?serverVersion=9&charset=utf8"
+
+# If you use emails, configure the SMTP connection
+# Note: special characters like "@" or "+" must be encoded
+
+# For example with https://www.urlencoder.org/ or https://www.php.net/manual/en/function.urlencode.php
+MAILER_DSN=smtp://user:pass@smtp.example.com:port
+
+# Concrete example
+MAILER_DSN=smtp://noreply%40domain.com:mot%20de%20passe@xxxxxxxx.o2switch.net:465?verify_peer=0
+```
+
+### Databases, schemas, migration
+
+If you use a database, you will certainly need to create the tables (schema) and may need to load data.
+
+```bash title="Database and schema management"
+cd /home/o2tuto/my-application
+
+# No need to create the database as it was already done in previous steps. Except for sqlite
+php bin/console doctrine:database:create
+
+# Create the tables
+php bin/console doctrine:schema:create
+
+# If you use the migration system
+php bin/console doctrine:migrations:migrate
+```
+
+### Clear and warm up the cache
+
+Finally, you need to clear and optionally warm up the cache.
+
+```bash title="Clear the cache"
+cd /home/o2tuto/my-application
+
+php bin/console cache:clear
+
+php bin/console cache:warmup
+```
+
+## Specific components
+
+### Messenger Component
+
+The [Messenger](https://symfony.com/doc/current/messenger.html) component can be set up using a [cron task](/cpanel/outils-avances/tache-planifiee-cron#éviter-quune-commande-se-lance-plusieurs-fois) on the hosting. The cron task will easily replace Supervisor in this scenario.
+
+The idea is to set the `php bin/console messenger:consume` command as a scheduled task on cPanel, for example every 5 minutes, combined with the `time-limit` option of messenger to prevent the command from running multiple times simultaneously. If the command is launched every 5 minutes (300 seconds), the `time-limit` option can be set to 295 seconds for example.
+
+This way, there is always a messenger process handling asynchronous processing, and if it dies for any reason, it will be restarted within 5 minutes by the cPanel scheduled task tool.
+
+Here is an example command to set as a cron:
+
+```bash title="Example cron task with Messenger"
+php /home/o2demo/my-symfony-app/bin/console messenger:consume --time-limit=295 --memory-limit=128M async > /home/o2demo/log.txt  2>&1
+```
+
+Obviously, the paths will need to be adjusted according to your hosting (identifier) and the folder containing the project. The messenger `queue` name will probably need to be changed as well (`async` in the example).

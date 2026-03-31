@@ -1,0 +1,116 @@
+---
+title: Configuracion de un software de correo
+sidebar_label: Cliente de correo
+description: Esta pagina agrupa los tutoriales de configuracion de los clientes de correo para una direccion email o2switch
+tags:
+  - guides
+  - email
+  - logiciel messagerie
+---
+
+# Configurar un software de correo
+
+Esta pagina proporciona los diferentes parametros que puede pedirle su cliente de correo para la configuracion de una
+direccion de correo creada en un [alojamiento web o2switch](https://www.o2switch.fr).
+
+import DocCardList from '@theme/DocCardList';
+
+<DocCardList />
+
+
+A continuacion una tabla con un recordatorio de las configuraciones de correo. Recomendamos el uso de IMAP con una conexion
+cifrada. Si desea entender por que recomendamos esto, puede consultar:
+- [Diferencia entre una conexion cifrada y no cifrada](/guides/emails/difference-chiffree-vs-non-chiffree)
+- [Diferencia entre POP e IMAP](/guides/emails/differences-pop-vs-imap)
+
+<table className="text--center">
+    <thead>
+        <tr>
+            <th></th>
+            <th><span className="text--danger"><FAIcon icon="fa-solid fa-thumbs-down" /> IMAP<br/>*no cifrado*</span></th>
+            <th><FAIcon icon="fa-solid fa-thumbs-up" /> IMAP<br/>*cifrado*</th>
+            <th><span className="text--danger"><FAIcon icon="fa-solid fa-thumbs-down" /> POP<br/>*no cifrado*</span></th>
+            <th><span className="text--danger"><FAIcon icon="fa-solid fa-thumbs-down" /> POP<br/>*cifrado*</span></th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <th>Servidor entrante</th>
+            <td>Nombre de dominio<sup>1</sup><br/>Nombre del servidor<sup>2</sup></td>
+            <td>Nombre del servidor<sup>2</sup></td>
+            <td>Nombre de dominio<sup>1</sup><br/>Nombre del servidor<sup>2</sup></td>
+            <td>Nombre del servidor<sup>2</sup></td>
+        </tr>
+        <tr>
+            <th>Identificador / login</th>
+            <td colSpan="4">Su direccion de correo completa</td>
+        </tr>
+        <tr>
+            <th>Contrasena</th>
+            <td colSpan="4">Contrasena de su direccion de correo</td>
+        </tr>
+        <tr>
+            <th>Puerto entrante</th>
+            <td>143</td>
+            <td>993</td>
+            <td>110</td>
+            <td>995</td>
+        </tr>
+        <tr>
+            <th>Conexion segura SSL/TLS</th>
+            <td>No</td>
+            <td>Si</td>
+            <td>No</td>
+            <td>Si</td>
+        </tr>
+        <tr>
+            <th>Servidor saliente SMTP</th>
+            <td>Nombre de dominio<sup>1</sup><br/>Nombre del servidor<sup>2</sup></td>
+            <td>Nombre del servidor<sup>2</sup></td>
+            <td>Nombre de dominio<sup>1</sup><br/>Nombre del servidor<sup>2</sup></td>
+            <td>Nombre del servidor<sup>2</sup></td>
+        </tr>
+        <tr>
+            <th>Identificador / login</th>
+            <td colSpan="4">Su direccion de correo completa</td>
+        </tr>
+        <tr>
+            <th>Contrasena</th>
+            <td colSpan="4">Contrasena de su direccion de correo</td>
+        </tr>
+        <tr>
+            <th>Activar la autenticacion</th>
+            <td colSpan="4">Si, la autenticacion es requerida</td>
+        </tr>
+        <tr>
+            <th>Puerto saliente</th>
+            <td>25 o 26<sup>3</sup></td>
+            <td>465</td>
+            <td>25 o 26<sup>3</sup></td>
+            <td>465</td>
+        </tr>
+        <tr>
+            <th>Conexion segura SSL/TLS</th>
+            <td>No</td>
+            <td>Si</td>
+            <td>No</td>
+            <td>Si</td>
+        </tr>
+    </tbody>
+</table>
+
+1 : En las conexiones no cifradas, puede utilizar su nombre de dominio. El nombre de dominio debe
+indicarse sin los `www.`, ni el `http://` delante.
+
+2 : El nombre del servidor tiene la siguiente forma `nombre-servidor.o2switch.net`. Este nombre de servidor se puede
+encontrar en dos lugares:
+- en el correo `Bienvenue chez o2switch` que se envia al abrir su cuenta de alojamiento
+- en su area de cliente, en el detalle de su prestacion de alojamiento
+
+Tenga en cuenta que puede usar su nombre de dominio en una conexion cifrada. Pero primero debe
+[generar e instalar un certificado SSL](/cpanel/securite/lets-encrypt-ssl-gratuit), de lo contrario los software de
+correo retornaran errores relacionados con los certificados SSL.
+
+3 : Para el puerto saliente, en modo de conexion no cifrada, tiene la opcion entre el puerto 25 y 26. Si no
+funciona con el puerto 25 por defecto, puede poner el 26. Algunos cortafuegos o proveedores de acceso a internet
+bloquean el puerto 25 para evitar el envio de spam.

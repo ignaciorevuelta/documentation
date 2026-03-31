@@ -1,0 +1,58 @@
+---
+title: Change the DNS servers of a domain name at Gandi
+sidebar_label: Gandi
+description: This tutorial explains how to change the DNS servers of a domain name managed at Gandi
+image: /img/docs/nom-de-domaine/changer-dns/modifier-serveur-dns-gandi-3.png
+tags:
+  - domain name
+  - dns
+  - gandi
+---
+# Change DNS servers at Gandi.net
+
+This guide explains how to **change the DNS servers** of a domain name registered at Gandi.net. This procedure
+allows pointing a domain name to an [o2switch web hosting
+space](https://www.o2switch.fr/hebergement-illimite/)
+
+
+First, you need to log in to the Gandi client interface using [this
+link](https://id.gandi.net/fr/login).
+
+<Badge text="1" /> Once logged in to the dashboard, click on the `domain` link in the menu on the far left.
+
+<Image
+    src="/img/docs/nom-de-domaine/changer-dns/gestion-domaine-gandi-1.png"
+    title="Gandi domain management"
+    caption="Gandi dashboard, domain management"
+    alt="Screenshot of the Gandi interface for managing domains"
+/>
+
+<Badge text="2" /> Then, click on the domain name for which you need to change the DNS servers.
+
+<Image
+    src="/img/docs/nom-de-domaine/changer-dns/preference-domaine-gandi-2.png"
+    title="Access to domain information at Gandi"
+    caption="Access to the domain information page managed at Gandi"
+    alt="Screenshot of the Gandi interface for managing domains"
+/>
+
+<Badge text="3" /> In the second menu, go to the `name servers` section and then click on
+`modify`, to set the o2switch DNS servers which are:
+  * `ns1.o2switch.net`
+  * `ns2.o2switch.net`
+
+If there are other DNS servers, you need to remove them, so that only two entries remain: the o2switch ones.
+
+<Image
+    src="/img/docs/nom-de-domaine/changer-dns/modifier-serveur-dns-gandi-3.png"
+    title="Modify the DNS servers of a domain at Gandi"
+    caption="Modify the DNS servers of a domain at Gandi to point it to o2switch"
+    alt="Screenshot of the Gandi interface for changing domain DNS"
+/>
+
+You need to wait approximately 24 hours before this DNS change becomes effective and visible.
+
+During this time, visitors to your website will arrive either at your previous provider or at your
+o2switch space randomly. If your site is installed on "both sides", no downtime will be visible.
+
+You can track DNS propagation with a tool like [What's my DNS](https://www.whatsmydns.net/).

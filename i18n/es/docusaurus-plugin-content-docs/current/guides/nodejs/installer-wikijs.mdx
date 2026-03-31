@@ -1,0 +1,165 @@
+---
+title: Desplegar la aplicación nodeJS WikiJS en un alojamiento o2switch
+sidebar_label: Desplegar WikiJS
+description: Este tutorial de o2switch explica cómo instalar la aplicación Wiki.js con la ayuda de la herramienta Setup NodeJS App.
+image: /img/docs/guides/nodejs/o2switch-nodejs-wikijs-1.png
+tags:
+  - guides
+  - nodejs
+---
+# ¿Cómo instalar la aplicación nodeJS Wiki.js?
+
+
+La aplicación [Wiki.js](https://wiki.js.org/) es un CMS que permite **crear un sitio de tipo Wiki**, es decir,
+con un funcionamiento similar a Wikipedia en la forma de redactar el contenido. Es muy utilizado para crear
+documentaciones.
+
+Wiki.js está desarrollado en NodeJS y es posible instalarlo en un **[alojamiento web
+o2switch](https://www.o2switch.fr/)** con la [herramienta Setup NodeJS
+App](/cpanel/logiciels/hebergement-nodejs-multi-version). Esta herramienta permite crear un **entorno virtual nodeJS**
+en el alojamiento y se utiliza para **desplegar aplicaciones desarrolladas en nodeJS**.
+
+Para realizar esta instalación, nos inspiraremos en el [procedimiento de instalación descrito en el sitio
+oficial](https://docs.requarks.io/install/linux).
+
+## Descargar los archivos fuente
+
+El primer paso es **descargar los archivos fuente de la aplicación** y colocarlos en una carpeta
+`appWikiJs` en la raíz del alojamiento.
+
+Haremos esto por [SSH](/guides/webmastering/connexion-ssh) (o mediante la herramienta
+[Terminal](/cpanel/outils-avances/terminal-ssh-web)), ya que en general es más sencillo/rápido trabajar por SSH con
+aplicaciones de este tipo.
+
+Si no se siente cómodo con SSH, puede descargar el archivo en su
+ordenador y [enviarlo por FTP](/guides/configuration-logiciel/) o con el
+[gestor de archivos](/cpanel/fichiers/gestionnaire-fichiers-web).
+
+El enlace de descarga se encuentra en la [primera parte de la guía de instalación
+oficial](https://docs.requarks.io/install/linux).
+
+La pequeña particularidad es que el archivo de **WikiJS se entrega con las dependencias preinstaladas** en una carpeta
+`node_modules`. Será necesario **eliminar esta carpeta `node_modules`** ya que la herramienta **Setup NodeJS App**
+necesita gestionar las dependencias en una carpeta específica. Dicho de otra forma, no le conviene que las dependencias
+ya estén preinstaladas. Reinstalaremos nosotros mismos las dependencias, con la herramienta **Setup NodeJS App** y `npm`.
+
+```bash title="Descarga de los archivos fuente"
+# Descarga de los archivos fuente. Tomar la última versión disponible en la siguiente página (archivo wiki-js.tar.gz)
+# https://github.com/Requarks/wiki/releases/
+# Ejemplo del 06/07/22
+wget https://github.com/requarks/wiki/releases/download/v2.5.285/wiki-js.tar.gz
+
+# Creamos la carpeta donde irán los archivos fuente
+mkdir appWikijs
+
+# Extraemos el archivo en la carpeta appWikijs
+tar -xvf wiki-js.tar.gz -C appWikijs
+
+# Nos ubicamos en la carpeta de la aplicación
+cd appWikijs
+
+# Eliminamos la carpeta de dependencias preinstaladas ya que debemos gestionarlo directamente con Setup NodeJS App
+rm -vfr node_modules
+```
+
+## Creación del entorno nodeJS
+
+El siguiente paso consiste en **crear el entorno virtual nodeJS** con la herramienta **Setup Python App**. Esto nos
+permitirá trabajar por SSH en el entorno virtual y, en particular, instalar las dependencias de
+la aplicación con `npm`.
+
+<Image
+    src="/img/docs/guides/nodejs/o2switch-nodejs-wikijs-1.png"
+    title="Creación de un entorno nodeJS en o2switch"
+    caption="Formulario de creación del entorno virtual nodeJS para instalar WikiJS"
+    alt="Captura de pantalla de la herramienta Setup NodeJS para crear un entorno nodeJS en o2switch"
+/>
+
+
+En el formulario de **creación del entorno Virtual nodeJS** hay que configurar algunos parámetros:
+  - `Node Version`, elegimos la versión 10 ya que es la versión recomendada en el momento de la redacción de este artículo
+  - `Application mode`, la aplicación se desplegará en modo `production`. Se trata de una aplicación destinada a ser
+    utilizada y no una aplicación para hacer pruebas o desarrollo.
+  - `Application root`, corresponde a la carpeta donde se encuentran los archivos fuente de la aplicación, anteriormente elegimos
+    `appWikijs`
+  - `Application URL`, corresponderá al dominio/URL en el que la aplicación responderá
+  - `Application startup file` corresponde al archivo que sirve para iniciar la aplicación y que debe encontrarse en el
+    `Application root`. En el caso de WikiJS es `server/index.js`
+  - Finalmente, solo queda validar la creación de la aplicación con `Create`
+
+En cuanto la aplicación esté creada, tenemos acceso al comando `source` que nos permite trabajar por SSH en el entorno nodeJS.
+
+<Image
+    src="/img/docs/guides/nodejs/o2switch-nodejs-wikijs-ssh-2.png"
+    title="Comando a ejecutar para entrar en el entorno virtual NodeJS"
+    caption="El comando source permite entrar en el entorno nodeJS por SSH"
+    alt="Captura de pantalla de la herramienta Setup NodeJS que muestra el comando a ejecutar para entrar en el entorno"
+/>
+
+
+## Instalación de las dependencias
+
+El siguiente paso consiste en **instalar las dependencias de la aplicación nodeJS** con la ayuda del comando `npm`.
+Haremos esto por SSH, comenzando por ejecutar el comando `source` proporcionado por la herramienta y que permite entrar en
+el entorno nodeJS creado por la herramienta **Setup nodeJS App**.
+
+```bash title="Instalación de las dependencias"
+# Entramos en el entorno nodeJS
+source /home/o3dev/nodevenv/appWikijs/10/bin/activate && cd /home/o3dev/appWikijs
+
+# Instalamos las dependencias
+
+npm install
+# Y... eso es todo.
+```
+
+## Configuración de la aplicación
+
+Ahora, queda **configurar la aplicación WikiJS**, especialmente para proporcionarle **los parámetros de conexión a la
+base de datos** mysql que la aplicación va a utilizar.
+
+Se supone que la base de datos y el usuario mysql ya están creados. Si no es así, puede hacerlo
+desde cPanel con la [herramienta bases de datos mysql](/cpanel/bases-de-donnees/mysql).
+
+```bash title="Configuración de la aplicación"
+# Generamos el archivo de configuración a partir del ejemplo
+mv config.sample.yml config.yml
+
+# Editamos el archivo con los parámetros de conexión a la base de datos
+vi config.yml
+
+# Ver en el siguiente bloque de código las modificaciones a realizar en este archivo.
+```
+
+```yaml title="Parte a modificar en el config.yml"
+# Parte a modificar en el config.yml. ¡Atención, los espacios son importantes en los archivos yml!
+db:
+  type: mariadb
+  host: localhost
+  port: 3306
+  user: o3dev_wikijs
+  pass: motDePasseUtilisateurMysql
+  db: o3dev_wikijs
+  ssl: false
+```
+
+## Inicio de la aplicación
+
+Ahora, solo queda iniciar la aplicación desde la herramienta **Setup nodeJS App** haciendo clic en `Restart`.
+Después, solo tendrá que dejarse guiar por la página de finalización de la instalación de WikiJS.
+
+<Image
+    src="/img/docs/guides/nodejs/o2switch-wikijs-nodejs-restart-3.png"
+    title="Inicio de la aplicación WikiJS en el alojamiento o2switch"
+    caption="Inicio de la aplicación WikiJS desde la herramienta nodeJS en el alojamiento o2switch"
+    alt="Captura de pantalla de la herramienta Setup NodeJS para iniciar la aplicación"
+/>
+
+La aplicación ya está en línea, solo queda conectarse para finalizar la instalación.
+
+<Image
+    src="/img/docs/guides/nodejs/wikijs-finish-install-4.png"
+    title="La aplicación está en línea"
+    caption="Finalización de la instalación de WikiJS en un alojamiento o2switch"
+    alt="Captura de pantalla de WikiJS"
+/>

@@ -1,0 +1,46 @@
+---
+title: Gestione sus bases de datos PostgreSQL con phpPgAdmin
+sidebar_label: phpPgAdmin
+description: "La herramienta phpPgAdmin permite trabajar en sus bases de datos PostgreSQL: copia de seguridad, restauración, ejecución de consultas SQL"
+image: /img/docs/tools/php_pg_admin.png
+tags:
+  - cpanel
+  - alojamiento compartido
+  - oferta única
+  - oferta scale'up
+  - postgresql
+  - phpPgAdmin
+  - bases de datos
+---
+import ToolCard from '@site/src/components/ToolCard';
+import Image from '@site/src/components/Image';
+import CpanelIcon from '@site/src/components/CpanelIcon';
+import PreviewToolCard from '@site/src/components/PreviewToolCard';
+import YoutubeVideo from "@site/src/components/YoutubeVideo";
+
+La herramienta **phpPgAdmin** permite trabajar fácilmente en sus bases de datos PostgreSQL en su
+[plan de alojamiento](https://www.o2switch.fr/hebergement-illimite/), es la herramienta que deberá utilizar para:
+  * modificar entradas en la base de datos
+  * vaciar/eliminar información
+  * realizar copias de seguridad y restaurar copias de seguridad descargadas
+  * ejecutar consultas SQL específicas en una base de datos
+
+La herramienta **no puede servir para la creación de nuevas bases de datos y usuarios**, hay que utilizar
+la herramienta [base de datos PostgreSQL](/cpanel/bases-de-donnees/postgresql) para ello.
+
+No es posible acceder a phpPgAdmin de otra manera que conectándose a través de cPanel, no existe un enlace
+directo a la herramienta.
+
+
+<PreviewToolCard tool='php_pg_admin' />
+
+:::danger
+Es probable que **dejemos de ofrecer las bases de datos PostgreSQL** (y phpPgAdmin) en el futuro. Por
+varias razones:
+  * estas bases de datos son muy poco utilizadas/solicitadas por nuestros clientes
+  * la versión ofrecida es antigua (9.6) y no tenemos la posibilidad de actualizarla ya que depende de cPanel
+  * cPanel no desea [ofrecer/mantener una versión diferente de la propuesta por el SO utilizado](https://support.cpanel.net/hc/en-us/articles/360052941573-Can-I-upgrade-PostgreSQL-on-my-server)
+  * pero sobre todo el editor de cPanel prevé [retirar el soporte de PostgreSQL](https://features.cpanel.net/c/63-sunset-support-for-postgresql)
+
+Si cPanel elimina el soporte de PostgreSQL, nos veremos obligados a hacer lo mismo.
+:::

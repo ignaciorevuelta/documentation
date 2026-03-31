@@ -1,0 +1,191 @@
+---
+title: Base de datos MySQL
+sidebar_label: Base de datos MySQL
+description: La herramienta base de datos MySQL permite crear bases de datos MySQL, usuarios MySQL y gestionar los permisos de los usuarios en las bases
+image: /img/docs/tools/mysql_databases.png
+tags:
+  - cpanel
+  - alojamiento compartido
+  - oferta única
+  - oferta scale'up
+  - mysql
+  - mariadb
+  - bases de datos
+---
+
+# Bases de datos MySQL
+
+La herramienta **bases de datos MySQL** permite crear bases de datos MySQL, usuarios y gestionar los permisos
+de los usuarios en las bases de datos.
+
+cPanel permite un control bastante detallado de los usuarios y los permisos en las bases.
+
+Una base puede ser gestionada por varios usuarios diferentes.
+Además es posible controlar qué tipos de permisos tiene un usuario en una base de datos
+(select, insert, etc...).
+
+Como recordatorio, en su [cuenta de alojamiento cPanel](https://www.o2switch.fr/hebergement-illimite/) puede crear
+tantas bases de datos como desee, no hay límites.
+
+<PreviewToolCard tool='mysql_databases' />
+
+## Presentación en vídeo
+
+En este tutorial en vídeo, vemos cómo crear una base de datos, un usuario y cómo atribuir los permisos al usuario en la base de datos.
+Todo esto se explica con un ejemplo práctico.
+
+<YoutubeVideo id='cfuwHD2g4co' title="¿Cómo gestionar las bases de datos en cPanel?"/>
+
+## ¿Cómo utilizar la herramienta base de datos MySQL?
+
+Generalmente, la herramienta de **base de datos MySQL** de cPanel se utiliza para hacer tres cosas:
+  1. Crear una base de datos, con el primer formulario de la herramienta
+  2. Crear un usuario, con el segundo formulario
+  3. Gestionar los permisos del usuario en la base de datos, mediante las dos listas desplegables visibles en la parte inferior de la página
+
+:::tip
+Es una buena práctica tener una base de datos así como un usuario MySQL diferentes para cada script/sitio
+o CMS que despliegue. No tiene **ningún límite** en el número de bases de datos y usuarios, aprovéchelo
+para aislar cada script/sitio en su propia base.
+
+1 script (CMS) = 1 base de datos dedicada a ese CMS = 1 usuario con los permisos en la base correspondiente
+:::
+
+### Crear una base de datos
+
+El primer formulario de la herramienta permite **crear una base de datos**. Solo hay un campo que rellenar: el nombre
+de la base de datos a crear
+
+<Image
+    src="/img/docs/cpanel/bases-de-donnees/creer-base-donnees-mysql.png"
+    title="Formulario de creación de una base de datos en cPanel"
+    caption="Formulario de creación de una base de datos MySQL"
+    alt="Captura de pantalla del formulario de creación de una base de datos MySQL"
+/>
+
+El nombre de la base de datos siempre tiene como prefijo el identificador de cPanel.
+
+Lo mismo ocurre con el usuario. Siempre será de la forma: identificadorCpanel_algo.
+
+### Crear un usuario MySQL
+
+El segundo formulario permite **crear un usuario MySQL**. Se solicitan dos elementos:
+  * el nombre del usuario (8 caracteres máximo) a crear
+  * la contraseña asociada a este usuario. La contraseña debe ser suficientemente compleja
+
+:::info
+Para la contraseña, le recomendamos utilizar **contraseñas alfanuméricas largas**. ¿Por qué?
+
+Algunos scripts PHP están mal diseñados y generan archivos de configuración con comillas dobles `"`
+(en lugar de comillas simples `'`).
+
+Algunos **caracteres especiales tienen un significado particular**. Por ejemplo en PHP el `$`
+será tratado como un nombre de variable si está incluido entre dos comillas dobles `"`. Por lo tanto, en el caso de la definición
+de una contraseña, esto generará un error de sintaxis en el código.
+
+Otro problema frecuente se refiere a las contraseñas que contienen el símbolo `@`, `:` o `/`. Esto puede entrar en
+conflicto con el formato [DSN](https://es.wikipedia.org/wiki/Data_Source_Name) frecuentemente utilizado en archivos `.env`.
+
+Cuando este tipo de error se produce, es bastante difícil de encontrar porque no es algo que
+se piense en verificar inmediatamente. Por esta razón, le recomendamos generar contraseñas
+alfanuméricas, pero muy largas, para conservar la seguridad.
+
+Puede utilizar el generador de contraseñas de cPanel solicitando únicamente caracteres alfanuméricos.
+:::
+
+<Image
+    src="/img/docs/cpanel/bases-de-donnees/creer-utilisateur-mysql.png"
+    title="Formulario de creación de un nuevo usuario MySQL"
+    caption="Formulario de creación de un usuario MySQL"
+    alt="Captura de pantalla del formulario de creación de un usuario MySQL"
+/>
+
+En este estado, el usuario creado no puede hacer gran cosa ya que aún no tiene los permisos en la base de datos
+creada anteriormente.
+
+### Atribución de permisos
+
+cPanel le permite gestionar de forma bastante detallada los **permisos de los usuarios** en las bases de datos.
+
+Así, un usuario puede tener permisos en varias bases de datos diferentes.
+
+O inversamente, las bases pueden ser gestionadas por varios usuarios diferentes.
+
+También es posible proporcionar accesos limitados (solo en lectura por ejemplo) a un usuario en una base de datos.
+
+En la parte inferior de la herramienta base de datos MySQL de cPanel, hay un formulario con dos menús desplegables. Hay que:
+  * seleccionar el usuario al que se desea atribuir permisos
+  * luego seleccionar la base de datos en la que se quiere atribuir permisos
+  * luego validar
+
+<Image
+    src="/img/docs/cpanel/bases-de-donnees/attribution-droits-utilisateur-mysql.png"
+    title="Formulario de atribución de permisos MySQL a un usuario"
+    caption="Formulario para atribuir los permisos MySQL a un usuario en una base de datos"
+    alt="Captura de pantalla del formulario de atribución de permisos MySQL"
+/>
+
+Después, en la siguiente pantalla hay que:
+  * o bien marcar detalladamente los permisos que desea atribuir al usuario (uso avanzado)
+  * o bien marcar la casilla `TODOS LOS PRIVILEGIOS` y validar (uso habitual)
+
+<Image
+    src="/img/docs/cpanel/bases-de-donnees/permissions-mysql-utilisateur.png"
+    title="Formulario de selección de permisos MySQL"
+    caption="Selección de los permisos que tendrá el usuario en la base de datos"
+    alt="Captura de pantalla del formulario de selección de permisos MySQL"
+/>
+
+Si todo va bien, aparece un mensaje en verde indicando que la operación se realizó correctamente y el usuario
+aparece frente a la base de datos en la tabla resumen.
+
+<Image
+    src="/img/docs/cpanel/bases-de-donnees/utilisateur-permission-base-donnnes.png"
+    title="Tabla resumen de las bases de datos y usuarios"
+    caption="El usuario tiene correctamente los permisos en la base de datos"
+    alt="Captura de pantalla de la tabla resumen de bases de datos y usuarios"
+/>
+
+## Configuración de scripts
+
+En la configuración de un script PHP, para un CMS por ejemplo, se solicitan varios elementos:
+  * `Nombre de la base de datos`: es el nombre de la base que creó en el primer formulario, el nombre de la base siempre tiene como prefijo su identificador de cPanel
+  * `Usuario`: el usuario creado en el segundo formulario, también con prefijo de su identificador de cPanel
+  * `Contraseña`: la contraseña del usuario (como se explicó anteriormente, atención a las comillas dobles para la definición en el archivo de configuración PHP, algunos caracteres contenidos en la contraseña pueden ser mal interpretados)
+  * `Dirección de conexión` u `host`: localhost (siempre es localhost en nuestros alojamientos)
+
+
+### WordPress wp-config.php
+
+Ejemplo para el archivo `wp-config.php` de WordPress. Los valores deben reemplazarse por lo que creó en la herramienta.
+
+```php title="wp-config.php"
+define('DB_NAME', 'utilisateurCpanel_nomDeVotreBase');
+define('DB_USER', 'utilisateurCpanel_nomDeVotreUtilisateur');
+define('DB_PASSWORD', 'mot de passe');
+define('DB_HOST', 'localhost');
+```
+
+### Joomla configuration.php
+
+Ejemplo para el archivo `configuration.php` de Joomla. Los valores deben reemplazarse por lo que creó en la herramienta.
+
+```php title="configuration.php"
+public $dbtype = 'mysql';
+public $host = 'localhost';
+public $user = 'utilisateurCpanel_nomDeVotreUtilisateur';
+public $password = 'mot de passe';
+public $db = 'utilisateurCpanel_nomDeVotreBase';
+```
+
+### Formato DSN .env
+
+El ejemplo a continuación es válido para la mayoría de los Framework PHP que utilizan archivos `.env` para pasar las
+configuraciones y utilizan el formato DSN:
+
+```text title=".env"
+DATABASE_URL="mysql://NOM_UTILISATEUR:MOT_DE_PASSE@127.0.0.1:3306/db_name?serverVersion=10.6.19-MariaDB"
+```
+
+
+

@@ -1,0 +1,349 @@
+---
+title: "Git version control - Gitweb"
+sidebar_label: Git Web
+description: The file manager allows you to easily send, receive and modify files from a web interface
+image: /img/docs/tools/version_control.png
+tags:
+  - cpanel
+  - shared hosting
+  - unique offer
+  - scale'up offer
+  - files
+  - git
+  - gitweb
+  - deployment
+---
+import ToolCard from '@site/src/components/ToolCard';
+import Image from '@site/src/components/Image';
+import CpanelIcon from '@site/src/components/CpanelIcon';
+import PreviewToolCard from '@site/src/components/PreviewToolCard';
+import YoutubeVideo from "@site/src/components/YoutubeVideo";
+
+# Manage Git repositories on your hosting
+
+The **Git™ Version Control** feature allows you to easily host Git repositories on your [web hosting](https://www.o2switch.fr/hebergement-entreprise/) account.
+
+You can use the Git tool included in cPanel to manage any set of files (for example, website files and assets, a software development project or simple text files).
+
+The tool has several uses, you can:
+  * create Git repositories locally on your hosting
+  * create a Git repository locally on your hosting from a remote repository (Github, Gitlab)
+  * browse Git repositories on your hosting with the Gitweb management interface
+  * use the tool to deploy your projects on your hosting with cPanel's deployment system
+
+Note that you are not required to use this tool to use **Git** on your hosting. You can also [connect via SSH](/guides/webmastering/connexion-ssh) to your hosting account and directly use the **git** command. The tool provides a graphical overlay for Git, but in return there may be additional limitations.
+
+<PreviewToolCard tool='version_control' />
+
+## Create a Git repository
+
+The tool allows you to create Git repositories on your hosting. There are two possible approaches:
+  * the Git repository on your hosting is your main repository; this is where you push/synchronize your data. The repository on the hosting will be the primary data source.
+  * the Git repository on your hosting is a mirror of another repository hosted elsewhere. For example, a repository hosted on Github, Gitlab or other. In this case, the source is the remote repository; the repository on the hosting is just a copy.
+
+To start creating a repository (local or mirror), navigate to the **Git** tool in cPanel then click the **Create** button.
+
+<Image
+    src="/img/docs/cpanel/fichiers/creer-depot-git.png"
+    title="Git tool homepage on the web hosting"
+    caption="Git tool homepage on the cPanel hosting with the button to create a new repository"
+    alt="Screenshot of the hosting Git tool showing the list of existing Git repositories"
+/>
+
+On the next page, you can choose to create a local repository or from a remote source.
+
+:::info
+This is not mentioned here, but an important prerequisite is to have SSH access open and to have configured SSH key authentication on your hosting.
+
+In other words, you must be able to run a command like `ssh identifier@your-hosting.o2switch.net` without interactions (no password prompt, no signature acceptance request). If this is not done, it may cause issues with certain commands.
+
+You can consult the following guides to do this:
+  * [Opening SSH access, adding to the firewall whitelist](/cpanel/outils/exception-parefeu)
+  * [SSH access and key authentication configuration](/guides/webmastering/connexion-ssh)
+:::
+
+### Create a local Git repository
+
+To create a local Git repository, simply uncheck the **Clone a repository** box. Then fill in:
+  * **Repository Path**: the path to the folder that will contain the Git repository on your hosting
+  * **Repository Name**: the Git project name
+
+<Image
+    src="/img/docs/cpanel/fichiers/creer-depot-git-local.png"
+    title="Creating a local Git repository"
+    caption="Settings to create a local Git repository"
+    alt="Screenshot of the Git tool showing the creation of a local Git repository on o2switch hosting"
+/>
+
+The Git project is now created on your cPanel hosting.
+
+Now you need to link the Git project on cPanel with the local, development version on your computer. Indeed, you will work on your computer on the cloned Git repository version, then update the Git repository on your cPanel as development progresses.
+
+The page displayed after creating the Git project on cPanel explains how to do this. You have two different approaches:
+  * **starting from an existing project**: you already have a Git project on your computer that you have started working on.\
+You just need to link this project to the hosting Git repository by adding the hosting Git project as a **remote source**.
+  * **creating a new project from scratch**: you haven't started working yet, starting from scratch. You will need to clone the Git repository from the hosting.
+
+#### Configuration from an existing project
+
+You have already started working on your project. You have a Git repository on your computer, but this repository is not yet linked to a remote source; at this point it is just a Git repository on your machine.
+
+:::tip
+If you have already started working on your project on your computer, but it is not yet a Git repository, you can initialize a Git repository from your folder.
+
+```bash title="Starting from an existing folder that is not yet a Git project"
+cd yourFolder
+git init
+```
+
+Then you can continue with the rest of this procedure.
+:::
+
+<Image
+    src="/img/docs/cpanel/fichiers/git-projet-existant-local.png"
+    title="Synchronizing the local project with the remote project on cPanel"
+    caption="Instructions for linking your local Git project to the remote Git project on the hosting"
+    alt="Screenshot of the Git tool explaining how to configure the hosting as the origin source of a Git project"
+/>
+
+To link this repository to your cPanel hosting repository and be able to perform a `git push` for example, you need to:
+
+```bash title="Add the hosting repository as a remote source"
+# Navigate to the Git folder on your machine
+cd yourGitProject
+
+# Add the Git repository on cPanel as a new remote source (origin)
+# Warning: this command varies depending on your hosting and repository.
+# Copy/paste the command provided in the cPanel tool
+git remote add origin ssh://dojo2567@dojo2567.odns.fr/home/dojo2567/depots/projet-1
+
+# Push your project to cPanel on the main branch
+git push -u origin master
+```
+
+Now both repositories should be synchronized and you should find your project files on the Git repository of your hosting.
+
+#### Configuration for a new project
+
+If you are starting a new project from scratch, you can simply clone the Git repository from your hosting.
+
+<Image
+    src="/img/docs/cpanel/fichiers/git-projet-vierge.png"
+    title="Cloning the Git project from the hosting"
+    caption="Instructions for cloning the hosting Git repository"
+    alt="Screenshot of the Git tool explaining how to clone the hosting Git repository"
+/>
+
+To clone the project, you can:
+
+```bash title="Clone the Git project from the hosting"
+# Warning: this command varies depending on your hosting and repository.
+# Copy/paste the command provided in the cPanel tool
+git clone ssh://dojo2567@dojo2567.odns.fr/home/dojo2567/depots/projet-1
+cd projet-1
+
+# Then make your changes
+echo "# README" >> README.md
+
+# Then commit/push to the master branch
+git add README.md
+git commit -m "Initial Commit"
+git push -u origin master
+```
+
+### Create a Git repository from a remote source
+
+To create a Git repository from a remote source (Github, Gitlab or other), simply check the **Clone a repository** box. Then fill in:
+  * **Clone URL**: the URL of the remote repository. Some details on this setting:
+    * The URL must start with one of the following protocols: `http://`, `https://`, `ssh://`, or `git://`
+    * The URL cannot contain a username+password pair; this is not supported
+    * For SSH repositories, key authentication must be set up beforehand and the SSH server signature must already be accepted (SSH host key verification)
+  * **Repository Path**: the path to the folder that will contain the Git repository on your hosting
+  * **Repository Name**: the Git project name
+
+<Image
+    src="/img/docs/cpanel/fichiers/creer-depot-git-distant.png"
+    title="Creating a Git repository from a remote source"
+    caption="Creating a Git repository from a remote source"
+    alt="Screenshot of the Git tool showing the creation of a Git repository from a remote source on o2switch hosting"
+/>
+
+
+:::info
+To **clone a private repository**, you must use the **ssh://** protocol.
+
+This means you need to first install an **SSH key** and whitelist the remote Git server:
+  * [Opening SSH access, adding to the firewall whitelist](/cpanel/outils/exception-parefeu)
+  * [SSH access and key authentication configuration](/guides/webmastering/connexion-ssh)
+
+---
+
+Regarding **SSH key authentication** (mandatory), you will need to make **two configurations** that should not be confused.
+
+<span className='badge badge--primary'>A</span> SSH connection from your computer to your o2switch hosting
+
+You need to install your public key on your hosting in `.ssh/authorized_keys`.
+
+This will allow you to connect via SSH to your o2switch hosting **from your computer** without a password.
+
+<span className='badge badge--primary'>B</span> SSH connection from your o2switch hosting to the Git server
+
+You need to install a private key on your hosting in `.ssh/id_rsa` and install the public key on your remote Git repository.
+
+This is to authorize your o2switch hosting to connect via SSH to your Git repository, without password/interaction.
+
+You are not required to use the same SSH key for connection A and B. It is even a good idea to have different SSH keys for these two uses.
+
+---
+
+The same principle applies to the **whitelist** for **SSH authorization** on the hosting; you will need to make **two configurations**.
+
+<span className='badge badge--primary'>A</span> Authorize SSH connection from your computer to your o2switch hosting
+
+<span className='badge badge--primary'>B</span> Authorize SSH connection from your hosting to the Git repository
+
+Some well-known providers like GitHub are (normally) already whitelisted on the o2switch side.
+
+For other providers, like Gitlab, whitelisting is not possible because they do not communicate the IP addresses they use or ask to whitelist entire Cloud providers.
+
+If you get an SSH timeout on the connection from your hosting to the Git repository, contact support. Support will check if an exception can be placed for the service.
+
+In other words, from your cPanel hosting, you must be able to clone a repository on the remote Git server, via SSH, without interaction.
+
+:::
+
+:::info
+
+It is **not possible** to pass the username/password in the URL with something like this:
+
+```
+# Will not work
+https://myIdentifier:password@github.com/myIdentifier/my-repo.git
+```
+:::
+
+
+After creating this Git project, cPanel will initiate the cloning of the remote Git repository. This can take several minutes depending on the size of the project to clone. During this cloning phase, the action buttons are grayed out.
+
+<Image
+    src="/img/docs/cpanel/fichiers/git-clonage-depot-distant.png"
+    title="Cloning the remote Git repository"
+    caption="The tool clones the remote Git project; during this time, actions are grayed out"
+    alt="Screenshot of the Git tool showing the cloning of a remote Git repository"
+/>
+
+When cloning is complete, all options are unlocked.
+
+<Image
+    src="/img/docs/cpanel/fichiers/git-clonage-termine.png"
+    title="Remote repository cloning is complete"
+    caption="Remote repository cloning is complete, options are unlocked"
+    alt="Screenshot of the Git tool showing the cloned repository"
+/>
+
+## Using Gitweb
+
+The hosting's **Git** tool adds a visual layer on top of Git. The tool provides Gitweb, a small web application that makes it easier to browse a Git project's history.
+
+To access GitWeb, click **History** next to one of the Git projects on the hosting.
+
+<Image
+    src="/img/docs/cpanel/fichiers/gitweb.png"
+    title="Access Gitweb to view project history"
+    caption="How to access Gitweb to visually browse the project history"
+    alt="Screenshot of the Git tool explaining how to access Gitweb"
+/>
+
+On the next page, Gitweb displays with the project's commit history.
+
+<Image
+    src="/img/docs/cpanel/fichiers/interface-gitweb.png"
+    title="Screenshot of Gitweb"
+    caption="Screenshot of Gitweb for exploring the project history"
+    alt="Screenshot of the Gitweb tool for navigating a Git project's history"
+/>
+
+## Deployment from Git
+
+The Git tool adds a [githooks](https://git-scm.com/docs/githooks) `post-receive` on repositories managed on the hosting.
+
+This allows using the tool to automate a deployment. The tool supports two different types of deployment:
+  * PUSH deployment. You push your version of the Git repository to the hosting, then deployment triggers.
+  * PULL deployment. You push your version of the Git repository to a remote repository (Github for example). Then you trigger the update retrieval from your hosting by clicking a button. Then you launch the deployment by clicking another button.
+
+
+### PUSH type deployment
+
+In a **PUSH** type deployment, you **push** the modifications you made locally on your computer (or retrieved from a remote repository) to the Git repository on your hosting.
+
+After this, if the deployment script is in place, it will launch automatically.
+
+<Image
+    src="/img/docs/cpanel/fichiers/git-push-deploiement.png"
+    title="PUSH type deployment"
+    caption="In a PUSH type deployment, you push your Git project directly to the hosting"
+    alt="Diagram explaining PUSH type deployment via the hosting's Git tool"
+/>
+
+### PULL type deployment from a remote repository
+
+**PULL** type deployment is to be used when the hosting's Git repository is linked to a remote repository (like Github).
+
+In this case, from your computer, you update the remote repository on the main source (e.g., Github). Then in cPanel, you can trigger the update by clicking **Update from Remote** in the interface. The Git tool will update the data by performing a `git pull` from the hosting.
+
+<Image
+    src="/img/docs/cpanel/fichiers/git-pull-deploiement.png"
+    title="PULL type deployment"
+    caption="In a PULL type deployment, the hosting retrieves data from a remote repository"
+    alt="Diagram explaining PULL type deployment via the hosting's Git tool"
+/>
+
+Then the deployment script can be launched by clicking **Deploy Head Commit** in the hosting's Git interface.
+
+The **Update from Remote** and **Deploy Head Commit** buttons are visible in the hosting's Git tool by clicking **Manage** next to one of the repositories, then navigating to the **Pull or Deploy** tab.
+
+<Image
+    src="/img/docs/cpanel/fichiers/git-deploy-buttons.png"
+    title="Buttons to pull code and deploy"
+    caption="Buttons to update the hosting Git repository code and deploy"
+    alt="Screenshot of the Git tool showing the code update and deployment buttons"
+/>
+
+### The `.cpanel.yml` file
+
+The `.cpanel.yml` file determines how and where modified files are deployed. The `.cpanel.yml` file must be present at the root of your Git project.
+
+The `.cpanel.yml` files must use the format from the examples below.
+
+:::info
+There are several prerequisites for an automatic deployment to work correctly.
+
+The `.cpanel.yml` file must be valid; it must follow the syntax of the examples given below.
+
+You must have a clean Git working tree. In other words, if you access your hosting via SSH and run a `git status` in the Git repository folder, the command must return that there is nothing to change.
+
+If the workspace contains code or modifications pending commit, then the cPanel Git tool will refuse to launch the deployment.
+:::
+
+Imagine you have a Git project containing a static HTML site in the project's `html` folder. Deploying this site means copying all the data from the project's `html` directory to the `my-website.com` folder on the hosting.
+
+The `.cpanel.yml` file to do this would look like:
+
+```yaml title=".cpanel.yml"
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/user1234/my-website.com
+    - /usr/bin/rsync -av html/ $DEPLOYPATH
+```
+
+The file is relatively simple; it just contains a list of commands to run.
+
+If you don't want to list commands in this format (it's tedious), you can add a bash script to your project that handles deployment. Then have a minimal `.cpanel.yml` file that launches your bash deployment script.
+
+```yaml title=".cpanel.yml"
+---
+deployment:
+  tasks:
+    - /usr/bin/bash deploy.sh
+```

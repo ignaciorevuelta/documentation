@@ -1,0 +1,321 @@
+---
+title: Move a website from one hosting to another
+sidebar_label: Move a site
+description: This tutorial explains how to move a website from one o2switch hosting to another hosting
+image: /img/docs/guides/migrations/migration-configuration-ftp-o2switch.png
+toc_min_heading_level: 2
+toc_max_heading_level: 4
+tags:
+  - guides
+  - migration
+---
+# How to move a site from one o2switch hosting to another?
+
+This tutorial explains how to **migrate a website** from one o2switch hosting to another o2switch hosting.
+
+This procedure is useful in several cases:
+- You have many sites on one hosting and want to **transfer** some sites to another hosting to lighten the first account.
+- You want to take advantage of the [Moon sub-account system](/cpanel/o2switch/univers-web-sous-comptes) to improve the security and isolation of your sites. You want to **move sites to sub-accounts**.
+- You are a webmaster and host your clients' sites on a hosting in your name. One of your clients wants to be independent and has ordered an account in their own name. You want to **move their site** to their hosting.
+
+In summary, there are several valid reasons for wanting to **move a website** from one hosting to another.
+
+There are several methods to **move a website**. These methods also depend on the type of site to migrate. In this tutorial, we will see two different methods:
+- The manual method of **FTP or Rsync transfer**. This is the method that works for any type of site, but it is also the longest and most tedious.
+- For WordPress sites, we will see how to **transfer a site with Duplicator**. This method only works for WordPress sites (small to medium size), but it is much faster and simpler.
+
+## Prerequisites before starting
+
+Before starting, gather the cPanel credentials for both your hosting accounts. You can find this information in the `Welcome to o2switch` emails sent when the hosting accounts were opened.
+
+<Image
+    src="/img/docs/guides/cpanel/mail-bienvenue-o2switch.png"
+    title="The Welcome to o2switch email with cPanel credentials"
+    caption="The Welcome to o2switch email contains all access credentials for cPanel"
+    alt="Screenshot of the Welcome to o2switch email"
+/>
+
+If you [created a hosting sub-account (called a Moon)](/cpanel/o2switch/univers-web-sous-comptes), you should already have the password since you chose it.
+
+## Move a site from one hosting to another manually
+
+To move a website from one hosting to another, there are several steps:
+
+<Badge text="1" /> First, you need to **retrieve the website files** to **copy** them from the first hosting to the second. There are several methods for this:
+- **Via FTP**: this is the simplest method, but also the longest. With FTP, you first need to download the files to your computer, then re-transfer them from your computer to the second hosting. There is therefore a double data transfer, and your computer serves as an intermediary. You are potentially limited by your internet connection speed.
+- **Server to server via SSH**: this method is more complex as it requires connecting via SSH to the hosting and running command lines. However, it is **much faster** because the data transfer happens server to server, without needing an intermediary. Additionally, it is generally more reliable.
+
+<Badge text="2" /> Then, you need to do the same with the database used by the website. You need to **export the database** from the first hosting account to recreate it and then **import it** on the second account.
+
+<Badge text="3" /> The next step is to **reconfigure the website**. The site's configuration file will need to be updated, particularly to configure access to its new database.
+
+<Badge text="4" /> Finally, you need to **reconfigure the domain name**. This involves removing the domain from the first hosting account, then reconfiguring it on the second account. This is when the website will point to the new account.
+
+
+### Copy the site files
+
+Before starting to copy the site files, you need to **identify where the site files are** on your hosting. To do this, navigate to the [Configured Domains tool](/cpanel/domaines/configuration-domaine).
+
+In this tool, navigate the summary table and use the search bar to look for your domain name. If you get a result, note the `Document root`.
+
+<Image
+    src="/img/docs/guides/migrations/identifier-dossier-domaine.png"
+    title="Identify which hosting folder a domain name is configured in"
+    caption="Find which hosting folder a domain name is configured in"
+    alt="Screenshot of the configured domains tool to find the folder linked to a domain"
+/>
+
+If you don't get a result, follow the same procedure with the [subdomain tool](/cpanel/domaines/configuration-sous-domaine). And if you still don't get a result, your site is likely in `public_html`.
+
+Then, to copy the site files from the first hosting account to the second, you have a choice between two methods:
+
+<Badge text="A" /> **Via FTP**. This is the simplest method, but it is also long and tedious. It requires downloading the data to your computer then re-uploading it to the other hosting. You are therefore limited by your internet connection speed.
+
+<Badge text="B" /> **Via SSH**, server to server. This is the fastest method, but it is a bit more complex as it requires connecting via SSH to the hosting and running commands *(commands will be provided)*.
+
+
+#### Method A: Copy site files via FTP
+
+Before starting, we recommend reading the tutorial on [configuring the FTP software Filezilla](/guides/configuration-logiciel/filezilla). That tutorial will be more comprehensive than what is explained here.
+
+Launch Filezilla then click on `File` then `Site Manager`. Add a new site corresponding to the **source hosting**. Then repeat the procedure but with the **destination hosting** this time.
+
+Use the information from the `Welcome to o2switch` email. As a reminder, use the following settings:
+- `Protocol`: FTP
+- `Host`: the address in the format `qqch.o2switch.net` provided in the email or found in your client area under hosting details
+- `Encryption`: Plain FTP connection. If you want to use a different method, refer to the [Filezilla tutorial](/guides/configuration-logiciel/filezilla)
+- `Authentication type`: Normal
+- `User`: your cPanel identifier
+- `Password`: the cPanel password
+
+<Image
+    src="/img/docs/guides/migrations/migration-configuration-ftp-o2switch.png"
+    title="Filezilla FTP configuration"
+    caption="FTP configuration for source and destination hosting in Filezilla"
+    alt="Screenshot of the Filezilla configuration window for o2switch"
+/>
+
+Connect to the source hosting, meaning the hosting containing the site data to retrieve.
+
+Then navigate to the site folder to transfer with Filezilla and download the data by dragging and dropping to a folder on your computer.
+
+<Image
+    src="/img/docs/guides/migrations/o2switch-filezilla-recuperer-fichiers.png"
+    title="Downloading data to your computer"
+    caption="Downloading site files to your computer with Filezilla"
+    alt="Screenshot of Filezilla for retrieving data from an o2switch site"
+/>
+
+When you have retrieved all the data, do the same in reverse to send the files to the destination hosting. Connect to the destination hosting with Filezilla then:
+- On the destination hosting, create a folder with the same name as the website. Do not use spaces; name the folder using the site's domain name.
+- Transfer the site data to this folder by dragging and dropping in Filezilla.
+
+<Image
+    src="/img/docs/guides/migrations/o2switch-filezilla-envoyer-fichiers.png"
+    title="Sending files to the destination hosting with Filezilla"
+    caption="Transferring files to the destination hosting with Filezilla"
+    alt="Screenshot of Filezilla for sending data to the destination hosting"
+/>
+
+The files are transferred; you can now proceed to the next step to retrieve and reimport the database.
+
+#### Method B: Copy site files server to server with SSH
+
+You can transfer data **server to server via SSH**. File transfer with this method is much faster and more reliable.
+
+[Connect to the cPanel](/guides/cpanel/comment-se-connecter) of your source hosting, then navigate to the Terminal tool. The [Terminal tool](/cpanel/outils-avances/terminal-ssh-web) allows you to access your hosting via SSH from your web browser, saving you from having to download and [configure an SSH client like PuTTy](/guides/webmastering/connexion-ssh).
+
+In SSH, navigate to the folder containing your site files and stop one level above. To navigate folders on your hosting via command line or list your files, you can use the following commands:
+
+```bash
+# The "ls" command lists files
+ls
+# The "cd" command navigates into a folder
+# The "cd myFolder" command enters the "myFolder" folder
+cd myFolder
+# The "cd .." command goes back one level
+cd ..
+# The "pwd" command shows the folder you are currently in
+pwd
+```
+
+<Image
+    src="/img/docs/guides/migrations/o2switch-navigation-ssh-simple.png"
+    title="Example of navigating folders in SSH"
+    caption="Example of using ls, cd and pwd commands. Navigate to the parent folder of the website folder"
+    alt="Screenshot of the Terminal tool in cPanel with an SSH manipulation example"
+/>
+
+To transfer the website content from the source hosting to the destination hosting, use the `rsync` command.
+
+Example command to run:
+
+```bash
+# When running the "ls" command, the folder to transfer (here public_html) should be displayed
+ls
+
+# The command to transfer the data
+rsync -av public_html/ o2tuto@greek.o2switch.net:/home/o2tuto/tutoriel-o2switch.fr
+```
+
+Some explanations about the previous command:
+  * `rsync`: the command that transfers data from a source to a destination.
+  * `public_html/`: the folder on the source hosting to transfer. The `/` is important. It indicates to transfer the folder's contents but not recreate a `public_html` folder on the destination.
+  * `-av`: options to preserve permissions and file dates and enable verbose mode.
+  * `o2tuto@greek.o2switch.net`: the remote hosting identifier, followed by `@`, followed by the remote server name.
+  * `/home/o2tuto/tutoriel-o2switch.fr`: the path to transfer data to on the remote server. Note `/home` followed by `/yourCpanelIdentifier` followed by `/the-site-name.com`.
+
+<Image
+    src="/img/docs/guides/migrations/explication-rsync-ssh.png"
+    title="Explanation of the Rsync command to transfer data from one hosting to another"
+    caption="Explanation of the Rsync command to transfer a folder from one hosting to another"
+    alt="Annotated diagram of the Rsync data transfer command"
+/>
+
+After running the command, you will need to answer two questions:
+  * If this is your first time connecting to the remote server, the tool will ask you to validate the server's signature; simply answer `yes`.
+  * Then you will need to enter the password of your destination hosting to authenticate.
+
+After entering your password, the tool will start transferring files. The list of transferred files will appear in the SSH terminal.
+
+Let the command run until it finishes.
+
+<Image
+    src="/img/docs/guides/migrations/o2switch-transfert-rsync.png"
+    title="Running the Rsync command to transfer data"
+    caption="Running the Rsync command to transfer the public_html folder to the destination hosting"
+    alt="Screenshot of the Terminal tool with the Rsync data transfer command"
+/>
+
+If the command is interrupted for any reason, you can simply re-run it and it will resume the transfer: this is the advantage of Rsync, it can resume a failed transfer.
+
+You can proceed to the next step to copy the data.
+
+### Copy the database
+Your website likely uses a database. This database needs to be copied. To do this, you need to:
+  - find the name of the database used by the website;
+  - export a copy of this database, make a backup;
+  - recreate a database and a MySQL user on the destination hosting;
+  - reimport the database on the destination.
+
+#### Identify the database name
+
+The first step is to **identify the name of the database** used by the website, as you will need to make a copy of it.
+
+To do this, open the website's configuration file using a tool like the [file manager](/cpanel/fichiers/gestionnaire-fichiers-web). The site's configuration file will contain the database connection information.
+
+The file to open depends on the CMS used. Among the most common:
+- `wp-config.php` for WordPress, look for a line with `DB_NAME`;
+- `configuration.php` for Joomla, look for a line with `$db = `;
+- `config/settings.inc.php` for PrestaShop 1.6 and below, look for `DB_NAME`;
+- `app/config/parameters.php` for PrestaShop 1.7 and above, look for `database_name`;
+- `.env` for Symfony or Laravel projects, look for `DATABASE_URL`.
+
+<Image
+    src="/img/docs/guides/migrations/o2switch-trouver-base-donnees.png"
+    title="How to find the database used by a WordPress site"
+    caption="You can find the database used by a WordPress site by opening the configuration file"
+    alt="Screenshot of the WordPress wp-config.php file to find the database name"
+/>
+
+
+#### Export the database
+
+To export the database, navigate to the [phpMyAdmin tool in cPanel](/cpanel/bases-de-donnees/phpmyadmin).
+
+Then click on the database name in the left menu, then click on `Export` in the top menu, then validate by leaving the default configuration and clicking the `Export` button.
+
+This will offer a `.sql` file to download. You will need to keep this file; it will be needed later to reimport the database.
+
+<Image
+    src="/img/docs/guides/migrations/o2switch-phpmyadmin-exporter.png"
+    title="Export a copy of the database with phpMyAdmin"
+    caption="Perform a database export with phpMyAdmin"
+    alt="Screenshot of the phpMyAdmin procedure for exporting a database"
+/>
+
+#### Recreate a database on the destination
+
+On the destination hosting, connect to cPanel then navigate to the [MySQL Databases tool](/cpanel/bases-de-donnees/mysql).
+
+In this tool, you need to do three things:
+1. Create a new database - with the first form
+2. Create a MySQL user and assign a password - second form
+3. Grant all permissions to the user on the database - with the two last dropdown lists in the tool
+
+<Image
+    src="/img/docs/guides/migrations/o2switch-creation-base-donnees.png"
+    title="Create a database and MySQL user"
+    caption="Create a database and MySQL user from cPanel"
+    alt="Screenshot of the procedure to create a database and user in cPanel"
+/>
+
+#### Import the database
+
+The database created in the previous step is empty. You need to import the backup file made earlier.
+
+To do this, navigate to [the PhpMyAdmin tool on the hosting](/cpanel/bases-de-donnees/phpmyadmin), then click on the database in the left menu, then go to the "Import" tab.
+
+<Image
+    src="/img/docs/guides/migrations/o2switch-importer-base-donnees.png"
+    title="Import the database copy"
+    caption="Database import with phpMyAdmin"
+    alt="Screenshot of the procedure to import a database in phpMyAdmin"
+/>
+
+### Reconfigure the website
+
+The site data has been transferred to the new hosting. The database has been recreated and reimported. Now you need to reconfigure the website by modifying its configuration file because the database name, username and password have changed.
+
+The file to edit depends on the CMS used:
+- `wp-config.php` for WordPress
+- `configuration.php` for Joomla
+- `config/settings.inc.php` for PrestaShop 1.6 and below
+- `app/config/parameters.php` for PrestaShop 1.7 and above
+- `.env` for Symfony or Laravel projects
+
+You can open the file with the [cPanel file manager tool][/cpanel/fichiers/gestionnaire-fichiers-web].
+
+<Image
+    src="/img/docs/guides/migrations/o2switch-mise-a-jour-config.png"
+    title="Updating the website configuration file"
+    caption="Updating the site configuration file with the new database access credentials"
+    alt="Screenshot of the procedure to update the site configuration file"
+/>
+
+That's it for the website. The site is pre-installed on the destination hosting and should be functional.
+
+All that remains is to reconfigure the domain name so it points to the destination hosting.
+
+### Reconfigure the domain
+
+Now you need to adjust the domain name pointing. To do this:
+- deconfigure the domain from the source hosting by removing it from the [Configured Domains tool](/cpanel/domaines/configuration-domaine).
+- wait 10-15 minutes for the deletion to take effect (DNS zone deletion can take a few minutes)
+- reconfigure the domain on the destination hosting, making sure to point the domain to the folder containing the site files
+
+To remove the domain from the source hosting, connect to the cPanel of the source hosting, then navigate to the [Configured Domains tool](/cpanel/domaines/configuration-domaine).
+
+In the configured domains summary table, click `Delete`.
+
+<Image
+    src="/img/docs/guides/migrations/o2switch-supprimer-domaine.png"
+    title="Deconfigure a domain name from o2switch"
+    caption="You need to deconfigure the domain name from the source hosting"
+    alt="Screenshot of the procedure to deconfigure a domain name from o2switch"
+/>
+
+Wait 10-15 minutes. DNS zone deletion can take a moment. If you don't wait, you may get an error when reconfiguring the domain on the destination hosting.
+
+Connect to the destination hosting, then navigate to the [Configured Domains tool](/cpanel/domaines/configuration-domaine). Reconfigure the domain name, making sure to associate it with the folder containing the website files.
+
+<Image
+    src="/img/docs/guides/migrations/o2switch-reconfiguration-domaine.png"
+    title="Reconfigure the domain name on the hosting"
+    caption="Reconfigure the domain name on the destination hosting"
+    alt="Screenshot of the procedure to reconfigure the domain on the o2switch hosting"
+/>
+
+You will need to wait for DNS caches to expire. For some time, you may see an error page from the old source hosting (it no longer recognizes the domain). This is temporary.
+
+Later, you will also need to regenerate an SSL certificate with [the Let's Encrypt tool on your web hosting](/cpanel/securite/lets-encrypt-ssl-gratuit).

@@ -1,0 +1,283 @@
+---
+title: Deploy a React.js application on o2switch web hosting
+sidebar_label: Frontend React.js
+description: This o2switch tutorial explains how to install a React.js application on o2switch hosting
+tags:
+  - guides
+  - nodejs
+  - reactjs
+---
+# Deploy a React.js application on o2switch web hosting
+
+This guide explains **how to deploy a Frontend React.js application** on **[o2switch web hosting](https://www.o2switch.fr/hebergement-illimite/)**
+
+Frontend applications built with React.js are fully compatible with o2switch hosting. However, when it comes time to deploy the application, there is often confusion, for example between a `frontend` application, a `backend` application, and the [NodeJS tool](/cpanel/logiciels/hebergement-nodejs-multi-version) offered in the hosting. This guide aims to clarify these points of confusion by showing how to deploy a purely frontend React.js application.
+
+We will see how to install one of the applications listed on the [examples page](https://reactjs.org/community/examples.html) of the ReactJS website: [Yog9/SnapShot](https://github.com/Yog9/SnapShot), an image gallery. It seems to be the most visually polished application among the proposed examples.
+
+This guide should be complemented with the [React.js deployment recommendations](https://create-react-app.dev/docs/deployment/).
+
+## Frontend, backend, the NodeJS tool
+
+Before starting to deploy the React.js application on o2switch web hosting, it is necessary to clarify how the [Setup NodeJS App tool](/cpanel/logiciels/hebergement-nodejs-multi-version) on the hosting works.
+
+The NodeJS tool on the hosting allows you to **create a NodeJS environment** on the o2switch hosting, for the purpose of deploying a Backend-type application. The tool allows you to:
+  * choose the NodeJS version that will be used by the backend project,
+  * help with installing dependencies with `npm`,
+  * link the backend NodeJS application with a domain name defined on the hosting
+
+It is important to distinguish between this type of `Backend` application, where JavaScript code is executed server-side, and `Frontend` technologies like React.js where the code is executed client-side, in the web browser.
+
+The confusion comes from the fact that tools like React.js also use commands like `node` and `npm`. However, the commands are not used in the same way as for a backend application; the uses are different.
+
+Here is a summary table of uses. The key takeaway is that you should not use the NodeJS tool in cPanel if you are looking to deploy a purely frontend project; instead you should [use the node and npm commands directly](/guides/nodejs/utiliser-binaire-nodejs-npm-yarn).
+
+<table>
+    <thead>
+        <tr>
+            <th>Execution</th>
+            <th>Examples</th>
+            <th>Tools to use</th>
+            <th>Deployment procedure</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Backend<br/>JS code runs server-side</td>
+            <td>ExpressJS, socket.IO, sails.js</td>
+            <td>[Setup NodeJS tool in cPanel](/cpanel/logiciels/hebergement-nodejs-multi-version)</td>
+            <td>
+                <ol>
+                    <li>Create a NodeJS environment with the NodeJS tool in cPanel. Associate a hosting domain with the application, define the application entry point</li>
+                    <li>Install dependencies with NPM</li>
+                    <li>If needed, configure the application (database settings, etc.)</li>
+                    <li>Restart the server application. The JS code runs server-side and returns HTTP responses to the web browser. The frontend can be done manually (vanilla) or can also use technologies like React.js. If the frontend uses a technology like React.js, you will additionally need to follow the frontend deployment procedure.</li>
+                </ol>
+            </td>
+        </tr>
+        <tr>
+            <td>Frontend<br/>JS code runs in the web browser</td>
+            <td>React.js, Angular, Vue.js</td>
+            <td>The [Node and NPM CLI commands](/guides/nodejs/utiliser-binaire-nodejs-npm-yarn)</td>
+            <td>
+                This may depend on the framework, but generally you need to:
+                <ol>
+                    <li>Upload the project files to the hosting</li>
+                    <li>[Use the node/npm CLI trick](/guides/nodejs/utiliser-binaire-nodejs-npm-yarn) to have access to the node and npm commands on the hosting</li>
+                    <li>Run the `build` step to compile the project files. This produces directly usable html/javascript/css files</li>
+                    <li>Place these previously built files in the folder linked to the domain on the hosting</li>
+                    <li>Set up an .htaccess for application routing that redirects to the index.html</li>
+                </ol>
+            </td>
+        </tr>
+    </tbody>
+</table>
+
+## SSH access to the web hosting
+
+The first thing to do is to unlock your SSH access to the o2switch hosting.
+
+If you use software like PuTTy or an SSH client installed on your computer, you first need to **whitelist** the IP address that will connect via SSH to the hosting.
+
+You can do this with the [SSH authorization tool](/cpanel/outils/exception-parefeu) on the hosting.
+
+<Image
+    src="/img/docs/guides/nodejs/o2switch-ssh-liste-blanche-firewall.png"
+    title="Adding IP address to whitelist"
+    caption="Creating a firewall exception to access the hosting via SSH"
+    alt="Screenshot of the o2switch SSH authorization tool"
+/>
+
+Alternatively, you can connect via SSH to your hosting directly using the [Terminal tool in cPanel](/cpanel/outils-avances/terminal-ssh-web). In this case, whitelisting is not necessary; it works directly from a web browser **while connected to cPanel**.
+
+<Image
+    src="/img/docs/guides/nodejs/terminal-o2switch.png"
+    title="Terminal tool to connect to the hosting via SSH from a web browser"
+    caption="Shell access without SSH client from cPanel"
+    alt="Screenshot of the Terminal tool for SSH access to the hosting from a web browser"
+/>
+
+## Make node and npm commands accessible
+
+By default, the `node` and `npm` commands are not accessible on the hosting. If you just type the `node` or `npm` command, you will get a `command not found` error.
+
+The executables for `node` and `npm` are indeed installed on the hosting but an additional step is needed to make them accessible. You need to modify the hosting's `PATH`.
+
+Simply put, the `PATH` is a list of folders where the system will look for commands that are directly executable (without needing to type the full path to the executable file).
+
+This is not done by default at o2switch because we offer several versions of NodeJS simultaneously, so there is this extra step to choose which version you want to use.
+
+The procedure is explained in detail on the page: [How to use node, npm and yarn commands on o2switch hosting?](/guides/nodejs/utiliser-binaire-nodejs-npm-yarn)
+
+In summary, you need to modify the `.bashrc` file located at the root of your hosting and add the following line:
+
+```bash title="Make node and npm commands accessible"
+export PATH="$PATH:/opt/alt/alt-nodejs22/root/usr/bin/"
+```
+
+You can see that in the path added to the `PATH`, the NodeJS version is specified. Currently, NodeJS versions 6, 8, 9, 10, 11, 12, 14, 16, 18, 20 and 22 are available (updated 10/03/2024).
+
+You can edit this `.bashrc` file in several different ways:
+  * directly in SSH with `vi` if you are comfortable with this method,
+  * by downloading, modifying, uploading the file via FTP, with software like Filezilla
+  * with the [file manager tool](/cpanel/fichiers/gestionnaire-fichiers-web) in cPanel (you will need to enable hidden file display in the preferences)
+
+If you want a `one-liner` to run directly in your SSH client or with the Terminal tool, you can use the following command:
+
+```bash title="One liner to make node and npm commands accessible"
+cat << EOF >> ~/.bashrc
+export PATH="\$PATH:/opt/alt/alt-nodejs20/root/usr/bin/"
+EOF
+source ~/.bashrc
+```
+
+After making the changes to the `.bashrc` file, you need to run the following command to force it to be applied: `source ~/.bashrc`. Or you can disconnect and reconnect via SSH; that works as well.
+
+### Retrieving sources with GIT
+
+Now you need to retrieve your project sources and upload them to your hosting. There are several ways to do this, but the modern approach is to work with `git` directly.
+
+You need to connect via SSH and run a `git clone` command to retrieve the project files into a folder on the o2switch hosting.
+
+```bash title="Retrieve source files with GIT"
+cd ~
+git clone https://github.com/Yog9/SnapShot.git
+```
+
+The output should look something like this:
+
+```
+[o2demo@raclette ~]$ git clone https://github.com/Yog9/SnapShot.git
+Clonage dans 'SnapShot'...
+remote: Enumerating objects: 297, done.
+remote: Counting objects: 100% (139/139), done.
+remote: Compressing objects: 100% (46/46), done.
+remote: Total 297 (delta 110), reused 93 (delta 93), pack-reused 158
+Réception d'objets: 100% (297/297), 3.42 Mio | 5.28 Mio/s, fait.
+Résolution des deltas: 100% (146/146), fait.
+
+[o2demo@raclette ~]$ ls SnapShot/
+CONTRIBUTING.md  package.json  public  README.md  snapscout.png  src  yarn.lock
+```
+
+If you don't want to work with `git`, you can also upload the files in another way:
+  * via FTP, with software like Filezilla, to a folder on your hosting
+  * by uploading an archive with the file manager then extracting it with the file manager
+
+### Building the application
+
+Before launching the application `build` process, you need to slightly modify the `package.json` file at the root of the project to replace the address where the project is installed. If you don't do this, you may end up with a blank page at the end of deployment. This corresponds to the [building for relative paths](https://create-react-app.dev/docs/deployment/#building-for-relative-paths) recommendation from the React.js deployment guide.
+
+```js title="package.json"
+# In package.json, replace the following line
+"homepage": "https://Yog9.github.io/SnapShot",
+# With the following line
+"homepage":".",
+```
+
+Now you need to install the application dependencies with `npm install` then launch the production file build step with `npm run build`.
+
+```bash
+# Navigate to the folder containing the application files
+cd SnapShot
+
+# Install dependencies
+npm install
+
+# Generate the final project files
+npm run build
+```
+
+The output should look something like this (note: it is verbose).
+
+``` title="Installing dependencies with npm install"
+[o2demo@raclette SnapShot]$ npm install
+npm WARN deprecated axios@0.19.2: Critical security vulnerability fixed in v0.21.1. For more information, see https://github.com/axios/axios/pull/3410
+npm WARN deprecated babel-eslint@10.1.0: babel-eslint is now @babel/eslint-parser. This package will no longer receive updates.
+...
+added 1667 packages from 788 contributors and audited 1672 packages in 56.438s
+```
+
+``` title="Generating final files with npm run build"
+[o2demo@raclette SnapShot]$ npm run build
+
+> snapshot@0.1.0 build /home/o2demo/SnapShot
+> react-scripts build
+
+Creating an optimized production build...
+Compiled successfully.
+
+File sizes after gzip:
+
+  53.29 KB  build/static/js/2.90ab2d3b.chunk.js
+  1.92 KB   build/static/js/main.79abf28b.chunk.js
+  1.13 KB   build/static/css/main.ec41352a.chunk.css
+  780 B     build/static/js/runtime-main.54f9bf49.js
+
+The project was built assuming it is hosted at /SnapShot/.
+You can control this with the homepage field in your package.json.
+
+The build folder is ready to be deployed.
+
+Find out more about deployment here:
+
+  bit.ly/CRA-deploy
+```
+
+Now you should have the final frontend files in the `build` folder created at the root of your project.
+
+## Domain configuration and routing
+
+Now you need to move the files contained in the `build` directory (generated in the previous step) to the folder linked to the domain name.
+
+If you don't know which folder your domain name is linked to, you can find this in the [Configured Domains tool](/cpanel/domaines/configuration-domaine) of the hosting, by looking at the summary table, it is the `Document root`.
+
+<Image
+    src="/img/docs/guides/nodejs/o2switch-trouver-dossier-site.png"
+    title="Find the hosting folder linked to a website"
+    caption="Find the folder linked to a website using the additional domains and subdomain tools"
+    alt="Find the hosting folder linked to a website"
+/>
+
+The following commands allow you to:
+  * copy the files to the right place, in the folder associated with the domain
+  * set up an .htaccess to fix routing issues
+
+```bash title="Deployment"
+# Copy the final files from the build directory to the directory associated with the domain name
+# The yes command accepts file overwriting in case of duplicates
+# In this example, the domain is linked to public_html
+cp -vaR ~/SnapShot/build/* ~/public_html/
+
+# Then create an .htaccess file so that URLs like /something are interpreted by the index.html file
+cat << EOF > ~/public_html/.htaccess
+Options -MultiViews
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^ index.html [QSA,L]
+EOF
+```
+
+Now you can test; the application should display correctly.
+
+<Image
+    src="/img/docs/guides/nodejs/exemple-reactjs-o2switch.png"
+    title="The React.js application has been installed on o2switch web hosting"
+    caption="The frontend React.js application has been deployed on o2switch hosting"
+    alt="The React.js application has been installed on o2switch web hosting"
+/>
+
+## Node/NPM memory error
+
+The Terminal tool in cPanel has some additional restrictions on the number of processes that can be launched as well as memory usage, compared to a conventional SSH client like PuTTy.
+
+Consequently, this can generate `wasm memory`, `fork failed` or `out of memory` errors as in the screenshot below.
+
+<Image
+    src="/img/docs/guides/nodejs/o2switch_wasm_memory_error.png"
+    title="Wasm out of memory error"
+    caption="This error is related to the additional restrictions of the Terminal tool"
+    alt="Wasm out of memory error"
+/>
+
+In this case, try using a standard SSH client, [like Putty](/guides/webmastering/connexion-ssh). With a standard SSH client, there are fewer restrictions in place.

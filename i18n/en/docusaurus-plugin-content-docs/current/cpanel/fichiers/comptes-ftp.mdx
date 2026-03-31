@@ -1,0 +1,75 @@
+---
+title: Create des comptes FTP supplémentaires
+sidebar_label: Comptes FTP
+description: The tool compte FTP de cPanel allows you to create des nouveaux comptes FTP secondaires, qui seront limités à un dossier de your choix de l'hosting.
+image: /img/docs/tools/ftp_accounts.png
+tags:
+  - cpanel
+  - shared hosting
+  - unique offer
+  - scale'up offer
+  - files
+  - ftp
+---
+
+# Gestion des comptes FTP
+
+The tool **comptes FTP** allows you to manage tout ce qui est en rapport avec vos comptes FTP sur
+l'[offre d'hosting de website](https://www.o2switch.fr/hebergement-illimite/), you can **create des comptes FTP
+supplémentaires** et manage les comptes existants (changer de password).
+
+C'est the tool à use si vous souhaitez **create un nouveau compte FTP** qui aura des droits limités, for example à
+un dossier de votre hosting.
+C'est utile si vous souhaitez donner des accès à une personne tierce sans qu'il ait accès à toutes les données
+d'hosting.
+
+<PreviewToolCard tool='ftp_accounts' />
+
+## Tutoriel vidéo
+
+In this video tutorial, we see how to it is possible to **create des comptes FTP secondaires** puis how to
+les configure dans un **client FTP** comme Filezilla.
+
+<YoutubeVideo id='LnrjEuY5848' title="How to create un compte FTP ?"/>
+
+## Create un compte FTP supplémentaire
+
+Pour create un compte FTP secondaire, il suffit de remplir le premier formulaire en précisant :
+  * un nom d'utilisateur
+  * un password, il doit être suffisamment complexe et respecter les critères de securitys
+  * le répertoire dans lequel le compte FTP aura accès
+  * un quota, cela peut être illimité
+  * le domaine associé au compte. Ce n'est pas vraiment important, cela définit le format de l'identifiant du compte FTP.
+
+Il n'est malheureusement pas possible de choisir des simples accès en lecture, l'écriture est toujours permise.
+
+C'est pour cela qu'il ne faut pas céder un compte FTP, même secondaire, à une personne que vous ne connaissez pas ou peu.
+
+<Image
+    src="/img/docs/cpanel/fichiers/creer-compte-ftp.png"
+    title="Formulaire de création d'un nouveau compte FTP"
+    caption="Formulaire de création d'un nouveau compte FTP. Prenez garde à la valeur by default du répertoire"
+    alt="Screenshot du formulaire de création d'un nouveau compte FTP sur l'o2switch hosting"
+/>
+
+L'identifiant d'un compte FTP secondaire sera toujours de la forme : `quelqueChose@domaineChoisi.tld`.
+Pensez-y lorsque vous configurez vos clients FTP.
+
+## Manage les comptes FTP existants
+
+You can également manage les comptes FTP existants, ils apparaissent sous forme d'un tableau.
+
+You can juste delete et changer le password de ces comptes FTP secondaires, en plus de voir dans quel
+dossier ils sont configurés.
+
+<Image
+    src="/img/docs/cpanel/fichiers/liste-comptes-ftp.png"
+    title="Liste des comptes FTP existants"
+    caption="Liste des comptes FTP, it is possible to changer le password pour chaque compte"
+    alt="Screenshot de l'management tool des comptes FTP o2switch"
+/>
+
+Il existe également des comptes FTP spéciaux :
+  * Le premier compte FTP spécial correspond au compte FTP “maître” de votre hosting account, celui qui permet
+d'accéder à l'ensemble de vos dossiers sans restriction et qui est très lié à votre compte cPanel (même login et password).
+  * Le deuxième compte FTP spécial correspond à un compte FTP utilisé par cPanel pour la gestion des logs.

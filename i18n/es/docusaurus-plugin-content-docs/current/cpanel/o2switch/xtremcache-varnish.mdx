@@ -1,0 +1,517 @@
+---
+title: XtremCache, la caché HTTP Varnish
+sidebar_label: XtremCache
+description: XtremCache permite la activación de una caché de servidor Varnish personalizada en tus sitios web. Mejora el rendimiento.
+image: /img/docs/tools/o2switch-xtrem-cache.png
+tags:
+  - cpanel
+  - alojamiento compartido
+  - oferta única
+  - servidores gestionados
+  - xtremcache
+  - varnish
+  - cache
+---
+
+# XtremCache, la caché HTTP Varnish
+
+La herramienta **XtremCache** es una herramienta que permite **mejorar la velocidad de carga de tu sitio web** gracias a
+la activación de un mecanismo de caché HTTP avanzado, configurado directamente a nivel del servidor web: **Varnish**.
+
+Varnish es un **mecanismo de caché**, que se gestiona a nivel de servidor y que permite mejorar el rendimiento de
+tu sitio web manteniendo las páginas y recursos generados en memoria. Esto permite mejorar la
+velocidad de carga de un sitio alojado en el [alojamiento web o2switch](https://www.o2switch.fr/hebergement-illimite/).
+
+Esto permite evitar toda la parte de **procesamiento dinámico** (PHP por ejemplo) que sirve para generar la página y que es
+consumidora de recursos. Las páginas se generan una primera vez y luego se **mantienen en memoria** para las
+futuras visitas.
+
+Varnish se utiliza mucho en sitios con tráfico importante, como los sitios de prensa por ejemplo.
+
+<PreviewToolCard tool='o2switch-xtrem-cache' />
+
+## Principio de funcionamiento
+
+Para comprender el funcionamiento del sistema de caché Varnish, primero hay que ver cómo funciona sin caché.
+
+### Funcionamiento sin caché HTTP
+
+<Image
+    src="/img/docs/cpanel/o2switch/traitement-requete-sans-cache.png"
+    alt="Captura de pantalla de una ilustración que explica el funcionamiento sin caché HTTP"
+    caption="Procesamiento de una solicitud sin caché de servidor"
+    title="Caso del procesamiento de una solicitud sin caché de servidor"/>
+
+Cuando no hay caché de servidor, estos son los diferentes pasos que se siguen para mostrar una página:
+  - El navegador web del visitante solicita al servidor una página particular, en este ejemplo, index.php
+  - El servidor, al ver que se trata de una página PHP, lanzará la ejecución de la página PHP para obtener una respuesta (por
+    ejemplo, una página HTML)
+  - El motor PHP devolverá la respuesta al servidor
+  - El servidor devolverá la respuesta, la página generada, al visitante
+
+### Funcionamiento con caché
+
+Cuando la caché Varnish está activada, **Varnish se coloca delante del servidor web** para interceptar las llamadas de los
+navegadores web así como las respuestas del servidor web. Para cada llamada, verificará si el recurso solicitado está en
+caché o si hay que transmitir la solicitud al servidor web. Para cada respuesta del servidor web, verificará si es
+posible colocarla en caché.
+
+Con Varnish, la idea es **evitar toda la parte de generación de la página** a nivel del servidor, por ejemplo, en
+el caso de un sitio creado con PHP, se busca evitar todo el procesamiento PHP ya que es lo que consume recursos y
+es también lo más lento (comparativamente con los otros procesamientos realizados).
+
+<Image
+    src="/img/docs/cpanel/o2switch/traitement-requete-avec-cache-varnish.png"
+    alt="Captura de pantalla de una ilustración que explica el funcionamiento con una caché HTTP"
+    caption="Procesamiento de una solicitud cuando la caché Varnish está activada"
+    title="Caso del procesamiento de una solicitud con una caché Varnish activa"/>
+
+Cuando la caché Varnish está activada, esto es lo que sucede (de manera simplificada):
+  * El navegador web del visitante solicita una página particular. Esta solicitud llega a la caché Varnish en
+    primer lugar, en vez de llegar al servidor web.
+  * Varnish verifica si el recurso está en caché
+    * Si es así, entonces Varnish devuelve la respuesta que tiene en caché al navegador web *(en la imagen paso <Badge text="3"/> en verde y <Badge text="4"/>)*
+    * Si no, entonces Varnish transmite la solicitud al servidor web para obtener la página a devolver *(en la imagen, paso <Badge text="3"/> en
+      rojo)*
+      * El servidor web constata que se trata de una página PHP por lo que lanza el procesamiento PHP *(paso <Badge text="4"/>)*
+      * El motor PHP devuelve la página generada al servidor web *(paso <Badge text="5"/>)*
+      * El servidor web devuelve la página generada a Varnish, Varnish verifica si esta página puede ponerse en caché o no
+        *(paso <Badge text="6"/>)*
+        * Si es así, Varnish coloca la página en caché y luego devuelve la respuesta al visitante *(paso <Badge text="7"/>)*
+        * Si no, Varnish devuelve la respuesta sin ponerla en caché *(paso <Badge text="7"/>)*
+
+Se constata por tanto que cuando una página está en caché, **se evitan varios pasos**:
+  * La llamada al servidor web
+  * Toda la **parte de procesamiento PHP** utilizada para generar la página. En este ejemplo, el lenguaje de programación
+    para la creación del sitio es PHP pero el principio es idéntico para otros lenguajes (Python, Ruby, etc...)
+
+Al estar la caché Varnish directamente en memoria RAM, lo más rápido que hay, la página se sirve muy rápidamente.
+
+### ¿Se puede cachear o no?
+
+
+Para tener un buen ratio de HIT/MISS, es decir el ratio de páginas servidas desde la caché (HIT) respecto a las
+páginas que no se sirven desde la caché (MISS), es importante comprender cómo Varnish determina si una página puede
+mantenerse en memoria (caché) o no.
+
+No todas las páginas pueden conservarse en memoria caché. Algunas páginas se generan de manera totalmente
+dinámica y no es pertinente mantenerlas en caché. Por ejemplo, páginas que se generan en función de un
+usuario conectado en el sitio web. Al depender el contenido del usuario conectado, no es posible
+mantener esta página en memoria para transmitirla a otros visitantes.
+
+Estos son los casos en que Varnish no puede mantener en memoria una página determinada:
+  * Todas las solicitudes **diferentes de las solicitudes HEAD/GET** no se ponen en caché. En el caso de una solicitud
+    POST, la página generada puede muy probablemente variar en función del contenido del POST.
+  * Si una **cookie**, que no está en la lista de cookies a excluir, está presente. La página generada puede variar en
+    función del valor de ciertas cookies, una cookie puede contener el idioma preferido del sitio por ejemplo.
+  * Ciertas partes o archivos de sitios específicos, por ejemplo, en el caso de WordPress, la carpeta wp-admin será
+    excluida de la caché
+  * Todas las **solicitudes AJAX**, tanto GET como POST
+  * Las páginas con cabeceras "Authorization" o "Authenticate", son páginas privadas y protegidas por
+    autenticaciones (autenticación básica con .htaccess por ejemplo)
+  * El servidor también respetará la política de caché devuelta por el sitio web, en particular a través de las cabeceras
+    **cache-control** por ejemplo
+
+Es en parte debido al algoritmo que sirve para determinar si una página puede estar en caché o no, que la configuración de
+Varnish depende fuertemente del tipo de CMS utilizado. Es por esta razón que hay diferentes **templates** de caché
+propuestos, son configuraciones adaptadas al CMS utilizado por tu sitio web.
+
+Por ejemplo, en el caso de WordPress, habrá reglas para excluir la carpeta *wp-admin*, en el caso de Joomla,
+será *administrator*, etc.
+
+## Presentación de XtremCache
+
+La herramienta XtremCache se divide en varias partes / sub-herramientas. También existe un vocabulario específico de la herramienta
+y del mecanismo de caché Varnish que es necesario conocer para comprender la herramienta.
+
+### Página de inicio
+
+La página de inicio listará todos los dominios configurados en el alojamiento. Por el momento, solo los `dominios
+adicionales` y el `dominio principal` se listan. Los subdominios no están soportados.
+
+<Image src="/img/docs/cpanel/o2switch/xtrem-cache-varnish-o2switch-1.png"
+    alt="Captura de pantalla de la página de inicio de la herramienta XtremCache"
+    caption="Página de inicio de la herramienta XtremCache que permite añadir una caché Varnish"
+    title="Página de inicio de la herramienta de caché Varnish de o2switch"/>
+
+Diferentes acciones son posibles para cada nombre de dominio listado:
+  * La caché no está activa en el dominio
+    * El botón `Activar XtremCache - Varnish` lanza la herramienta que permite configurar una caché en el nombre de dominio
+      correspondiente
+  * La caché está activa en el dominio
+    * El botón `Verificar` muestra una herramienta que permite verificar si la caché está activa en el sitio o en una página en
+      particular. Es una **herramienta de depuración**
+    * El botón `Vaciar la caché` permite vaciar la totalidad de la caché asociada al dominio
+    * El botón `Desactivar` permite desactivar temporalmente la caché, por ejemplo durante el tiempo de una prueba. La
+      caché puede reactivarse muy rápidamente, sin interrupción.
+    * El botón `Restablecer` elimina todas las personalizaciones realizadas en el dominio, tanto la caché como
+      ipXtender (ambas herramientas son compatibles entre sí)
+
+La herramienta `xtremCache` es compatible con la herramienta [ipXtender](/cpanel/o2switch/ipxtender-hebergement-multi-ips).
+
+### Activar la caché
+
+La página de activación de caché permite **activar una caché** en un nombre de dominio particular y **elegir** luego
+**personalizar** la configuración en función del sitio web.
+
+<Image src="/img/docs/cpanel/o2switch/activation-cache-varnish-o2switch-2.png"
+    alt="Captura de pantalla de la página de activación de XtremCache"
+    caption="Página de activación de la caché Varnish de la herramienta XtremCache de o2switch"
+    title="Página de activación de la caché Varnish de o2switch" />
+
+En la página de activación de la caché Varnish, en este momento, es posible configurar tres elementos:
+  * **Template de caché** <Badge type="danger" text="2"/> : sirve para definir cuál es la configuración Varnish a activar
+    para el nombre de dominio. Se proponen varios templates, la mayoría corresponden a un CMS o Framework
+    particular. El botón de detección automática permite elegir el template automáticamente, la herramienta intentará
+    detectar el CMS utilizado y completar el campo en función del resultado encontrado.
+  * **Forzar la caché** <Badge type="danger" text="3"/> : permite forzar la caché ignorando las cabeceras de caché
+    como `Cache-control: max-age=0`. Esto **no es recomendable**
+  * **Ignorar las cookies** <Badge type="danger" text="4"/> : (*obsoleto*) sirve para definir una lista de cookies a ignorar,
+    para mejorar el cacheo y el ratio HIT/MISS
+
+
+:::info[Cambio de dirección IP]
+La activación de la caché en el dominio implica un **cambio de dirección IP** para este dominio. Esto implica varias
+cosas:
+  * El dominio **debe utilizar nuestros servidores DNS**. Si no es el caso, recuerda cambiar la dirección IP del sitio
+    manualmente en tus DNS, de lo contrario generará un error 502
+  * Habrá un retraso antes de que el cambio de IP sea tomado en cuenta, puede tardar algunas horas. Durante este
+  tiempo, el sitio debería seguir funcionando normalmente.
+  * Te aconsejamos realizar esta acción durante un período de baja actividad
+:::
+
+La herramienta es compatible con [ipXtender](/cpanel/o2switch/ipxtender-hebergement-multi-ips), en función de la
+configuración detectada, la dirección IP de ipXtender se conserva:
+  * El dominio no está en ipXtender: se seleccionará aleatoriamente una dirección IP interna
+  * El dominio está en ipXtender: se conserva la dirección IP seleccionada en ipXtender
+
+### Herramienta de verificación
+
+
+La herramienta **Verificación** permite hacer solicitudes a la página de inicio del sitio web o una página específica para
+verificar si la página en cuestión está en caché.
+
+Para ello, la herramienta hará dos solicitudes:
+  * una primera solicitud `GET` para asegurarse de que la página ha sido visitada al menos una vez *(para darle una
+    oportunidad de estar en caché)*
+  * una segunda solicitud, de tipo `GET` para verificar si la página servida viene de la caché o no
+
+La herramienta también lista las cookies detectadas, esto puede ser útil para ajustar las reglas de caché.
+
+El primer formulario de la herramienta te permite seleccionar lo que deseas probar. Hay que elegir:
+  * <Badge text="1" type="success" /> El **protocolo**: HTTP o HTTPS
+  * <Badge text="2" type="success" /> El **subdominio**: con o sin WWW
+  * <Badge text="3" type="success" /> La **URL** de la página a probar: dejar vacío para probar la página de inicio
+
+<Image src="/img/docs/cpanel/o2switch/o2switch-verification-cache-varnish-4.png"
+    alt="Captura de pantalla de la herramienta de verificación de la caché"
+    caption="Herramienta de verificación de la caché en una página particular del sitio"
+    title="Herramienta de verificación de la caché en el sitio web" />
+
+La herramienta mostrará un informe similar al siguiente:
+
+<Image src="/img/docs/cpanel/o2switch/o2switch-server-cache-result-5.png"
+    alt="Captura de pantalla del resultado del test de caché"
+    caption="Informe generado por la herramienta de verificación de la caché"
+    title="Informe de la verificación de la caché" />
+
+El informe contiene varios elementos:
+  * El informe indica si la página fue servida desde la caché o no
+  * Luego, se muestran las cabeceras HTTP *(headers)* devueltas por la respuesta del servidor, algunas cabeceras son más
+    interesantes que otras
+    * __X-Storage__ : muestra la estrategia de caché utilizada para el recurso. Las páginas y algunos archivos estáticos
+      se almacenan en memoria RAM (memory), otros tipos de recursos pueden almacenarse en una caché SSD NVMe
+      local (las imágenes)
+    * __X-Cache__ : puede contener los valores `HIT`, que significa que la página fue servida desde la caché, o `MISS`
+      que significa que la página no fue servida desde la caché
+    * __X-Cache-Hits__ : muestra el número de veces que el recurso ha sido cargado desde la caché
+
+:::info[Tengo una redirección 301]
+Si el informe muestra una redirección 301 entonces significa que no has completado correctamente el primer
+formulario.
+
+Por ejemplo, si fuerzas los WWW y/o el HTTPS en tu sitio web, y pruebas la versión HTTP sin WWW,
+el sitio devolverá una redirección 301. En este caso, basta con rehacer la prueba ajustando el primer formulario.
+:::
+
+### Vaciar la caché
+
+Esta herramienta permite vaciar la caché asociada al dominio. Esta opción vacía la totalidad de la caché asociada al dominio.
+
+### Desactivar la caché
+
+El botón **Desactivar** permite **desactivar temporalmente** la caché asociada al sitio web. La desactivación
+temporal de la caché es bastante rápida en ser tomada en cuenta y no genera interrupción del sitio web.
+
+A diferencia del **restablecimiento**, la desactivación temporal **no cambia la dirección IP asociada** al dominio por lo que
+no hay interrupción/retraso de propagación DNS que prever.
+
+Esta opción es adecuada para hacer pruebas, por ejemplo, si sospechas que la caché puede ser el origen de un
+comportamiento anormal en tu sitio.
+
+:::info[Desactivación temporal de la caché]
+La desactivación temporal de la caché es el método de desactivación recomendado ya que se toma en cuenta rápidamente
+y no genera interrupción.
+
+La desactivación total (restablecimiento) de la caché puede generar una interrupción de los servicios ya que la dirección IP asociada al
+sitio se cambia para restablecer la dirección IP original.
+:::
+
+### Restablecimiento
+
+El **restablecimiento** borra el conjunto de configuraciones realizadas en el nombre de dominio, es decir las
+**configuraciones de caché** pero también las **configuraciones [ipXtender](/cpanel/o2switch/ipxtender-hebergement-multi-ips)**.
+
+En resumen, esto permite devolver el dominio a su estado original.
+
+:::warning[Cambio de dirección IP]
+El restablecimiento **cambia la dirección IP** del dominio para **restablecer la dirección IP original**. Esto puede causar
+perturbaciones en el sitio web (error 502) mientras se toma en cuenta la modificación DNS (retraso de
+propagación DNS).
+
+Esta herramienta debe usarse como último recurso, si solo deseas desactivar la caché, utiliza la herramienta de
+desactivación temporal.
+:::
+
+## Templates de caché
+
+Los **Templates** corresponden a las configuraciones de caché disponibles, estas configuraciones se gestionan a nivel del
+servidor.
+
+Los **Templates** definen las **reglas de caché**. El papel de un template es optimizar el ratio HIT/MISS
+(es decir, tener la mayor cantidad de elementos posible en caché) para una tecnología de creación de sitio determinada, evitando
+los errores.
+
+Por ejemplo, un template va a:
+  * definir listas de URL excluidas como las páginas de administración, para evitar errores
+  * definir una lista de cookies a ignorar, para mejorar el cacheo
+  * hacer excepciones en extensiones y temas que pueden ser utilizados y que causan problemas
+
+Se proponen varios templates. Encontrarás algunos adaptados a los CMS más utilizados y otros más
+genéricos que pueden ser utilizados para sitios "hechos a mano".
+
+Los siguientes templates se proponen:
+  * WordPress
+  * Solo archivos estáticos: para poner en caché solo las imágenes, css etc...
+  * Joomla
+  * PrestaShop
+  * Symfony
+
+## Purga de la caché
+
+Existen diferentes maneras de purgar la caché:
+  * desde la herramienta para vaciar la caché en cPanel
+  * manualmente o con un script PHP realizando solicitudes de purga
+
+### Purgar la caché desde cPanel
+
+Para purgar la caché desde cPanel, basta con hacer clic en el botón **Vaciar la caché** visible en la página de inicio
+de la herramienta.
+
+<Image src="/img/docs/cpanel/o2switch/xtremcache-vider-cache.png"
+    alt="Captura de pantalla de la página de inicio de xtremcache mostrando el botón de purga de caché"
+    caption="Botón para vaciar la caché xtremcache de un dominio"
+    title="Botón de purga de caché" />
+
+### Purgar manualmente o desde un script
+
+Para vaciar la caché, hay que enviar una solicitud de tipo `PURGE` a la página a purgar (es decir la página para
+la cual deseamos vaciar la caché).
+
+Así por ejemplo, utilizando `curl` se obtiene la siguiente solicitud:
+
+```bash
+curl -X 'PURGE' http://mon-dev.xyz
+```
+
+La solicitud anterior solo purga la página de inicio del sitio web, es la forma más simple de purga propuesta.
+También es posible purgar una página específica, por ejemplo:
+
+```bash
+curl -X 'PURGE' http://mon-dev.xyz/ma-page
+```
+
+Si el dominio se encuentra detrás de una solución como Cloudflare (no es **recomendable** mezclar ambas) o si el
+dominio no apunta directamente hacia la dirección IP de la caché (por una razón u otra) entonces hay que generar
+la cabecera `host` manualmente e indicar la dirección IP del servidor de caché. Este caso es muy raro y es un uso
+avanzado, por ejemplo:
+
+```bash
+# para conocer la dirección IP del servidor de caché
+dig +short @ns1.o2switch.net mon-dev.xyz
+
+# solicitud de purga especificando el host manualmente
+curl -X 'PURGE' -H 'Host:mon-dev.xyz' http://109.234.164.18/ma-page
+```
+
+El mecanismo de caché soporta otro tipo de purga, las purgas utilizando una `regex`. Este método de purga es
+muy práctico ya que permite vaciar la caché de manera rápida y precisa:
+  * es posible vaciar toda la caché asociada al dominio en una sola solicitud
+  * o vaciar la caché de ciertos tipos de archivos específicos o direcciones, por ejemplo, todos los archivos png
+
+Para utilizar este método, hay que hacer una solicitud de purga como se vio en los ejemplos anteriores y luego añadir una
+cabecera `X-Purge-Regex` que contenga la expresión regular (regex) a utilizar para vaciar la caché.
+
+Por ejemplo, para vaciar toda la caché asociada al dominio:
+
+```bash
+curl -X 'PURGE' -H 'X-Purge-Regex:.*' http://mon-dev.xyz
+```
+
+Para vaciar solo la caché del directorio wp-content/uploads (es decir las imágenes para WordPress):
+
+```bash
+curl -X 'PURGE' -H 'X-Purge-Regex:wp-content/uploads/.*' http://mon-dev.xyz
+```
+
+Para vaciar solo las imágenes que terminan en .jpg:
+
+```bash
+curl -X 'PURGE' -H 'X-Purge-Regex:.*\.jpg$' http://mon-dev.xyz
+```
+
+La herramienta devuelve un código `HTTP 200` si la purga se realizó correctamente.
+
+La herramienta también muestra un retorno HTML simple, el mensaje varía ligeramente si se utiliza el método por `regex`:
+
+```html
+<!-- Retorno cuando es una purga simple -->
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>200 Purged.</title>
+  </head>
+  <body>
+    <h1>Error 200 Purged.</h1>
+    <p>Purged.</p>
+    <h3>Guru Meditation:</h3>
+    <p>XID: 62717987</p>
+    <hr>
+    <p>Varnish cache server</p>
+  </body>
+</html>
+
+<!-- Retorno cuando se utiliza el método REGEX -->
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>200 Purged using the Purge Regex Method</title>
+  </head>
+  <body>
+    <h1>Error 200 Purged using the Purge Regex Method</h1>
+    <p>Purged using the Purge Regex Method</p>
+    <h3>Guru Meditation:</h3>
+    <p>XID: 62849276</p>
+    <hr>
+    <p>Varnish cache server</p>
+  </body>
+</html>
+```
+
+## Errores comunes
+
+A continuación la lista de errores comunes y soluciones relacionados con la herramienta XtremCache.
+
+### Errores 502
+
+El error 502 puede provenir de varias razones, pero si el error aparece tras la activación de la caché, la desactivación
+total de la caché o la activación de ipXtender, significa una de las tres cosas siguientes:
+  * El error está relacionado con el retraso de propagación DNS. Todas las operaciones listadas anteriormente cambian la dirección IP asociada
+    al dominio. Este cambio de IP puede tardar, mientras la **dirección IP correcta** no sea tomada en cuenta,
+    es posible que tengas un error de tipo `HTTP 502`, **esto es normal** (temporalmente al menos)
+  * El **nombre de dominio no apunta hacia la dirección IP correcta**. Esto puede ocurrir si utilizas servidores DNS
+    de terceros, la actualización de la IP asociada al dominio no es automática. En este caso, hay que configurar la
+    dirección IP correcta (listada en la página de inicio de la herramienta) en tu zona DNS
+  * Poco probable, mismo error que el anterior, la dirección IP no apunta al lugar correcto pero la causa es diferente.
+    Esto puede estar relacionado con tu entorno local, por ejemplo, si has hecho pruebas **modificando tu archivo
+    hosts**
+
+Para el retraso de propagación DNS, no puedes hacer mucho, salvo vaciar tu caché DNS local.
+Esto puede hacerte ganar algunas horas pero no es necesariamente suficiente.
+
+Para vaciar tu caché DNS local, puedes seguir
+[el procedimiento explicado en la página de la herramienta ipXtender](/cpanel/o2switch/ipxtender-hebergement-multi-ips#délai-de-changement).
+
+Para verificar si el dominio apunta hacia la dirección IP correcta, si dispones de la línea de comandos y del comando `dig`, puedes lanzar los dos comandos siguientes:
+
+```bash
+# la IP del lado de o2switch, la de la caché
+dig +short @ns1.o2switch.net mon-domaine.fr
+
+# la IP desde un DNS de terceros, el de Google en este caso
+dig +short @8.8.8.8 mon-domaine.fr
+# las dos IPs deben ser idénticas, si son diferentes, hay un problema
+```
+
+O puedes utilizar una herramienta en línea como [Dig en Kloth.net](http://www.kloth.net/services/dig.php):
+
+<Image src="/img/docs/cpanel/o2switch/verification-dns-kloth.png"
+    alt="Captura de pantalla del sitio Kloth mostrando cómo verificar que la dirección IP es correcta"
+    caption="Verificación de la configuración DNS en la herramienta DIG en línea de Kloth.net"
+    title="Verificación de la configuración DNS en Kloth" />
+
+
+En la herramienta en línea de [Kloth.net](http://www.kloth.net/services/dig.php), hay que hacer dos consultas:
+  * la primera con localhost o 8.8.8.8 como dirección de servidor, para encontrar la dirección IP asociada al dominio
+  * la segunda con ns1.o2switch.net como dirección de servidor DNS para comparar con la dirección IP que debería tener el sitio web
+
+Las dos IPs deberían ser idénticas, si no, significa que probablemente hay un problema.
+
+### HTTPS, bucle de redirecciones
+Ciertas configuraciones de `.htaccess` pueden generar bucles de redirecciones infinitos e impedir la carga
+del sitio web.
+
+Generalmente, esto sucede cuando las reglas del `.htaccess` verifican si la solicitud es en HTTPS o no basándose en
+el puerto de escucha del servidor web. A continuación un ejemplo de regla:
+
+```apacheconf
+# Ejemplo de reglas de redirección para forzar HTTPS que no funcionaría correctamente
+RewriteEngine On
+RewriteCond %{SERVER_PORT} ^80$
+RewriteRule ^(.*)$ https://%{SERVER_NAME}%{REQUEST_URI} [L,R]
+```
+
+El código anterior no funciona siempre porque supone que el servidor web utiliza el puerto 80 para el
+procesamiento de una solicitud HTTP.
+
+Este método de detección del HTTPS no funcionará porque el puerto 80 nunca es utilizado por el servidor web Apache de
+nuestros alojamientos, esto está relacionado con la forma en que están configurados los servidores.
+
+Este código puede reemplazarse por el equivalente siguiente que funciona correctamente:
+
+```apacheconf
+# Ejemplo de redirección que funciona para forzar HTTPS
+RewriteEngine On
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteCond %{HTTPS} !on
+RewriteRule ^(.*) https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+```
+
+### SSL no detectado
+
+
+En ciertos casos, la herramienta `xtremCache` o incluso `ipXtender` no detecta correctamente el certificado SSL asociado al nombre
+de dominio a personalizar.
+
+Esto sucede cuando el **certificado SSL no está instalado correctamente** en el alojamiento.
+
+Puedes corregir esto forzando la reinstalación del certificado SSL y luego relanzando la herramienta de activación de la caché
+o de cambio de IP.
+
+Esto puede hacerse de dos maneras diferentes:
+  * Desde la herramienta [Let's Encrypt](/cpanel/securite/lets-encrypt-ssl-gratuit) que se encuentra en la categoría `seguridad`
+    de cPanel: basta con hacer clic en `reinstalar`
+  * Desde la herramienta [SSL/TLS](/cpanel/securite/certificat-ssl) de cPanel, también en la categoría `seguridad`: hay que
+    hacer clic en `Gestionar los sitios SSL` luego seleccionar el dominio, hacer clic en `completar automáticamente` y luego validar.
+
+### CloudFlare u otros CDN
+
+**No actives Cloudflare** junto con xtremCache, esto es inútil y contraproducente. Al hacerlo,
+acumulas **varios niveles de caché** y esto bloqueará el mecanismo interno de purga de xtremcache.
+
+A nivel de xtremCache no hay configuración de compatibilidad con CloudFlare. Hay que activar una u otra de estas
+tecnologías pero **no ambas a la vez**. Prueba ambas, elige lo que mejor te convenga.
+
+### Subdominios
+
+XtremCache **no es compatible** con los subdominios, no podrás activarlo en ellos.

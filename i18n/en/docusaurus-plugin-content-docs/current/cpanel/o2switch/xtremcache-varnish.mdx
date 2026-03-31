@@ -1,0 +1,421 @@
+---
+title: XtremCache, the Varnish HTTP cache
+sidebar_label: XtremCache
+description: XtremCache enables the activation of a custom Varnish server cache on your websites. Improves performance.
+image: /img/docs/tools/o2switch-xtrem-cache.png
+tags:
+  - cpanel
+  - shared hosting
+  - unique offer
+  - managed servers
+  - xtremcache
+  - varnish
+  - cache
+---
+
+# xtremCache, the Varnish HTTP cache
+
+The **XtremCache** tool allows you to **improve your website's loading speed** by activating an advanced HTTP caching mechanism, configured directly at the web server level: **Varnish**.
+
+Varnish is a **caching mechanism** managed at the server level that improves your website's performance by keeping generated pages and resources in memory. This helps improve the loading speed of a site hosted on [o2switch web hosting](https://www.o2switch.fr/hebergement-illimite/).
+
+This avoids the entire **dynamic processing** part (PHP for example) used to generate the page, which consumes resources. Pages are generated once then **kept in memory** for future visits.
+
+Varnish is widely used on high-traffic sites, such as news websites for example.
+
+<PreviewToolCard tool='o2switch-xtrem-cache' />
+
+## How it works
+
+To understand how the Varnish cache system works, you first need to see how things work without cache.
+
+### How it works without HTTP cache
+
+<Image
+    src="/img/docs/cpanel/o2switch/traitement-requete-sans-cache.png"
+    alt="Screenshot of an illustration explaining how it works without HTTP cache"
+    caption="Processing a request without server cache"
+    title="Processing a request without server cache"/>
+
+When there is no server cache, here are the different steps followed to display a page:
+  - The visitor's web browser asks the server for a particular page, in this example, index.php
+  - The server, seeing it is a PHP page, will launch the PHP page execution to get a response (for example, an HTML page)
+  - The PHP engine will return the response to the server
+  - The server will return the response, the generated page, to the visitor
+
+### How it works with cache
+
+When the Varnish cache is enabled, **Varnish sits in front of the web server** to intercept calls from web browsers as well as web server responses. For each call, it checks whether the requested resource is in cache or if the request needs to be forwarded to the web server. For each web server response, it checks whether it can be placed in cache.
+
+With Varnish, the idea is to **avoid the entire page generation part** at the server level. For example, for a site built in PHP, we want to avoid all PHP processing because it consumes resources and is the slowest part (compared to other processing).
+
+<Image
+    src="/img/docs/cpanel/o2switch/traitement-requete-avec-cache-varnish.png"
+    alt="Screenshot of an illustration explaining how it works with HTTP cache"
+    caption="Processing a request when Varnish cache is enabled"
+    title="Processing a request with active Varnish cache"/>
+
+When the Varnish cache is enabled, here is what happens (simplified):
+  * The visitor's web browser requests a particular page. This request first arrives at the Varnish cache, rather than the web server.
+  * Varnish checks if the resource is in cache
+    * If yes, Varnish returns the cached response to the web browser *(in the image, step <Badge text="3"/> in green and <Badge text="4"/>)*
+    * If no, Varnish forwards the request to the web server to get the page to return *(in the image, step <Badge text="3"/> in red)*
+      * The web server sees it is a PHP page so launches PHP processing *(step <Badge text="4"/>)*
+      * The PHP engine returns the generated page to the web server *(step <Badge text="5"/>)*
+      * The web server returns the generated page to Varnish, Varnish checks if this page can be cached or not *(step <Badge text="6"/>)*
+        * If yes, Varnish places the page in cache then returns the response to the visitor *(step <Badge text="7"/>)*
+        * If no, Varnish returns the response without caching it *(step <Badge text="7"/>)*
+
+We can see that when a page is cached, **several steps are avoided**:
+  * The call to the web server
+  * The entire **PHP processing part** used to generate the page. In this example, the programming language for site creation is PHP but the principle is identical for other languages (Python, Ruby, etc.)
+
+Since the Varnish cache is directly in RAM, the fastest available, the page is served very quickly.
+
+### Cacheable or not?
+
+To have a good HIT/MISS ratio, meaning the ratio of pages served from cache (HIT) compared to pages not served from cache (MISS), it is important to understand how Varnish determines whether a page can be kept in memory (cache) or not.
+
+Not all pages can be stored in cache memory. Some pages are generated completely dynamically and it is not relevant to cache them. For example, pages generated based on a logged-in user on the website. Since the content depends on the logged-in user, it is not possible to keep this page in memory to serve it to other visitors.
+
+Here are the cases where Varnish cannot keep a given page in memory:
+  * All requests **different from HEAD/GET requests** are not cached. In the case of a POST request, the generated page can very likely vary based on the POST content.
+  * If a **cookie**, not on the exclusion list, is present. The generated page can vary based on certain cookie values; a cookie can contain the preferred language for the site, for example.
+  * Certain parts or files of specific sites. For example, for WordPress, the wp-admin folder will be excluded from cache
+  * All **AJAX requests**, whether GET or POST
+  * Pages with "Authorization" or "Authenticate" headers; these are private pages protected by authentication (basic authentication with .htaccess for example)
+  * The server will also respect the cache policy returned by the website, notably via **cache-control** headers
+
+It is partly due to the algorithm that determines whether a page can be cached or not that the Varnish configuration strongly depends on the type of CMS used. This is why there are different cache **templates** offered; they are configurations adapted to the CMS used by your website.
+
+For example, for WordPress there will be rules to exclude the *wp-admin* folder; for Joomla it will be *administrator*, etc.
+
+## XtremCache overview
+
+The XtremCache tool is divided into several parts/sub-tools. There is also vocabulary specific to the tool and the Varnish caching mechanism that you need to know to understand the tool.
+
+### Home page
+
+The home page lists all domains configured on the hosting. Currently, only `addon domains` and the `main domain` are listed. Subdomains are not supported.
+
+<Image src="/img/docs/cpanel/o2switch/xtrem-cache-varnish-o2switch-1.png"
+    alt="Screenshot of the XtremCache tool home page"
+    caption="XtremCache tool home page for adding Varnish cache"
+    title="Home page of the o2switch Varnish cache addition tool"/>
+
+Different actions are available for each listed domain name:
+  * Cache is not active on the domain
+    * The `Enable XtremCache - Varnish` button launches the tool for configuring cache on the domain
+  * Cache is active on the domain
+    * The `Verify` button displays a tool to check if cache is active on the site or a specific page. It is a **debug tool**
+    * The `Clear cache` button clears all cache associated with the domain
+    * The `Disable` button temporarily disables the cache, for testing purposes for example. The cache can be reactivated very quickly, without downtime.
+    * The `Reset` button removes all customizations made on the domain, including cache and ipXtender configurations (the two tools being compatible with each other)
+
+The `xtremCache` tool is compatible with the [ipXtender tool](/cpanel/o2switch/ipxtender-hebergement-multi-ips).
+
+### Enable cache
+
+The cache activation page allows you to **enable cache** on a specific domain name and **choose** then **customize** the configuration based on the website.
+
+<Image src="/img/docs/cpanel/o2switch/activation-cache-varnish-o2switch-2.png"
+    alt="Screenshot of the XtremCache activation page"
+    caption="Varnish cache activation page of the XtremCache o2switch tool"
+    title="o2switch Varnish cache activation page" />
+
+On the Varnish cache activation page, at this point, three elements can be configured:
+  * **Cache template** <Badge type="danger" text="2"/>: defines which Varnish configuration to activate for the domain name. Several templates are offered, most corresponding to a particular CMS or Framework. The automatic detection button allows choosing the template automatically; the tool will try to detect the CMS used then fill in the field based on the result.
+  * **Force cache** <Badge type="danger" text="3"/>: forces the cache by ignoring cache headers like `Cache-control: max-age=0`. This is **not recommended**
+  * **Ignore cookies** <Badge type="danger" text="4"/>: (*deprecated*) defines a list of cookies to ignore, to improve caching and the HIT/MISS ratio
+
+
+:::info[IP address change]
+Enabling cache on the domain implies an **IP address change** for this domain. This implies several things:
+  * The domain **must use our DNS servers**. If not, remember to manually change the site's IP address in your DNS otherwise it will generate a 502 error
+  * There will be a delay before the IP change takes effect, which can take several hours. During this time, the site should continue to work normally.
+  * We recommend performing this action during off-peak hours
+:::
+
+The tool is compatible with [ipXtender](/cpanel/o2switch/ipxtender-hebergement-multi-ips), depending on the detected configuration, the ipXtender IP address is preserved:
+  * The domain is not on ipXtender: an internal IP address will be selected randomly
+  * The domain is on ipXtender: the IP address selected in ipXtender is preserved
+
+### Verification tool
+
+The **Verification** tool allows making requests to the site's home page or a specific page to check whether the page is in cache.
+
+For this, the tool makes two requests:
+  * a first `GET` request to ensure the page has been visited at least once *(to give it a chance to be in cache)*
+  * a second `GET` request to check if the served page comes from cache or not
+
+The tool also lists detected cookies, which can be useful for adjusting cache rules.
+
+The first form of the tool lets you select what you want to test. You need to choose:
+  * <Badge text="1" type="success" /> The **protocol**: HTTP or HTTPS
+  * <Badge text="2" type="success" /> The **subdomain**: with or without WWW
+  * <Badge text="3" type="success" /> The **URL** of the page to test: leave empty to test the home page
+
+<Image src="/img/docs/cpanel/o2switch/o2switch-verification-cache-varnish-4.png"
+    alt="Screenshot of the cache verification tool"
+    caption="Cache verification tool on a specific page of the site"
+    title="Cache verification tool on the website" />
+
+The tool will display a report similar to the following:
+
+<Image src="/img/docs/cpanel/o2switch/o2switch-server-cache-result-5.png"
+    alt="Screenshot of the cache test result"
+    caption="Report generated by the cache verification tool"
+    title="Cache verification report" />
+
+The report contains several elements:
+  * The report indicates whether the page was served from cache or not
+  * Then the HTTP headers returned by the server response are displayed; some headers are more interesting than others
+    * __X-Storage__: displays the cache strategy used for the resource. Pages and certain static files are stored in RAM memory (memory), other types of resources can be stored on local NVMe SSD cache (images)
+    * __X-Cache__: can contain the values `HIT`, meaning the page was served from cache, or `MISS` meaning the page was not served from cache
+    * __X-Cache-Hits__: displays the number of times the resource was loaded from cache
+
+:::info[I get a 301 redirect]
+If the report shows a 301 redirect then it means you did not correctly fill in the first form.
+
+For example, if you force WWW and/or HTTPS on your website, and you test the HTTP version without WWW, the site will return a 301 redirect. In this case, simply redo the test by adjusting the first form.
+:::
+
+### Clear cache
+
+This tool clears all cache associated with the domain.
+
+### Disable cache
+
+The **Disable** button allows you to **temporarily disable** the cache associated with the website. Temporary cache disabling is fairly quick to take effect and does not cause site downtime.
+
+Unlike the **reset**, temporary disabling **does not change the IP address linked** to the domain so there is no downtime/DNS propagation delay to plan for.
+
+This option is suitable for testing, for example if you suspect the cache may be causing abnormal behavior on your site.
+
+:::info[Temporary cache disabling]
+Temporary cache disabling is the recommended disabling method because it takes effect quickly and does not cause downtime.
+
+Complete disabling (reset) of the cache can cause service interruption because the IP address associated with the site is changed to restore the original IP address.
+:::
+
+### Reset
+
+The **reset** erases all configurations made on the domain name, meaning **cache configurations** as well as **[ipXtender](/cpanel/o2switch/ipxtender-hebergement-multi-ips) configurations**.
+
+In summary, it restores the domain to its original state.
+
+:::warning[IP address change]
+The reset **changes the IP address** of the domain to **restore the original IP address**. This can cause disruptions on the website (502 error) while the DNS change takes effect (DNS propagation delay).
+
+This tool should be used as a last resort. If you just want to disable cache, use the temporary disabling tool.
+:::
+
+## Cache templates
+
+**Templates** correspond to the available cache configurations; these configurations are managed at the server level.
+
+**Templates** define the **cache rules**. The role of a template is to optimize the HIT/MISS ratio (in other words, have as many elements as possible in cache) for a given site creation technology, while avoiding errors.
+
+For example, a template will:
+  * define lists of excluded URLs like administration pages, to avoid errors
+  * define a list of cookies to ignore, to improve caching
+  * make exceptions for extensions and themes that can be used and cause problems
+
+Several templates are offered. You will find some adapted to the most used CMS and others more generic that can be used for "handmade" sites.
+
+The following templates are offered:
+  * WordPress
+  * Static files only: to only cache images, CSS, etc.
+  * Joomla
+  * PrestaShop
+  * Symfony
+
+## Cache purge
+
+There are different ways to purge the cache:
+  * from the cache clearing tool in cPanel
+  * manually or with a PHP script by making purge requests
+
+### Purge cache from cPanel
+
+To purge the cache from cPanel, simply click the **Clear cache** button visible on the tool's home page.
+
+<Image src="/img/docs/cpanel/o2switch/xtremcache-vider-cache.png"
+    alt="Screenshot of the xtremcache home page showing the cache purge button"
+    caption="Button to clear the xtremcache cache for a domain"
+    title="Cache purge button" />
+
+### Purge manually or from a script
+
+To clear the cache, you need to send a `PURGE` type request to the page to purge (meaning the page for which we want to clear the cache).
+
+For example, using `curl` the request would be:
+
+```bash
+curl -X 'PURGE' http://my-dev.xyz
+```
+
+The above request only purges the site's home page; this is the simplest form of purge offered. It is also possible to purge a specific page, for example:
+
+```bash
+curl -X 'PURGE' http://my-dev.xyz/my-page
+```
+
+If the domain is behind a solution like Cloudflare (it is **not recommended** to mix the two) or if the domain does not point directly to the cache IP address (for one reason or another), then you need to manually generate the `host` header and specify the cache server IP address. This case is very rare and is an advanced usage, for example:
+
+```bash
+# to find the cache server IP address
+dig +short @ns1.o2switch.net my-dev.xyz
+
+# purge request manually specifying the host
+curl -X 'PURGE' -H 'Host:my-dev.xyz' http://109.234.164.18/my-page
+```
+
+The caching mechanism supports another type of purge: purges using a `regex`. This purge method is very practical as it allows clearing the cache quickly and precisely:
+  * it is possible to clear all cache related to the domain in a single request
+  * or clear the cache for certain specific file types or addresses, for example all PNG files
+
+To use this method, make a purge request as seen in the previous examples then add an `X-Purge-Regex` header containing the regular expression (regex) to use for clearing the cache.
+
+For example, to clear all cache associated with the domain:
+
+```bash
+curl -X 'PURGE' -H 'X-Purge-Regex:.*' http://my-dev.xyz
+```
+
+To only clear the cache of the wp-content/uploads directory (i.e., images for WordPress):
+
+```bash
+curl -X 'PURGE' -H 'X-Purge-Regex:wp-content/uploads/.*' http://my-dev.xyz
+```
+
+To only clear images ending in .jpg:
+
+```bash
+curl -X 'PURGE' -H 'X-Purge-Regex:.*\.jpg$' http://my-dev.xyz
+```
+
+The tool returns an `HTTP 200` code if the purge was successful.
+
+The tool also displays a simple HTML response; the message varies slightly if the `regex` method is used:
+
+```html
+<!-- Response for a simple purge -->
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>200 Purged.</title>
+  </head>
+  <body>
+    <h1>Error 200 Purged.</h1>
+    <p>Purged.</p>
+    <h3>Guru Meditation:</h3>
+    <p>XID: 62717987</p>
+    <hr>
+    <p>Varnish cache server</p>
+  </body>
+</html>
+
+<!-- Response when the REGEX method is used -->
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>200 Purged using the Purge Regex Method</title>
+  </head>
+  <body>
+    <h1>Error 200 Purged using the Purge Regex Method</h1>
+    <p>Purged using the Purge Regex Method</p>
+    <h3>Guru Meditation:</h3>
+    <p>XID: 62849276</p>
+    <hr>
+    <p>Varnish cache server</p>
+  </body>
+</html>
+```
+
+## Common errors
+
+Below is the list of common errors and solutions related to the xtremCache tool.
+
+### 502 errors
+
+The 502 error can come from several reasons but if the error appears after enabling cache, completely disabling cache, or enabling ipXtender, it means one of three things:
+  * The error is related to DNS propagation delay. All operations listed above change the IP address associated with the domain. This IP change can take time; until the **correct IP address** is applied, you may get an `HTTP 502` error, **this is normal** (temporarily at least)
+  * The **domain name does not point to the correct IP address**. This can happen if you use third-party DNS servers; the IP update associated with the domain is not automatic. In this case, you need to configure the correct IP address (listed on the tool's home page) in your DNS zone
+  * Unlikely, same error as above, the IP address does not point to the right place but the cause is different. This can be related to your local environment, for example if you ran tests by **modifying your hosts file**
+
+For DNS propagation delay, there is not much you can do except clear your local DNS cache. This can save you a few hours but it may not be sufficient!
+
+To clear your local DNS cache, you can follow [the procedure explained on the ipXtender tool page](/cpanel/o2switch/ipxtender-hebergement-multi-ips#délai-de-changement).
+
+To check if the domain points to the correct IP address, if you have the command line and the `dig` command, you can run the following two commands:
+
+```bash
+# the IP on the o2switch side, the cache one
+dig +short @ns1.o2switch.net my-domain.com
+
+# the IP from a third-party DNS, Google's in this case
+dig +short @8.8.8.8 my-domain.com
+# the two IPs must be identical, if they are different, there is a problem
+```
+
+Or you can use an online tool like [Dig on Kloth.net](http://www.kloth.net/services/dig.php):
+
+<Image src="/img/docs/cpanel/o2switch/verification-dns-kloth.png"
+    alt="Screenshot of the Kloth site showing how to verify the IP address is correct"
+    caption="DNS configuration verification on Kloth.net's online DIG tool"
+    title="DNS configuration verification on Kloth" />
+
+On the [Kloth.net](http://www.kloth.net/services/dig.php) online tool, you need to make two queries:
+  * the first with localhost or 8.8.8.8 as the server address, to find the IP address associated with the domain
+  * the second with ns1.o2switch.net as the DNS server address to compare this with the IP address the website should have
+
+Both IPs should be identical; otherwise it likely means there is a problem.
+
+### HTTPS, redirect loop
+Certain `.htaccess` configurations can generate infinite redirect loops and prevent the website from loading.
+
+Generally, this happens when `.htaccess` rules check if the request is in HTTPS or not based on the web server's listening port. Here is an example rule:
+
+```apacheconf
+# Example redirect rules to force HTTPS that would not work correctly
+RewriteEngine On
+RewriteCond %{SERVER_PORT} ^80$
+RewriteRule ^(.*)$ https://%{SERVER_NAME}%{REQUEST_URI} [L,R]
+```
+
+The above code does not always work because it assumes the web server uses port 80 for processing an HTTP request.
+
+This HTTPS detection method will not work because port 80 is never used by the Apache web server on our hosting; this is due to how the servers are configured.
+
+This code can be replaced with the following equivalent that works correctly:
+
+```apacheconf
+# Example redirect that works to force HTTPS
+RewriteEngine On
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteCond %{HTTPS} !on
+RewriteRule ^(.*) https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+```
+
+### SSL not detected
+
+In some cases, the `xtremCache` or even `ipXtender` tool does not correctly detect the SSL certificate linked to the domain name to customize.
+
+This happens when the **SSL certificate is not correctly installed** on the hosting.
+
+You can fix this by forcing the SSL certificate reinstallation then relaunching the cache activation or IP change tool.
+
+This can be done in two different ways:
+  * From the [Let's Encrypt](/cpanel/securite/lets-encrypt-ssl-gratuit) tool in the `security` category of cPanel: simply click `reinstall`
+  * From the [SSL/TLS](/cpanel/securite/certificat-ssl) tool in cPanel, also in the `security` category: click `Manage SSL Sites` then select the domain, click `Autofill` then validate.
+
+### CloudFlare or other CDNs
+
+**Do not enable Cloudflare** alongside xtremCache; it is useless and counterproductive. By doing this, you stack **multiple cache levels** and this will block the internal xtremCache purge mechanism.
+
+At the xtremCache level there is no compatibility setting with CloudFlare. You must enable one or the other of these technologies but **not both at the same time**. Test both, choose what suits you best.
+
+### Subdomains
+
+XtremCache is **not compatible** with subdomains; you cannot enable it on them.

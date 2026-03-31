@@ -1,0 +1,133 @@
+---
+title: Domain Name
+sidebar_label: Domain Name
+description: This page explains some essential concepts about how domain names work with the o2switch hosting provider
+tags:
+  - domain name
+---
+# Domain Name
+
+This page gathers various information about domain names, starting with the definition of a domain
+name followed by technical aspects (DNS servers and zone).
+
+On cPanel, the main tools related to domains are:
+- [Configured Domains](/cpanel/domaines/configuration-domaine) - to list and configure domains on
+  the hosting
+- [Subdomain](/cpanel/domaines/configuration-sous-domaine) - to list/create subdomains
+- [Zone Editor](/cpanel/domaines/editeur-zone-dns) - to view and modify the DNS zone of a domain name
+
+In addition, you can consult the following pages and categories.
+
+import DocCardList from '@theme/DocCardList';
+
+<DocCardList />
+
+## What is a domain name? How does it work?
+
+A domain name is the address that a user types to access a website and, more generally, to access a machine
+connected to the internet. For example, "o2switch.fr" is a domain name.
+
+A domain name is an easy-to-remember name that links to an IP address, a sequence of numbers that is harder
+to remember.
+
+Each machine connected to the internet has an IP address, which is a kind of identification number assigned to
+each machine connected to the internet. For example, "109.234.160.6" is an IP address, specifically that of
+o2switch.fr.
+
+### The different parts of a domain name
+
+A domain name consists of several parts:
+  * a name, which represents the "first" part of a domain name, for example **o2switch**,
+  * and a suffix, also called extension or TLD, for example **.FR**
+  * together they form a domain name: o2switch.fr
+
+There are several domain extensions. When you purchase a domain name, the price of the domain as well as its
+renewal depend on the domain extension. You can find [the price list in your client
+area](https://clients.o2switch.fr/domaine/prix-domaines).
+
+After reserving a domain name, you can configure it on your hosting with
+[the Configured Domains tool](/cpanel/domaines/configuration-domaine).
+
+There are also subdomains, meaning parts that are added before the name, for example:
+  * **test**.o2switch.fr is a subdomain
+  * **www**.o2switch.fr is also a subdomain. This one is a bit special because it is more or less a
+    "standard" on the internet to prefix a domain name with **www**, but it is not mandatory and remains a
+    subdomain.
+
+When you purchase a domain, for example `toto.com`, you have the freedom to create anything that precedes the domain.
+For example `something.toto.com`.
+
+This is a subdomain and you can create subdomains from your hosting with [the
+Subdomain tool](/cpanel/domaines/configuration-sous-domaine).
+
+### What is a DNS server? What is its role?
+
+A DNS server is a directory. It is the service that responds with the IP address behind a domain name.
+
+A `DNS query` corresponds to a question: what is the IP address linked to a domain name?
+
+<Image
+    src="/img/docs/nom-de-domaine/explications_serveur_dns.png"
+    title="Diagram explaining a DNS server"
+    caption="Example of how a DNS server works during a query to a website like o2switch.fr"
+    alt="Diagram of DNS server operation with the example of a DNS query"
+/>
+
+When a visitor goes to a website, as shown in the previous image, there are several invisible steps for the
+visitor but that are useful to understand when you have domain names:
+
+1. First, the IP address of the server hosting o2switch.fr must be retrieved. To do this, a DNS query is sent
+   to one of the DNS servers associated with the domain name
+
+2. The DNS server responds to the client by providing the IP address of o2switch.fr. It stores the associations "domain name =
+   IP address" in DNS zone files. On cPanel, you need to use the "[Zone
+   Editor](/cpanel/domaines/editeur-zone-dns)" tool to modify these zones and pointings.
+3. The visitor then queries the web server hosting o2switch.fr using the IP address. In the diagram
+   above, the visitor requests the index page.
+
+4. The server responds to the client by providing the page (index.html) that the visitor's browser will interpret and
+   display.
+
+In reality, there are additional steps, for example how does the visitor know the IP address of the DNS server
+hosting o2switch.fr (ns1.o2switch.net)? But that goes beyond the scope of this guide.
+
+## DNS Servers
+
+When you have a domain name, at least two DNS servers must be associated with your domain name. The
+definition of DNS servers for a domain name is done directly at the registrar where you ordered the
+domain name.
+
+### o2switch DNS Servers
+
+When you order a domain name at o2switch, by default we configure the domain name with our DNS
+servers so you don't have to worry about it.
+
+If you order the domain name from another provider, it is likely that this provider will configure the domain
+name with their servers. In that case, you need to change them to specify our servers which are the following:
+  * Primary DNS: **ns1.o2switch.net** (109.234.160.5)
+  * Secondary DNS: **ns2.o2switch.net** (109.234.161.5)
+
+### How to change DNS servers to use o2switch's at my registrar?
+
+Here are links to guides explaining how to change the servers at different providers, in order to point
+the domains to your hosting:
+  * [Change DNS servers when the domain is at Bookmyname](/nom-de-domaine/changer-dns/bookmyname)
+  * [Change DNS servers when the domain is at OVH](/nom-de-domaine/changer-dns/ovh)
+  * [Change DNS servers when the domain is at 1&1](/nom-de-domaine/changer-dns/ionos-1and1)
+  * [Change DNS servers when the domain is at Online.net](/nom-de-domaine/changer-dns/online)
+  * [Change DNS servers when the domain is at Gandi.net](/nom-de-domaine/changer-dns/gandi)
+
+## What is a DNS zone?
+
+DNS zone files are the configuration files present on the DNS server (ns1.o2switch.net for example)
+containing all the associations "domain name ⇔ IP address".
+
+On your hosting, you can view and modify DNS zones with [the Zone
+Editor tool](/cpanel/domaines/editeur-zone-dns).
+
+<Image
+    src="/img/docs/cpanel/domaines/edition-zone-dns.png"
+    title="The DNS zone editing tool with the different zones"
+    caption="Presentation of cPanel's Zone Editor tool which allows managing the DNS zone of domains configured on the hosting"
+    alt="Screenshot showing the different zones of the DNS zone editing tool"
+/>

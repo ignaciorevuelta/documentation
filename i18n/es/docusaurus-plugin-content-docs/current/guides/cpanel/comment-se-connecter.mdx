@@ -1,0 +1,83 @@
+---
+title: ¿Como conectarse a su alojamiento o2switch?
+sidebar_label: ¿Como conectarse?
+description: Este tutorial explica como conectarse a cPanel en la oferta de alojamiento web compartido o2switch
+image: /img/docs/guides/cpanel/changer-mot-de-passe-cpanel-1.png
+tags:
+  - guides
+  - cpanel
+---
+
+# ¿Como conectarse a cPanel?
+
+Es posible conectarse a su cuenta de [alojamiento cPanel](https://www.o2switch.fr/hebergement-illimite/)
+de varias maneras diferentes:
+
+<Badge text="A" type="danger" /> Mediante la direccion principal, que se comunica en el correo `Bienvenue chez o2switch`.
+
+Se trata de una direccion de la forma: `https://nombre-servidor.o2switch.net:2083`
+
+<Badge text="B" type="danger" /> Mediante la direccion tecnica vinculada a su cuenta de alojamiento.
+
+Por ejemplo `https://su-identificador.odns.fr:2083` *(atencion, habra una advertencia de seguridad SSL)*
+
+<Badge text="C" type="danger" /> Mediante cualquiera de los dominios que aloja en su cuenta de alojamiento.
+
+Por ejemplo: `https://su-dominio.tld:2083`. Atencion, el dominio debe apuntar directamente a o2switch
+*(sin CDN)* y probablemente tendra una advertencia de seguridad sobre el certificado SSL.
+
+<Badge text="D" type="danger" /> Mediante la direccion llamada de emergencia, que permite acceder a cPanel cuando el puerto 2083 esta
+bloqueado.
+
+Basta con agregar `cpanel.` delante de un dominio que aloje *(y que apunte a nuestros servicios)*, ejemplo:
+`https://cpanel.uno-de-sus-dominios.tld` *(sin :2083 al final)*
+
+Tambien existen versiones no https de todas estas direcciones. Son las mismas direcciones, en `http` con 2082 en
+lugar de 2083.
+
+Al final, debe tener una pagina de conexion que se parezca a la que se muestra a continuacion.
+
+<Image
+    src="/img/docs/guides/cpanel/o2switch-connexion-cpanel.png"
+    title="Pagina de conexion cPanel"
+    caption="Pagina de conexion a cPanel, la interfaz tecnica del alojamiento o2switch"
+    alt="Captura de pantalla de la pagina de conexion para cPanel"
+/>
+
+El correo `Bienvenue chez o2switch` deberia parecerse al correo que se muestra a continuacion. Todos los codigos de acceso se comunican en este
+correo.
+
+<Image
+    src="/img/docs/guides/cpanel/mail-bienvenue-o2switch.png"
+    title="El correo Bienvenue chez O2switch con los codigos para cPanel"
+    caption="El correo Bienvenue chez o2switch contiene todos los codigos de acceso para cPanel"
+    alt="Captura de pantalla del correo Bienvenue chez o2switch"
+/>
+
+Si no tiene sus codigos y no encuentra el correo, puede iniciar el [procedimiento de contrasena perdida
+para cPanel](/guides/cpanel/mot-de-passe-perdu).
+
+## Tutorial en video
+
+En este tutorial en video, le ensenamos a conectarse a cPanel desde las dos direcciones *(la direccion base
+y la direccion de emergencia)*.
+
+<YoutubeVideo id='qMB33mFXexU' title="¿Como conectarse a cPanel?"/>
+
+## Pagina inaccesible / Timeout
+
+Si tiene una pagina inaccesible en su navegador web y esta seguro de la direccion que ha
+introducido *(la del correo de bienvenida por ejemplo)*, probablemente significa que el puerto 2083 esta bloqueado de su lado.
+
+El bloqueo puede estar a nivel de su cortafuegos o de su conexion a internet. Muy a menudo, las conexiones
+de empresa o WiFi publico o gratuito no permiten la conexion en el puerto 2083.
+
+En ese caso, puede utilizar la siguiente direccion de emergencia: **cpanel.su-dominio-principal.es**. Si esta
+ultima tampoco funciona, contacte al [soporte tecnico](https://www.o2switch.fr/support-hebergeur/)
+
+Tambien puede desbloquear el puerto 2083 de su lado. Para ello, puede:
+  * verificar si tiene un cortafuegos en su ordenador
+  * conectarse a la interfaz de administracion de su router y verificar si hay filtrados por defecto
+    activados
+  * preguntar directamente al administrador de su red en caso de que utilice una conexion a internet
+    de empresa

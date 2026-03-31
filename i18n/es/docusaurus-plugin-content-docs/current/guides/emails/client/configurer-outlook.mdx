@@ -1,0 +1,105 @@
+---
+title: Configurar una direccion de correo o2switch en Outlook
+sidebar_label: Outlook
+description: Este tutorial explica como configurar una direccion de correo o2switch en Outlook
+image: /img/docs/guides/emails/client/outlook-o2switch-2.png
+tags:
+  - guides
+  - email
+  - outlook
+  - logiciel messagerie
+---
+
+# Configurar una direccion de correo en Outlook
+
+Esta guia explica como configurar una direccion de correo, creada en su [alojamiento
+compartido](https://www.o2switch.fr/hebergement-illimite/), en el software de correo **Outlook**. Esto le
+permite consultar y gestionar sus correos o2switch desde el software Outlook.
+
+
+## Requisitos previos antes de la configuracion
+
+En primer lugar, encuentre el correo `Bienvenue chez o2switch`. Este correo contiene una seccion `Crear sus correos` que proporciona toda la configuracion de correo y en particular la direccion del servidor de la forma `algo.o2switch.net` que sera necesaria mas adelante.
+
+<Image
+    src="/img/docs/guides/emails/client/mail-bienvenue-configuration.png"
+    title="El correo Bienvenue chez o2switch contiene toda la configuracion a usar para los correos"
+    caption="El correo bienvenue chez o2switch contiene la configuracion a utilizar"
+    alt="Captura de pantalla del correo enviado por o2switch al abrir una cuenta de alojamiento"
+/>
+
+## Configurar una cuenta de correo en Outlook
+
+Si es la primera vez que abre Outlook y aun no tiene una direccion de correo configurada,
+Outlook le propondra agregar una cuenta al abrir el software.
+
+Si ya utiliza Outlook, debe hacer clic en `Agregar una cuenta` para comenzar la configuracion de una
+nueva direccion de correo.
+
+<Badge text="1" type="danger" /> En la primera pantalla que se muestra, en las `Cuentas sugeridas`, anote la direccion
+de correo que creo con la [herramienta Cuentas de Correo](/cpanel/emails/adresse-email) de su alojamiento.
+
+<Badge text="2" type="danger" /> En la siguiente pantalla, al seleccionar el proveedor de correo, elija una
+cuenta de tipo `IMAP`.
+
+<Image
+    src="/img/docs/guides/emails/client/outlook-o2switch-1.png"
+    title="Agregar una nueva cuenta de correo de tipo IMAP en Outlook"
+    caption="Agregar una cuenta de correo de tipo IMAP en Outlook"
+    alt="Captura de pantalla de Outlook al agregar una cuenta de correo de tipo IMAP"
+/>
+
+<Badge text="3" type="danger" /> En el campo `Contrasena`, anote la contrasena de la direccion de correo. Esto
+corresponde a lo que introdujo en la [herramienta Cuenta de correo](/cpanel/emails/adresse-email) al
+crear la cuenta de correo.
+
+Luego, Outlook deberia detectar la configuracion de correo automaticamente. Si ha generado un [certificado
+SSL](/cpanel/securite/lets-encrypt-ssl-gratuit) previamente, la configuracion detectada deberia funcionar
+correctamente. Puede hacer un intento dejando todos los ajustes por defecto de Outlook.
+
+Si la configuracion detectada por Outlook no funciona, o Outlook no logra detectar los ajustes, o
+tiene un error relacionado con un certificado SSL invalido, puede hacer clic en `Mostrar
+mas` para configurar Outlook manualmente.
+
+<Badge text="4" type="danger" /> En el cuadro de ajustes IMAP de Outlook, debe anotar:
+- `Servidor entrante IMAP` : retome el nombre del servidor comunicado en el correo `Bienvenue chez o2switch`. Tiene la
+forma `algo.o2switch.net`
+- `Puerto` : 993
+- `Tipo de conexion segura` : SSL/TLS
+
+<Badge text="5" type="danger" /> En el cuadro de ajustes SMTP de Outlook, debe anotar:
+- `Nombre de usuario SMTP` : su direccion de correo
+- `Contrasena` : la contrasena de su direccion de correo
+- `Servidor saliente SMTP` : retome el nombre del servidor comunicado en el correo `Bienvenue chez o2switch`. Tiene la
+forma `algo.o2switch.net`
+- `Puerto` : 465
+- `Tipo de conexion segura` : SSL/TLS
+
+<Image
+    src="/img/docs/guides/emails/client/outlook-o2switch-2.png"
+    title="Configuracion IMAP y SMTP en Outlook"
+    caption="Ajustes para la configuracion IMAP y SMTP en Outlook"
+    alt="Captura de pantalla de Outlook con los ajustes SMTP e IMAP"
+/>
+
+Luego, las siguientes pantallas le permiten personalizar su experiencia Outlook, no son de gran
+importancia. Puede validarlas y elegir los ajustes segun sus preferencias.
+
+<Image
+    src="/img/docs/guides/emails/client/outlook-o2switch-3.png"
+    title="Ultima etapa de la configuracion de Outlook"
+    caption="Ajustes de preferencias Outlook para personalizar la experiencia de uso"
+    alt="Ultima etapa de una configuracion Outlook"
+/>
+
+Si todo va bien, Outlook se abrira y podra enviar y consultar sus correos.
+
+Si desea agregar otra cuenta, puede relanzar el proceso de configuracion haciendo clic en
+`Agregar una cuenta`.
+
+<Image
+    src="/img/docs/guides/emails/client/outlook-o2switch-4.png"
+    title="Outlook esta configurado"
+    caption="La configuracion ha terminado, puede enviar y recibir correos"
+    alt="Captura de pantalla del software Outlook"
+/>

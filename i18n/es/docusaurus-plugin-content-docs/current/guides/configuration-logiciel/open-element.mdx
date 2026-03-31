@@ -1,0 +1,83 @@
+---
+title: ¿Como configurar el software Open Element?
+sidebar_label: Open Element
+description: Este tutorial explica como configurar el software de creacion de sitios web Open Element en un alojamiento o2switch
+image: /img/docs/guides/configuration-logiciel/open-element-configuration.png
+tags:
+  - guides
+  - ftp
+---
+
+# Configuracion del software de creacion de sitios Open Element
+
+OpenElement es un software gratuito de creacion de sitios web que puede descargar directamente desde el
+[sitio oficial](https://www.openelement.uk/Download.fr.htm).
+
+El software permite crear sitios web de forma sencilla, de manera visual y no requiere conocimientos en
+desarrollo HTML/CSS. Este tipo de software a veces se llama **WYSIWYG**, *What You See Is What You Get* *(Lo que
+ves es lo que obtienes)*.
+
+Es ideal para sitios escaparate y es 100% compatible con
+el [alojamiento web](https://www.o2switch.fr/hebergement-illimite/) o2switch.
+
+El software requiere algunas configuraciones: accesos FTP y accesos SMTP para el envio de correos.
+
+## Configuracion de Open Element
+
+En primer lugar, encuentre el correo `Bienvenue chez o2switch`. Este correo contiene una seccion `Acceso FTP` que
+proporciona toda la configuracion.
+
+<Image
+    src="/img/docs/guides/configuration-logiciel/mail-bienvenue-o2switch.png"
+    title="El correo Bienvenue chez O2switch proporciona la configuracion FTP"
+    caption="El correo Bienvenue chez o2switch contiene una seccion FTP con todos los elementos de configuracion"
+    alt="Captura de pantalla del correo Bienvenue chez o2switch"
+/>
+
+Luego, abra su proyecto web y vaya a la pestana `Proyecto` y luego `Preferencias`.
+
+<Image
+    src="/img/docs/guides/configuration-logiciel/open-element-preferences.png"
+    title="Menu de preferencias del software Open Element"
+    caption="Menu de preferencias en Open Element"
+    alt="Captura de pantalla del menu de preferencias del software de creacion de sitios OpenElement"
+/>
+
+Tras un breve tiempo de carga, se abren las preferencias del software y la herramienta de configuracion. Debe
+rellenar varios elementos, accesos FTP y accesos a una direccion de correo para el envio de mensajes.
+
+El correo que recibio al crear su cuenta o2switch titulado "Bienvenue chez o2switch" contiene una
+gran parte de esta informacion, con la ayuda de este correo configure el software con la siguiente informacion:
+  * `Direccion del servidor` : su nombre de dominio o en su defecto la direccion temporal `algo.o2switch.net` que tiene
+  * `Nombre de usuario` : su identificador cPanel
+  * `Contrasena` : la contrasena de su cuenta cPanel
+  * `Direccion URL de su sitio` : la direccion final de su sitio, es decir `http://su-dominio.es`
+  * `Directorio por defecto` : public_html para su nombre de dominio principal o bien el directorio que eligio
+    al crear su [dominio adicional](/cpanel/domaines/configuration-domaine)
+  * `Directorio de upload` : deje la configuracion por defecto
+  * `Puerto` : deje por defecto en 21
+
+Para la configuracion de envio de correo, tiene dos alternativas:
+  * Deje por defecto y configure una cuenta SMTP *(recomendado)*
+    * `Servidor` : su dominio o direccion temporal que tiene (localhost tambien deberia funcionar)
+    * `Nombre de usuario` : una direccion de correo completa (previamente creada mediante la herramienta
+      [cuentas de correo](/cpanel/emails/adresse-email) de cPanel por ejemplo.
+    * `Contrasena` : la de la direccion de correo
+    * `Puerto` : por defecto, 25
+  * O, seleccione "mail", la configuracion es mas sencilla pero el envio de correo sera ligeramente menos bien gestionado.
+
+<Image
+    src="/img/docs/guides/configuration-logiciel/open-element-configuration.png"
+    title="Ventana de configuracion del software Open Element"
+    caption="Configuracion del software OpenElement con los accesos FTP y correo"
+    alt="Captura de pantalla de la ventana de configuracion de Open Element para la configuracion FTP y Email"
+/>
+
+:::warning[Atencion al directorio de publicacion]
+Tenga cuidado con el directorio de publicacion que configura en el software. Un directorio mal configurado puede
+provocar una perdida de sus datos ya que el software puede sobrescribir/borrar el directorio antes de una publicacion completa de
+su sitio. Asegurese de que el directorio es correcto mirando con el [administrador de
+archivos](/cpanel/fichiers/gestionnaire-fichiers-web) de cPanel por ejemplo.
+:::
+
+La configuracion del software ha terminado, puede publicar su sitio web.

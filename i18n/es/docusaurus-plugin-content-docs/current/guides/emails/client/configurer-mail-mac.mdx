@@ -1,0 +1,108 @@
+---
+title: Configurar una direccion de correo o2switch en Mail / macOS
+sidebar_label: Mail - macOS
+description: Este tutorial explica como configurar una direccion de correo o2switch en la aplicacion Mail de macOS
+image: /img/docs/guides/emails/client/o2switch-mail-macos-tuto.png
+tags:
+  - guides
+  - email
+  - logiciel messagerie
+---
+
+# Configurar una direccion de correo en Mail de macOS
+
+
+Esta guia explica como configurar una direccion de correo, creada en su [cuenta de alojamiento
+o2switch](https://www.o2switch.fr/hebergement-illimite/), en el software de correo **Mail** en macOS.
+
+Esto le permite consultar y gestionar sus correos o2switch desde la aplicacion Mail en macOS.
+
+
+## Requisitos previos antes de la configuracion
+
+En primer lugar, encuentre el correo `Bienvenue chez o2switch`. Este correo contiene una seccion `Crear sus correos` que
+proporciona toda la configuracion de correo y en particular la direccion del servidor de la forma `algo.o2switch.net` que sera necesaria
+mas adelante.
+
+<Image
+    src="/img/docs/guides/emails/client/mail-bienvenue-configuracion.png"
+    title="El correo Bienvenue chez o2switch contiene toda la configuracion a usar para los correos"
+    caption="El correo bienvenue chez o2switch contiene la configuracion a utilizar"
+    alt="Captura de pantalla del correo enviado por o2switch al abrir una cuenta de alojamiento"
+/>
+
+## Configurar una cuenta de correo en la aplicacion Mail
+
+Si es la primera vez que abre el software Mail, o que aun no ha configurado una direccion de correo
+en el, el software le propondra agregar una cuenta de correo al abrirlo.
+
+<Badge text="1" type="danger" /> De lo contrario, si ya utiliza el software, puede agregar una nueva
+direccion haciendo clic en `Mail`, arriba a la izquierda de su pantalla, junto al Logo Apple. Luego, puede hacer clic en
+`Cuentas...`.
+
+<Image
+    src="/img/docs/guides/emails/client/o2switch-configurar-mail-macos-1.png"
+    title="Agregar una nueva cuenta de correo en Mail en macOS"
+    caption="Configuracion de una nueva direccion de correo en Mail en macOS"
+    alt="Captura de pantalla de macOS para agregar una nueva cuenta de correo en la aplicacion Mail"
+/>
+
+<Badge text="2" type="danger" /> La herramienta de preferencias se abre. Debe hacer clic en `Agregar una cuenta` para agregar
+una nueva direccion de correo en la aplicacion Mail y comenzar la configuracion.
+
+<Image
+    src="/img/docs/guides/emails/client/o2switch-configurar-mail-macos-2.png"
+    title="Agregar una nueva cuenta de correo en las preferencias macOS"
+    caption="Agregar una nueva direccion de correo en las preferencias de macOS"
+    alt="Captura de pantalla de las preferencias de macOS para agregar una nueva direccion de correo"
+/>
+
+<Badge text="3" type="danger" /> Luego, debe hacer clic en `Agregar otra cuenta...`
+
+<Badge text="4" type="danger" /> Luego elegir agregar una `Cuenta de Mail`.
+
+<Image
+    src="/img/docs/guides/emails/client/o2switch-configurar-mail-macos-3.png"
+    title="Agregar una nueva cuenta de correo en macOS"
+    caption="Agregar una direccion de correo en macOS para la aplicacion Mail"
+    alt="Captura de pantalla de las preferencias de macOS para agregar una direccion de correo"
+/>
+
+<Badge text="5" type="danger" /> En la pantalla para agregar una cuenta de correo, debe anotar:
+- `Nombre` : puede anotar su nombre/apellido. Esto se mostrara en los correos que envie
+- `Direccion E-mail` : la direccion de correo completa
+- `Contrasena` : la contrasena de la direccion de correo. Eligio esta contrasena en la [herramienta cuenta de
+  correo](/cpanel/emails/adresse-email) cuando creo la cuenta de correo en su alojamiento web.
+
+Puede validar haciendo clic en `Conectarse`
+
+<Badge text="6" type="danger" /> Se mostrara un mensaje de error indicando que la aplicacion Mail no logra
+conectarse automaticamente. Para corregir esto, debera configurar la configuracion manualmente:
+- `Direccion E-mail` : su direccion de correo completa
+- `Nombre de usuario` : puede volver a anotar su direccion de correo completa
+- `Contrasena` : la contrasena de su direccion de correo
+- `Tipo de cuenta` : IMAP
+- `Servidor de recepcion` : retome el nombre del servidor comunicado en el correo `Bienvenue chez o2switch`. Tiene la
+forma `algo.o2switch.net`
+- `Servidor de envio` : el mismo nombre que el servidor entrante, de la forma `algo.o2switch.net`
+
+Luego puede validar haciendo clic en `Conectarse`.
+
+<Badge text="7" type="danger" /> La configuracion ha terminado, puede finalizar la instalacion marcando las
+aplicaciones que tendran acceso a los parametros de configuracion.
+
+<Image
+    src="/img/docs/guides/emails/client/o2switch-configurar-mail-macos-4.png"
+    title="Configuracion de los ajustes IMAP y SMTP en Mail de Apple"
+    caption="Parametros de los ajustes IMAP y SMTP en la aplicacion Mail en macOS"
+    alt="Captura de pantalla de los ajustes IMAP y SMTP de la aplicacion Mail"
+/>
+
+Ahora puede enviar y recibir correos desde la aplicacion Mail en macOS.
+
+<Image
+    src="/img/docs/guides/emails/client/o2switch-mail-macos-tuto.png"
+    title="La configuracion ha terminado"
+    caption="La direccion de correo esta configurada en la aplicacion Mail de Apple"
+    alt="Captura de pantalla de la aplicacion Mail de Apple"
+/>

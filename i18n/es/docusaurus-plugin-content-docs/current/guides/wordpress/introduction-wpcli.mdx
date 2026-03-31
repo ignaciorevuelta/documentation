@@ -1,0 +1,264 @@
+---
+title: Introducción al uso de WPCli para gestionar WordPress en línea de comandos en o2switch
+sidebar_label: Usar WPCli
+description: Este tutorial explica cómo instalar y usar WPCli para gestionar WordPress en línea de comandos en o2switch
+tags:
+  - guides
+  - wordpress
+  - wpcli
+---
+
+# Gestionar WordPress en línea de comandos con WPCli en o2switch
+
+WordPress es un sistema de gestión de contenidos muy popular y utilizado por millones de personas. Puede ser
+utilizado para crear muy fácilmente un sitio web, crear contenido, organizarlo y comunicarse con sus visitantes.
+
+La mayoría de los usuarios utilizan la interfaz gráfica de WordPress que permite gestionar de forma bastante sencilla su sitio
+web.
+
+Sin embargo, WordPress también dispone de una herramienta que permite gestionarlo en línea de comandos: `wp-cli`.
+
+A primera vista puede parecer más complicado y efectivamente requiere un tiempo de adaptación. Sin embargo, una vez
+dominada la herramienta, le permitirá ganar mucho tiempo en ciertas tareas de administración de su sitio
+WordPress.
+
+El objetivo de este artículo es presentar rápidamente la herramienta `wp-cli` a través de algunos ejemplos prácticos y una
+guía para la instalación de wp-cli en una cuenta de [alojamiento web
+o2switch](https://www.o2switch.fr/hebergement-illimite/)
+
+## Instalación de wp-cli
+
+Desde junio de 2019, `wp-cli` está instalado de forma nativa en los alojamientos o2switch y es directamente accesible en SSH
+mediante el comando `wp`.
+
+El procedimiento de instalación sigue siendo útil si desea utilizar la última versión de `wp-cli`
+
+WPCli se utiliza con SSH. Puede conectarse en SSH a su alojamiento mediante dos métodos:
+- con un [cliente SSH instalado en su ordenador](/guides/webmastering/connexion-ssh), por ejemplo PuTTy. Para
+acceder en SSH a su alojamiento, será necesario [configurar una excepción en su dirección
+IP](/cpanel/outils/exception-parefeu) con la [herramienta autorización SSH](/cpanel/outils/exception-parefeu) de su
+alojamiento.
+- o puede utilizar la [herramienta Terminal](/cpanel/outils-avances/terminal-ssh-web), que permite acceder a un shell
+  SSH desde su navegador web
+
+
+Luego, hay que conectarse en SSH y seguir la guía de instalación de
+[https://make.wordpress.org/cli/](https://make.wordpress.org/cli/).
+
+Esto es lo que hay que hacer:
+
+```bash title="Instalación de la última versión de WPCli"
+# Una versión de WPCli ya está instalada en el alojamiento
+# Reinstale WPCli únicamente si necesita la última versión
+
+# Descarga de wp-cli
+curl -O https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar
+
+# Mover el ejecutable a la carpeta bin de su alojamiento
+mkdir ~/bin
+mv wp-cli.phar ~/bin/wp
+chmod +x ~/bin/wp
+
+# Para hacer accesible el ejecutable "wp" desde su shell, hay que editar el .bashrc
+vi ~/.bashrc
+# Hay que añadir la siguiente línea: export PATH="~/bin:$PATH"
+# Si no sabe usar vi, lance el siguiente comando:
+cat << EOF >> ~/.bashrc
+export PATH="~/bin:\$PATH"
+EOF
+
+# Luego, puede probar wp-cli
+source ~/.bashrc
+wp --info
+```
+
+### Añadir el autocompletado
+
+Wp-cli dispone de autocompletado. El autocompletado es muy práctico y permite ganar tiempo, es el sistema
+que permite completar automáticamente un comando incompleto usando la tecla tabulación del teclado.
+
+Por ejemplo:
+
+```bash title="Demostración del autocompletado de WPCli"
+wp com <tab><tab>
+# el comando será completado automáticamente por
+wp comment
+# si desea listar todos los comandos wp-cli que empiezan por "c"
+wp c <tab><tab>
+# mostrará
+wp c
+cache     cap       cli       comment   core      cron
+```
+
+Este sistema de autocompletado es muy práctico por dos razones:
+
+  * permite evitar escribir los comandos completos en el teclado, lo que ahorra mucho tiempo.
+  * en caso de fallo de memoria, permite encontrar rápidamente las opciones correctas sin tener que recurrir al manual
+    o a la opción `--help`. Ejemplo: "sé que tal opción empieza por c..."
+
+Para implementarlo, hay que descargar el archivo de autocompletado y hacerlo tomar en cuenta en su
+.bashrc al iniciar su shell.
+
+```bash title="Instalación del autocompletado de WPCli"
+wget https://github.com/wp-cli/wp-cli/raw/master/utils/wp-completion.bash
+mv wp-completion.bash ~/bin
+vi .bashrc
+# hay que añadir, preferiblemente antes de la modificación anterior: source ~/bin/wp-completion.bash
+# o sino, puede lanzar
+cat << EOF >> ~/.bashrc
+source ~/bin/wp-completion.bash
+EOF
+
+# Para probar
+source ~/.bashrc
+wp c <tab><tab>
+```
+
+## Instalar WordPress con WPCli
+
+Para empezar, puede consultar [la documentación](https://developer.wordpress.org/cli/commands/) de `wp-cli`,
+todos los ejemplos citados aquí se basan en esta documentación.
+
+Para empezar, vamos a instalar un sitio WordPress con WPCli.
+
+El primer paso consiste en preparar el terreno creando una base de datos, un usuario y una contraseña en
+la herramienta [base de datos mysql](/cpanel/bases-de-donnees/mysql) de cPanel.
+
+En este ejemplo, vamos a instalar un sitio WordPress en el directorio `public_html` del alojamiento. La dirección
+del sitio que apunta a este directorio es http://o2alex.odns.fr.
+
+```bash title="Instalar WordPress con WPCli"
+# Descargamos WordPress
+wp core download
+# Generamos el archivo de configuración
+# Atención con los caracteres especiales en la contraseña que pueden ser mal interpretados por el shell. Prefiera usar caracteres alfanuméricos.
+cd ~/public_html
+wp core config --dbname="o2alex_wp" --dbuser="o2alex_wp" --dbprefix="monwp_" --dbpass="contraseña bdd"
+# Lanzamos la instalación
+wp core install --url="http://o2alex.odns.fr" --title="Mi sitio WordPress" --admin_user="alexis" --admin_password="mi contraseña" --admin_email="support@o2switch.fr"
+# Cambiamos el idioma de WordPress, por defecto en inglés
+wp core language list
+wp core language install --activate fr_FR
+# Cambio de la estructura de enlaces para conservar solo el nombre del artículo
+wp rewrite structure '/%postname%'
+```
+
+### Instalar un tema personalizado
+
+Vamos a instalar un nuevo tema disponible en el listado de temas WordPress. El comando de instalación de temas
+también acepta un enlace hacia el archivo zip de un tema o directamente la ruta hacia un archivo zip de tema.
+
+```bash title="Instalar un tema WordPress con WPCli"
+# Lista los temas encontrados en la instalación
+wp theme list
+# Instala un nuevo tema
+# https://fr.wordpress.org/themes/wck2014/
+wp theme install wck2014
+# Activamos el tema
+wp theme activate wck2014
+# Un error nos indica que se necesita el tema padre
+wp theme install twentythirteen
+wp theme install wck2014
+```
+
+Para ir más lejos, las sub-opciones de la parte tema de wp-cli se pueden [consultar
+aquí](https://developer.wordpress.org/cli/commands/theme/).
+
+### Instalar una extensión WordPress
+
+Se pueden instalar extensiones en línea de comandos. Por defecto, con el nombre de un plugin busca en los
+repositorios WordPress.
+
+El comando también acepta la ruta hacia un archivo ZIP o una dirección HTTP hacia un zip de plugin.
+
+```bash title="Instalar una extensión WordPress con WPCli"
+# Empezamos por listar los plugins detectados
+wp plugin list
+# Instalamos el plugin jetpack
+wp plugin install jetpack
+# Lo activamos, se puede también activar al mismo tiempo que la instalación con --activate
+wp plugin activate jetpack
+```
+
+También hay otras opciones en la sección plugin de wp-cli, se [explica
+aquí](https://developer.wordpress.org/cli/commands/plugin/).
+
+### Gestionar las actualizaciones
+
+Es posible gestionar las actualizaciones de WordPress, de los plugins y de los temas desde la herramienta wp-cli.
+
+Las actualizaciones se gestionan módulo por módulo, es decir que habrá que usar la opción `update` de los módulos
+`core`, `plugin` y `theme`.
+
+El funcionamiento es ligeramente diferente de la parte gráfica donde es posible actualizar todo de una vez.
+
+```bash title="Gestionar las actualizaciones con WPCli"
+# ¿Hay actualizaciones disponibles?
+wp core check-update
+# Actualización del núcleo de WordPress
+wp core update
+# Actualización de la base de datos (a veces necesaria con ciertas actualizaciones grandes)
+wp core update-db
+# ¿Hay actualizaciones de plugins?
+wp plugin update --all --dry-run
+# Actualizar todos los plugins
+wp plugin update --all
+# Mismo principio para los temas
+wp theme update --all --dry-run
+wp theme update --all
+```
+
+### Gestionar los comentarios
+
+Wp-cli permite gestionar los comentarios en línea de comandos con la ayuda del módulo `comment`.
+
+```bash title="Gestionar los comentarios con WPCli"
+# Muestra el número y luego la lista de comentarios
+wp comment count
+wp comment list
+# Aprueba el comentario id=2
+# Los id de los comentarios son visibles con 'list'
+wp comment approve 2
+# Pasa un comentario a spam
+wp comment spam 3
+```
+
+Hay otras opciones para la gestión de comentarios, se explica
+[aquí](https://developer.wordpress.org/cli/commands/comment/).
+
+### Gestionar el contenido del sitio
+
+Finalmente, para la última parte de esta guía, vamos a ver que es posible gestionar el contenido con wp-cli.
+
+Es posible crear, editar artículos y páginas en línea de comandos. Si conoce un poco de código HTML o
+no utiliza funciones avanzadas que requieran una interfaz gráfica, esto puede representar un ahorro de tiempo
+considerable.
+
+```bash title="Gestionar el contenido del sitio con WPCli"
+# Recupera la lista de artículos
+wp post list
+# Creación de un nuevo artículo
+cat << EOF >> mon_article.txt
+Este es el contenido de mi artículo.
+EOF
+wp post create ./monPost --post_category=1 --post_title="Mi primer artículo wpcli"
+# También se puede editar el artículo desde el editor del sistema (vi, nano)
+wp post create --edit --post_category=1 --post_title="Mi primer artículo wp-cli con el editor"
+# Se pueden editar artículos existentes
+wp post edit 1
+# Actualizar información de un artículo
+wp post update 2 --post_status=published
+```
+
+Muchas otras acciones son posibles, la documentación sobre los artículos/páginas está [disponible
+aquí](https://developer.wordpress.org/cli/commands/post/).
+
+## Recursos
+
+Para encontrar ayuda sobre wp-cli, varias posibilidades:
+
+  * No dude en usar el autocompletado para descubrir los comandos disponibles y los diferentes argumentos para
+    estos comandos.
+  * [La página](https://developer.wordpress.org/cli/commands/) de los comandos básicos, del núcleo de wp-cli es también muy
+    fácil de entender.
+  * También tiene el comando `wp help`

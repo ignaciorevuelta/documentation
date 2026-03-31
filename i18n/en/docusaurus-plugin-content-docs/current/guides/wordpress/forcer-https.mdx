@@ -1,0 +1,95 @@
+---
+title: Force HTTPS on a WordPress site at o2switch with WPTiger
+sidebar_label: Force HTTPS
+description: This tutorial explains how to force HTTPS on a WordPress site hosted at o2switch
+image: /img/docs/guides/wordpress/forcer-site-wordpress-https.png
+tags:
+  - guides
+  - wordpress
+  - softaculous
+---
+# How to force HTTPS on an existing WordPress site?
+
+On your **[o2switch web hosting](https://www.o2switch.fr/hebergement-illimite/)**, you can **force HTTPS** on a WordPress site in just a few clicks.
+
+This procedure is usually complex because it requires reviewing the entire site database to search for occurrences of the site address in HTTP and replace them with the HTTPS version. This is done to avoid [the mixed content problem](https://developer.mozilla.org/fr/docs/Web/Security/Mixed_content).
+
+Fortunately, everything is simplified with [the WPTiger tool](/cpanel/o2switch/wptiger/) which handles all of this for you.
+
+To force HTTPS on a WordPress site, you need to:
+
+<Badge text="1" /> [Connect to the hosting administration interface](/guides/cpanel/comment-se-connecter)
+
+<Badge text="2" /> If not already done, [generate a free SSL certificate](/cpanel/securite/lets-encrypt-ssl-gratuit) with Let's Encrypt SSL found in cPanel under the `security` category
+
+<Badge text="3" /> Navigate to [the WPTiger tool](/cpanel/o2switch/wptiger/) then click on `Manage my site`. The first load may be slow, this is normal as the tool needs to detect all hosted sites and retrieve information for each one.
+
+<Badge text="4" /> Then click on the `Force site to HTTPS` button in the `Technical Information` section
+
+<Badge text="5" /> In 95% of cases, the site should work at this point. If not, you can check the list of things to verify at the bottom of this page.
+
+:::info[Mixed content]
+This procedure corrects most [mixed content problems](https://developer.mozilla.org/fr/docs/Web/Security/Mixed_content).
+
+Mixed content refers to a page on a website where not all resources are loaded over HTTPS. The web browser considers these resources as dangerous and may block them. This can cause display bugs or show an orange HTTPS padlock in the web browser.
+:::
+
+<Image
+    src="/img/docs/guides/wordpress/forcer-site-wordpress-https.png"
+    title="Force HTTPS on a WordPress site hosted at o2switch"
+    caption="How to force HTTPS on a WordPress site hosted at o2switch with WPTiger"
+    alt="Screenshot of the WPTiger tool showing how to force HTTPS"
+/>
+
+
+## Change not applied
+
+### Elementor
+
+If you use Elementor, you also need to perform the address change from within Elementor.
+
+Indeed, Elementor does not store page data in the same way as WordPress. From WPTiger's perspective, the data managed by Elementor is unreadable, so it cannot change the address correctly.
+
+To work around this, use the address change tool provided by Elementor to correct the remaining occurrences of the old site address.
+
+The procedure is explained [on the Elementor website](https://elementor.com/help/i-changed-the-url-of-my-website-and-elementor-does-not-work-anymore/). You need to follow the instructions in the `Use Elementor tools to replace Elementor content` section.
+
+Go to `Elementor` then `Tools / Outils` and `Replace URL / Remplacer URL`
+
+<Image
+    src="/img/docs/guides/wordpress/replace-elementor.png"
+    title="Change the address of an Elementor site"
+    caption="Tool to change the site address in Elementor"
+    alt="Screenshot of the Elementor site address change tool"
+/>
+
+### Check wp-config.php
+
+If you use a security extension on your site, such as SecuPress, the change may not apply correctly.
+
+In that case, check your site's `wp-config.php` file and see if the site address is forced to HTTP instead of HTTPS.
+
+Check if this type of code is present:
+
+```php title="Excerpt from wp-config.php"
+define( 'WP_HOME', 'http://exemple.com' );
+define( 'WP_SITEURL', 'http://exemple.com' );
+```
+
+If you see this type of code with a reference to an HTTP address, you can change it to HTTPS.
+
+### Cache system
+
+On WordPress, there are several cache systems that can be enabled, operating at different layers:
+- HTTP caches that store HTML pages in memory
+- Object caches that store results of heavy operations or SQL queries in memory
+
+Unfortunately, forcing HTTPS is equivalent to changing the site address (http to https) and caches can be problematic in this case.
+
+If you have an HTTP cache system (Litespeed, WPRocket, W3 Total cache), make sure to clear the cache from your site's administration. Or you can try manually deleting the `wp-content/cache` folder if it exists.
+
+If you have an object cache system using Redis, Memcached or APCu, you need to clear it as well. You should be able to do this from the site's administration.
+
+For Redis and Memcache, you can also clear the cache directly from your cPanel, in the tool management there is a `Purge` option:
+- [Memcached Purge at o2switch](/cpanel/o2switch/memcached#gestion-de-linstance-memcached)
+- [Redis Purge at o2switch](/cpanel/o2switch/redis#gestion-de-linstance-redis)

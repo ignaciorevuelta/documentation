@@ -1,0 +1,68 @@
+---
+title: Blocker d'adresses IP
+sidebar_label: Blocker d'IP
+description: The tool blocker d'adresses IP allows you to bloquer des adresses ou plages d'adresses IP sur tous les sites hébergés
+image: /img/docs/tools/ip_blocker.png
+tags:
+  - cpanel
+  - shared hosting
+  - unique offer
+  - security
+  - firewall
+---
+# Bloqueur d'adresses IP
+
+The tool bloqueur d'adresse IP vous allows you to **bloquer une adresse IP**, ou une **plage d'adresses IP** pour les
+empêcher d'accéder à l'ensemble des sites hébergés on your 
+[web hosting](https://www.o2switch.fr/hebergement-illimite/).
+
+You can également saisir un domain name complet, le gestionnaire de refus d'IP essaiera de le convertir en 
+adresse IP.
+
+<PreviewToolCard tool='ip_blocker' />
+
+## How to bloquer une adresse IP ? 
+
+Pour bloquer une adresse IP, ou une plage d'adresse IP, il suffit de remplir le formulaire visible en home page de
+the tool. 
+
+<Image
+    src="/img/docs/cpanel/securite/bloquer-adresse-ip.png"
+    alt="Screenshot de the tool pour bloquer une adresse IP ou une plage d'adresses IP"
+    caption="Formulaire pour bloquer une adresse IP ou une plage d'adresses IP"
+    title="Bloquer une adresse IP depuis cPanel" />
+
+Plusieurs format d'adresse IP ou de plage d'adresses IP sont supportées : 
+  * You can bloquer une adresse IP. Exemple : `1.2.3.4` ou une IPv6 `2001:db8::1`
+  * You can bloquer une plage d'adresse IP au format CIDR : `1.2.3.0/24` ou `1.2.0.0/16`
+  * You can bloquer une plage d'adresse IP en énumérant : `1.2.3.0-1.2.3.128`
+  * You can bloquer une plage d'adresse IP en énumérant implicitement : `1.2.3.0-128`
+  * You can bloquer une plage d'adresse IP en notant que le début de la plage : `1.2.3`
+
+We recommend d'use le format CIDR. You can vous aider du site 
+[SubnetCalculator](https://www.subnet-calculator.com/cidr.php) si vous n'êtes pas à l'aise avec cette notation.
+
+Les adresses IP bloquées se retrouvent dans un summary table.
+
+<Image
+    src="/img/docs/cpanel/securite/liste-ip-bloquees.png"
+    alt="Screenshot de the tool de blocage d'adresse IP montrant la liste des IP bloquées"
+    caption="Plusieurs IP et plages d'IPs sont bloqués par the tool"
+    title="Liste des adresses IP bloquées" />
+
+## Impact sur les fichiers .htaccess
+
+The tool bloqueur d'adresse IP fonctionne en éditant les fichiers `.htaccess` à la racine de tous les domaines et
+subdomains configurés sur hosting. 
+
+Pour chaque domaine, the tool va add des règles qui ressemblent aux règles suivantes : 
+
+```apacheconf
+deny from 1.2.3.4
+deny from 2.2.2.0/24
+deny from 192.168.0.1
+deny from 192.168.1.0/27
+deny from 192.168.1.32/29
+deny from 192.168.1.40
+deny from 2.0.0.0/8
+```

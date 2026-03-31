@@ -1,0 +1,35 @@
+---
+title: Cifrado GPG
+sidebar_label: Cifrado GPG
+description: La herramienta Cifrado permite crear e importar claves GPG.
+image: /img/docs/tools/encryption.png
+tags:
+  - cpanel
+  - alojamiento compartido
+  - oferta única
+  - oferta scale'up
+  - correos electrónicos
+  - gpg
+---
+import ToolCard from '@site/src/components/ToolCard';
+import Image from '@site/src/components/Image';
+import CpanelIcon from '@site/src/components/CpanelIcon';
+import PreviewToolCard from '@site/src/components/PreviewToolCard';
+import YoutubeVideo from "@site/src/components/YoutubeVideo";
+
+# Cifrado GPG
+
+La herramienta **Cifrado** le permite crear, almacenar y gestionar las **claves GnuPG**.
+
+Los clientes de correo que utilizan las claves GnuPG cifran los mensajes salientes con una clave pública.
+Solo el destinatario previsto, que posee la clave privada, puede descifrar el mensaje.
+
+Cabe destacar que la herramienta **Cifrado** en cPanel permite únicamente crear/almacenar las claves, pero cPanel no va
+a cifrar automáticamente los correos que envíe.
+
+<PreviewToolCard tool='encryption' />
+
+El cifrado debe gestionarse a nivel del cliente de correo que utiliza:
+  * [Apple Mail](https://support.apple.com/guide/mail/sign-or-encrypt-emails-mlhlp1180/mac)
+  * [Thunderbird](https://support.mozilla.org/en-US/kb/digitally-signing-and-encrypting-messages)
+  * [em Client](https://www.emclient.com/blog/pgp--encrypt---sign-emails-in-a-few-clicks-302)

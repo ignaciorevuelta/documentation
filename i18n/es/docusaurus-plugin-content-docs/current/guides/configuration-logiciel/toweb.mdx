@@ -1,0 +1,113 @@
+---
+title: ¿Como configurar el software TOWeb?
+sidebar_label: TOWeb
+description: Este tutorial explica como configurar el software de creacion de sitios TOWeb en un alojamiento web o2switch
+image: /img/docs/guides/configuration-logiciel/toweb-preference-hebergeur.png
+tags:
+  - guides
+  - ftp
+---
+
+# Configuracion del software de creacion de sitios web TOWeb
+
+[TOWeb](https://www.lauyan.com/fr/download-toweb.html) es un software de creacion de sitios web y tiendas. Permite
+crear sitios web de manera muy sencilla sin necesidad de conocimientos en programacion.
+
+Se trata de un software **WYSIWYG**, *What You See Is What You Get (Lo que ves es lo que obtienes)*.
+
+Existe una version gratuita (limitada) y una version de pago que desbloquea diferentes funcionalidades como la tienda.
+
+El software es totalmente compatible con el **[alojamiento web](https://www.o2switch.fr/hebergement-illimite/)**
+o2switch pero requiere configuraciones para la publicacion de su sitio. Esta guia proporciona todos los ajustes
+necesarios para TOWeb.
+
+## Configuracion de TOWeb
+
+En primer lugar, encuentre el correo `Bienvenue chez o2switch`. Este correo contiene una seccion `Acceso FTP` que
+proporciona toda la configuracion.
+
+<Image
+    src="/img/docs/guides/configuration-logiciel/mail-bienvenue-o2switch.png"
+    title="El correo Bienvenue chez O2switch proporciona la configuracion FTP"
+    caption="El correo Bienvenue chez o2switch contiene una seccion FTP con todos los elementos de configuracion"
+    alt="Captura de pantalla del correo Bienvenue chez o2switch"
+/>
+
+Lance el software y abra su proyecto web. Luego vaya al menu de publicacion, es la ultima opcion
+disponible en el menu presente en la parte superior del software.
+
+<Image
+    src="/img/docs/guides/configuration-logiciel/toweb-preference-hebergeur.png"
+    title="Configuracion del alojamiento en el software TOWeb"
+    caption="Preferencia del alojamiento en TOWeb"
+    alt="Captura de pantalla del software TOWeb en la primera etapa de configuracion de un alojamiento"
+/>
+
+Luego elija una configuracion personalizada y especifique su nombre de dominio como host FTP. Si su nombre de dominio
+aun no esta disponible *(en proceso de transferencia)*, puede especificar la direccion temporal que recibio en
+el correo "Bienvenue chez o2switch" (`algo.o2switch.net`) que recibio justo despues de la creacion de su cuenta
+de alojamiento.
+
+<Image
+    src="/img/docs/guides/configuration-logiciel/toweb-etape1.png"
+    title="Primera etapa de la configuracion del alojamiento en TOWeb"
+    caption="Etapa 1 de TOWeb: especificacion de la direccion FTP"
+    alt="Captura de pantalla del software TOWeb en la etapa de configuracion FTP"
+/>
+
+
+Luego, especifique su identificador y contrasena cPanel que puede encontrar en el correo "Bienvenue chez
+o2switch".
+
+<Image
+    src="/img/docs/guides/configuration-logiciel/toweb-etape2.png"
+    title="Segunda etapa de la configuracion del alojamiento en TOWeb"
+    caption="Etapa 2 de TOWeb: configuracion del login y contrasena FTP"
+    alt="Captura de pantalla del software TOWeb en la etapa de configuracion FTP"
+/>
+
+:::danger[Atencion al directorio de publicacion]
+La siguiente etapa es muy importante y potencialmente fuente de errores, tenga mucho cuidado al configurar
+su directorio de publicacion.
+
+En caso de errores, el software puede eliminar o sobrescribir archivos de su alojamiento.
+:::
+
+Si su espacio de alojamiento esta vacio y desea publicar su sitio principal, puede indicar
+`public_html` como directorio de publicacion.
+
+Si quiere publicar un sitio adicional que haya configurado en [dominios
+adicionales](/cpanel/domaines/configuration-domaine), indique la ruta de la carpeta que especifico al crear
+su dominio adicional. Si dejo las configuraciones por defecto, se trata de
+`/nombre-del-sitio.es`. Puede verificarlo yendo a la [herramienta dominios
+configurados](/cpanel/domaines/configuration-domaine) de su espacio cPanel y anotando el `document root` del sitio.
+
+<Image
+    src="/img/docs/guides/configuration-logiciel/toweb-etape3.png"
+    title="Tercera etapa de la configuracion del alojamiento en TOWeb"
+    caption="Etapa 3 de TOWeb: configuracion del directorio de publicacion del sitio"
+    alt="Captura de pantalla del software TOWeb en la etapa de configuracion del directorio de publicacion del sitio"
+/>
+
+En la siguiente etapa, especifique la direccion de su sitio web y pruebe los parametros del software, normalmente todo
+deberia estar bien. En caso contrario, revise las configuraciones y verifique que sus login/contrasena son correctos
+conectandose a cPanel por ejemplo *(los accesos son identicos)*.
+
+<Image
+    src="/img/docs/guides/configuration-logiciel/toweb-etape4.png"
+    title="Cuarta etapa de la configuracion del alojamiento en TOWeb"
+    caption="Etapa 4 de TOWeb: verificacion de los parametros y del mapeo directorio/dominio"
+    alt="Captura de pantalla del software TOWeb en la etapa de verificacion de los parametros"
+/>
+
+La ultima etapa del software le da la opcion entre FTP pasivo y activo, deje la opcion por defecto y modifique
+esto si no logra conectarse.
+
+<Image
+    src="/img/docs/guides/configuration-logiciel/toweb-etape5.png"
+    title="Quinta etapa de la configuracion del alojamiento en TOWeb"
+    caption="Etapa 5 de TOWeb: eleccion entre FTP activo y pasivo"
+    alt="Captura de pantalla del software TOWeb en la etapa de eleccion FTP pasivo o activo"
+/>
+
+La configuracion del software ha terminado, puede publicar su sitio web.

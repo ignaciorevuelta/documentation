@@ -1,0 +1,176 @@
+---
+title: BoxTrapper, el filtro antispam
+sidebar_label: Antispam BoxTrapper
+description: La herramienta BoxTrapper es un antispam que verifica que un email es legítimo enviando un correo de validación al emisor. Gestiona las listas blancas.
+image: /img/docs/tools/boxtrapper.png
+tags:
+  - cpanel
+  - alojamiento compartido
+  - oferta única
+  - oferta scale'up
+  - correos electrónicos
+  - boxtrapper
+  - antispam
+---
+import ToolCard from '@site/src/components/ToolCard';
+import Image from '@site/src/components/Image';
+import CpanelIcon from '@site/src/components/CpanelIcon';
+import PreviewToolCard from '@site/src/components/PreviewToolCard';
+import YoutubeVideo from "@site/src/components/YoutubeVideo";
+
+# BoxTrapper, una herramienta antispam
+
+La herramienta **BoxTrapper** permite **proteger sus direcciones de correo del spam**.
+
+Cada vez que una persona intenta contactarle, un **correo de verificación** que contiene un enlace especial se envía al
+emisor. Los spammers no se tomarán la molestia de validar este mensaje de confirmación, lo que permite bloquear
+la mayor parte del spam.
+
+Con el tiempo, se genera una lista blanca de personas conocidas, estas personas ya no recibirán mensajes
+de verificación y podrán contactarle directamente. Esta lista blanca se genera de varias maneras:
+  * una persona que ya ha validado 1 o varios correos de verificación es reconocida como fiable
+  * una persona a quien usted ha enviado mensajes (BoxTrapper parte del principio de que una persona que usted contacta es fiable)
+  * usted ha autorizado manualmente o añadido una dirección de correo a la lista blanca
+  * el mensaje tiene una puntuación antispam negativa, por debajo de cierto umbral, el mensaje elude BoxTrapper (configurable)
+
+<PreviewToolCard tool='boxtrapper' />
+
+## ¿Cómo activar el antispam BoxTrapper?
+
+Para activar BoxTrapper en una de sus cuentas de correo, en su [alojamiento web](https://www.o2switch.fr/), haga clic
+en el enlace `Gestionar` frente a la dirección de correo en la página de inicio de la herramienta.
+
+<Image
+    src="/img/docs/cpanel/emails/activation-boxtrapper.png"
+    title="Activación de BoxTrapper en una dirección de correo"
+    caption="Activación del antispam BoxTrapper en una dirección de correo"
+    alt="Captura de pantalla de la página de activación de la herramienta BoxTrapper"
+/>
+
+A continuación, haga clic en el enlace `Activar`.
+
+<Image
+    src="/img/docs/cpanel/emails/activation-boxtrapper-compte-email.png"
+    title="Activación de BoxTrapper en una dirección de correo"
+    caption="Activación de BoxTrapper y vista previa de las diferentes funcionalidades y configuraciones posibles"
+    alt="Captura de pantalla de la página de activación de la herramienta BoxTrapper y vista previa de las funcionalidades"
+/>
+
+Se mostrará un mensaje indicando que BoxTrapper ha sido activado correctamente. El estado cambiará de `desactivado` a `activado`.
+
+Una lista blanca se generará automáticamente para cada dirección de correo que pase el desafío de confirmación.
+
+Sin embargo, también se recomienda verificar regularmente la lista de espera de mensajes en proceso de tratamiento.
+En efecto, ciertos proveedores pueden bloquear los mensajes de confirmación de BoxTrapper. Por lo tanto, estas personas nunca
+tienen la posibilidad de validar. Habrá que hacerlo manualmente.
+
+Para acceder a esta cola de espera, hay que ir a BoxTrapper > Gestionar > Examinar la cola de espera:
+
+<Image
+    src="/img/docs/cpanel/emails/boxtrapper-file-attente.png"
+    title="Cola de espera de mensajes pendientes de validación"
+    caption="Cola de espera de mensajes pendientes de validación en BoxTrapper"
+    alt="Captura de pantalla de la herramienta BoxTrapper con los correos pendientes de validación"
+/>
+
+Desde el lado del emisor, este es el tipo de mensaje que puede recibir. Se trata del mensaje por defecto, pero es
+posible personalizarlo y traducirlo.
+
+<Image
+    src="/img/docs/cpanel/emails/boxtrapper-message-validation.png"
+    title="Ejemplo de mensaje de validación enviado por BoxTrapper"
+    caption="El mensaje de validación (por defecto) enviado por BoxTrapper"
+    alt="Captura de pantalla del mensaje de validación por defecto enviado por la herramienta antispam BoxTrapper"
+/>
+
+## Configuración de BoxTrapper
+
+Puede configurar BoxTrapper de forma bastante detallada, es posible:
+  * personalizar el mensaje de confirmación que se envía automáticamente
+  * colocar ciertas direcciones o dominios en lista blanca o negra
+  * reencaminar el correo en lista blanca
+  * filtrar únicamente a partir de cierta puntuación antispam
+
+### Personalización del mensaje de confirmación enviado
+
+Para personalizar el mensaje de confirmación enviado, hay que ir a: BoxTrapper > Gestionar > Modificar los mensajes de confirmación.
+
+Existen varios tipos de mensajes:
+  * **verify**: el mensaje que se envía a su remitente indicando que debe hacer clic en un enlace de confirmación para demostrar que su mensaje es real y no spam.
+  * **return verify**: el mensaje que se reenvía cuando el remitente responde al correo de tipo verify previamente enviado pero falta el ID del mensaje en el asunto por ejemplo
+  * **verify released**: mensaje enviado al remitente indicando que su dirección ha sido añadida a la lista blanca
+  * **blacklist**: mensaje enviado al remitente indicando que está en lista negra y que su mensaje es rechazado
+
+Puede personalizar los 4 tipos de mensajes, sin embargo debe retomar el modelo propuesto reutilizando las diferentes etiquetas que se ofrecen:
+  * `%email%`: dirección de correo de la persona que intenta contactarle
+  * `verify#%msgid%`: parte obligatoria a dejar en el asunto, contiene el ID del mensaje de verificación
+  * `%if can_verify_web%` y `%endif%`: entre estos bloques se mostrará el texto correspondiente a la verificación con un enlace si se propone.\
+Si el enlace no está activado, lo que hay entre estos bloques no se mostrará.
+  * `http://%webdomain%/cgi-sys/bxd.cgi?a=%acct%&id=%msgid%`: ejemplo de creación de un enlace de confirmación
+  * `%headers%`: encabezado del mensaje recibido
+  * `%subject%`: asunto del mensaje
+
+<Image
+    src="/img/docs/cpanel/emails/boxtrapper-edition-message-validation.png"
+    title="Edición del mensaje de validación de BoxTrapper"
+    caption="Herramienta que permite editar el mensaje de validación enviado por BoxTrapper"
+    alt="Captura de pantalla de la herramienta de edición del mensaje de validación enviado por BoxTrapper"
+/>
+
+### Gestión de las listas blancas/negras
+
+Puede añadir listas blancas, negras o a ignorar.
+
+Para ello, basta con dirigirse a BoxTrapper > Manage > Modificar las listas blanca/negra/a ignorar.
+  * **Lista blanca**: lista de personas, dominios u otros (asunto por ejemplo) que pasan forzosamente el test sin solicitud de confirmación
+  * **Lista negra**: lista de personas, dominios (u otros) forzosamente bloqueados con un retorno de error
+  * **Lista a ignorar**: lista de entidades a ignorar, que no desea recibir (sin retorno de error)
+
+<Image
+    src="/img/docs/cpanel/emails/boxtrapper-liste-blanche.png"
+    title="Edición de la lista blanca de BoxTrapper"
+    caption="Herramienta que permite editar las listas blancas en BoxTrapper"
+    alt="Captura de pantalla de la herramienta de lista blanca del antispam BoxTrapper"
+/>
+
+Existen varios criterios diferentes para colocar cierta categoría de mensaje en una lista.
+
+Estos criterios pueden ser bastante complejos ya que se basan en expresiones regulares en PERL.
+
+A continuación algunos ejemplos de criterios que puede especificar en una de las 3 listas mencionadas anteriormente:
+  * `from unaPersona\@unDominio\.fr`: filtra respecto a una dirección de correo en particular. Este tipo de filtro se añade por defecto para cada confirmación de correo.
+  * `from .+\@unDominio\.com`: acepta todos los mensajes provenientes de "unDominio.com"
+  * `subject Mensaje no filtrado`: acepta todos los mensajes que contienen el asunto "Mensaje no filtrado"
+  * `to alias\@suDominio\.com`: acepta todos los mensajes en una de sus direcciones "alias" que en realidad se redirige al buzón que aplica el filtro BoxTrapper
+
+Para implementar filtros más potentes, puede leer una [documentación sobre las expresiones regulares PERL](http://fr.wikibooks.org/wiki/Programmation_Perl/Expressions_r%C3%A9guli%C3%A8res).
+
+### Uso de la puntuación antispam
+
+BoxTrapper es una herramienta antispam que es bastante agresiva en su funcionamiento. A veces es necesario suavizar un poco su funcionamiento.
+
+Una manera de hacerlo es utilizar la puntuación antispam del mensaje. Es posible, por ejemplo, aceptar por defecto
+todos los correos que tienen una puntuación antispam negativa (spam poco probable). Pero enviar el correo de validación de BoxTrapper
+para todos los mensajes recibidos que tienen una alta puntuación antispam.
+
+Es posible configurar esto yendo a: BoxTrapper > Configurar los parámetros
+
+<Image
+    src="/img/docs/cpanel/emails/boxtrapper-configuration.png"
+    title="Configuración del antispam BoxTrapper"
+    caption="Configuración del antispam BoxTrapper, es posible utilizar la puntuación antispam"
+    alt="Captura de pantalla de los ajustes de BoxTrapper"
+/>
+
+Es posible cambiar las siguientes configuraciones:
+  * puede cambiar la duración de conservación de los mensajes conservados en la cola de espera de validación.\
+Por defecto, se conservan 15 días.
+  * puede cambiar el valor de la puntuación de SpamAssassin.\
+Cuanto más alta sea la puntuación de SpamAssassin, más probabilidades hay de que el correo recibido sea spam.
+Inversamente, una puntuación negativa indica una probabilidad baja de spam.
+    * El valor por defecto es de -2.5
+    * Si pone un valor fuertemente negativo, como -100, entonces equivale a forzar el envío de un correo de validación para prácticamente todos los mensajes recibidos
+    * Si pone un valor fuertemente positivo, ejemplo 10, entonces el mensaje de validación solo se enviará a los correos que tengan una alta probabilidad de ser spam
+  * puede activar la creación de una lista blanca automática. Es decir, los correos que pasan el desafío son automáticamente puestos en lista blanca para las próximas veces
+
+

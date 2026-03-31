@@ -1,0 +1,79 @@
+---
+title: PageSpeed
+sidebar_label: PageSpeed
+description: The tool pagespeed vous permet d'activer les règles mod_pagespeed de your choix on the sites internet hébergés. Améliore your sites.
+image: /img/docs/tools/o2switch-pagespeed.png
+tags:
+  - cpanel
+  - shared hosting
+  - unique offer
+  - serveurs infogérés
+  - pagespeed
+---
+
+# PageSpeed
+
+
+Ce module allows you to configure facilement **mod_pagespeed** sur vos sites internet on your
+[web hosting français](https://www.o2switch.fr/hebergement-illimite/).
+
+Les règles **mod_pagespeed** vous permettent d'améliorer les performances de your website en forçant certaines
+bonnes pratiques de manière quasi-immédiate et sans rien changer au site en lui-même.
+
+<PreviewToolCard tool='o2switch-pagespeed' />
+
+## Qu'est-ce que PageSpeed ?
+
+The tool [PageSpeed Insight](https://developers.google.com/speed/pagespeed/insights/) propulsé par Google permet
+d'évaluer la vitesse de chargement de your website sur mobile et sur ordinateur via un score compris entre 0
+et 100.
+
+Une fois l'analyse effectuée, the tool donne des détails sur les éléments évalués et donne des pistes d'amélioration.
+
+Le module **PageSpeed** permet d'automatiser les bonnes pratiques de performance Web pour améliorer la vitesse de
+chargement de votre site. Il fonctionne à l'aide de filtres qui optimisent les ressources apportant un gain de temps
+pour les utilisateurs, améliorant la navigation et le référencement.
+
+## Utilisation de PageSpeed
+
+The tool PageSpeed sur l'o2switch hosting est découpé en 2 pages :
+  * la première page liste les domain names configurés sur l'hosting
+  * la deuxième page correspond à la sélection des règles à appliquer sur un domaine
+
+### Liste des domain names
+
+Lorsque vous accédez au module PageSpeed depuis votre interface cPanel, une liste des différents domaines présents sur
+votre hosting s'affiche.
+
+Ce tableau vous indique pour chacun des domaines si une personnalisation a été réalisée et si le module PageSpeed est
+actif ou non. Vous accédez à la configuration grâce au bouton **Configure**.
+
+<Image
+    src="/img/docs/cpanel/o2switch/pagespeed-home.png"
+    alt="Screenshot de the tool PageSpeed avec la liste des domain names"
+    caption="Liste des domain names configurés avec la personnalisation PageSpeed"
+    title="Liste des domaines dans the tool PageSpeed"/>
+
+### Sélection des règles PageSpeed
+
+By clicking on le bouton **Configure**, une page s'affiche avec la liste des règles activables, suivi d'une
+description et d'une recommandation.
+
+<Image
+    src="/img/docs/cpanel/o2switch/o2switch-pagespeed-rules.png"
+    alt="Screenshot de the tool PageSpeed avec la liste des règles activables"
+    caption="Liste des règles PageSpeed activables"
+    title="Règles PageSpeed"/>
+
+La page liste l'ensemble des règles PageSpeed qu'il est possible d'enable, avec :
+
+<span className="badge badge--danger">1</span> Des boutons de sélection rapide pour cocher toutes les règles, tout
+décocher ou cocher que les règles qui sont recommandées.
+
+<span className="badge badge--danger">2</span> Chaque règle est activable ou désactivable avec une case à cocher.
+
+<span className="badge badge--danger">3</span> Pour chaque règle, il y a un score de risque. Certains sites peuvent
+mal réagir avec certaines règles, cela peut introduire des bugs. Pour chaque règle, nous faisons une recommandations.
+
+<span className="badge badge--danger">4</span> Enfin, pour chaque règle, il y a le lien vers la documentation. Ce lien
+menera vers une page qui explique en détails à quoi correspond la règle et ce qu'elle fait.

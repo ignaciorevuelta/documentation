@@ -1,0 +1,51 @@
+---
+title: Terminal SSH web
+sidebar_label: Terminal SSH Web
+description: La herramienta terminal permet d'accéder à su alojamiento en SSH, depuis un navigateur web sur cPanel, sans avoir besoin d'un client SSH comme Putty
+image: /img/docs/tools/terminal.png
+tags:
+  - cpanel
+  - alojamiento compartido
+  - oferta única
+  - terminal
+  - ssh
+---
+# Terminal SSH Web : Accès shell sur l'alojamiento
+
+La herramienta **Terminal** dans cPanel vous offre un **accès shell SSH** directement en su [alojamiento
+web](https://www.o2switch.fr/hebergement-illimite/), via votre navigateur web, sans avoir besoin d'un client SSH comme
+PuTTY.
+
+C'est una herramienta pratique si vous avez besoin de lancer des commandes en su alojamiento mais que vous n'avez pas envie
+d'installer un logiciel comme Putty et demander le passage en liste blanche. 
+
+La herramienta est simple, il vous fourni un shell dans lequel puede exécuter des commandes. L'auto-complétion est
+fonctionnelle.
+
+<PreviewToolCard tool='terminal' />
+
+## La herramienta n'est pas visible ?
+
+Si la herramienta Terminal n'est pas visible, contactez le support technique et demandez l'accès au shell de l'alojamiento.
+Cela est actif de base sur la majorité des nouveaux comptes d'alojamiento mais sur un compte plus anciens, l'accès n'a
+peut être pas été attribué automatiquement. Le support peut corriger cela.
+
+## Les limitations de la herramienta Terminal
+
+La herramienta terminal dans cPanel à quelques restrictions supplémentaires sur le nombre de processus qu'es posible
+lancer ainsi que l'utilisation mémoire, comparé à un client SSH conventionnel comme PuTTy.
+
+
+Par conséquent, cela peut générer des erreurs `wasm memory`, `fork failed` ou `out of memory` comme sur la capture
+d'écran ci-dessous. 
+
+<Image
+    src="/img/docs/cpanel/outils-avances/o2switch_wasm_memory_error.png"
+    title="Erreur wasm out of memory"
+    caption="Cette erreur est liée aux restrictions supplémentaires de la herramienta Terminal"
+    alt="Captura de pantalla de l'erreur wasm out of memory avec la herramienta Terminal"
+/>
+
+
+Dans ce cas, hay que essayer en passant par un [client SSH classique](/guides/webmastering/connexion-ssh),
+comme PuTTy. Avec un client SSH classique, il y a moins de restrictions en place.

@@ -1,0 +1,66 @@
+---
+title: Web redirections
+sidebar_label: Web Redirections
+description: The redirection tool allows you to create redirections from one page to another on a website or from one domain to another.
+image: /img/docs/tools/redirects.png
+tags:
+  - cpanel
+  - shared hosting
+  - unique offer
+  - scale'up offer
+  - domains
+  - redirection
+---
+import ToolCard from '@site/src/components/ToolCard';
+import Image from '@site/src/components/Image';
+import CpanelIcon from '@site/src/components/CpanelIcon';
+import PreviewToolCard from '@site/src/components/PreviewToolCard';
+import YoutubeVideo from "@site/src/components/YoutubeVideo";
+
+
+# Web redirections
+
+The **redirections** tool in cPanel allows you to add redirections from a domain name or page to another domain or, more specifically, one of its pages.
+
+The cPanel redirections tool can be useful for redirecting multiple domains to a canonical domain and thus avoiding duplicate content.
+
+The tool can also be used to redirect old pages of a website (deleted pages) to their equivalent pages, this helps avoid having too many 404 errors on your site.
+
+<PreviewToolCard tool='redirects' />
+
+## Video presentation
+
+In this video tutorial, we discover the cPanel redirections tool.
+
+<YoutubeVideo id='WVqwhJjVjLI' title="How to create domain redirections?"/>
+
+## Create a simple redirection
+
+To create a **web redirection**, you need to start by navigating to the **redirection** tool visible in the
+**domains** category.
+
+Then a redirection creation form appears, here are the fields that appear and are required:
+  * `Type`: two possible choices, 301 for a permanent redirection (permanent address change for example) and 302 for temporary
+  * `http://(www.)?`: defines the domain that must be redirected. By default, it is all domains configured on the hosting, which is rarely desired, you should rather select the domain you wish to redirect
+  * `/`: the empty box after the `/` must be filled if you wish to redirect only one specific page of the domain.
+This represents what is in the second part of the URL.
+If you only wish to redirect the page example.com/page then you will need to select the domain example.com and fill in page in the empty box after the `/`
+  * `Redirects to`: the destination page or domain, the address must start with `http://` or `https://`
+  * `www redirection`: indicates which version of the source domain should redirect. Is it the domain with www (`www.example.com`) or without www (`example.com`), or both (by default, `example.com` and `www.example.com`)?
+  * `Wildcard redirect`: Allows redirecting to the equivalent page of the new domain. For example `example.com/page` will redirect to `destinationDomain.tld/page`.
+
+<Image
+    src="/img/docs/cpanel/domaines/creer-redirection-web.png"
+    title="How to create a web redirection"
+    caption="Example of redirecting a domain to another, including all secondary pages"
+    alt="Screenshot of the web redirection tool showing an example of domain redirection"
+/>
+
+The created redirections appear in a summary table:
+
+<Image
+    src="/img/docs/cpanel/domaines/recapitulatif-redirections.png"
+    title="Summary table with created redirections"
+    caption="All created redirections are displayed in a summary table"
+    alt="Screenshot of the redirection tool showing a summary of created redirections"
+/>

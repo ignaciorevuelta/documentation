@@ -1,0 +1,80 @@
+---
+title: Cambiar los servidores DNS de un nombre de dominio en OVH
+sidebar_label: OVH
+description: Este tutorial explica cómo cambiar los servidores DNS de un nombre de dominio gestionado en OVH
+image: /img/docs/nom-de-domaine/changer-dns/changer-dns-domaine-ovh-2.png
+tags:
+  - nombre de dominio
+  - dns
+  - OVH
+---
+# Cambiar los servidores DNS de un nombre de dominio en OVH
+
+Esta guía explica cómo **configurar los servidores DNS de o2switch** en un nombre de dominio que ha sido reservado en OVH.
+
+Este procedimiento permite apuntar un nombre de dominio hacia una [cuenta de alojamiento
+web](https://www.o2switch.fr/hebergement-illimite/) o2switch.
+
+Cambiar los servidores DNS por los servidores DNS de o2switch permite apuntar un nombre de dominio (parte email + web)
+hacia o2switch.
+
+## Procedimiento para cambiar los servidores DNS en OVH
+
+Primero, conéctese a la interfaz de OVH mediante [este
+enlace](https://www.ovh.com/auth/?onsuccess=https%3A//www.ovh.com/manager&amp;ovhSubsidiary=FR).
+
+Una vez conectado, debería llegar a la página de inicio de OVH.
+
+<Badge text="1" /> Desde esta página de inicio, hay que hacer clic en `Web Cloud` que se encuentra en
+el menú superior.
+
+<Badge text="2" /> Luego hay que hacer clic en `Nombres de dominio` para desplegar la lista de sus nombres de
+dominio en OVH.
+
+<Badge text="3" /> Después hacer clic en el dominio en el que desea cambiar los servidores DNS.
+
+<Badge text="4" /> Se muestra una página con las características del dominio, hay que hacer clic en la pestaña
+de `Servidores DNS`.
+
+<Badge text="5" /> Luego hacer clic en `Modificar los servidores DNS`.
+
+<Image
+    src="/img/docs/nom-de-domaine/changer-dns/changer-serveurs-dns-ovh-1.png"
+    title="Procedimiento para acceder al formulario de cambio de DNS en OVH"
+    caption="Primer paso para cambiar los servidores DNS de un dominio reservado en OVH"
+    alt="Captura de pantalla del espacio cliente OVH para cambiar los servidores DNS de un dominio"
+/>
+
+<Badge text="6" /> Después de hacer clic en `Modificar los servidores DNS`, la visualización de la página debería cambiar y mostrar un
+formulario que permite cambiar los DNS. En este formulario, hay que reemplazar los servidores existentes para indicar
+los siguientes servidores:
+  * `ns1.o2switch.net` (109.234.160.5)
+  * `ns2.o2switch.net` (109.234.161.5)
+
+<Badge text="7" /> Hay que validar el cambio haciendo clic en `Aplicar la configuración`.
+
+<Image
+    src="/img/docs/nom-de-domaine/changer-dns/changer-dns-domaine-ovh-2.png"
+    title="Formulario de cambio de DNS en o2switch"
+    caption="Cambio de los DNS de un nombre de dominio en gestión en OVH. Configuración de los DNS de o2switch"
+    alt="Captura de pantalla del espacio cliente OVH para cambiar los servidores DNS de un dominio"
+/>
+
+<Badge text="8" /> A continuación, la visualización debería cambiar de nuevo. Los servidores DNS de OVH deben pasar a `En
+eliminación` y los servidores de o2switch a `En curso`. Este paso puede tardar algunas horas en ser efectivo.
+
+<Image
+    src="/img/docs/nom-de-domaine/changer-dns/changement-dns-domaine-ovh-3.png"
+    title="El cambio de DNS está en curso"
+    caption="Los DNS están en proceso de cambio en OVH"
+    alt="Captura de pantalla del espacio cliente OVH para cambiar los servidores DNS de un dominio"
+/>
+
+Ya está terminado.
+
+Hay que esperar aproximadamente 24h antes de que este cambio de DNS sea efectivo y visible.
+
+Durante este tiempo, los visitantes de su sitio web llegarán ya sea a su antiguo proveedor o a su
+espacio o2switch de manera aleatoria. Si su sitio está instalado en "ambos lados", ningún corte será visible.
+
+Puede seguir la propagación de los DNS con una herramienta como [What's my DNS](https://www.whatsmydns.net/).

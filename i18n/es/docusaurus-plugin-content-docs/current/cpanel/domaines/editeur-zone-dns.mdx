@@ -1,0 +1,200 @@
+---
+title: Editor de zona DNS
+sidebar_label: Editor de zona DNS
+description: La herramienta zone editor permite visualizar y modificar toda la zona DNS de los nombres de dominio configurados en el alojamiento
+image: /img/docs/tools/zone_editor.png
+tags:
+  - cpanel
+  - alojamiento compartido
+  - oferta única
+  - oferta scale'up
+  - dominios
+  - zona DNS
+---
+import ToolCard from '@site/src/components/ToolCard';
+import Image from '@site/src/components/Image';
+import CpanelIcon from '@site/src/components/CpanelIcon';
+import PreviewToolCard from '@site/src/components/PreviewToolCard';
+import YoutubeVideo from "@site/src/components/YoutubeVideo";
+
+
+# Editor de zona DNS
+
+La herramienta **zone editor** del [alojamiento cPanel](https://www.o2switch.fr/hebergement-illimite/) permite gestionar las
+zonas DNS de los dominios alojados.
+
+Puede necesitar modificar una zona DNS para:
+  * hacer apuntar el dominio/subdominio a otro lugar
+  * activar un servicio de terceros que requiere modificar su zona DNS. Por ejemplo un servicio de correo electrónico.
+  * demostrar que es el propietario del dominio, por ejemplo, durante la [activación de Google Search Console](/nom-de-domaine/dns/configurer-txt-google-search-console)
+
+<PreviewToolCard tool='zone_editor' />
+
+## Presentación de la herramienta
+
+La herramienta dispone de dos páginas:
+  * la página de inicio que lista todos los dominios configurados en su alojamiento
+  * la página de visualización y modificación de la zona DNS de un dominio específico
+
+### Lista de zonas DNS
+
+En la primera página de la herramienta, encontrará la lista de todos los dominios configurados en el espacio de alojamiento.
+
+Es posible actuar sobre esta lista haciendo una búsqueda por dominio o cambiando la paginación para mostrar
+un número mayor o menor de dominios por página.
+
+Para cada dominio, encontrará 4 enlaces:
+  * `A Record`: permite añadir rápidamente un registro de tipo A (asociación dominio - IP)
+  * `CNAME Record`: permite añadir rápidamente un registro de tipo CNAME (asociación dominio - dominio)
+  * `MX Record`: permite añadir rápidamente un registro de tipo MX, que permite indicar quién gestiona los correos del dominio
+  * `Gestionar`: muestra la zona DNS del dominio y permite una gestión más detallada (añadir, eliminar, etc.)
+
+:::warning
+Atención con los enlaces de adición rápida, añaden entradas adicionales, **esto no modifica las entradas existentes**.
+
+Es una fuente de error habitual. Por ejemplo, si desea hacer apuntar su dominio hacia una IP de terceros,
+no debe utilizar el enlace A Record porque si no el dominio apuntará hacia dos IPs: la del alojamiento y la definida con la herramienta.
+:::
+
+<Image
+    src="/img/docs/cpanel/domaines/liste-zone-dns.png"
+    title="Lista de zonas DNS gestionadas en el alojamiento o2switch"
+    caption="Página de inicio de la herramienta zone editor de cPanel donde se listan los dominios configurados en el alojamiento"
+    alt="Captura de pantalla de la página de inicio de la herramienta de edición de zona DNS con la lista de zonas DNS gestionadas"
+/>
+
+### Modificar una zona DNS
+
+Al hacer clic en el enlace `Gestionar` frente a uno de los nombres de dominio configurados en el alojamiento en la página de inicio
+de la herramienta de zona DNS, se le redirige a la página de modificación de una zona DNS.
+
+La zona DNS se muestra en forma de tabla con diferentes herramientas para gestionar y modificar la zona DNS.
+
+<Image
+    src="/img/docs/cpanel/domaines/edition-zone-dns.png"
+    title="La herramienta de edición de zona DNS con las diferentes zonas"
+    caption="Presentación de la herramienta zone editor de cPanel que permite gestionar la zona DNS de los dominios configurados en el alojamiento"
+    alt="Captura de pantalla mostrando las diferentes zonas de la herramienta de edición de zona DNS"
+/>
+
+En el menú superior de la herramienta, están todas las opciones de filtrado:
+  * `Filtrado por nombre`: por ejemplo, para buscar un subdominio específico
+  * `Gestión de la paginación`: permite mostrar más o menos entradas, útil cuando tiene una zona DNS con muchas entradas
+  * `Filtrado por tipo de entrada`: permite ocultar todas las entradas DNS excepto las del tipo indicado. Muy útil para ver más claro rápidamente.
+
+Para cada entrada de la zona DNS, es posible:
+ * eliminar la entrada en cuestión
+ * o modificarla, para cambiar el valor del registro o el tipo de registro
+
+El botón `Añadir un registro` permite añadir una nueva entrada en la zona DNS del dominio.
+Este botón se puede hacer clic en dos lugares: en el texto añadir un registro o en la pequeña flecha situada a la derecha del botón.
+
+Un clic en la flecha muestra un menú desplegable que permite refinar el tipo de registro a añadir. El menú
+desplegable mostrará las siguientes opciones: `A`, `AAAA`, `CAA`, `CNAME`, `DMARC`, `MX`, `SRV`, `TXT`
+
+Un clic en Añadir un registro inicia la adición de una entrada DNS, el tipo de registro no estará
+prerellenado, por defecto, será un registro de tipo A.
+
+También es posible hacer clic varias veces en el botón, para añadir varios registros de una sola
+vez. Es práctico cuando necesita añadir varios registros, es un ahorro de tiempo ya que
+el guardado de la zona DNS puede tardar unos segundos.
+
+<Image
+    src="/img/docs/cpanel/domaines/ajout-enregistrement-dns.png"
+    title="Adición de nuevas entradas DNS en la zona DNS del dominio"
+    caption="Formulario de adición de entrada DNS en la zona DNS del dominio. Se pueden registrar varias entradas de una vez"
+    alt="Captura de pantalla del formulario de adición de varias entradas DNS en la zona DNS del dominio"
+/>
+
+Con cPanel, es posible añadir los siguientes tipos de registro:
+  * `A`: asocia el dominio a una dirección IPv4
+  * `AAAA`: asocia el dominio a una dirección IPv6
+  * `CAA`: indica a las autoridades de certificación cuáles son las autoridades autorizadas para emitir un certificado para el dominio. (Ejemplo: quiero que tal dominio solo pueda tener certificados de tipo Let's Encrypt)
+  * `CNAME`: asocia un dominio a otro (como un acceso directo o un alias)
+  * `MX`: indica quién gestiona los correos del dominio
+  * `SRV`: permite asociar el dominio a un servicio, útil para los servicios de mensajería Exchange
+  * `TXT`: asocia el dominio a una entrada de texto
+  * `DMARC`: DMARC no es realmente una entrada independiente, es una entrada de tipo TXT que permite supervisar los problemas relacionados con la autenticación de correo (SPF/DKIM)
+
+El formulario de adición de una entrada DNS se ajusta en función del tipo de registro.
+
+Por ejemplo, en el caso de un registro de tipo DMARC (TXT en realidad), el formulario se vuelve mucho más completo.
+
+<Image
+    src="/img/docs/cpanel/domaines/type-entree-dns.png"
+    title="El formulario se ajusta en función del tipo de entrada DNS"
+    caption="Ejemplo de adición de una entrada DMARC y MX en la zona del dominio, el formulario de adición de entrada se adapta"
+    alt="Captura de pantalla del formulario de adición de zona DNS mostrando que el formulario se ajusta en función del tipo de entrada"
+/>
+
+## Caso particular de los MX
+
+Durante mucho tiempo, no era posible modificar las entradas de tipo MX desde las herramientas de edición de zonas
+DNS de cPanel.
+
+Había que utilizar una herramienta de terceros, [entrada MX/enrutamiento de correos](/cpanel/emails/routage-email) para hacer el cambio.
+
+Actualmente, es posible editar o añadir las entradas MX directamente desde la herramienta.
+Sin embargo, hay que tomar algunas precauciones, ya que el uso de la herramienta
+[entrada MX/enrutamiento de correos](/cpanel/emails/routage-email) sigue siendo a veces necesario.
+
+Existen varios casos, pero los más habituales son los tres siguientes:
+  * Los correos del dominio son gestionados por o2switch: los MX apuntan hacia o2switch, el servidor de correo debe aceptar los mensajes
+  * Los correos del dominio no son gestionados por o2switch: los MX apuntan a otro lugar, el servidor de correo debe rechazar los mensajes, los correos enviados desde el alojamiento hacia el dominio deben ir a un servidor de terceros
+  * Los correos del dominio son gestionados por o2switch pero los MX no deben apuntar a o2switch (generalmente el caso con las soluciones antispam)
+
+### Los correos están en o2switch
+
+En el caso de que los correos deban permanecer en el alojamiento o2switch, hay que asegurarse:
+  * de tener solo una entrada MX, en prioridad 0
+  * que esta entrada MX apunte hacia el alojamiento. Es decir, que apunte hacia el dominio (o un subdominio) que a su vez debe apuntar al alojamiento
+  * que en la herramienta [entrada MX/enrutamiento de correos](/cpanel/emails/routage-email) de cPanel, el enrutamiento sea detectado o configurado como local
+
+<Image
+    src="/img/docs/cpanel/domaines/email-chez-o2switch.png"
+    title="Configuración a aplicar cuando los correos están en o2switch"
+    caption="Caso de un dominio con MX locales y un enrutamiento local de correos"
+    alt="Captura de pantalla de la configuración a aplicar para tener los correos en o2switch"
+/>
+
+### Los correos no están en o2switch
+
+En el caso de que los correos no estén en o2switch y deban apuntar hacia un proveedor de terceros (ejemplo Google Apps), hay que:
+  * tener solo las entradas MX del proveedor de terceros en cuestión, una o varias, pero hay que eliminar las entradas MX de o2switch
+  * en la herramienta [entrada MX/enrutamiento de correos](/cpanel/emails/routage-email), el enrutamiento debe ser detectado como remoto o forzado como remoto. Si esto no se hace, los correos enviados desde el alojamiento con destino al dominio no serán encaminados correctamente.
+
+<Image
+    src="/img/docs/cpanel/domaines/email-pas-chez-o2switch.png"
+    title="Configuración a aplicar cuando los correos NO están en o2switch"
+    caption="Caso de un dominio con MX de terceros y un enrutamiento remoto de correos"
+    alt="Captura de pantalla de la configuración a aplicar cuando los correos no son gestionados en o2switch"
+/>
+
+### Utilizo una solución antispam
+
+Para ciertos tipos de solución antispam, hay que hacer una mezcla de los dos casos anteriores, es decir:
+  * tener los servidores MX del dominio hacia un proveedor de terceros
+  * pero en la herramienta [entrada MX/enrutamiento de correos](/cpanel/emails/routage-email) conservar el enrutamiento como remoto para que el alojamiento siga aceptando los correos del dominio
+
+<Image
+    src="/img/docs/cpanel/domaines/email-solution-antispam.png"
+    title="Ejemplo de configuración con una solución antispam que redirige el tráfico de correo"
+    caption="Caso de un dominio con MX de terceros pero un enrutamiento local de correos para aceptar los correos entrantes en el alojamiento"
+    alt="Captura de pantalla de la configuración a aplicar cuando se utiliza una solución antispam que redirige los correos"
+/>
+
+## Caso particular de DKIM y SPF
+
+Los registros SPF del dominio no deben editarse desde esta herramienta.
+
+Hay que utilizar la herramienta [Autenticación](/cpanel/emails/delivrabilite-spf-dkim) que se encuentra en la categoría de correos electrónicos.
+
+Si edita las entradas SPF con esta herramienta, serán sobrescritas en la próxima actualización de la zona DNS del dominio.
+
+Sin embargo, los registros DKIM pueden añadirse como registro TXT.
+
+## Configuraciones habituales
+
+A continuación algunos ejemplos de configuraciones que se realizan habitualmente en la zona DNS de un nombre de dominio.
+  * [¿Cómo configurar los MX de Google Apps / Gsuite?](/guides/emails/configurer-mx-google-apps)
+  * [¿Cómo añadir el registro DNS TXT solicitado durante la validación de propiedad de la herramienta Google Search Console?](/nom-de-domaine/dns/configurer-txt-google-search-console)

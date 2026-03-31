@@ -1,0 +1,123 @@
+---
+title: Autenticación SPF y DKIM de los correos
+sidebar_label: Autenticación SPF/DKIM
+description: La herramienta autenticación permite gestionar las entradas SPF y DKIM de un nombre de dominio. Mejora la entregabilidad de los correos, limita la suplantación.
+image: /img/docs/tools/email_deliverability.png
+tags:
+  - cpanel
+  - alojamiento compartido
+  - oferta única
+  - oferta scale'up
+  - correos electrónicos
+  - spf
+  - dkim
+  - entregabilidad
+---
+import ToolCard from '@site/src/components/ToolCard';
+import Image from '@site/src/components/Image';
+import CpanelIcon from '@site/src/components/CpanelIcon';
+import PreviewToolCard from '@site/src/components/PreviewToolCard';
+import YoutubeVideo from "@site/src/components/YoutubeVideo";
+
+:::tip[Atención con los SPF generados por IA]
+Hemos constatado que ciertas IA pueden proponer una configuración SPF incorrecta para nuestros servicios.
+
+**El único SPF a utilizar para enviar correos desde nuestros servicios es:**
+
+
+**`include:spf.jabatus.fr`**
+
+Cualquier otro valor o combinación diferente puede impedir el envío correcto de sus correos.
+
+En caso de duda, no dude en contactar nuestro soporte antes de cualquier modificación.
+:::
+
+La herramienta **autenticación** de email permite **configurar los DKIM y SPF** para el conjunto de las cuentas de correo de su
+cuenta de alojamiento.
+
+Los DKIM y SPF permiten **autenticar** el servidor que sirve para enviar su mensaje. Esto permite obtener una
+mejor puntuación en los filtros antispam y limita la suplantación de sus dominios (otras personas enviando
+ilegítimamente mensajes con su dominio en los encabezados).
+
+En resumen, es una herramienta a utilizar si desea **mejorar la entregabilidad de sus correos** y limitar
+la suplantación (otras personas enviando mensajes haciéndose pasar por usted).
+
+<PreviewToolCard tool='email_deliverability' />
+
+## ¿Cómo funcionan los SPF?
+
+De manera esquemática y (muy) simplificada, así es como funcionan los DKIM y SPF:
+
+<Image
+    src="/img/docs/cpanel/emails/explication-spf-dkim-simple-bg.png"
+    title="Autenticación SPF y DKIM de los correos"
+    caption="Funcionamiento de los DKIM y SPF para el envío de correos"
+    alt="Esquema que explica el funcionamiento de la autenticación de correo SPF y DKIM"
+/>
+
+Cuando envía un mensaje, el servidor de correo va a añadir encabezados a su mensaje para firmarlo, con DKIM.
+
+En la zona DNS de su nombre de dominio se encuentran informaciones, registros DKIM y SPF.
+Los registros SPF permiten definir una lista de servidores autorizados a enviar mensajes para su nombre de dominio.
+
+Cuando una persona recibe su mensaje, va a buscar estas informaciones (SPF, DKIM) en la zona DNS de su
+dominio para comparar los encabezados del mensaje recibido con lo que realmente debería ser.
+
+Si el mensaje ha salido correctamente de un servidor definido en la lista de servidores SPF y el correo contiene las correctas
+informaciones DKIM, el mensaje se considera fiable y tendrá un bonus en el filtro antispam remoto.
+
+Si el mensaje proviene de una fuente que no es segura, esto se verá en los encabezados (la dirección IP del servidor de envío
+no está definida en las zonas DNS SPF y los DKIM no son válidos). El mensaje tendrá una penalización en el antispam
+y pasará a spam.
+
+## Configuración SPF y DKIM para o2switch
+
+Por defecto, DKIM y SPF están activados en su espacio de alojamiento web. Puede endurecer la configuración por defecto de los SPF.
+
+En lo que respecta al DKIM, solo puede activarlo y desactivarlo. Si desea especificar DKIM
+personalizados, hay que ir al [editor de zona DNS (Zone Editor)](/cpanel/domaines/editeur-zone-dns).
+
+Para los correos que salen desde un alojamiento o2switch, hay que asegurarse de tener `spf.jabatus.fr` en los
+registros SPF.
+
+<Image
+    src="/img/docs/cpanel/emails/authentification-spf.png"
+    title="La autenticación SPF está correctamente configurada en este dominio"
+    caption="Se observa que la autenticación SPF/DKIM está correctamente configurada en este dominio"
+    alt="Captura de pantalla de la herramienta Autenticación mostrando que los SPF y DKIM están correctamente configurados"
+/>
+
+
+En la herramienta Autenticación, al hacer clic en **Gestionar** y luego **Personalizar**, puede añadir `spf.jabatus.fr`
+en la parte **INCLUDE**.
+
+Puede marcar la casilla **Toda la lista (ALL)** para endurecer la configuración indicando que, para el dominio
+en cuestión, los correos deben ser emitidos únicamente desde los remitentes definidos.
+
+<Image
+    src="/img/docs/cpanel/emails/modification-spf.png"
+    title="Modificación de los SPF para añadir spf.jabatus.fr"
+    caption="Modificación de los registros SPF para asegurar que spf.jabatus.fr está en su lugar"
+    alt="Captura de pantalla de la herramienta Autenticación explicando cómo modificar los registros SPF"
+/>
+
+## Uso de servicios de correo de terceros
+
+Si utiliza servicios de envío de correo de terceros, para el envío de campañas de correo por ejemplo, entonces debe
+adaptar la configuración SPF. Consulte la documentación del proveedor de correo que utiliza o pídale
+que le proporcione los **registros SPF**.
+
+Luego deberá implementar esta configuración con la herramienta Autenticación de su alojamiento.
+
+Algunos enlaces hacia las páginas de proveedores de correo frecuentemente utilizados:
+  * [Configuración SPF para Gmail](https://support.google.com/a/answer/178723) (a añadir en la parte "include")
+  * [Configuración de los SPF para Mailjet](https://fr.mailjet.com/support/personnalisation-de-dkim-spf-pour-eliminer-le-via-bnc-mailjet-com,376.htm)
+  * [Configuración SPF para Brevo](https://help.brevo.com/hc/fr/articles/12163873383186-Authentifier-votre-domaine-avec-Brevo-code-Brevo-enregistrement-DKIM-enregistrement-DMARC)
+
+Si utiliza los servidores SMTP de su operador y no desea utilizar los servidores SMTP de su
+alojamiento, puede dejar las configuraciones por defecto, sin endurecerlas o desactivar los SPF (la mayoría de
+los operadores no proporcionan elementos completos para configurar correctamente los SPF desafortunadamente).
+
+
+
+

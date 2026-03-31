@@ -1,0 +1,80 @@
+---
+title: How to install the TXT record requested by Google Search Console?
+sidebar_label: TXT Google Search Console
+description: How to create the TXT record requested when activating Google Search Console
+image: /img/docs/nom-de-domaine/dns/o2switch-console-search-txt-1.png
+tags:
+  - domain name
+  - dns zone
+---
+# How to proceed with the TXT validation requested by Google Search Console?
+
+The Google Search Console tool allows you to get more information about your website and its SEO.
+
+When you activate this tool, Google will need to **verify** that you are the owner of the website.
+To do this, it offers several validation methods and one of these validation methods consists of **creating a
+TXT record** on your domain name.
+
+We will see how to set up this record using the [Zone
+Editor tool](/cpanel/domaines/editeur-zone-dns) in cPanel on an [o2switch website hosting
+space](https://www.o2switch.fr/hebergement-illimite/).
+
+The first step is to request the addition of a new `Domain` type property in Google Search Console and then
+validate.
+
+The next screen displays the **DNS entry value to add**. Copy this, we will need it later.
+Also keep this window active, you will need to validate by clicking `Validate` when the record is
+in place.
+
+<Image
+    src="/img/docs/nom-de-domaine/dns/o2switch-console-search-txt-1.png"
+    title="Validation procedure for Google Search Console"
+    caption="The DNS entry to set up to validate your Google Search Console configuration"
+    alt="Screenshot of the Google Search Console interface for the validation step"
+/>
+
+:::info
+Make sure to choose a domain type validation and copy the DNS record value.
+:::
+
+Then, you need to add this TXT type DNS entry using the [Zone Editor tool](/cpanel/domaines/editeur-zone-dns). You need to:
+
+<Badge text="1" /> Navigate to the [Zone
+Editor](https://faq.o2switch.fr/hebergement-mutualise/tutoriels-cpanel/editeur-zone-dns-zone-editor) tool. It is located in
+the domains category in cPanel.
+
+<Badge text="2" /> Click on `Manage` next to the domain on which you want to add this record. If you
+only have one domain, this step should not be necessary, the DNS zone opens automatically.
+
+<Badge text="3" /> On the next page, the DNS zone entries for the domain are displayed. Click on the arrow
+of the `Add a record` button and choose a `TXT type` record.
+
+<Badge text="4" /> Finally, add the TXT type record and validate. Regarding the values:
+* The `Name` must correspond to your domain name
+* You can leave the `TTL` at the default value
+* And the `Value` must correspond to what Google gives you
+
+<Image
+    src="/img/docs/nom-de-domaine/dns/o2switch-validation-txt-google-console-search.png"
+    title="Creating the TXT record for Google Search Console"
+    caption="Installing the DNS TXT entry for Google Search Console validation from the Zone Editor tool"
+    alt="Screenshot of the Zone Editor tool for setting up the TXT Google Search Console validation"
+/>
+
+Finally, after validating the record creation, wait a few minutes and then go back to the
+confirmation page in the **Search Console** and validate by clicking `Validate`.
+
+If the validation fails, check several things:
+  * **wait a few more minutes** and try again, all DNS operations take time to be implemented
+  * check that there is no **error in the value** of the record (copy/paste error, a space that
+    may have been added somewhere for example)
+  * you can also perform a **quick check with a tool like [nslookup
+    kloth.net](http://www.kloth.net/services/nslookup-fr.php)**, by looking at the TXT type entries on your domain name.
+  * there can be multiple TXT entries, this is not a problem. But the entry requested by Google must be present. If it is not yet visible, it may be necessary to wait a bit longer.
+
+<Image
+    src="/img/docs/nom-de-domaine/dns/o2switch-verification-entree-txt.png"
+    title="DNS query with kloth to verify that the DNS TXT entry is correctly installed"
+    caption="You can make a DNS query with the kloth website to verify that the TXT entry is created"
+    alt="Screenshot of kloth.net showing how to verify that the TXT entry exists"
+/>

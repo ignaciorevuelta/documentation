@@ -1,0 +1,240 @@
+---
+title: Conectarse en SSH a un alojamiento web o2switch
+sidebar_label: Conexión SSH
+description: Este tutorial explica cómo ponerse en lista blanca y conectarse en SSH a un alojamiento compartido o2switch
+toc_min_heading_level: 2
+toc_max_heading_level: 4
+image: /img/docs/guides/webmastering/terminal-web-ssh-o2switch.png
+tags:
+  - guides
+  - ssh
+  - webmastering
+---
+# Acceso SSH en un alojamiento web o2switch
+
+Es posible tener un acceso SSH y conectarse en SSH a la [plataforma de alojamiento
+o2switch](https://www.o2switch.fr/).
+
+Antes de poder conectarse en SSH, hay que añadir su dirección IP en lista blanca con la ayuda de la herramienta
+[Autorización SSH](/cpanel/outils/exception-parefeu)
+
+Luego es posible conectarse en SSH con el mismo identificador y contraseña que la cuenta cPanel. Otros
+métodos de autenticación, como el sistema de claves SSH, también son posibles.
+
+## Autorización SSH con una lista blanca
+
+Para desbloquear su acceso SSH, hay que previamente poner en lista blanca su dirección IP.
+
+Puede hacer esta solicitud de inclusión en lista blanca desde la herramienta **[Autorización
+SSH](/cpanel/outils/exception-parefeu)** que se encuentra en cPanel en la sección de herramientas.
+
+<Image
+    src="/img/docs/guides/webmastering/o2switch-ssh-liste-blanche-firewall.png"
+    title="Creación de una excepción de cortafuegos para SSH"
+    caption="Añadir una dirección IP en lista blanca para desbloquear el acceso SSH"
+    alt="Captura de pantalla de la inclusión en lista blanca de una dirección IP en la herramienta Autorización SSH"
+/>
+
+Puede encontrar su dirección IP en un sitio como [mon-ip.io](https://mon-ip.io/) o
+[mon-ip.co](https://www.mon-ip.co/) por ejemplo.
+
+Es posible colocar varias direcciones IP en lista blanca, actualmente se autorizan **5 excepciones** por cuenta cPanel.
+
+<Image
+    src="/img/docs/guides/webmastering/o2switch-ssh-whitelist-parefeu.png"
+    title="Herramienta de autorización SSH de o2switch"
+    caption="Visualización de las direcciones que ya están en lista blanca en la herramienta autorización SSH"
+    alt="Captura de pantalla de la herramienta Autorización SSH en un alojamiento web o2switch"
+/>
+
+Si no dispone de una dirección **IP fija**, puede indicarnos una dirección de tipo `dyndns` para la inclusión
+en lista blanca. Si no tiene una dirección dyndns puede registrarse en un servicio gratuito como
+[noip.com](https://noip.com/).
+
+Un servicio como [noip.com](https://noip.com/) le proporcionará un dominio (por ejemplo: `algo.ddns.net`) que tiene
+la particularidad de actualizarse muy rápidamente a nivel DNS en caso de cambio. Así, podemos colocar este
+dominio en lista blanca, en caso de cambio de dirección IP, la actualización de la lista blanca es efectiva en
+unos minutos (3-5 minutos de media).
+
+La ventaja de un servicio como NoIP es que es posible configurar esto directamente en su router. Así,
+con cada cambio de dirección IP, es su router el que automáticamente actualizará el dominio dyndns. No
+tendrá que hacer nada. También tiene la posibilidad de actualizar este dominio manualmente (si está de
+viaje por ejemplo) o mediante un software a instalar en su ordenador.
+
+## Autenticación SSH
+
+Existen tres métodos para autenticarse para acceder en SSH al alojamiento:
+  * directamente desde cPanel con la herramienta terminal
+  * el método clásico, con un identificador/contraseña. Es lo más común.
+  * con un sistema de claves SSH
+
+### Conexión SSH Web por cPanel
+
+Es posible tener un shell SSH con la [herramienta Terminal en cPanel](/cpanel/outils-avances/terminal-ssh-web).
+
+La conexión es automática, basta con estar conectado en cPanel.
+
+Este método puede resultar práctico si no tiene un cliente SSH y desea conectarse en SSH a
+su alojamiento web desde un navegador web.
+
+<Image
+    src="/img/docs/guides/webmastering/terminal-web-ssh-o2switch.png"
+    title="Herramienta Terminal para acceder a su alojamiento en SSH con un navegador web"
+    caption="La herramienta Terminal permite acceder a un shell SSH desde un navegador web"
+    alt="Captura de pantalla de la herramienta Terminal que permite acceder en SSH al alojamiento sin software"
+/>
+
+
+### Autenticación por contraseña
+
+Para la conexión en SSH, hay que usar el **mismo identificador y contraseña que cPanel**, en el puerto 22. El host de
+conexión puede ser uno de los dominios que aloja.
+
+Si tiene un error `timeout` esto significa que su dirección IP no está en lista blanca del lado del servidor o que
+su `dyndns` no está actualizado.
+
+Si está en **Linux** o **macOS**, puede conectarse directamente desde el terminal de su ordenador,
+aquí tiene un ejemplo de sintaxis:
+
+```bash title="Conexión SSH hacia un alojamiento o2switch"
+ssh identificadorcpanel@nombredelservidor.o2switch.net
+```
+
+### Autenticación por Clave SSH
+
+Para la autenticación con un sistema de claves SSH, hay que generar un par de claves privada y pública.
+
+La clave privada debe generarse en su ordenador y debe permanecer secreta. La clave pública también se genera en
+su ordenador, pero debe ir a su espacio de alojamiento.
+
+#### Generar una clave SSH en Linux o macOS
+
+Si utiliza un sistema operativo basado en Mac o Linux, puede generar las claves directamente con
+`ssh-keygen` que está (normalmente) instalado por defecto.
+
+```bash title="Generación de una clave SSH"
+ssh-keygen -t rsa -b 4096
+```
+
+Durante la generación de las claves, se solicitan varias cosas:
+  * Ruta de almacenamiento de la clave, puede validar pulsando enter directamente
+  * Passphrase: lo mismo, valide pulsando enter (dos veces)
+
+Las dos claves se sitúan en el directorio .ssh en la raíz de su cuenta de usuario (su ordenador, no su
+alojamiento):
+  * `/home/username/.ssh/id_rsa` para la clave privada
+  * `/home/username/.ssh/id_rsa.pub` para la clave pública
+
+#### Generar una clave SSH en Windows
+
+Para Windows, hay que instalar un software adicional: **PuTTYgen**. Puede aprovechar para instalar el
+cliente SSH **Putty** también, si no lo ha hecho ya.
+
+Ambos software se pueden descargar en el [sitio oficial del
+proyecto](https://www.chiark.greenend.org.uk/~sgtatham/putty/download.html).
+
+Puede tomar el archivo de instalación `.msi` que está listado en la página. Tenga cuidado de descargarlo del
+sitio oficial, existen copias fraudulentas que contienen infecciones que permiten a los piratas recuperar las
+claves o login/contraseñas utilizados.
+
+Luego, hay que lanzar **PuttyGen** para generar las claves. Asegúrese de generar claves SSH-2-RSA y haga clic en el
+botón de generación. El software le pedirá que mueva el ratón en todas las direcciones para usar estos movimientos
+aleatorios durante la generación de las claves.
+
+<Image
+    src="/img/docs/guides/webmastering/o2switch-ssh-cle-puttygen-1.png"
+    title="Generación de una clave SSH con PuttyGen"
+    caption="Generación de las claves SSH con PuttyGen"
+    alt="Captura de pantalla del software PuTTYGen para generar una clave SSH"
+/>
+
+Una vez generadas las claves, el software le propondrá guardarlas con dos opciones: `save public key`
+y `save private key`.
+Hágalo teniendo cuidado con la clave privada que debe permanecer secreta. Puede llamar a la clave
+pública `id_rsa.pub` y a la clave privada `id_rsa`.
+
+#### Instalación de las claves SSH
+
+Una vez generadas las claves, hay que instalarlas. Para ello, hay que enviar la clave pública `id_rsa.pub` al
+servidor en la carpeta `.ssh` que se sitúa en la raíz de su alojamiento.
+
+Para ello, hay que copiar/pegar el contenido del archivo `id_rsa.pub` en el siguiente archivo (a crear si no existe):
+`~/.ssh/authorized_keys` (la carpeta .ssh estando en la raíz de su alojamiento).
+
+**Atención**, si ha utilizado `PuTTyGen` para generar las claves, hay que copiar/pegar el contenido de la ventana
+visible en el software en el archivo `~/.ssh/authorized_keys`. El archivo generado por el software `PuTTyGen` está en
+un formato diferente para el archivo `id_rsa.pub`.
+
+<Image
+    src="/img/docs/guides/webmastering/o2switch-ssh-puttygen-cle-prive.png"
+    title="Recuperación de la clave SSH en PuttyGen"
+    caption="La clave privada, en el formato correcto, a recuperar en PuTTyGen"
+    alt="Captura de pantalla del software PuTTYGen que explica cómo recuperar la clave SSH"
+/>
+
+Puede usar el [gestor de archivos](/cpanel/fichiers/gestionnaire-fichiers-web) de cPanel para hacer esto,
+o bien [enviar el archivo por FTP](/guides/configuration-logiciel/filezilla) o también, hacer esto en línea de
+comandos directamente (linux y mac):
+
+```bash title="Ejemplo de envío de la clave por SSH"
+cat ~/.ssh/id_rsa.pub | ssh identificadorcPanel@midominio.tld "cat >> ~/.ssh/authorized_keys"
+```
+
+Los permisos del directorio .ssh y de los archivos contenidos en este directorio son muy importantes. Permisos incorrectos en
+esta carpeta impedirán la conexión (por seguridad). Aquí están los permisos correctos, a verificar en caso de problema:
+  * `Carpeta .ssh`: chmod 700
+  * `Archivo .pub` (clave pública): chmod 644
+  * `Archivo .key o id_rsa` (clave privada, en su ordenador): chmod 400
+  * `authorized_keys` (en el servidor): chmod 644
+
+Si está en Mac o Linux, la conexión SSH debería ser posible automáticamente ahora, sin indicar contraseña. La clave privada ya está bien instalada en su cliente SSH.
+
+Si está en Windows, seguramente usa PuTTy y hay que instalar esta clave privada en PuTTy. Para ello,
+lance el software y añada una nueva conexión rellenando la casilla `Hostname` y poniendo un nombre en la casilla
+`saved sessions`.
+
+Luego, hay que ir a la pestaña `data` para definir la opción `auto-login username` que permite guardar en memoria
+el identificador de conexión.
+
+Después, hay que ir a la pestaña `Auth` de la categoría `SSH` para definir la clave privada en `private key file for
+authentification`. Finalmente, hay que volver una última vez a la pestaña `sessions` para guardar todo esto.
+
+<Image
+    src="/img/docs/guides/webmastering/o2switch-ssh-configuration-putty-2.png"
+    title="Configuración de Putty para la autenticación por clave SSH"
+    caption="Las diferentes etapas de la configuración de una clave privada y de la autenticación automática en PuTTy"
+    alt="Captura de pantalla del software PuTTY para la configuración de la autenticación por clave SSH"
+/>
+
+La conexión en SSH es ahora posible, sin contraseña, mediante el sistema de claves.
+
+## Límites del acceso SSH
+
+El acceso SSH permite gestionar su alojamiento. Los usos comunes (no exhaustivos) del acceso SSH en nuestros alojamientos
+son:
+  * utilización de la consola para manipular archivos / carpetas
+  * generación de archivos zip y tar.gz de ciertas carpetas (atención, esto utilizará el máximo de recursos
+    disponibles en su alojamiento)
+  * copia de seguridad de bases de datos con mysqldump
+  * creación de scripts bash u otros (python)
+  * utilización de la consola de ciertos frameworks: la consola Symfony por ejemplo, o laravel, u otros
+    Frameworks que utilizan conceptos similares
+  * utilización de la consola en Frameworks Python, con los virtualenv (esto es posible con la ayuda de la [herramienta
+setup python app](/cpanel/logiciels/hebergement-python-multi-version) de cPanel). Utilización de `pip` posible para
+instalar dependencias/herramientas
+  * utilización de ruby/ruby on rails mediante un entorno virtual creado con la herramienta [setup ruby
+app](/cpanel/logiciels/hebergement-ruby-multi-version). Instalación de dependencias con `gem` y `bundler` posible.
+  * utilización de la consola de ciertos CMS, wp-cli para WordPress, drush para drupal (+ muchos otros CMS)
+  * utilización de los comandos [node y npm](/guides/nodejs/utiliser-binaire-nodejs-npm-yarn). Instalación de
+dependencias posibles con estas herramientas.
+  * es posible trabajar en un entorno virtual node JS creado con la [herramienta setup nodejs
+app](/cpanel/logiciels/hebergement-nodejs-multi-version)
+  * versionado y despliegue con `git` así como CI/CD
+
+Lo que **no es posible** en cambio:
+  * instalar nuevos paquetes en el sistema, con `yum install` o `apt-get`
+  * lanzar contenedores Docker o máquinas virtuales
+  * instalar aplicativos tipo "servidores"
+  * modificar los ajustes del servidor: cortafuegos, configuración del servidor web
+  * de manera general, todo lo que requiera derechos de administración (root) o derechos superiores a los de una
+    cuenta de usuario en Linux

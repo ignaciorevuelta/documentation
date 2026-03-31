@@ -1,0 +1,86 @@
+---
+title: Cambiar los servidores DNS de un nombre de dominio en Bookmyname
+sidebar_label: BookMyName
+description: Este tutorial explica cómo cambiar los servidores DNS de un nombre de dominio gestionado en BookMyName
+image: /img/docs/nom-de-domaine/changer-dns/changer-dns-domaine-bookmyname.png
+tags:
+  - nombre de dominio
+  - dns
+  - bookmyname
+---
+# Modificar los servidores DNS en Bookmyname
+
+Este tutorial explica cómo cambiar los servidores DNS de un nombre de dominio que está gestionado en BookMyName.
+
+Vamos a ver cómo configurar los servidores DNS de o2switch en un nombre de dominio reservado en BookMyName.
+Esto permite apuntar un nombre de dominio hacia su [alojamiento
+compartido](https://www.o2switch.fr/hebergement-illimite/) o2switch.
+
+Para empezar, conéctese a su espacio en Bookmyname, directamente desde la [página
+de inicio](https://www.bookmyname.com) en el menú superior.
+
+<Badge text="1" type="danger" /> A continuación, navegue a la sección `Cuenta` en el menú superior. Si está
+conectado, puede seguir [este enlace](https://www.bookmyname.com/manager.cgi):
+
+<Image
+    src="/img/docs/nom-de-domaine/changer-dns/gerer_bookmyname.png"
+    title="Gestionar el dominio en Bookmyname"
+    caption="Acceso a la gestión de dominios de BookMyName"
+    alt="Captura de pantalla de la interfaz de BookMyName para gestionar los dominios"
+/>
+
+<Badge text="2" type="danger" /> Luego haga clic en "lista de mis nombres de dominio", o siga [este
+enlace](https://www.bookmyname.com/manager.cgi?cmd=dld) si está conectado:
+
+
+<Image
+    src="/img/docs/nom-de-domaine/changer-dns/bookmyname_liste_domaine.png"
+    title="Acceso a la lista de dominios en Bookmyname"
+    caption="Acceso a la lista de nombres de dominio gestionados en BookMyName"
+    alt="Captura de pantalla de la interfaz de BookMyName para acceder a los dominios gestionados"
+/>
+
+La siguiente página debería mostrar la lista de nombres de dominio que gestiona.
+
+<Badge text="3" type="danger" /> Haga clic en el nombre de dominio para el cual desea modificar los servidores DNS.
+
+<Image
+    src="/img/docs/nom-de-domaine/changer-dns/bookmyname-gestion-domaine.png"
+    title="Lista de dominios gestionados en Bookmyname"
+    caption="Lista de nombres de dominio en gestión en Bookmyname"
+    alt="Captura de pantalla de la lista de dominios gestionados en Bookmyname"
+/>
+
+
+<Badge text="4" type="danger" /> A continuación, haga clic en "modificar" en el mismo lugar donde se indican los servidores DNS
+actuales como en la captura siguiente:
+
+<Image
+    src="/img/docs/nom-de-domaine/changer-dns/bookmyname-modifier-dns-1.png"
+    title="Modificar los servidores DNS de un dominio en Bookmyname"
+    caption="Modificar los servidores DNS de un nombre de dominio en Bookmyname"
+    alt="Captura de pantalla de la página de información de un dominio en Bookmyname"
+/>
+
+Se muestra el formulario para cambiar los servidores DNS del nombre de dominio.
+
+<Badge text="5" type="danger" /> Introduzca los servidores DNS de o2switch:
+- `ns1.o2switch.net`
+- `ns2.o2switch.net`
+
+<Badge text="6" type="danger" /> Valide el cambio de DNS
+
+<Image
+    src="/img/docs/nom-de-domaine/changer-dns/changer-dns-domaine-bookmyname.png"
+    title="Configuración de los servidores DNS de o2switch"
+    caption="Instalación de los servidores DNS de o2switch en un dominio gestionado por Bookmyname"
+    alt="Captura de pantalla del formulario de modificación de servidores DNS en Bookmyname"
+/>
+
+Hay que esperar aproximadamente 24h antes de que este cambio de DNS sea efectivo y visible.
+
+Durante este tiempo, los visitantes de su sitio web llegarán ya sea a su antiguo proveedor o a su
+espacio o2switch de manera aleatoria.
+
+Si su sitio está instalado en "ambos lados", ningún corte será visible. Puede seguir la propagación de los DNS con
+una herramienta como [What's my DNS](https://www.whatsmydns.net/).

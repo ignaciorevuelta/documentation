@@ -1,0 +1,170 @@
+---
+title: Consultar las estadísticas de tráfico con AWStats
+sidebar_label: Awstats
+description: La herramienta AWStats permite consultar las estadísticas de acceso de sus diferentes nombres de dominio y sitios alojados.
+image: /img/docs/tools/awstats.png
+tags:
+  - cpanel
+  - alojamiento compartido
+  - oferta única
+  - oferta scale'up
+  - mediciones
+  - awstats
+---
+
+# Consultar las estadísticas de tráfico con AWStats
+
+La herramienta AWStats genera estadísticas de tráfico, en forma de gráficos, para los diferentes sitios que
+aloja.
+
+Esto le permite tener una idea sobre el número de visitantes que puede tener, el origen de los visitantes y las páginas
+más consultadas en su [alojamiento web](https://www.o2switch.fr/hebergement-entreprise/).
+
+<PreviewToolCard tool='awstats' />
+
+## Consultar las estadísticas de un sitio web
+
+Al navegar en la herramienta AWStats, la primera página de la herramienta muestra la lista de los nombres de dominio configurados
+en su espacio de alojamiento.
+
+AWStats hace la distinción, para cada dominio, entre:
+  * las solicitudes realizadas en la versión `http://` del sitio
+  * las solicitudes realizadas en la versión `https://` del sitio
+
+Si su sitio está en HTTPS, entonces hay que hacer clic en la versión SSL. La otra versión estará casi vacía y es
+normal.
+
+Además, AWStats utiliza el subdominio especial creado por cPanel. Por esta razón, un dominio como
+`o2tutofr.dojo2567.odns.fr` puede mostrarse. Hay que ignorarlo, consulte únicamente la columna de los **Dominios vinculados**.
+Todo esto está relacionado con una particularidad de cPanel que no tiene importancia en el caso presente.
+
+Para consultar las estadísticas de un sitio, basta con hacer clic en el botón **Ver**.
+
+<Image
+    src="/img/docs/cpanel/mesures/awstats-accueil.png"
+    alt="Captura de pantalla de la página de AWStats que lista los nombres de dominio configurados en el alojamiento"
+    caption="Página de inicio de la herramienta AWStats que lista los nombres de dominio configurados en el alojamiento"
+    title="Captura de pantalla de la herramienta AWStats en cPanel" />
+
+Luego, la herramienta AWStats se muestra con varios gráficos de estadísticas y diferentes secciones.
+
+Las estadísticas se generan a partir de los logs del servidor web. Por lo tanto, esto incluirá el tráfico de todos los robots,
+por eso puede notar una diferencia con otra herramienta como Google Analytics.
+
+:::info Servidor de caché y CDN
+Si ha activado un servidor de caché como [Litespeed](/cpanel/o2switch/litespeed-cache-webadc) o
+[xtremCache](/cpanel/o2switch/xtremcache-varnish), o incluso una solución CDN de terceros, entonces esto tendrá un impacto en
+los logs y por lo tanto en las estadísticas generadas.
+
+Cuando hay un servidor de caché delante de su sitio web, este absorberá la mayoría del tráfico. En
+consecuencia, el tráfico que llega al servidor web Apache será mucho menor y por lo tanto esto también se verá
+en las estadísticas que serán menos significativas.
+:::
+
+En la información proporcionada por la herramienta, puede encontrar:
+  * un histograma de visitas mensuales, del año en curso
+  * un histograma de visitas diarias, del mes en curso (o un mes anterior si se selecciona en el menú desplegable)
+  * lo mismo con los días de la semana
+  * y el tráfico hora por hora
+  * el top 25 del país de origen de los visitantes
+  * el top 25 de las direcciones IP que más han visitado el sitio
+  * el top 25 de los robots que más han visitado el sitio
+  * la duración promedio de las visitas
+  * el tipo de archivo consultado
+  * el top 25 de las páginas / URL consultadas
+  * el top 10 de los sistemas operativos (basado en el análisis de los user agents)
+  * el top 10 de los navegadores web (análisis de user agents también)
+  * el origen de las conexiones al sitio
+  * el detalle de los códigos HTTP devueltos en las respuestas del sitio
+
+A continuación, capturas de pantalla de las diferentes pantallas visibles en AWStats. La mayoría de las pantallas se mencionan,
+pero no todo está presente.
+
+<div className="row">
+    <div className="col col--6">
+        <div className="col-demo">
+            <Image
+                src="/img/docs/cpanel/mesures/awstats-histogramme-mensuel.png"
+                alt="AWStats gráficos de visitas mensuales"
+                caption="Histogramas de visitas mensuales"
+                title="Captura de pantalla del histograma de visitas mensuales en AWStats" />
+
+        </div>
+    </div>
+    <div className="col col--6">
+        <div className="col-demo">
+            <Image
+                src="/img/docs/cpanel/mesures/awstats-histogramme-journalier.png"
+                alt="AWStats gráficos de visitas diarias"
+                caption="Histogramas de visitas diarias"
+                title="Captura de pantalla del histograma de visitas diarias en AWStats" />
+
+        </div>
+    </div>
+</div>
+
+<div className="row">
+    <div className="col col--6">
+        <div className="col-demo">
+            <Image
+                src="/img/docs/cpanel/mesures/awstats-histogramme-semaine-heure.png"
+                alt="AWStats gráficos detalle de los días de la semana y hora por hora"
+                caption="Día de la semana y hora por hora"
+                title="Captura de pantalla de AWStats sobre la sección día de la semana y hora por hora" />
+
+        </div>
+    </div>
+    <div className="col col--6">
+        <div className="col-demo">
+            <Image
+                src="/img/docs/cpanel/mesures/awstats-top25-langues.png"
+                alt="AWStats top 25 de los orígenes"
+                caption="Top 25 de los idiomas de origen"
+                title="Captura de pantalla de AWStats top 25 de los idiomas de los visitantes" />
+        </div>
+    </div>
+</div>
+
+<div className="row">
+    <div className="col col--6">
+        <div className="col-demo">
+            <Image
+                src="/img/docs/cpanel/mesures/awstats-top25-robots.png"
+                alt="AWStats TOP 25 de los robots"
+                caption="Top 25 de los robots"
+                title="Captura de pantalla de AWStats sobre la sección top 25 de los robots" />
+
+        </div>
+    </div>
+    <div className="col col--6">
+        <div className="col-demo">
+            <Image
+                src="/img/docs/cpanel/mesures/awstats-top25-ip.png"
+                alt="AWStats top 25 de las IPs"
+                caption="Top 25 de las IPs"
+                title="Captura de pantalla de AWStats top 25 de las IPs" />
+        </div>
+    </div>
+</div>
+
+<div className="row">
+    <div className="col col--6">
+        <div className="col-demo">
+            <Image
+                src="/img/docs/cpanel/mesures/awstats-type-fichier.png"
+                alt="AWStats duración de visitas y tipo de archivos"
+                caption="Duración de las visitas y tipo de archivo"
+                title="Captura de pantalla de AWStats sobre la sección duración de las visitas y tipos de archivos" />
+
+        </div>
+    </div>
+    <div className="col col--6">
+        <div className="col-demo">
+            <Image
+                src="/img/docs/cpanel/mesures/awstats-top-pages-url.png"
+                alt="AWStats top 25 de las URL"
+                caption="Top 25 de las URL"
+                title="Captura de pantalla de AWStats top 25 de las URL" />
+        </div>
+    </div>
+</div>

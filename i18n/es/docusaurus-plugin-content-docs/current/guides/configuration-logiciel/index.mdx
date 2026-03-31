@@ -1,0 +1,70 @@
+---
+title: Parametros de configuracion FTP
+sidebar_label: Configuracion FTP
+description: Este tutorial explica como configurar un software FTP para conectarse a un alojamiento web o2switch
+tags:
+  - guides
+  - ftp
+---
+
+# Configuracion FTP
+
+Esta pagina proporciona los parametros necesarios para la configuracion de un cliente FTP en un **[alojamiento de sitio
+web](https://www.o2switch.fr/hebergement-illimite/)** o2switch o un software de creacion de sitios WYSIWYG.
+
+Esta pagina es generica y deberia servir para todos los clientes FTP, sin embargo existen guias mas especificas.
+
+import DocCardList from '@theme/DocCardList';
+
+<DocCardList />
+
+## Cuenta FTP principal
+
+Para su cuenta FTP principal, estos son los parametros que debe especificar en su cliente FTP:
+
+  * `Host de conexion / Direccion de conexion / Servidor` : su nombre de dominio, por ejemplo, su-sitio.es o la direccion
+    temporal que recibio en el correo titulado "Bienvenue chez o2switch" si el dominio aun no apunta
+    a su espacio. De manera general, simplemente necesita una direccion que apunte hacia su espacio
+    de alojamiento *(por lo tanto, uno de sus sitios alojados o subdominio sirve)*. Se recomienda utilizar el nombre del
+    servidor *(node)* indicado en el correo de Bienvenida.
+  * `Login / Identificador` : su login cPanel
+  * `Contrasena` : la contrasena de su cuenta cPanel
+  * `Puerto` : 21
+  * `Protocolo` : FTP
+  * `Autenticacion` : normal, contrasena *(no "anonimo")*
+
+La mayoria de esta informacion, como su login/contrasena cPanel, esta disponible en el correo "Bienvenue chez
+o2switch" que recibio tras la creacion de su oferta. Si ya no tiene estos accesos o este correo, puede
+contactar al [soporte o2switch](https://www.o2switch.fr/support-hebergeur/) para solicitar nuevos accesos.
+
+## Cuenta FTP secundaria
+
+En su cuenta cPanel, puede crear cuentas FTP secundarias mediante la herramienta [Cuentas
+FTP](/cpanel/fichiers/comptes-ftp). La creacion de cuentas FTP secundarias permite restringir el acceso FTP a una
+carpeta de su eleccion.
+
+Las configuraciones son identicas a las de la cuenta principal con la diferencia del login y la
+contrasena. En cuanto al login, este se parece a una direccion de correo, tiene la forma
+`loQueDesee@un-dominio.tld`.
+
+Al configurar, asegurese de especificar `loQueDesee@un-dominio.tld` y no solo la primera parte
+`loQueDesee`, de lo contrario no funcionara.
+
+Desafortunadamente no es posible eliminar la segunda parte de este login, es decir el
+"@un-dominio.tld", cPanel impone este modo de funcionamiento.
+
+## Particularidades
+
+Tambien puede configurar su cliente FTP para utilizar una conexion FTPS o incluso SFTP para cifrar la
+conexion entre su ordenador y el servidor.
+
+Si desea configurar su cliente con una u otra de estas opciones, debera obtener el desbloqueo de
+su direccion IP y de los accesos haciendo una solicitud en la [herramienta Autorizacion SSH](/cpanel/outils/exception-parefeu) de
+cPanel.
+
+Luego, debe adaptar las configuraciones de su software:
+  * para SFTP, especifique el protocolo SFTP y el puerto 22
+  * para FTPS, especifique el protocolo FTPS en modo explicito dejando los puertos por defecto en su software
+
+Para una conexion SFTP, es imprescindible utilizar la cuenta principal: es decir, el mismo identificador y contrasena
+que cPanel.

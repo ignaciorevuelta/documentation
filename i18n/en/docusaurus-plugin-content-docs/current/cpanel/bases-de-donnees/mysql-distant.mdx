@@ -1,0 +1,93 @@
+---
+title: Remote MySQL
+sidebar_label: Remote MySQL
+description: The remote MySQL tool allows you to authorize remote access, from a machine that is not your hosting, to your MySQL databases
+image: /img/docs/tools/remote_mysql.png
+tags:
+  - cpanel
+  - shared hosting
+  - unique offer
+  - scale'up offer
+  - mysql
+  - mariadb
+  - databases
+  - remote mysql
+---
+import ToolCard from '@site/src/components/ToolCard';
+import Image from '@site/src/components/Image';
+import CpanelIcon from '@site/src/components/CpanelIcon';
+import PreviewToolCard from '@site/src/components/PreviewToolCard';
+import YoutubeVideo from "@site/src/components/YoutubeVideo";
+
+# Remote access to MySQL
+
+The **Remote MySQL** tool in cPanel allows you to open access to your databases from the outside.
+
+On a [web hosting](https://www.o2switch.fr/hebergement-illimite/) account, by default databases are
+only accessible from the hosting.
+
+The remote MySQL tool allows you to **authorize** access to your databases from certain **remote IP addresses**
+of your choice. Authentication by username/password is always still required.
+
+<PreviewToolCard tool='remote_mysql' />
+
+## Video presentation
+
+In this video tutorial, we see how to open remote access to hosted databases with a
+practical example: using MySQL Workbench software.
+
+<YoutubeVideo id='AJRVip7Aq0g' title="How to open remote access to MySQL databases?"/>
+
+## How to open remote access to MySQL databases?
+
+To open remote access in cPanel, simply enter the IP address of the computer or server that will
+connect to the database.
+
+If it is your computer, via software like MySQL Workbench then you need to enter the IP address found on
+[monip.org](https://monip.org/) for example.
+
+:::info
+It is **not possible** to use the `%` symbol to authorize all IPs to connect to your database
+for security reasons.
+
+At this time, it is also **impossible** to whitelist a **domain name** or an
+**IP address range**.
+
+It is only possible to whitelist **one IPv4 address**.
+:::
+
+<Image
+    src="/img/docs/cpanel/bases-de-donnees/liste-blanche-mysql-distant.png"
+    title="Remote MySQL connection authorization form"
+    caption="Adding an exception to authorize the IP address to connect to a database"
+    alt="Screenshot of the remote MySQL connection authorization form"
+/>
+
+Then the created exceptions are visible in the summary table.
+
+<Image
+    src="/img/docs/cpanel/bases-de-donnees/acces-distance-mysql.png"
+    title="Summary of IP addresses in exception for remote MySQL"
+    caption="The exceptions in place for remote MySQL connection"
+    alt="Screenshot of the remote MySQL exceptions summary"
+/>
+
+Then, for the connection to your database, you need to enter as MySQL host the name of the server on which you
+are hosted.
+
+The server name is in the form `something.o2switch.net`. Example `canard.o2switch.net`.
+This server name is communicated in the `Welcome to o2switch` email and you need to use this name as the connection address
+for the MySQL server.
+
+:::warning
+Remote access to databases is **tolerated** on our hosting but there are certain **restrictions**.
+
+Remote database access must **remain occasional**.
+
+For example, using software like MySQL Workbench that allows connecting from time to time
+to the database to perform operations is not a problem.
+
+However, it will not be possible to have website data hosted with provider A and the database
+hosted on your hosting. Likewise, it will not be possible to have a persistent or 24/7 access to a remote
+database.
+:::

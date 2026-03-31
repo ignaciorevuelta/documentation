@@ -1,0 +1,98 @@
+---
+title: Configurar una direccion de correo o2switch en Thunderbird
+sidebar_label: Thunderbird
+description: Este tutorial explica como configurar una direccion de correo o2switch en el software de correo Thunderbird
+image: /img/docs/guides/emails/client/o2switch-configurar-thunderbird-1.png
+tags:
+  - guides
+  - email
+  - logiciel messagerie
+---
+
+# Configurar una direccion de correo en Thunderbird
+
+Esta pagina explica como configurar una direccion de correo, creada en una [cuenta de alojamiento
+o2switch](https://www.o2switch.fr), en el cliente de correo **Thunderbird**.
+
+Esto le permitira consultar y enviar correos desde Thunderbird.
+
+## Tutorial en video
+
+En este tutorial en video, vemos como configurar Thunderbird en IMAP SSL
+
+<YoutubeVideo id='TujEszcGJM8' title="¿Como configurar Thunderbird en IMAP SSL?"/>
+
+## Requisitos previos antes de la configuracion
+
+En primer lugar, encuentre el correo `Bienvenue chez o2switch`. Este correo contiene una seccion `Crear sus correos` que proporciona toda la configuracion de correo y en particular la direccion del servidor de la forma `algo.o2switch.net` que sera necesaria mas adelante.
+
+<Image
+    src="/img/docs/guides/emails/client/mail-bienvenue-configuracion.png"
+    title="El correo Bienvenue chez o2switch contiene toda la configuracion a usar para los correos"
+    caption="El correo bienvenue chez o2switch contiene la configuracion a utilizar"
+    alt="Captura de pantalla del correo enviado por o2switch al abrir una cuenta de alojamiento"
+/>
+
+## Configurar una cuenta de correo en Thunderbird
+
+Lance Thunderbird. Si es la primera vez que lo abre y no ha configurado una direccion de correo, la herramienta le propondra directamente agregar una nueva cuenta de correo.
+
+<Badge type="danger" text="1" /> Si ya ha lanzado el software, puede encontrar el menu para agregar una nueva direccion de correo haciendo clic en el icono del menu <FAIcon icon="fa-solid fa-bars" />, que se encuentra arriba a la derecha. Luego haciendo clic en `Nueva Cuenta` y luego `Direccion de correo`.
+
+<Badge type="danger" text="2" /> En el primer bloque de configuracion, anote:
+- `Su nombre completo` : puede anotar su nombre/apellido, esto se mostrara en los correos que envie
+- `Direccion de correo` : anote su direccion de correo completa
+- `Contrasena` : la contrasena de la direccion de correo. Eligio esta contrasena al crear su cuenta de correo desde la [herramienta cuenta de correo](/cpanel/emails/adresse-email)
+
+<Image
+    src="/img/docs/guides/emails/client/o2switch-configurar-thunderbird-1.png"
+    title="Agregar una nueva cuenta de correo en Thunderbird"
+    caption="El correo bienvenue chez o2switch contiene la configuracion a utilizar"
+    alt="Captura de pantalla del correo enviado por o2switch al abrir una cuenta de alojamiento"
+/>
+
+Luego Thunderbird intentara detectar la configuracion de correo a utilizar automaticamente. Si lo consigue, puede continuar usando la configuracion detectada. Si ha generado un [certificado SSL](/cpanel/securite/lets-encrypt-ssl-gratuit) previamente, la configuracion detectada deberia funcionar correctamente <Badge type="danger" text="A" />.
+
+<Image
+    src="/img/docs/guides/emails/client/o2switch-configurar-thunderbird-2.png"
+    title="Deteccion automatica de la configuracion por Thunderbird"
+    caption="Thunderbird intenta detectar automaticamente la configuracion de correo a utilizar"
+    alt="Captura de pantalla de Thunderbird que detecta automaticamente la configuracion"
+/>
+
+En cambio, si la configuracion detectada por Thunderbird no funciona, o si no logra detectar los ajustes, o tiene un error relacionado con un certificado SSL invalido, puede hacer clic en <Badge type="danger" text="B" /> `Configuracion manual` para configurar Thunderbird manualmente.
+
+<Badge type="danger" text="3" /> En configuracion manual, en los ajustes del servidor entrante debe anotar:
+- `Protocolo` : IMAP
+- `Nombre de host` : retome el nombre del servidor comunicado en el correo `Bienvenue chez o2switch`. Tiene la forma `algo.o2switch.net`
+- `Puerto` : 993
+- `Seguridad de la conexion` : SSL/TLS
+- `Metodo de autenticacion` : Contrasena normal
+- `Nombre de usuario` : su direccion de correo completa
+
+<Badge type="danger" text="4" /> Para la configuracion manual del servidor saliente, debe anotar:
+- `Nombre de host` : retome el nombre del servidor comunicado en el correo `Bienvenue chez o2switch`. Tiene la forma `algo.o2switch.net`
+- `Puerto` : 465
+- `Seguridad de la conexion` : SSL/TLS
+- `Metodo de autenticacion` : Contrasena normal
+- `Nombre de usuario` : su direccion de correo completa
+
+<Badge type="danger" text="5" /> Puede hacer clic en el boton `Reprobar` para verificar la configuracion
+
+<Badge type="danger" text="6" /> Luego validar la configuracion haciendo clic en `Terminado`.
+
+<Image
+    src="/img/docs/guides/emails/client/o2switch-configurar-thunderbird-3.png"
+    title="Configuracion de los ajustes IMAP y SMTP para Thunderbird"
+    caption="Configuracion manual de los ajustes IMAP y SMTP para Thunderbird"
+    alt="Captura de pantalla de la configuracion IMAP y SMTP para Thunderbird con o2switch"
+/>
+
+La configuracion ha terminado, ahora puede consultar y enviar correos desde Thunderbird.
+
+<Image
+    src="/img/docs/guides/emails/client/o2switch-configurar-thunderbird-4.png"
+    title="La configuracion de Thunderbird ha terminado"
+    caption="La configuracion ha terminado, puede enviar y recibir correos"
+    alt="Captura de pantalla de Thunderbird que lista los correos recibidos"
+/>

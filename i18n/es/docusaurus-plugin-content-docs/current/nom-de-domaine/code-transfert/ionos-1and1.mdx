@@ -1,0 +1,86 @@
+---
+title: Recuperar el código de transferencia de un nombre de dominio en Ionos - 1&1
+sidebar_label: Ionos - 1&1
+description: Este tutorial explica cómo recuperar el código de transferencia de un nombre de dominio gestionado en Ionos - 1&1
+image: /img/docs/nom-de-domaine/code-transfert/obtenir-code-autorisation-1and1-4.png
+tags:
+  - nombre de dominio
+  - authcode
+  - ionos
+---
+
+# Recuperar el código de transferencia de un dominio en Ionos / 1&1
+
+En esta guía, vamos a ver cómo recuperar el código de transferencia de un nombre de dominio reservado en 1&1.
+
+El hecho de
+recuperar el código de transferencia permite transferir la gestión total del nombre de dominio a otro registrador, por ejemplo
+hacia **[o2switch](https://www.o2switch.fr/hebergement-illimite/)**.
+
+Si no sabe cómo funciona una transferencia de nombre de dominio, es decir, cómo transferir la gestión del
+dominio de un registrador a otro, lo explicamos con más detalle en la página [¿Cómo transferir un nombre de dominio?](/nom-de-domaine/transferer-un-domaine).
+
+:::danger[Recupere todos sus datos en Ionos antes de recuperar el código de transferencia]
+Le recomendamos **encarecidamente** recuperar todos sus datos alojados en Ionos **antes** de iniciar
+el paso de recuperación del código de transferencia.
+
+
+En efecto, 1&1 tiende a cortar el servicio de alojamiento en cuanto la transferencia del dominio ha finalizado. Esto no
+parece ser sistemático, pero varios antiguos clientes de Ionos ya se han enfrentado a este problema.
+
+Suponemos (sin certeza) que esto ocurre con un servicio de alojamiento que está vinculado a un solo dominio en Ionos.
+La transferencia del dominio debe activar un procedimiento de eliminación de alojamiento.
+
+En caso de duda, recuerde recuperar todos sus datos antes de realizar esta operación.
+:::
+
+Primero, conéctese a su interfaz de cliente 1&1. Puede hacerlo en [esta
+página](https://login.ionos.fr/).
+
+<Badge text="1" /> Una vez conectado, debería llegar a la página visible a continuación. En esta página, haga clic en
+`Dominios & SSL`. Si la página mostrada es diferente, entonces hay que hacer clic en el botón ``Menú`` situado arriba a la izquierda.
+
+<Image
+    src="/img/docs/nom-de-domaine/code-transfert/1and1-code-tranfert-authcode-1.png"
+    title="Ir a la categoría Dominios & SSL en la interfaz de gestión de Ionos"
+    caption="Ir a la categoría « Dominios & SSL »"
+    alt="Captura de pantalla de la página de inicio de Ionos"
+/>
+
+<Badge text="2" /> A continuación, se abrirá una página que le proporcionará una lista de todos sus dominios. Solo tiene que
+hacer clic en el botón de acción ``...`` junto al dominio a transferir, y luego en ``Transferencia y renovación``.
+
+<Image
+    src="/img/docs/nom-de-domaine/code-transfert/recuperer-authcode-1and1-2.png"
+    title="Página de gestión de dominios del panel de Ionos"
+    caption="Selección de la herramienta de gestión del dominio"
+    alt="Captura de pantalla del espacio de administración de Ionos"
+/>
+
+<Badge text="3" /> En la siguiente pantalla, debe desmarcar la casilla de ``Bloqueo del nombre de dominio``. La página se actualizará
+y el estado pasará a ``En curso de actualización`` durante unos minutos. Puede ignorarlo y hacer clic en
+``Mostrar el código de autorización``.
+
+<Image
+    src="/img/docs/nom-de-domaine/code-transfert/recuprer-code-transfert-1and1-3.png"
+    title="Desbloquear y recuperar el código de transferencia de un dominio en Ionos"
+    caption="Desbloquear y mostrar el código de transferencia en Ionos"
+    alt="Captura de pantalla del procedimiento de recuperación del código de transferencia en Ionos"
+/>
+
+<Badge text="4" /> El código de transferencia se mostrará al hacer clic en ``Mostrar el código de autorización``. El authcode distingue entre
+mayúsculas y minúsculas, y los caracteres especiales son importantes.
+
+Si la casilla de bloqueo del dominio, desmarcada anteriormente, vuelve a estar marcada, significa que la transferencia aún no es
+posible. Esto puede ocurrir cuando el dominio ha sido adquirido / renovado recientemente.
+
+Mientras espera poder iniciar la transferencia en o2switch, puede optar por [configurar nuestros servidores DNS](/nom-de-domaine/changer-dns/ionos-1and1).
+
+<Image
+    src="/img/docs/nom-de-domaine/code-transfert/obtenir-code-autorisation-1and1-4.png"
+    title="Desbloquear y recuperar el código de transferencia de un dominio en Ionos"
+    caption="Recuperación del código de transferencia en Ionos"
+    alt="Captura de pantalla del procedimiento de recuperación del código de transferencia en Ionos"
+/>
+
+Puede introducir este código de transferencia en su espacio cliente o2switch para iniciar la transferencia de dominio.

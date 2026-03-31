@@ -1,0 +1,79 @@
+---
+title: Usage de l'disk space pour les emails
+sidebar_label: Disk space Mail
+description: The tool Email Disk Usage allows you to contrôler l'disk space consommé par les email addresses et supprimer massivement des emails
+image: /img/docs/tools/email_disk_usage.png
+tags:
+  - cpanel
+  - shared hosting
+  - unique offer
+  - scale'up offer
+  - emails
+---
+import ToolCard from '@site/src/components/ToolCard';
+import Image from '@site/src/components/Image';
+import CpanelIcon from '@site/src/components/CpanelIcon';
+import PreviewToolCard from '@site/src/components/PreviewToolCard';
+import YoutubeVideo from "@site/src/components/YoutubeVideo";
+
+# Contrôle de l'usage de l'disk space Emails
+
+The tool **Email Disk Usage** allows you to contrôler le niveau d'disk space consommé par les email addresses créées sur
+l'hosting.
+
+Bien que nos hosting plans soit [illimité](https://www.o2switch.fr/hebergement-illimite/),
+il est tout de même recommandé de faire warning à l'disk space ou au nombre de mails contenus dans une mailboxs
+afin de conserver la performance du email account.
+
+For example, une recherche sur une mailbox ayant beaucoup d'historique de mails sera  plus lente qu'un compte
+email avec peu de messages.
+
+This tool allows you to check l'disk space consommé par les email accounts et permet également de faire du ménage
+en supprimant des emails via des filtres Dovecot.
+
+<PreviewToolCard tool='email_disk_usage' />
+
+## Vérification de l'disk space
+
+Pour check la taille d'un email account, il suffit de se rendre sur the tool puis de sélectionner l'email address à
+check dans le dropdown menu.
+
+Un tableau s'displaya et listera tous les dossiers contenus dans l'email address, suivi du nombre de messages et de
+l'disk space consommé.
+
+<Image
+    src="/img/docs/cpanel/emails/controle-espace-disque-email.png"
+    title="Disk space consommé par l'email address"
+    caption="Contrôle de l'disk space consommé par l'email address"
+    alt="Screenshot de the tool allowing to check l'disk space consommé par une email address"
+/>
+
+Pour chaque dossier, it is possible to lancer une suppression massive pour faire du ménage.
+
+## Suppression massive avec des filtres Dovecot
+
+By clicking on **Manage** en face d'un des dossiers, it is possible to dérouler le menu allowing to faire du
+ménage.
+
+Ce menu allows you to lancer une suppression massive de message en utilisant des filtres Dovecot. Des filtres sont
+déjà préconçus, you can for example delete :
+  * les messages ayant plus de 1 an
+  * les messages de plus de 30Mo
+  * les messages déjà lus
+  * tous les messages
+
+<Image
+    src="/img/docs/cpanel/emails/email-suppression-massive.png"
+    title="Les filtres pour delete massivement des emails"
+    caption="The tool pour delete massivement des emails à partir de filtre Dovecot pour faire du ménage"
+    alt="Screenshot de the tool allowing to delete massivement des emails avec des filtres dovecot"
+/>
+
+It is also possible de delete des messages en rédigeant son propre filtre, suivant [les filtres de recherche
+de Dovecot](https://doc.dovecot.org/main/core/man/doveadm-search-query.7.html).
+
+:::danger
+Warning, toute suppression via this tool est définitive. It is not possible de revenir en arrière sur l'opération.
+
+Soyez extrêmement vigilant, surtout si vous utilisez des filtres personnalisés
+:::

@@ -1,0 +1,84 @@
+---
+title: How to import a large database?
+sidebar_label: Import a large database
+description: This tutorial explains how to import a large MySQL database on an o2switch hosting, using SSH command line
+tags:
+  - guides
+  - base de données
+  - import
+---
+
+# How to import a large MySQL database?
+You can import small or medium-sized databases (250 MB) from the
+[phpMyAdmin tool](/cpanel/bases-de-donnees/phpmyadmin) found in the databases section of cPanel.
+
+However, the [phpMyAdmin tool](/cpanel/bases-de-donnees/phpmyadmin) is not suitable for importing databases
+larger than 250 MB. For large databases, you **must import them via command line** using the
+mysql command directly.
+
+This tutorial explains **how to import a large SQL file** into a MySQL database with the `mysql` command
+via command line on the **[web hosting provider](https://www.o2switch.fr/hebergement-illimite/)** o2switch.
+
+The first step is to **create an empty database** via the [cPanel MySQL databases
+tool](/cpanel/bases-de-donnees/mysql). The SQL backup file will be imported into this empty database.
+If you already have a database, you can skip this step.
+
+<Image
+    src="/img/docs/guides/base-de-donnees/o2switch-creer-bases-donnees.png"
+    title="Creating a new database"
+    caption="Creating a new database into which the backup/SQL file will be imported"
+    alt="Screenshot of the new database creation form"
+/>
+
+The second step is to **upload your large SQL file to the hosting**. Several methods to do this:
+  * you can upload it via FTP with the help of [FileZilla](/guides/configuration-logiciel) for
+    example
+  * or use the [cPanel file manager](/cpanel/fichiers/gestionnaire-fichiers-web), which is a
+    handy troubleshooting tool in cases like this
+
+Upload the file directly to the **root of your hosting**, to make it easier to manage for the
+import phase.
+
+<Image
+    src="/img/docs/guides/base-de-donnees/import-grosse-base-donnees-1.png"
+    title="Uploading the large SQL file to import with the File Manager tool"
+    caption="Uploading the SQL file with the cPanel File Manager tool"
+    alt="Screenshot of the cPanel file manager for uploading a large file"
+/>
+
+Finally, you need to go to the [cPanel Terminal tool](/cpanel/outils-avances/terminal-ssh-web) to **import the
+database via command line**. For this, we will use the **mysql command**.
+
+```bash
+# Example 1 of importing with the mysql command
+# The -p option is directly attached to the password
+# If your password contains special characters, use command 2
+mysql -u identifiantCpanel -pMotDePasseCpanel nom_de_la_base_de_donnes < ~/nom_du_fichier.sql
+
+# Example 2 of importing with the mysql command
+# The password will be asked interactively
+mysql -u identifiantCpanel -p nom_de_la_base_de_donnes < ~/nom_du_fichier.sql
+```
+
+Some additional details about the commands:
+  * `mysql` is the name of the command to run. It is a utility that allows, among other things, to import database
+    backups
+  * `-u option` allows you to specify the username to use when working on the database. You cannot
+    work on a database without identifying yourself first! The simplest is to use the **same username
+    that you use to log in to cPanel**
+  * `-p option` allows you to specify the password. With the cPanel username, it is the **same password as
+    cPanel** that you need to enter. With this option, you have two possible choices:
+    * If your password is alphanumeric, you can **attach the `-p` option directly to your password** in the command line as in example 1.
+    * If your password contains special characters, use example 2 by just adding `-p`, the password will be asked
+    later.
+  * Then, you need to specify the name of the database **into which you want to import your
+    backup/SQL file**, so this corresponds to the name of the database created in step 1 for example.
+  * `< ~/filename.sql` corresponds to the path to your SQL file, which you should have placed at the root of
+    the hosting if you followed this guide.
+
+<Image
+    src="/img/docs/guides/base-de-donnees/o2switch-importer-grosse-base-mysql.png"
+    title="Importing a large database with the cPanel Terminal tool"
+    caption="Importing the large database with the Terminal tool and the mysql command"
+    alt="Screenshot of the terminal with the commands to run to import a database"
+/>

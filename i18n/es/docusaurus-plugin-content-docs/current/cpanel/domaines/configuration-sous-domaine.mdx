@@ -1,0 +1,80 @@
+---
+title: Crear un subdominio
+sidebar_label: Subdominios
+description: Este tutorial explica cómo gestionar y crear subdominios en un espacio de alojamiento web o2switch
+image: /img/docs/tools/subdomains.png
+tags:
+  - cpanel
+  - alojamiento compartido
+  - oferta única
+  - oferta scale'up
+  - dominios
+  - subdominio
+---
+import ToolCard from '@site/src/components/ToolCard';
+import Image from '@site/src/components/Image';
+import CpanelIcon from '@site/src/components/CpanelIcon';
+import PreviewToolCard from '@site/src/components/PreviewToolCard';
+import YoutubeVideo from "@site/src/components/YoutubeVideo";
+
+
+# Crear y gestionar los subdominios
+
+La herramienta **subdominios** permite añadir y gestionar subdominios en su espacio de alojamiento compartido,
+es decir, dominios de la forma: `algo.su-sitio.fr`.
+
+Un subdominio puede ser útil para crear direcciones de prueba, sin necesidad de solicitar nombres de dominio
+adicionales. O puede utilizarse para dividir lógicamente su sitio web, por ejemplo teniendo su
+sitio principal en `mi-dominio.com` y un blog en `blog.mi-dominio.com`.
+
+<PreviewToolCard tool='subdomains' />
+
+## Presentación en vídeo
+
+En este tutorial en vídeo, vemos cómo crear subdominios desde cPanel y cuáles son los usos habituales de los subdominios.
+
+<YoutubeVideo id='297c_of9qxM' title="¿Cómo crear un subdominio?"/>
+
+## Configurar un subdominio
+
+Para añadir un subdominio, diríjase a la herramienta **subdominios** situada en la categoría **dominios** en cPanel y complete los siguientes parámetros:
+  * `Subdominio`: el subdominio que desea añadir, por ejemplo `blog` en este caso.
+  * `Dominio`: seleccione el sitio en el que desea crear este subdominio. Si la dirección del sitio en el que desea crear el subdominio no aparece en la lista desplegable, primero debe añadir su dominio con la [herramienta dominios configurados](/cpanel/domaines/configuration-domaine) de cPanel.
+  * `Raíz de documentos`: la carpeta que contendrá los archivos de su subdominio. Recomendamos dejar el valor que está prerellenado por defecto.
+
+:::info
+Para que el subdominio funcione correctamente, su nombre de dominio (o al menos el subdominio) debe apuntar hacia
+nuestros servidores. Para ello, puede hacer un [cambio de DNS](/nom-de-domaine).
+:::
+
+<Image
+    src="/img/docs/cpanel/domaines/configurer-sous-domaine.png"
+    title="Añadir un subdominio en el alojamiento o2switch"
+    caption="Formulario de creación de un subdominio en el alojamiento o2switch"
+    alt="Captura de pantalla de la herramienta de creación de subdominio en el alojamiento o2switch"
+/>
+
+## Gestionar los subdominios existentes
+
+Puede gestionar los subdominios existentes, puede eliminarlos, hacer una redirección hacia otro sitio
+(con el enlace `gestionar`) o cambiar el directorio al que apunta el dominio en su espacio.
+
+<Image
+    src="/img/docs/cpanel/domaines/modifier-sous-domaine.png"
+    title="Modificar un subdominio en el alojamiento o2switch"
+    caption="Gestión de sus subdominios y modificación del directorio raíz"
+    alt="Captura de pantalla de la herramienta de edición de subdominio en el alojamiento o2switch"
+/>
+
+
+## Subdominios especiales
+
+Seguramente habrá notado que hay subdominios presentes que usted no ha creado y que no
+puede eliminar.
+
+Se trata de subdominios especiales, creados por cPanel para sus propias necesidades internas.
+
+Por ejemplo, si el dominio técnico vinculado a su alojamiento es `dojo0001.odns.fr` y si configura
+el nombre de dominio `mi-dominio.com` entonces cPanel también creará un subdominio de la forma
+`mi-dominiocom.dojo0001.odns.fr`. Puede ignorarlo, no afecta al funcionamiento de su dominio.
+

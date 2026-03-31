@@ -1,0 +1,36 @@
+---
+title: How to install a free SSL certificate on my o2switch hosting?
+sidebar_label: Free SSL Certificate
+description: Tutorial to generate and install a free SSL certificate on the hosting
+hide_table_of_contents: true
+tags:
+  - ssl
+  - questions
+---
+# How to install a Let's Encrypt SSL certificate?
+
+On the [o2switch hosting](https://www.o2switch.fr/hebergement-illimite/) account, it is possible to **install**
+a Let's Encrypt SSL certificate on the domains configured on the hosting in just a few clicks. Installing an
+SSL certificate enables HTTPS on a website.
+
+To generate a Let's Encrypt SSL certificate, follow these steps:
+
+<Badge text="A" /> [Log in to the cPanel hosting](/guides/cpanel/comment-se-connecter)
+
+<Badge text="B" /> Go to the [Let's Encrypt SSL tool](/cpanel/securite/lets-encrypt-ssl-gratuit/) located
+in the `Security` section of cPanel
+
+<Badge text="C" /> Click on `Generate` next to the relevant domain
+
+<Badge text="D" /> On the next page, uncheck the domains ending in *.odns.fr* or *.o2switch.net* or
+subdomains that do not point to the hosting, then validate
+
+<Badge text="E" /> The SSL certificate installation is complete. If you have a WordPress site, additional steps
+will be necessary to [force HTTPS usage on WordPress](/guides/wordpress/forcer-https).
+
+<Image
+    src="/img/docs/questions/installation-certificat-ssl-lets-encrypt-1.png"
+    title="Generating a free SSL certificate"
+    caption="How to generate and install a free SSL certificate on o2switch hosting"
+    alt="Screenshot of the o2switch Let's Encrypt tool"
+/>

@@ -1,0 +1,553 @@
+---
+title: ¿Cómo elegir la versión de PHP y personalizar el archivo php.ini?
+sidebar_label: Versión de PHP por carpeta
+description: Este tutorial explica cómo cambiar la versión de PHP y el php.ini carpeta por carpeta en el alojamiento o2switch
+tags:
+  - guides
+  - php
+---
+# ¿Cómo cambiar la versión de PHP carpeta por carpeta?
+
+En [el alojamiento web o2switch](https://www.o2switch.fr/), puede cambiar la versión de PHP y controlar la
+configuración PHP (php.ini) de varias formas diferentes.
+
+El método recomendado es utilizar [la herramienta Seleccionar una versión de
+PHP](/cpanel/logiciels/hebergement-php-multi-version) del alojamiento. La herramienta permite cambiar la versión de PHP para
+todo el alojamiento. Además, la herramienta le permite cargar o descargar módulos PHP y modificar
+el php.ini.
+
+Sin embargo, esta herramienta no siempre es suficiente. Puede necesitar utilizar una versión específica de PHP
+para todo el alojamiento, a excepción de una carpeta o un sitio concreto que necesita una versión diferente.
+
+Dicho de otra forma, desea poder **cambiar la versión de PHP, carpeta por carpeta**, en su alojamiento.
+
+Este tipo de configuración es posible en o2switch, modificando el archivo `.htaccess` que se encuentra en la raíz del
+sitio.
+
+En la medida de lo posible, **desaconsejamos el uso de este método** ya que el PHP que se ejecutará de esta manera
+será un poco más lento que el PHP ejecutado de forma nativa.
+
+Si tiene la posibilidad de [aislar el sitio en una subcuenta, una luna
+(gratuitamente)](/cpanel/o2switch/univers-web-sous-comptes) y de elegir la versión de PHP con el [selector de versión
+de PHP](/cpanel/logiciels/hebergement-php-multi-version) directamente en la subcuenta, será más eficiente.
+
+## Elegir la versión de PHP
+
+Puede elegir la versión de PHP colocando un archivo .htaccess en la carpeta donde desea que
+esta versión de PHP se ejecute. En este archivo .htaccess, puede especificar una de estas líneas:
+
+```apacheconf
+#PHP 5.2 :
+<FilesMatch \.php$>
+SetHandler application/x-httpd-php52
+</FilesMatch>
+AddHandler application/x-httpd-php52 .php
+
+#PHP 5.3 :
+<FilesMatch \.php$>
+SetHandler application/x-httpd-php53
+</FilesMatch>
+AddHandler application/x-httpd-php53 .php
+
+#PHP 5.4 :
+<FilesMatch \.php$>
+SetHandler application/x-httpd-php54
+</FilesMatch>
+AddHandler application/x-httpd-php54 .php
+
+#PHP 5.5 :
+<FilesMatch \.php$>
+SetHandler application/x-httpd-php55
+</FilesMatch>
+AddHandler application/x-httpd-php55 .php
+
+#PHP 5.6 :
+<FilesMatch \.php$>
+SetHandler application/x-httpd-php56
+</FilesMatch>
+AddHandler application/x-httpd-php56 .php
+
+#PHP 7.0 :
+<FilesMatch \.php$>
+SetHandler application/x-httpd-php70
+</FilesMatch>
+AddHandler application/x-httpd-php70 .php
+
+
+#PHP 7.1 :
+<FilesMatch \.php$>
+SetHandler application/x-httpd-php71
+</FilesMatch>
+AddHandler application/x-httpd-php71 .php
+
+
+#PHP 7.2 :
+<FilesMatch \.php$>
+SetHandler application/x-httpd-php72
+</FilesMatch>
+AddHandler application/x-httpd-php72 .php
+
+
+#PHP 7.3 :
+<FilesMatch \.php$>
+SetHandler application/x-httpd-php73
+</FilesMatch>
+AddHandler application/x-httpd-php73 .php
+
+
+#PHP 7.4 :
+<FilesMatch \.php$>
+SetHandler application/x-httpd-php74
+</FilesMatch>
+AddHandler application/x-httpd-php74 .php
+
+
+#PHP 8.0 :
+<FilesMatch \.php$>
+SetHandler application/x-httpd-php80
+</FilesMatch>
+AddHandler application/x-httpd-php80 .php
+
+
+#PHP 8.1 :
+<FilesMatch \.php$>
+SetHandler application/x-httpd-php81
+</FilesMatch>
+AddHandler application/x-httpd-php81 .php
+
+
+#PHP 8.2 :
+<FilesMatch \.php$>
+SetHandler application/x-httpd-php82
+</FilesMatch>
+AddHandler application/x-httpd-php82 .php
+
+#PHP 8.3 :
+<FilesMatch \.php$>
+SetHandler application/x-httpd-php83
+</FilesMatch>
+AddHandler application/x-httpd-php83 .php
+
+#PHP 8.4 :
+No disponible por el momento.
+```
+
+:::danger[Es obligatorio crear un archivo php.ini]
+La configuración de la versión de PHP debe ir acompañada obligatoriamente de un archivo php.ini más abajo para que la
+versión funcione correctamente
+:::
+
+La versión de PHP se aplicará a la carpeta que contiene el archivo .htaccess así como a todas las
+subcarpetas. Esto le permite tener configuraciones bastante precisas, como por ejemplo definir una versión de PHP
+diferente para cada uno de sus sitios: basta con especificar un archivo .htaccess con la directiva correcta en la raíz de
+sus sitios.
+
+
+**public_html/.htaccess** con:
+```apacheconf title="public_html/.htaccess"
+<FilesMatch \.php$>
+SetHandler application/x-httpd-php52
+</FilesMatch>
+AddHandler application/x-httpd-php52 .php
+```
+permite indicar que todo public_html y sus subcarpetas funcionarán con php 5.2
+
+**public_html/site-recent.fr/.htaccess** con:
+```apacheconf title="public_html/site-recent.fr/.htaccess"
+<FilesMatch \.php$>
+SetHandler application/x-httpd-php54
+</FilesMatch>
+AddHandler application/x-httpd-php54 .php
+```
+
+permite que la carpeta "site-recent.fr" así como las subcarpetas funcionen con php 5.4. Se aplica el .htaccess del
+"último nivel", por lo que el .htaccess anterior de "public_html" se ignora en este caso ya que se redefine en una carpeta
+más profunda.
+
+**sites/.htaccess** sin nada particular dentro: utiliza la versión por defecto de PHP del servidor.
+
+
+## Configurar un php.ini personalizado
+
+Para configurar un archivo php.ini, debe forzar la versión de PHP que desea utilizar (por defecto,
+php 5.4) con las explicaciones proporcionadas más arriba, luego añada esta directiva en el archivo .htaccess contenido en
+la carpeta donde desea que las modificaciones sean efectivas:
+
+```apacheconf title="Directiva para obtener un php.ini personalizado"
+# Atención: es la ruta hacia la CARPETA QUE CONTIENE el archivo php.ini
+# Y NO la ruta hacia el archivo php.ini
+suPHP_ConfigPath /chemin/vers/dossier_contenant_php_ini
+```
+
+Por ejemplo, si desea configurar un archivo php.ini utilizando la versión por defecto de PHP para su
+sitio principal contenido en "public_html", deberá crear un archivo .htaccess en la carpeta public_html con estas
+directivas:
+
+```apacheconf title="Ejemplo de cambio de versión de PHP a PHP 5.4"
+<FilesMatch \.php$>
+SetHandler application/x-httpd-php54
+</FilesMatch>
+AddHandler application/x-httpd-php54 .php
+suPHP_ConfigPath /home/votre_login/public_html/
+```
+
+En este último caso, el archivo php.ini deberá estar ubicado aquí: `/home/votre_login/public_html/php.ini`
+
+La versión de PHP así como las modificaciones añadidas mediante el archivo php.ini serán efectivas para la carpeta
+public_html **Y** todas las subcarpetas de "public_html" **EXCEPTO** si un archivo .htaccess lo redefine con nuevas
+directivas.
+
+Si tiene un segundo sitio contenido en la carpeta "public_html" que requiere configuraciones particulares, puede
+redefinir esto colocando un nuevo archivo .htaccess en la raíz del segundo sitio esta vez:
+
+```apacheconf title="/home/votre_login/public_html/site2.fr/.htaccess"
+<FilesMatch \.php$>
+SetHandler application/x-httpd-php53
+</FilesMatch>
+AddHandler application/x-httpd-php53 .php
+suPHP_ConfigPath /home/votre_login/public_html/site2.fr/
+</code>
+```
+
+
+## Ejemplo de archivo php.ini
+
+El archivo php.ini deberá estar aquí: `/home/votre_login/public_html/site2.fr/php.ini`
+
+### Para PHP inferior o igual a 5.6
+
+En las versiones de PHP inferiores o iguales a PHP 5.6, es necesario activar las extensiones `mysql`.
+
+Estas extensiones se eliminan a partir de PHP 7 y se reemplazan por equivalentes más modernos.
+
+Recuerde modificar las rutas para las `zend_extension` visibles al final del archivo. Reemplace **56** por la versión
+de PHP que desea utilizar.
+
+```ini title="php.ini para PHP inferior o igual a 5.6"
+[PHP]
+engine = On
+zend.ze1_compatibility_mode = Off
+short_open_tag = On
+asp_tags = Off
+precision    =  14
+y2k_compliance = On
+output_buffering = Off
+zlib.output_compression = Off
+implicit_flush = Off
+unserialize_callback_func=
+serialize_precision = 17
+allow_call_time_pass_reference = Off
+safe_mode = Off
+safe_mode_gid = Off
+safe_mode_include_dir =
+safe_mode_exec_dir =
+safe_mode_allowed_env_vars = PHP_
+safe_mode_protected_env_vars = LD_LIBRARY_PATH
+disable_functions =
+disable_classes =
+expose_php = Off
+memory_limit = 512M
+error_reporting  =  E_ALL
+display_errors = Off
+display_startup_errors = Off
+log_errors = Off
+log_errors_max_len = 1024
+ignore_repeated_errors = Off
+ignore_repeated_source = Off
+report_memleaks = On
+track_errors = Off
+error_log = error_log
+variables_order = "EGPCS"
+request_order = "GP"
+register_globals = Off
+register_long_arrays = Off
+register_argc_argv = Off
+auto_globals_jit = On
+post_max_size = 512M
+magic_quotes_gpc = Off
+magic_quotes_runtime = Off
+magic_quotes_sybase = Off
+auto_prepend_file =
+auto_append_file =
+default_mimetype = "text/html"
+doc_root =
+user_dir =
+enable_dl = On
+file_uploads = On
+upload_max_filesize = 512M
+allow_url_fopen = On
+allow_url_include = Off
+default_socket_timeout = 60
+[Date]
+date.timezone = "Europe/Paris"
+[Syslog]
+define_syslog_variables  = Off
+[mail function]
+SMTP = localhost
+smtp_port = 25
+sendmail_path = /usr/sbin/sendmail -t -i
+[SQL]
+sql.safe_mode = Off
+[MySQL]
+mysql.allow_persistent = On
+mysql.max_persistent = -1
+mysql.max_links = -1
+mysql.default_port =
+mysql.default_socket =
+mysql.default_host =
+mysql.default_user =
+mysql.default_password =
+mysql.connect_timeout = 60
+mysql.trace_mode = Off
+[MySQLi]
+mysqli.max_links = -1
+mysqli.default_port = 3306
+mysqli.default_socket =
+mysqli.default_host =
+mysqli.default_user =
+mysqli.default_pw =
+mysqli.reconnect = Off
+[PostgresSQL]
+pgsql.allow_persistent = On
+pgsql.auto_reset_persistent = Off
+pgsql.max_persistent = -1
+pgsql.max_links = -1
+pgsql.ignore_notice = 0
+pgsql.log_notice = 0
+[bcmath]
+bcmath.scale = 0
+[Session]
+session.save_handler = files
+session.save_path = "/opt/alt/php56/var/lib/php/session"
+session.use_cookies = 1
+session.name = PHPSESSID
+session.auto_start = 0
+session.cookie_lifetime = 0
+session.cookie_path = /
+session.cookie_domain =
+session.cookie_httponly =
+session.serialize_handler = php
+session.gc_probability = 1
+session.gc_divisor     = 1000
+session.gc_maxlifetime = 1440
+session.bug_compat_42 = 0
+session.bug_compat_warn = 1
+session.referer_check =
+session.entropy_length = 0
+session.entropy_file =
+session.cache_limiter = nocache
+session.cache_expire = 180
+session.use_trans_sid = 0
+session.hash_function = 0
+session.hash_bits_per_character = 5
+url_rewriter.tags = "a=href,area=href,frame=src,input=src,form=fakeentry"
+[Tidy]
+tidy.clean_output = Off
+[soap]
+soap.wsdl_cache_enabled=1
+soap.wsdl_cache_dir="/tmp"
+soap.wsdl_cache_ttl=86400
+opcache.memory_consumption = 2048
+opcache.max_accelerated_files = 100000
+extension=bcmath.so
+extension=bz2_filter.so
+extension=dom.so
+extension=enchant.so
+extension=fileinfo.so
+extension=gd.so
+extension=imap.so
+extension=intl.so
+extension=json.so
+extension=ldap.so
+extension=mbstring.so
+extension=mailparse.so
+extension=mbstring.so
+extension=mcrypt.so
+extension=mysqli.so
+extension=mysqlnd.so
+extension=pdo.so
+extension=pdo_mysql.so
+extension=pdo_sqlite.so
+extension=pgsql.so
+extension=phar.so
+extension=posix.so
+extension=propro.so
+extension=pspell.so
+extension=soap.so
+extension=sockets.so
+extension=spl_types.so
+extension=sysvmsg.so
+extension=sysvsem.so
+extension=sysvshm.so
+extension=tidy.so
+extension=wddx.so
+extension=xmlreader.so
+extension=xmlrpc.so
+extension=xmlwriter.so
+extension=xsl.so
+extension=zip.so
+zend_extension=/opt/alt/php56/usr/lib64/php/modules/ZendGuardLoader.so
+zend_extension=/opt/alt/php56/usr/lib64/php/modules/opcache.so
+zend_extension=/opt/alt/php56/usr/lib64/php/modules/ioncube_loader.so
+```
+
+### Para PHP superior a 5.6
+
+Para las versiones de PHP superiores a PHP 5.6, los módulos MySQL ya no existen y son reemplazados, por lo que el archivo
+php.ini es ligeramente diferente.
+
+```ini title="php.ini para PHP superior a 5.6"
+[PHP]
+output_buffering = Off
+engine = On
+short_open_tag = Off
+precision = 14
+zlib.output_compression = Off
+implicit_flush = Off
+unserialize_callback_func =
+serialize_precision = -1
+disable_functions =
+disable_classes =
+zend.enable_gc = On
+zend.exception_ignore_args = On
+expose_php = On
+max_execution_time = 360
+max_input_time = 360
+max_input_vars = 250000
+memory_limit = 512M
+error_reporting = E_ALL & ~E_DEPRECATED & ~E_STRICT
+display_errors = Off
+display_startup_errors = Off
+log_errors = Off
+log_errors_max_len = 1024
+ignore_repeated_errors = Off
+ignore_repeated_source = Off
+report_memleaks = On
+error_log =
+variables_order = "GPCS"
+request_order = "GP"
+register_argc_argv = Off
+auto_globals_jit = On
+post_max_size = 512M
+auto_prepend_file =
+auto_append_file =
+default_mimetype = "text/html"
+default_charset = "UTF-8"
+doc_root =
+user_dir =
+enable_dl = Off
+file_uploads = On
+upload_max_filesize = 512M
+max_file_uploads = 20
+allow_url_fopen = On
+default_socket_timeout = 20
+[CLI Server]
+cli_server.color = On
+[Date]
+date.timezone = Europe/Paris
+[Pcre]
+pcre.jit=0
+[Pdo_mysql]
+pdo_mysql.default_socket=
+[mail function]
+sendmail_path = /usr/sbin/sendmail -t -i
+mail.add_x_header = Off
+[MySQLi]
+mysqli.max_persistent = -1
+mysqli.allow_persistent = On
+mysqli.max_links = -1
+mysqli.default_port = 3306
+mysqli.default_socket =
+mysqli.default_host =
+mysqli.default_user =
+mysqli.default_pw =
+mysqli.reconnect = Off
+[mysqlnd]
+mysqlnd.collect_statistics = On
+mysqlnd.collect_memory_statistics = Off
+[PostgreSQL]
+pgsql.allow_persistent = On
+pgsql.auto_reset_persistent = Off
+pgsql.max_persistent = -1
+pgsql.max_links = -1
+pgsql.ignore_notice = 0
+pgsql.log_notice = 0
+[bcmath]
+bcmath.scale = 0
+[Session]
+session.save_handler = files
+session.save_path = "/opt/alt/php81/var/lib/php/session"
+session.use_strict_mode = 0
+session.use_cookies = 1
+session.use_only_cookies = 1
+session.name = PHPSESSID
+session.auto_start = 0
+session.cookie_lifetime = 0
+session.cookie_path = /
+session.cookie_domain =
+session.cookie_httponly =
+session.cookie_samesite =
+session.serialize_handler = php
+session.gc_probability = 1
+session.gc_divisor = 1000
+session.gc_maxlifetime = 1440
+session.referer_check =
+session.cache_limiter = nocache
+session.cache_expire = 180
+session.use_trans_sid = 0
+session.sid_length = 26
+session.trans_sid_tags = "a=href,area=href,frame=src,form="
+session.sid_bits_per_character = 5
+[Assertion]
+zend.assertions = -1
+[Tidy]
+tidy.clean_output = Off
+[soap]
+soap.wsdl_cache_enabled=1
+soap.wsdl_cache_dir="/tmp"
+soap.wsdl_cache_ttl=86400
+soap.wsdl_cache_limit = 5
+[ldap]
+ldap.max_links = -1
+[ffi]
+opcache.jit_buffer_size=0
+opcache.jit=disable
+opcache.memory_consumption = 2048
+opcache.max_accelerated_files = 100000
+opcache.huge_code_pages = 0
+extension=bcmath.so
+extension=dba.so
+extension=dom.so
+extension=enchant.so
+extension=fileinfo.so
+extension=gd.so
+extension=imap.so
+extension=intl.so
+extension=ldap.so
+extension=mbstring.so
+extension=mailparse.so
+extension=mbstring.so
+extension=mcrypt.so
+extension=mysqli.so
+extension=mysqlnd.so
+extension=pdo_mysql.so
+extension=pdo.so
+extension=pdo_sqlite.so
+extension=pgsql.so
+extension=phar.so
+extension=posix.so
+extension=pspell.so
+extension=soap.so
+extension=sockets.so
+extension=sysvmsg.so
+extension=sysvsem.so
+extension=sysvshm.so
+extension=tidy.so
+extension=xmlreader.so
+extension=xmlrpc.so
+extension=xmlwriter.so
+extension=xsl.so
+extension=zip.so
+zend_extension=/opt/alt/php81/usr/lib64/php/modules/opcache.so
+zend_extension=/opt/alt/php81/usr/lib64/php/modules/ioncube_loader.so
+```

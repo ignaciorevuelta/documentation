@@ -1,0 +1,453 @@
+---
+title: Restaurar una copia de seguridad con la herramienta JetBackup
+sidebar_label: Copia de seguridad JetBackup
+description: La herramienta JetBackup permite restaurar o descargar las copias de seguridad (archivos, bases de datos, correos electrónicos) de su cuenta de alojamiento
+image: /img/docs/tools/jb5.png
+tags:
+  - cpanel
+  - alojamiento compartido
+  - oferta única
+  - oferta scale'up
+  - archivos
+  - copia de seguridad
+---
+import ToolCard from '@site/src/components/ToolCard';
+import Image from '@site/src/components/Image';
+import CpanelIcon from '@site/src/components/CpanelIcon';
+import PreviewToolCard from '@site/src/components/PreviewToolCard';
+import YoutubeVideo from "@site/src/components/YoutubeVideo";
+
+# Restaurar una copia de seguridad con la herramienta JetBackup
+
+La herramienta **JetBackup** en cPanel le permite **acceder a las copias de seguridad** que se realizan en su
+[alojamiento web](https://www.o2switch.fr/hebergement-illimite/) y le permite iniciar restauraciones.
+
+La herramienta no le permite programar ni iniciar nuevas copias de seguridad.
+
+La herramienta pone a disposición las copias de seguridad que ya se realizan regularmente y le propone restaurarlas en
+su alojamiento.
+
+La herramienta de copia de seguridad JetBackup está organizada en varias sub-herramientas:
+  * **Home Directory**: copias de seguridad de los archivos de su alojamiento. Ciertos tipos de archivos están excluidos de las copias de seguridad.
+  * **Cron Jobs**: copia de seguridad de las definiciones de las tareas cron configuradas en el alojamiento
+  * **Databases**: copia de seguridad de las bases de datos
+  * **Databases Users**: copia de seguridad de los usuarios de las bases de datos (privilegios, contraseñas)
+  * **Email Accounts**: copia de seguridad de las cuentas de correo electrónico y del contenido de las cuentas de correo*
+  * **Queue**: permite seguir lo que está presente en la cola de espera de la herramienta, como las operaciones de restauración
+  * **View Downloads**: si solicita un enlace de descarga de una copia de seguridad, se mostrará en esta herramienta
+  * **Manage Account**: para gestionar sus preferencias (correos electrónicos)
+
+<PreviewToolCard tool='jb5' />
+
+:::danger
+Las copias de seguridad que realizamos **no reemplazan su propia política de copias de seguridad**.
+
+Le recomendamos que **continúe** haciendo copias de seguridad de sus datos, de forma complementaria a lo que nosotros
+podemos hacer por nuestra parte. Tener sus propias copias de seguridad nunca es inútil.
+:::
+
+## Restaurar copias de seguridad
+
+Las diferentes herramientas de JetBackup se parecen en su funcionamiento. Aquí hay algunos principios comunes a todas las
+sub-herramientas.
+
+Solo puede restaurar **una sola cosa a la vez**. No es posible iniciar varias restauraciones
+en paralelo. Si intenta restaurar varias cosas a la vez, las solicitudes de restauración se añadirán a
+la cola de espera y se procesarán en orden.
+
+Las copias de seguridad se almacenan en **servidores remotos**, independientes de la infraestructura de alojamiento.
+
+El tiempo de restauración de una copia de seguridad depende de varias cosas:
+  * El **tamaño** de los datos a restaurar, lo que implica un mayor tiempo de copia / transferencia de red
+  * El **número de archivos a restaurar**. Cuantos más archivos haya, más tiempo llevará, ya que implica un gran
+    número de micro-operaciones. Por esta razón, si tiene la posibilidad de excluir una carpeta de caché de las
+    restauraciones, hágalo. O restaure solo lo necesario.
+  * Por esta razón, las **cuentas de correo electrónico pueden tardar mucho en restaurarse**. Puede llevar varias horas o
+decenas de horas en cuentas voluminosas. **Una cuenta de correo grande es el peor escenario de restauración posible**:
+miles de pequeños archivos que restaurar/recrear. Es lo que más tiempo tarda en restaurarse.
+  * La cola de espera: solo puede restaurar una sola cosa a la vez
+
+Restaurar una copia de seguridad es un proceso **destructivo**. Es destructivo en el sentido de que los datos originales
+presentes en el alojamiento se **eliminan y se reemplazan** por la copia de seguridad. Por lo tanto, si necesita
+conservar archivos de los datos originales, **apártelos antes de iniciar una restauración**.
+Si más tarde se da cuenta de que la restauración no es adecuada, no puede volver atrás, salvo restaurando
+una versión diferente de la copia de seguridad, si está disponible.
+
+
+### Restaurar archivos
+
+Para **restaurar archivos**, hay que ir a JetBackup y luego a la sección **Home Directory** de la herramienta.
+
+<Image
+    src="/img/docs/cpanel/fichiers/jetbackup-restaurer-fichiers.png"
+    title="Sección de restauración de archivos en JetBackup"
+    caption="Herramientas de restauración de archivos en JetBackup"
+    alt="Captura de pantalla de la herramienta para restaurar archivos en JetBackup"
+/>
+
+La página siguiente muestra la lista de todas las copias de seguridad disponibles. Deberían estar disponibles varias copias de seguridad, en varias fechas
+diferentes.
+
+Puede **hacer clic una vez** en la línea de la copia de seguridad que le interesa para seleccionarla.
+
+Luego, hay que hacer clic en el botón **Change Files Selection** para seleccionar los archivos a restaurar.
+
+:::danger
+Si hace clic en **Restore** después de haber **seleccionado** su copia de seguridad, pero **sin haber seleccionado** los archivos
+a restaurar con **Change Files Selection**, entonces la herramienta **restaurará todos los archivos** de su alojamiento.
+
+**No debe hacer esto**.
+
+Por varias razones:
+  * Esto restaurará más cosas de las necesarias y por lo tanto alargará innecesariamente el tiempo de restauración
+  * Antes de copiar los datos de restauración, la herramienta **eliminará todo** en el alojamiento
+  * Esto también afecta a las cuentas de correo electrónico, ya que están presentes en su alojamiento en forma de archivos
+  * Si hay un error en la restauración, si el error ocurre tarde en el proceso de restauración, es
+posible encontrarse con una cuenta vacía. La herramienta habiendo eliminado los datos antes de la restauración pero la restauración estando
+en error.
+
+En resumen, **no haga clic en `Restore` antes de haber seleccionado previamente los archivos a restaurar con
+`Change Files Selection`**
+:::
+
+:::danger
+Atención, nunca debe marcar todas las carpetas presentes en la raíz de su alojamiento para una restauración,
+esto puede romper su alojamiento.
+
+Marque únicamente **las carpetas que corresponden a sus sitios web**.
+
+No marque/restaure las carpetas como etc, `mail`, `.cpanel`, `.cagefs`, `.cl.selector` u otras carpetas
+que se encuentran en la raíz de su alojamiento, a menos que comprenda precisamente para qué sirven estas carpetas y
+sepa lo que esto implica.
+:::
+
+<Image
+    src="/img/docs/cpanel/fichiers/jetbackup-selection-sauvegarde-fichier.png"
+    title="Selección de una copia de seguridad de archivos a restaurar"
+    caption="Selección de una copia de seguridad entre las opciones propuestas. Hay varias fechas disponibles."
+    alt="Captura de pantalla de la herramienta de selección de copia de seguridad de archivos JetBackup"
+/>
+
+Después de hacer clic en el botón **Change Files Selection**, aparece una ventana emergente con un explorador de archivos.
+
+<Image
+    src="/img/docs/cpanel/fichiers/jetbackup-selection-fichiers.png"
+    title="Selección de los archivos a restaurar"
+    caption="Ventana emergente de selección de los archivos a restaurar"
+    alt="Captura de pantalla de la herramienta JetBackup con la ventana que permite seleccionar los archivos a restaurar"
+/>
+
+Hay varias zonas importantes en el selector de archivos.
+
+<span className="badge badge--danger">A</span> En el menú superior se muestra la ruta actual en el explorador de
+archivos. Si navega por subcarpetas, puede **volver atrás** a la carpeta anterior haciendo clic
+en los enlaces contenidos en esta ruta de navegación.
+
+<span className="badge badge--danger">B</span> Puede activar/desactivar la **visualización de archivos ocultos** (son
+los archivos que comienzan con puntos `.`) haciendo clic en **Show Hidden Files**.
+
+<span className="badge badge--danger">C</span> Para **seleccionar** los archivos a restaurar, hay que hacer clic en la casilla
+de verificación delante de la carpeta (o archivo) correspondiente.
+
+Puede marcar varias carpetas/archivos a restaurar.
+
+<span className="badge badge--danger">D</span> Observe cómo la carpeta `public_html` se muestra de forma diferente con una
+marca verde. Esto significa que la carpeta se restaurará parcialmente.
+
+Es posible **seleccionar los archivos de forma recursiva y unitaria**. Esto significa que se puede entrar en una
+carpeta con el explorador de archivos, marcar cosas a restaurar y luego volver atrás a la raíz del
+explorador de archivos.
+
+Esto es lo que ocurre con `public_html`, la carpeta completa no se restaurará, pero hay archivos contenidos
+en esta carpeta, **seleccionados unitariamente, manualmente**, que serán restaurados.
+
+<span className="badge badge--danger">E</span> Puede cambiar la paginación para mostrar más cosas en
+el explorador de archivos y navegar de página en página.
+
+<span className="badge badge--danger">F</span> Una vez que su selección esté terminada, haga clic en **Select Files**.
+
+Una vez terminada la selección, la pantalla de restauración se actualiza mostrando el número de archivos/carpetas
+seleccionados. Solo hay que validar haciendo clic en **Restore** para iniciar la restauración.
+
+Tenga en cuenta que también puede hacer clic en **Download**. En ese caso, en lugar de restaurar/sobrescribir los datos,
+se generará un archivo comprimido y se le propondrá para descarga posterior.
+
+<Image
+    src="/img/docs/cpanel/fichiers/jetbackup-restaurer-selection.png"
+    title="Restauración de la selección de archivos"
+    caption="Inicio de la restauración de la selección de archivos"
+    alt="Captura de pantalla de la herramienta JetBackup mostrando cómo restaurar una selección de archivos"
+/>
+
+Se solicita una última confirmación antes de la restauración final.
+
+<Image
+    src="/img/docs/cpanel/fichiers/jetbackup-confirmation-restauration-fichier.png"
+    title="Última confirmación antes de restaurar los archivos"
+    caption="Se solicita una última confirmación antes de iniciar la restauración de los archivos"
+    alt="Captura de pantalla de la herramienta JetBackup solicitando una última confirmación antes de iniciar la restauración"
+/>
+
+Luego, se le redirige a la página de la cola de espera, la restauración está en curso.
+
+Cuando la restauración haya terminado, se mostrará como completada en la cola de espera de JetBackup.
+
+### Restaurar una base de datos
+
+Para **restaurar una base de datos**, hay que ir a JetBackup y luego a la sección **Databases** de la herramienta.
+
+<Image
+    src="/img/docs/cpanel/fichiers/jetbackup-restaurer-base-donnees.png"
+    title="Sección de restauración de bases de datos en JetBackup"
+    caption="Herramientas de restauración de bases de datos en JetBackup"
+    alt="Captura de pantalla de la herramienta para restaurar bases de datos en JetBackup"
+/>
+
+Luego, hay que seleccionar la base de datos a restaurar haciendo clic una vez en la línea correspondiente en
+la tabla resumen.
+
+Es posible seleccionar varias bases de datos a restaurar, basta con hacer clic en varias líneas para
+añadirlas a la selección actual.
+
+<Image
+    src="/img/docs/cpanel/fichiers/jetbackup-selection-base-donnees.png"
+    title="Selección de la base de datos a restaurar"
+    caption="¿Cómo seleccionar la base de datos a restaurar?"
+    alt="Captura de pantalla de la herramienta de copia de seguridad en la etapa de selección de la base de datos a restaurar"
+/>
+
+Luego, hay que seleccionar la fecha de la copia de seguridad haciendo clic en el botón **Choose Other Backup**. El botón
+**Choose Other Backup** cambiará y se transformará en un menú de selección.
+
+<Image
+    src="/img/docs/cpanel/fichiers/jetbackup-selection-date-sauvegarde-bdd.png"
+    title="Selección de la fecha de la copia de seguridad de la base de datos a restaurar"
+    caption="Selección de la fecha de la copia de seguridad a restaurar para la base de datos"
+    alt="Captura de pantalla de la herramienta de copia de seguridad en la etapa de selección de la fecha de la copia de seguridad"
+/>
+
+Luego, cuando la selección esté hecha, hay que hacer clic en el botón **Restore**.
+
+Tenga en cuenta que también puede hacer clic en el botón **Download**. En ese caso, nada se restaura y la herramienta
+le propondrá descargar el archivo de copia de seguridad en su lugar.
+
+<Image
+    src="/img/docs/cpanel/fichiers/jetbackup-restauration-base-donnees.png"
+    title="Inicio de la restauración de la base de datos"
+    caption="Inicio de la restauración de la base de datos"
+    alt="Captura de pantalla de la herramienta de copia de seguridad al iniciar una restauración de base de datos"
+/>
+
+Un último mensaje de confirmación se mostrará, luego comenzará la restauración.
+
+La base de datos será sobrescrita por la copia de seguridad.
+
+### Restaurar una dirección de correo electrónico
+
+Antes de comenzar la restauración de una cuenta de correo electrónico, lo primero que hay que hacer es bloquear la recepción de correos
+en la cuenta afectada.
+
+En efecto, si la carpeta de correo cambia o si la dirección de correo recibe mensajes durante la fase de restauración, entonces
+la restauración puede no realizarse correctamente y fallar. JetBackup detectaría que los archivos han cambiado
+entre el inicio de la restauración y el fin de la restauración.
+
+Para hacer esto, hay que ir a la herramienta Cuentas de correo, luego hacer clic en **Gestionar** junto a la cuenta
+de correo, luego en la parte de **Restricciones**, habrá que marcar: **Receiving incoming mail: suspender**. También
+puede suspender el inicio de sesión para evitar que un usuario manipule sus correos con un cliente de correo.
+
+<Image
+    src="/img/docs/cpanel/fichiers/jetbackup-suspend-mail.png"
+    title="Bloquear la actividad de correo antes de una restauración"
+    caption="Hay que bloquear la actividad de correo antes de comenzar la restauración"
+    alt="Captura de pantalla de la herramienta Cuentas de correo para bloquear la actividad de correo de la cuenta a restaurar"
+/>
+
+Para **restaurar una cuenta de correo**, hay que ir a JetBackup y luego a la sección **Email Accounts**
+de la herramienta.
+
+<Image
+    src="/img/docs/cpanel/fichiers/jetbackup-restaurer-email.png"
+    title="Sección de restauración de direcciones de correo en JetBackup"
+    caption="Herramientas de restauración de cuentas de correo en JetBackup"
+    alt="Captura de pantalla de la herramienta para restaurar direcciones de correo en JetBackup"
+/>
+
+Luego, hay que seleccionar la cuenta de correo a restaurar haciendo clic una vez en la línea correspondiente en
+la tabla resumen.
+
+Es posible seleccionar varias direcciones de correo a restaurar, basta con hacer clic en varias líneas para
+añadirlas a la selección actual.
+
+<Image
+    src="/img/docs/cpanel/fichiers/jetbackup-selection-compte-mail.png"
+    title="Selección de la dirección de correo a restaurar"
+    caption="¿Cómo seleccionar la dirección de correo a restaurar?"
+    alt="Captura de pantalla de la herramienta de copia de seguridad en la etapa de selección de la dirección de correo a restaurar"
+/>
+
+Luego, hay que seleccionar la fecha de la copia de seguridad haciendo clic en el botón **Choose Other Backup**. El botón
+**Choose Other Backup** cambiará y se transformará en un menú de selección.
+
+<Image
+    src="/img/docs/cpanel/fichiers/jetbackup-selection-date-sauvegarde-email.png"
+    title="Selección de la fecha de la copia de seguridad de la cuenta de correo a restaurar"
+    caption="Selección de la fecha de la copia de seguridad a restaurar para la cuenta de correo"
+    alt="Captura de pantalla de la herramienta de copia de seguridad en la etapa de selección de la fecha de la copia de seguridad"
+/>
+
+Luego, cuando la selección esté hecha, hay que hacer clic en el botón **Restore**.
+
+Tenga en cuenta que también puede hacer clic en el botón **Download**. En ese caso, nada se restaura y la herramienta
+le propondrá descargar un archivo comprimido de la cuenta de correo en su lugar.
+
+<Image
+    src="/img/docs/cpanel/fichiers/jetbackup-restauration-adresse-email.png"
+    title="Inicio de la restauración de una dirección de correo"
+    caption="Inicio de la restauración de una cuenta de correo"
+    alt="Captura de pantalla de la herramienta de copia de seguridad al iniciar una restauración de una cuenta de correo"
+/>
+
+Un último mensaje de confirmación se mostrará, luego comenzará la restauración.
+
+La cuenta de correo será sobrescrita por la copia de seguridad.
+
+No olvide quitar las restricciones de correo, volviendo a cPanel > Cuentas de correo > Gestionar
+y luego desmarcando las dos casillas de restricciones de conexión y de recepción de correo.
+
+<Image
+    src="/img/docs/cpanel/fichiers/jetbackup-mail-unsuspend.png"
+    title="Desbloquear la actividad de correo después de la restauración"
+    caption="Hay que desbloquear la actividad de correo después de la restauración"
+    alt="Captura de pantalla de la herramienta Cuentas de correo para desbloquear la actividad de correo de la cuenta después de la restauración"
+/>
+
+
+### Consultar la cola de espera de operaciones
+
+Puede consultar la cola de espera de las operaciones pendientes/en curso de procesamiento yendo a JetBackup
+y luego haciendo clic en **Queue**.
+
+<Image
+    src="/img/docs/cpanel/fichiers/jetbackup-file-attente.png"
+    title="Acceso a la cola de espera de operaciones"
+    caption="Al hacer clic en Queue, accederá a la cola de espera de operaciones de JetBackup"
+    alt="Acceso a la cola de espera de JetBackup"
+/>
+
+Se mostrará la cola de espera de operaciones. Encontrará las operaciones recientes de restauración/descarga
+así como las operaciones pendientes de ejecución.
+
+Desafortunadamente, la herramienta no proporciona muchos detalles, solo tiene el estado de las operaciones
+(pendiente, en curso, completado) y el tipo de trabajo (restauración, descarga).
+
+No hay estimación del tiempo de restauración, por ejemplo.
+
+<Image
+    src="/img/docs/cpanel/fichiers/jetbackup-jobs.png"
+    title="Cola de espera de operaciones de JetBackup"
+    caption="Cola de espera de operaciones de JetBackup"
+    alt="Cola de espera de JetBackup"
+/>
+
+## ¿Cómo restaurar un sitio web completo?
+
+En esta sección, veremos cómo **restaurar la copia de seguridad de un sitio web completo**.
+Generalmente, un sitio web se compone de dos cosas:
+
+  * **Archivos**: por lo tanto habrá que usar la herramienta **Home Directory** de JetBackup para restaurar esta parte
+  * **Una base de datos**: por lo tanto habrá que usar la herramienta **Databases** para restaurar esto. Algunos sitios pueden no tener bases de datos asociadas, pero esto es bastante raro (sitios estáticos)
+
+A partir de ahí, si no somos muy técnicos, pueden surgir varias preguntas:
+  * ¿Cómo encuentro **cuáles son los archivos a restaurar** para mi sitio web?\
+No sé necesariamente dónde se encuentran los archivos de mi sitio en mi alojamiento.
+  * ¿Cómo encuentro **cuál es la base de datos a restaurar** para mi sitio web?\
+Mi sitio probablemente usa una base de datos pero no sé cuál. Veo varias bases de datos en la herramienta de bases de datos MySQL de cPanel. Todas tienen nombres extraños, ¿cómo puedo hacer la correspondencia sitio - base de datos?
+
+### Encontrar en qué carpeta se encuentra el sitio
+
+Primer paso, encontrar o reencontrar en qué carpeta se encuentra el sitio web a restaurar, ya que será necesario al momento de seleccionar la carpeta a restaurar más adelante.
+
+Hay varios casos:
+  * El sitio a restaurar corresponde al dominio que solicité como **ofrecido con el alojamiento**: en ese caso, se encuentra en la carpeta `public_html`
+  * Se trata de un dominio que configuré con la herramienta **[dominios configurados](/cpanel/domaines/configuration-domaine)** en cPanel: en ese caso, hay que ir a verificar en la herramienta [dominios configurados](/cpanel/domaines/configuration-domaine) siguiendo el procedimiento a continuación
+  * Se trata de un subdominio que creé con la herramienta **[subdominio](/cpanel/domaines/configuration-sous-domaine)** de cPanel: en ese caso, hay que ir a verificar en la herramienta [subdominio](/cpanel/domaines/configuration-sous-domaine) siguiendo el procedimiento a continuación
+
+En el caso de un dominio configurado con una de las siguientes herramientas: [dominios configurados](/cpanel/domaines/configuration-domaine) o [subdominio](/cpanel/domaines/configuration-sous-domaine)
+
+Hay que empezar por ir a la herramienta en cuestión. Se mostrará una lista de dominios con una columna raíz del documento.
+Esto corresponde a la carpeta en la que se encuentra el sitio, es lo que hay que recordar o anotar para más tarde.
+
+<Image
+    src="/img/docs/cpanel/fichiers/jetbackup-trouver-fichier.png"
+    title="Encontrar la carpeta asociada a un sitio web"
+    caption="Encontrar en qué carpeta del alojamiento se encuentra un sitio web"
+    alt="Encontrar el directorio asociado a un sitio web"
+/>
+
+### Encontrar la base de datos vinculada al sitio
+
+Ahora, hay que encontrar **cuál es la base de datos vinculada al sitio web**, ya que deberemos elegir la
+base de datos correcta a restaurar en los pasos siguientes.
+
+Para encontrar la base de datos vinculada a un sitio web, la idea es abrir el archivo de configuración del sitio
+web y luego ir a ver la configuración que está establecida para la base de datos.
+Necesariamente aparecerá el nombre de la base de datos.
+
+El problema es que de un sitio a otro, el nombre y la ubicación del archivo de configuración cambian.
+
+Aquí hay una lista para los CMS más comunes.
+
+#### WordPress
+
+Para WordPress, hay que buscar un archivo `wp-config.php` que se encuentra en la raíz del sitio web
+(ver paso anterior para encontrar la raíz del sitio si es necesario).
+
+En el archivo, hay que buscar una línea con `DB_NAME` que contiene el nombre de la base de datos.
+
+#### Prestashop
+Para PrestaShop, depende de la versión del sitio:
+  * para las versiones 1.6 e inferiores, hay que mirar en `config/settings.inc.php` y buscar una línea con `_DB_NAME_`
+  * para las versiones más recientes, como la 1.7+, hay que mirar en `app/config/parameters.php` y buscar una línea con `database_name`
+
+#### Joomla
+
+Para Joomla, hay que abrir el archivo `configuration.php` y buscar una línea con `$db`.
+
+#### Moodle
+
+Para Moodle, hay que abrir el archivo `config.php` y buscar una línea con `$CFG→dbname`.
+
+### Restaurar la copia de la carpeta del sitio
+
+Suponiendo que los pasos anteriores se han realizado y que conoce la carpeta vinculada al sitio web,
+hay que iniciar la restauración de los archivos. Para ello, hay que:
+  1. Ir a la herramienta JetBackup
+  2. Hacer clic en **Home Directory**
+  3. Hacer clic en la línea de la fecha que nos interesa restaurar
+  4. Hacer clic en **Change Files Selection** y luego seleccionar la carpeta que corresponde al sitio web y validar la selección
+  5. Hacer clic en **Restore**
+  6. Validar una vez más en la ventana emergente que aparece
+  7. La restauración comienza, puede tardar un tiempo, puede seguir el progreso en la herramienta **Queue**
+
+### Restaurar la copia de la base de datos
+
+Ahora, hay que restaurar una copia de la base de datos vinculada al sitio web. Para ello, hay que:
+
+  1. Ir a JetBackup
+  2. Hacer clic en **Databases**
+  3. Hacer clic en la línea con la base de datos que nos interesa restaurar
+  4. Hacer clic en **Choose Other Backup** y luego elegir la fecha de la copia de seguridad deseada
+  5. Hacer clic en **Restore**
+  6. Validar una vez más en la ventana emergente que aparece
+  7. La restauración comienza, puede tardar un tiempo, puede seguir el progreso en la herramienta **Queue**
+
+### Verificaciones y ajustes
+
+En el 90% de los casos, el sitio debería volver a funcionar después de la restauración de los archivos y de la base de datos.
+
+En caso de que todo no funcione como estaba previsto, aquí hay algunas pistas a verificar:
+  * ¿Existe un usuario MySQL vinculado a la base de datos?\
+¿Tiene el usuario MySQL los permisos sobre la base de datos?\
+Se puede verificar esto con la [herramienta de bases de datos MySQL](/cpanel/bases-de-donnees/mysql), un usuario debería mostrarse delante de la base de datos en la tabla resumen.
+  * ¿Es válida la contraseña del usuario MySQL? Si es necesario, se puede forzar con la [herramienta de bases de datos MySQL](/cpanel/bases-de-donnees/mysql)
+  * ¿Estoy usando la misma versión de PHP que antes? Se puede verificar/cambiar desde el [selector de versión de PHP](/cpanel/logiciels/hebergement-php-multi-version).

@@ -1,0 +1,171 @@
+---
+title: Getting started guide at o2switch
+sidebar_label: Getting started
+description: Discover how to get started with o2switch, a complete guide to configure your web hosting and launch your site easily.
+tags:
+  - guides
+---
+# Getting started at o2switch
+
+You have just subscribed to o2switch hosting and feel a bit lost? With all these tools and that long email full of instructions, it is normal to wonder where to begin. You are in the right place to get help.
+
+This guide answers most questions you may have as a new customer.
+
+This guide assumes that you have **already ordered a hosting plan**. So you should have already received the email titled `Welcome to o2switch` which provides all the hosting access credentials.
+
+If this is not the case, then you need to [order a hosting plan](https://clients.o2switch.fr/commander).
+
+## Distinction between cPanel and the client area
+
+The first thing to know, which is often a source of confusion, is that o2switch distinguishes **the technical hosting management area** from **the administrative area**.
+
+This means you have **two management interfaces**. **These two interfaces are separate** from each other. This means you have **two different logins and two different passwords**!
+
+<Badge text="A" /> **The client area** is at [clients.o2switch.fr](https://clients.o2switch.fr). It is the administrative area.
+
+<Image
+    src="/img/docs/espace-client/dashboard-client.png"
+    title="o2switch client area homepage"
+    alt="Login page for the o2switch client area"
+    caption="The o2switch client area homepage"
+/>
+
+In the client area you can manage everything related to administration and billing. For example, this is where you can:
+* order new products (domain names, hosting plans)
+* renew existing products
+* contact support via the ticket interface
+* retrieve your invoices
+
+You choose your own username and password when you create your account.
+
+<Badge text="B" /> **The technical area**, or the hosting space, corresponds to what you received in the `Welcome to o2switch` email. It is also called the cPanel space or cPanel account.
+
+<Image
+    src="/img/docs/cpanel/interface-o2switch-cpanel.png"
+    alt="Screenshot of cPanel"
+    caption="Screenshot of the cPanel homepage with the different categories and tools"
+    title="Technical interface homepage" />
+
+In the technical area, cPanel, you can manage everything technical. For example, in cPanel you can:
+* create email accounts
+* create an FTP account or databases
+* configure a domain (purchasing is done in the client area)
+* upload your website
+* install WordPress, etc.
+
+The credentials are automatically generated and sent in the `Welcome to o2switch` email. The cPanel login address is in the following format: https://xxxx.o2switch.net:2083. Replace xxxx with the name of the server where your hosting is located.
+
+<Image
+    src="/img/docs/guides/cpanel/mail-bienvenue-o2switch.png"
+    title="The Welcome to o2switch email with cPanel credentials"
+    caption="The Welcome to o2switch email contains all access credentials for cPanel"
+    alt="Screenshot of the Welcome to o2switch email"
+/>
+
+## Discovering cPanel
+
+With the credentials received by email, you can [connect to cPanel](/guides/cpanel/comment-se-connecter).
+
+We recommend taking a full tour of cPanel, exploring the different features to see everything you can do with your hosting.
+
+The cPanel homepage is organized into **several categories** and each category contains a list of tools.
+
+If you have a question about a tool in cPanel, you can [check the tool documentation](/cpanel). Each tool has a page explaining what it does and how to use it.
+
+If needed, you can also check [the o2switch YouTube channel](https://www.youtube.com/@o2switch), which contains a series of videos explaining how to use the tools.
+
+## Putting your website online
+
+The first step is to install your website on your o2switch hosting. There are several possible scenarios:
+  * Your site is currently online with another host, so you need to transfer the site from your hosting to the o2switch hosting
+  * Your site is already built, you have the files on your computer
+  * You don't have a site yet, you want to create a new site directly on your hosting
+
+### Switching hosting providers, transferring your site
+
+If you just **switched hosting providers** to come to o2switch, then you need to **transfer your website to o2switch**.
+
+We recommend consulting [the migration guides](/guides/migrations/) which explain how to do this in detail.
+
+If needed, you can ask for assistance from technical support. Indeed, one of the offered commercial gestures is that we handle the [migration of one website](https://www.o2switch.fr/changer-hebergeur-web/) for each hosting plan ordered.
+
+To take advantage of this, simply contact technical support.
+
+### Putting an existing site online
+
+If you have already created a website and have the files on your computer, you just need to put it online.
+
+The procedure is similar to switching hosting providers but with fewer steps since you already have your site files.
+
+To put your site online on your o2switch hosting, you will need to:
+
+<Badge text="1" /> Upload your website files to your o2switch hosting.
+
+To do this, you will need to:
+- [connect to the technical interface](/guides/cpanel/comment-se-connecter) of your hosting
+- [download and configure a file transfer software](/guides/configuration-logiciel/filezilla)
+
+<Badge text="2" /> Create a database and a MySQL user
+
+For this, you will need to use [the MySQL Databases tool](/cpanel/bases-de-donnees/) of the hosting.
+
+<Badge text="3" /> Export then reimport a copy of the database used by your site.
+
+For this, you will need to [use PhpMyAdmin to make a backup followed by a data import](/cpanel/bases-de-donnees/phpmyadmin).
+
+<Badge text="4" /> Update the configuration file of your website
+
+You can do this with the [File Manager tool](/cpanel/fichiers/gestionnaire-fichiers-web) on your hosting. The tool allows you to edit files on your hosting without needing to do an FTP transfer.
+
+To know what to modify, you can [check the `Updating the site configuration file` section of this migration guide](/guides/migrations/changer-hebergeur#mise-à-jour-du-fichier-de-configuration-du-site).
+
+<Badge text="5" /> Configure the domain name on your hosting.
+
+Adding and configuring a domain name is done with the [Configured Domains tool](/cpanel/domaines/configuration-domaine).
+
+If you purchased the domain name from another registrar, you will need to [point the domain to o2switch by changing the DNS servers](/nom-de-domaine).
+
+### Create a new website
+
+If you have not yet created your website and are looking for solutions to create your site, you can **install a CMS** (pre-built script) [using the Softaculous tool](/cpanel/outils/installateur-softaculous).
+
+<Image
+    src="/img/docs/tools/softaculous.png"
+    title="Softaculous allows installing over 300 scripts"
+    caption="Softaculous allows quickly installing over 300 different scripts"
+    alt="Screenshot of Softaculous"
+/>
+
+Softaculous is a tool that helps **facilitate the installation of pre-built scripts** on your hosting.
+
+The tool offers over 300 scripts and CMS with automatic installation, handling all the technical aspects (file deployment, database creation, etc.).
+
+For example, you can install WordPress in 2-3 clicks and a few seconds with Softaculous. Then you can create your site with WordPress. It is the most widely used CMS in the world for creating websites.
+
+These pre-built scripts meet diverse needs, and you can explore the different categories of Softaculous. On your end, you just need to choose your settings and preferences, such as username and password. Softaculous then installs the script of your choice and you can start using it.
+
+To **create a new website**, we **recommend using WordPress** which is relatively easy to learn. Most importantly, it is the most widely used CMS, which means it is easy to find help or resources for WordPress.
+
+If you need help creating and learning to manage a WordPress site, we recommend:
+  * [The WPMarmite website](https://wpmarmite.com/), a reference site in the field
+  * [The WPChef training](https://wpchef.fr/)
+
+## Email management
+
+You probably need email addresses on your hosting. On your hosting account, you can create as many email addresses as you want; we have no limit on the number or size of email accounts.
+
+### Create email accounts
+
+You can create email accounts with the [Email Accounts tool](/cpanel/emails/adresse-email).
+
+The email account creation form is simple; you need to enter the address to create and the desired password.
+
+There is no limit on the number of email accounts you can create. Regarding email box size, you can choose to apply a quota or leave it unlimited.
+
+### Using email addresses
+
+You can use your email addresses in several different ways.
+
+The simplest is to connect to the **[Webmail](/guides/emails/webmail/) of your hosting**. The webmail address is provided in the `Welcome to o2switch` email. The webmail allows you to view and send emails from your web browser.
+
+The other option is to **configure an email client** or the mail app on your phone. In that case, you can check the page listing [all email client configuration tutorials](/guides/emails/client/). You will find configuration guides for: Android and Apple smartphones, Outlook, Thunderbird, Mail (macOS)

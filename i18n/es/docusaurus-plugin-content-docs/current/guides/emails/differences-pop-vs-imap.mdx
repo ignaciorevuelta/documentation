@@ -1,0 +1,116 @@
+---
+title: Diferencias entre una conexion de correo POP e IMAP
+sidebar_label: POP vs. IMAP
+description: Este tutorial explica las diferencias entre POP e IMAP en la configuracion de un software de correo
+image: /img/docs/guides/emails/pop_imap_explication1.png
+tags:
+  - guides
+  - email
+---
+
+
+# Diferencias entre una conexion de correo POP e IMAP
+
+Este tutorial explica las diferencias entre POP e IMAP, asi como las ventajas/desventajas de estos dos protocolos.
+
+## ¿Para que sirven POP o IMAP?
+
+Los dos protocolos, POP e IMAP, permiten a un cliente de correo *(como Outlook o el cliente en su telefono
+movil)* recuperar los mensajes almacenados en el servidor de correo.
+
+Todos sus correos estan almacenados en su espacio de alojamiento, en forma de archivos de texto en subcarpetas para
+cada una de sus direcciones de correo. POP e IMAP permiten recuperar estos correos para que su cliente de correo
+pueda mostrarlos correctamente.
+
+POP e IMAP fueron inventados para proponer una manera universal de recuperar los mensajes de un servidor de
+correo. Asi, sin importar la tecnologia utilizada en el servidor de correo o en el cliente de correo, si
+ambos implementan IMAP o POP, hablan "el mismo idioma" y se entenderan.
+
+Es por eso que las configuraciones de un cliente de correo en un telefono o un ordenador mediante Outlook son
+identicas: POP e IMAP agregan un nivel de abstraccion, imponen una manera de "comunicarse" para que cada
+dispositivo o tecnologia sigan siendo compatibles.
+
+<Image
+    src="/img/docs/guides/emails/pop_imap_explication1.png"
+    title="Esquema explicativo sobre la utilidad de los protocolos POP e IMAP"
+    caption="Esquema que explica como un cliente de correo recupera sus mensajes con la ayuda del protocolo POP o IMAP"
+    alt="Esquema explicativo sobre la utilidad de los protocolos POP e IMAP"
+/>
+
+## Diferencias entre los dos protocolos
+
+Los dos protocolos permiten recuperar sus mensajes, pero no necesariamente de la misma manera.
+
+Con el protocolo POP, su cliente de correo descargara los mensajes a intervalos regulares *(cada 5
+minutos por ejemplo)* y guardara los mensajes en el dispositivo utilizado *(ordenador o telefono)*. Por defecto, los
+mensajes se descargan, se guardan en el dispositivo utilizado y se eliminan del servidor.
+
+Si varios clientes de correo estan configurados con los parametros por defecto en POP, el primero que se
+conecte recuperara la totalidad de los mensajes y los eliminara del servidor. En consecuencia, cuando el segundo
+cliente de correo *(el de su telefono por ejemplo)* se conecte, no recuperara nada, ya que el servidor
+respondera que no hay mensajes nuevos.
+
+Sin embargo, en la mayoria de los clientes de correo, tiene una opcion "conservar una copia de los mensajes en el
+servidor" que evita este fenomeno.
+
+POP se recomienda entonces si solo utiliza un ordenador para conectarse a su direccion de correo y si
+desea recuperar todos los mensajes en su ordenador.
+
+<Image
+    src="/img/docs/guides/emails/schema_pop.png"
+    title="Esquema explicativo sobre el protocolo de recuperacion de correo POP"
+    caption="Ejemplo con dos dispositivos sincronizados en POP, un dispositivo recupera todos los mensajes y el segundo
+    no recupera mensajes, ya que fueron eliminados del servidor"
+    alt="Esquema explicativo sobre el protocolo de recuperacion de correo POP"
+/>
+
+**Ventajas de POP:**
+  * Conserva una copia en el dispositivo donde esta configurado el cliente de correo
+  * Permite acceder a sus mensajes incluso sin internet *(los mensajes estan almacenados en su
+    maquina)*
+  * Utiliza un poco menos de ancho de banda
+
+**Desventajas de POP:**
+  * Por defecto, no hay copia en el servidor
+  * No permite sincronizar varios dispositivos
+  * No permite sincronizar las carpetas del tipo 'mensajes enviados, spam, borradores'
+  * Debe hacer copias de seguridad de su ordenador o dispositivo, ya que este tiene la totalidad de sus mensajes
+
+A diferencia de POP, IMAP no tiene todas estas desventajas. IMAP no descarga la totalidad de sus mensajes de la misma
+manera que POP, sincroniza los mensajes presentes en el servidor en sus clientes de correo.
+
+Asi, varios dispositivos pueden estar configurados en IMAP, cada dispositivo tendra la misma vision de los mensajes. Un mensaje
+"leido" en un dispositivo aparecera como "leido" en un segundo, ya que cada modificacion se reporta en el servidor de
+correo. A diferencia de POP, IMAP es bidireccional, el servidor envia los mensajes a los clientes de correo y
+el cliente de correo informa al servidor de los mensajes leidos, movidos a carpetas, etc.
+
+<Image
+    src="/img/docs/guides/emails/schema_imap.png"
+    title="Esquema explicativo sobre el protocolo de recuperacion de correo IMAP"
+    caption="Ejemplo de dos clientes de correo configurados en IMAP, los dos muestran lo mismo, ya que estan
+    sincronizados con el servidor de correo"
+    alt="Esquema explicativo sobre el protocolo de recuperacion de correo IMAP"
+/>
+
+**Ventajas de IMAP:**
+  * Permite sincronizar sus mensajes en varios clientes de correo
+  * Permite gestionar las carpetas del tipo "mensajes enviados, borradores, spam"
+
+**Desventajas de IMAP:**
+  * Utiliza un poco mas de ancho de banda (mas intercambios "bidireccionales")
+  * Mensajes almacenados en el servidor de correo (tambien es una ventaja, depende del punto de vista)
+
+## ¿Que protocolo elegir?
+
+IMAP es mas reciente que POP y presenta la enorme ventaja de poder sincronizar varios clientes de correo, lo que
+se vuelve indispensable si tiene un ordenador y un telefono movil por ejemplo. Si no sabe que
+elegir, **prefiera una configuracion IMAP**.
+
+POP es util para necesidades bastante especificas, por ejemplo si desea conservar la totalidad de sus mensajes
+en el cliente de correo. Generalmente es una cuestion de habito *(un ordenador para consultar todos sus
+mensajes)*.
+
+Si toma esta solucion, piense en hacer copias de seguridad regulares del ordenador que contiene todos los
+mensajes, en caso de fallo, perdera la totalidad de sus mensajes, ya que el servidor no tendra copia
+de sus correos *(si ha especificado conservar durante X dias sus mensajes en la configuracion de su cliente de
+correo)*.

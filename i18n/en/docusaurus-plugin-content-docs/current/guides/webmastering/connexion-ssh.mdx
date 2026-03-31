@@ -1,0 +1,242 @@
+---
+title: Connecting via SSH to an o2switch web hosting
+sidebar_label: SSH Connection
+description: This tutorial explains how to whitelist your IP and connect via SSH on an o2switch shared hosting
+toc_min_heading_level: 2
+toc_max_heading_level: 4
+image: /img/docs/guides/webmastering/terminal-web-ssh-o2switch.png
+tags:
+  - guides
+  - ssh
+  - webmastering
+---
+# SSH Access on an o2switch Web Hosting
+
+It is possible to have SSH access and connect via SSH on the [o2switch hosting
+platform](https://www.o2switch.fr/).
+
+Before being able to connect via SSH, you need to add your IP address to the whitelist using the
+[SSH Authorization](/cpanel/outils/exception-parefeu) tool.
+
+Then you can connect via SSH using the same username and password as your cPanel account. Other
+authentication methods, such as SSH key-based authentication, are also available.
+
+## SSH Authorization with a Whitelist
+
+To unlock SSH access, you first need to whitelist your IP address.
+
+You can make this whitelist request from the **[SSH
+Authorization](/cpanel/outils/exception-parefeu)** tool located in cPanel under the tools section.
+
+<Image
+    src="/img/docs/guides/webmastering/o2switch-ssh-liste-blanche-firewall.png"
+    title="Creating a firewall exception for SSH"
+    caption="Adding an IP address to the whitelist to unlock SSH access"
+    alt="Screenshot of whitelisting an IP address in the SSH Authorization tool"
+/>
+
+You can find your IP address on a website like [mon-ip.io](https://mon-ip.io/) or
+[mon-ip.co](https://www.mon-ip.co/) for example.
+
+It is possible to whitelist multiple IP addresses; currently **5 exceptions** per cPanel account are
+allowed.
+
+<Image
+    src="/img/docs/guides/webmastering/o2switch-ssh-whitelist-parefeu.png"
+    title="o2switch SSH authorization tool"
+    caption="Display of addresses already whitelisted in the SSH authorization tool"
+    alt="Screenshot of the SSH Authorization tool on an o2switch web hosting"
+/>
+
+If you do not have a **static IP address**, you can provide us with a `dyndns` address for the
+whitelisting. If you don't have a dyndns address, you can sign up for a free service like
+[noip.com](https://noip.com/).
+
+A service like [noip.com](https://noip.com/) will provide you with a domain (for example: `something.ddns.net`) that has
+the advantage of updating its DNS very quickly when changes occur. This way, we can whitelist this
+domain, and in case of an IP address change, the whitelist update becomes effective within
+a few minutes (3-5 minutes on average).
+
+The advantage of a service like NoIP is that you can configure it directly on your internet router. This way,
+every time your IP address changes, your router will automatically update the dyndns domain. You
+won't need to do anything. You also have the option to update this domain manually (if you're traveling,
+for example) or via software installed on your computer.
+
+## SSH Authentication
+
+There are three methods to authenticate for SSH access to the hosting:
+  * directly from cPanel using the terminal tool
+  * the traditional method, with a username/password. This is the most common.
+  * with an SSH key system
+
+### Web SSH Connection via cPanel
+
+It is possible to have an SSH shell with [the Terminal tool in cPanel](/cpanel/outils-avances/terminal-ssh-web).
+
+The connection is automatic; you just need to be logged into cPanel.
+
+This method can be convenient if you don't have an SSH client and want to connect via SSH to
+your web hosting from a web browser.
+
+<Image
+    src="/img/docs/guides/webmastering/terminal-web-ssh-o2switch.png"
+    title="Terminal tool to access your hosting via SSH with a web browser"
+    caption="The Terminal tool provides access to an SSH shell from a web browser"
+    alt="Screenshot of the Terminal tool that allows SSH access to the hosting without software"
+/>
+
+
+### Password Authentication
+
+For SSH connection, you need to use the **same username and password as cPanel**, on port 22. The
+connection host can be any of the domains you are hosting.
+
+If you get a `timeout` error, it means your IP address is not whitelisted on the server or your
+`dyndns` is not up to date.
+
+If you are on **Linux** or **macOS**, you can connect directly from your computer's terminal;
+here is an example syntax:
+
+```bash title="SSH connection to an o2switch hosting"
+ssh cpanelidentifier@servername.o2switch.net
+```
+
+### SSH Key Authentication
+
+For authentication with an SSH key system, you need to generate a pair of private and public keys.
+
+The private key must be generated on your computer and must remain secret. The public key is also generated on
+your computer, but it needs to be placed on your hosting space.
+
+#### Generating an SSH Key on Linux or macOS
+
+If you are using a Mac or Linux-based operating system, you can generate the keys directly with
+`ssh-keygen` which is (normally) installed by default.
+
+```bash title="Generating an SSH key"
+ssh-keygen -t rsa -b 4096
+```
+
+During key generation, several things are requested:
+  * Key storage path: you can confirm by pressing Enter directly
+  * Passphrase: same thing, confirm by pressing Enter (twice)
+
+Both keys are located in the .ssh directory at the root of your user account (your computer, not your
+hosting!):
+  * `/home/username/.ssh/id_rsa` for the private key
+  * `/home/username/.ssh/id_rsa.pub` for the public key
+
+#### Generating an SSH Key on Windows
+
+For Windows, you need to install additional software: **PuTTYgen**. You can also take the opportunity to install the
+SSH client **PuTTY** as well, if it's not already done.
+
+Both software packages are downloadable from the [official project
+website](https://www.chiark.greenend.org.uk/~sgtatham/putty/download.html).
+
+You can get the `.msi` installer file listed on the page. Make sure to download it from
+the official website, as fraudulent copies exist and contain infections that allow hackers to recover
+keys or login/password credentials!
+
+Next, you need to launch **PuTTYGen** to generate the keys. Make sure to generate SSH-2-RSA keys and click the
+generation button. The software will ask you to move your mouse around randomly to use these random
+movements during key generation.
+
+<Image
+    src="/img/docs/guides/webmastering/o2switch-ssh-cle-puttygen-1.png"
+    title="Generating an SSH key with PuTTYGen"
+    caption="Generating SSH keys with PuTTYGen"
+    alt="Screenshot of the PuTTYGen software for generating an SSH key"
+/>
+
+Once the keys are generated, the software will offer to save them using two options: `save public key`
+and `save private key`.
+Do so while taking care that the private key must remain secret. You can name the
+public key `id_rsa.pub` and the private key `id_rsa`.
+
+#### Installing SSH Keys
+
+Once the keys are generated, they need to be installed. To do this, you need to send the public key `id_rsa.pub` to the
+server in the `.ssh` folder located at the root of your hosting.
+
+To do this, you need to copy/paste the contents of the `id_rsa.pub` file into the following file (create it if it doesn't exist):
+`~/.ssh/authorized_keys` (the .ssh folder being at the root of your hosting).
+
+**Caution**, if you used `PuTTYGen` to generate the keys, you need to copy/paste the contents of the window
+visible in the software into the `~/.ssh/authorized_keys` file. The file generated by the `PuTTYGen` software is in
+a different format for the `id_rsa.pub` file.
+
+<Image
+    src="/img/docs/guides/webmastering/o2switch-ssh-puttygen-cle-prive.png"
+    title="Retrieving the SSH key in PuTTYGen"
+    caption="The private key, in the correct format, to retrieve from PuTTYGen"
+    alt="Screenshot of the PuTTYGen software explaining how to retrieve the SSH key"
+/>
+
+You can use the cPanel [file manager](/cpanel/fichiers/gestionnaire-fichiers-web) to do this,
+or [send the file via FTP](/guides/configuration-logiciel/filezilla), or do it from the
+command line directly (Linux and Mac):
+
+```bash title="Example of sending the key via SSH"
+cat ~/.ssh/id_rsa.pub | ssh cPanelidentifier@mydomain.tld "cat >> ~/.ssh/authorized_keys"
+```
+
+The permissions of the .ssh directory and the files within it are very important. Incorrect permissions in
+this folder will prevent the connection (for security reasons). Here are the correct permissions to verify in case of issues:
+  * `.ssh folder`: chmod 700
+  * `.pub file` (public key): chmod 644
+  * `.key or id_rsa file` (private key, on your computer): chmod 400
+  * `authorized_keys` (on the server): chmod 644
+
+If you are on Mac or Linux, SSH connection should now work automatically, without entering a
+password. The private key is already properly installed in your SSH client.
+
+If you are on Windows, you are likely using PuTTY and you need to install this private key in PuTTY. To do this,
+launch the software and add a new connection by filling in the `Hostname` field and entering a name in the
+`saved sessions` field.
+
+Next, you need to go to the `data` tab to set the `auto-login username` option, which remembers
+the login identifier.
+
+After that, you need to go to the `Auth` tab under the `SSH` category to set the private key in `private key file for
+authentication`. Finally, you need to go back one last time to the `sessions` tab to save everything.
+
+<Image
+    src="/img/docs/guides/webmastering/o2switch-ssh-configuration-putty-2.png"
+    title="Configuring PuTTY for SSH key authentication"
+    caption="The different steps for configuring a private key and automatic authentication in PuTTY"
+    alt="Screenshot of the PuTTY software for configuring SSH key authentication"
+/>
+
+SSH connection is now possible, without a password, via the key system!
+
+## Limitations of SSH Access
+
+SSH access allows you to manage your hosting. Common uses (non-exhaustive) of SSH access on our hosting plans
+include:
+  * using the console to manage files/folders
+  * generating zip and tar.gz archives of certain folders (note that this will use the maximum resources
+    available on your hosting)
+  * database backup with mysqldump
+  * creating bash or other scripts (Python)
+  * using the console of certain frameworks: the Symfony console for example, or Laravel, or other
+    frameworks using similar concepts
+  * using the console on Python frameworks, with virtualenvs (this is possible with the [setup
+python app tool](/cpanel/logiciels/hebergement-python-multi-version) in cPanel). Using `pip` to
+install dependencies/tools is possible
+  * using ruby/Ruby on Rails via a virtual environment created with the [setup ruby
+app](/cpanel/logiciels/hebergement-ruby-multi-version) tool. Installing dependencies with `gem` and `bundler` is possible.
+  * using the console of certain CMS, wp-cli for WordPress, drush for Drupal (+ many other CMS)
+  * using [node and npm](/guides/nodejs/utiliser-binaire-nodejs-npm-yarn) commands. Installing
+dependencies is possible with these tools.
+  * it is possible to work in a virtual Node.js environment created with the [setup nodejs
+app tool](/cpanel/logiciels/hebergement-nodejs-multi-version)
+  * versioning and deployment with `git` as well as CI/CD
+
+What is **not possible** however:
+  * installing new packages on the system, using `yum install` or `apt-get`
+  * launching Docker containers or virtual machines
+  * installing "server" type applications
+  * modifying server settings: firewall, web server configuration
+  * generally, anything that requires administration (root) rights or rights higher than those of a
+    regular user account on Linux

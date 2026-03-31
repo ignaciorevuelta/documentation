@@ -1,0 +1,172 @@
+---
+title: Cambiar el titular de un alojamiento web
+sidebar_label: Ceder un alojamiento
+description: Procedimiento de trade para cambiar el propietario de un servicio de alojamiento en o2switch.
+image: /img/docs/espace-client/trade/o2switch-initier-changement-proprietaire.png
+tags:
+  - área de cliente
+  - trade
+  - titular
+  - propietario
+---
+
+# Transferencia de propiedad de una oferta de alojamiento
+
+En su [área de cliente o2switch](https://clients.o2switch.fr/auth/connexion), es posible realizar una transferencia
+de propiedad de un servicio de alojamiento o de un nombre de dominio. Esta transferencia de propiedad se llama un `trade`.
+
+Un `trade` *(o intercambio)* corresponde a la transferencia administrativa de un servicio de alojamiento o de un nombre de dominio
+de un cliente o2switch A a un cliente o2switch B. Esto permite cambiar el propietario del servicio. En este
+ejemplo, el cliente B se convierte en el nuevo propietario.
+
+Un `trade` es particularmente útil para los webmasters o creadores de sitios. Si el sistema de [contactos
+técnicos](/espace-client/gestion-contact/technique) no ha sido utilizado, un trade permite a un webmaster ceder la
+gestión *(la propiedad)* de un servicio que gestiona a su cliente final, para que se convierta en el nuevo
+propietario.
+
+## ¿Cómo cambiar el propietario de un alojamiento?
+
+
+El trade de un servicio de alojamiento de un cliente A a un cliente B puede hacerse gratuitamente desde el área de
+cliente.
+
+La condición para que un trade de alojamiento sea posible es que debe tratarse de un alojamiento sin dominio asociado.
+
+:::info[Trade de un alojamiento con un dominio incluido]
+La [transferencia de propiedad para los nombres de dominio](/espace-client/trade/ceder-nom-de-domaine) es un procedimiento
+diferente, ya que implica un cambio de los datos del propietario en el registrador también.
+
+Si desea transferir un alojamiento asociado con un nombre de dominio gratuito, debe:
+- Desasociar el dominio del alojamiento desde su área de cliente
+- Hacer un trade para el servicio de alojamiento
+- Hacer otro trade para el nombre de dominio desasociado
+- En la nueva cuenta de cliente, será posible reasociar dominio y alojamiento para continuar beneficiándose del
+dominio gratuito
+:::
+
+Para realizar un trade de alojamiento, aquí está el resumen de las etapas necesarias:
+1. El propietario de la cuenta de alojamiento recupera el `ID` del servicio que desea ceder y lo comunica a la
+  persona que va a recuperar la cuenta
+2. El futuro propietario de la cuenta de alojamiento inicia la solicitud de trade desde su área de cliente, introduciendo
+  el `ID` del servicio a recuperar
+3. El propietario actual debe validar este trade desde su área de cliente o desde el enlace de validación rápida que
+  ha recibido por correo electrónico
+
+### ¿Cómo recuperar el ID del servicio?
+
+El `ID` del servicio es una referencia única que está asociada a un servicio o2switch y que permite identificarlo
+claramente.
+
+Este `ID` de servicio es necesario para hacer un trade y esto también puede ser necesario con el sistema de
+[contactos técnicos](/espace-client/gestion-contact/technique).
+
+Este `ID` se puede encontrar en el área de cliente del propietario del servicio, en la parte `Gestionar mis servicios`
+y luego `Servicios activos`, y haciendo clic en `Detalles` del servicio en cuestión.
+
+
+<Image
+    src="/img/docs/espace-client/trade/detail-prestation.png"
+    title="Cómo acceder a los detalles de un servicio o2switch"
+    caption="Procedimiento para acceder a los detalles de un servicio o2switch"
+    alt="Captura de pantalla del área de cliente o2switch explicando cómo acceder a los detalles de un servicio"
+/>
+
+El ID del servicio se encontrará en la pestaña `Contacto` de la página de detalles.
+
+<Image
+    src="/img/docs/espace-client/trade/id-prestation-o2switch.png"
+    title="Cómo recuperar el ID de servicio o2switch"
+    caption="Recuperación del ID de servicio"
+    alt="Captura de pantalla del área de cliente o2switch explicando cómo recuperar el ID de servicio"
+/>
+
+Este ID de servicio debe comunicarse a la persona que va a retomar la gestión de la cuenta. El ID es necesario
+para lanzar el procedimiento de trade.
+
+### ¿Cómo iniciar el cambio de propietario?
+
+Ahora, en el área de cliente de la persona que desea recuperar la gestión del alojamiento, debe ir
+a la página que permite iniciar una solicitud de trade.
+
+Esta página se encuentra en el área de cliente, en la parte `Gestionar mis servicios` y luego en la pestaña `Trade`.
+
+En el formulario para lanzar el trade, debe introducir el ID de servicio y luego marcar la casilla indicando que su
+nombre/apellidos/identificador será enviado por correo electrónico para iniciar la solicitud.
+
+<Image
+    src="/img/docs/espace-client/trade/o2switch-initier-changement-proprietaire.png"
+    title="Cómo iniciar el cambio de propietario de una oferta o2switch"
+    caption="Cómo iniciar la solicitud de cambio de propietario, o trade, en el área de cliente o2switch"
+    alt="Captura de pantalla del área de cliente o2switch mostrando cómo iniciar un cambio de propietario"
+/>
+
+Ahora, el propietario actual del servicio debe validar el trade desde su área de cliente o a través del correo electrónico
+que ha recibido.
+
+Si todo va bien, llegará a una página que le indica que el trade ha sido iniciado correctamente.
+
+:::danger[En caso de error]
+Si tiene un error, puede venir de varias cosas:
+  * Está intentando lanzar un trade de un servicio de alojamiento que contiene un nombre de dominio gratuito incluido. El
+    dominio debe ser desasociado del alojamiento ya que un dominio se transfiere de manera diferente.
+  * El ID que introduce es inválido, o está truncado
+  * El servicio que busca transferir no está activo o está expirado desde demasiado tiempo (ya no existe)
+  * Ya hay una solicitud de trade en curso sobre el servicio en cuestión
+:::
+
+<Image
+    src="/img/docs/espace-client/trade/o2switch-trade-initie.png"
+    title="La solicitud de trade ha sido iniciada"
+    caption="La solicitud de cambio de propietario para el servicio de alojamiento ha sido iniciada"
+    alt="Captura de pantalla de la solicitud de cambio de propietario iniciada"
+/>
+
+### ¿Cómo aceptar el cambio de propietario?
+
+En el área de cliente del propietario actual del servicio, debe validar la solicitud de trade que se ha enviado.
+
+Para ello, debe ir a `Gestionar mis servicios` y luego `Trade` y luego hacer clic en el enlace `consultar la lista de
+trades` presente en el texto de introducción de la herramienta trade.
+
+<Image
+    src="/img/docs/espace-client/trade/validation-trade-o2switch.png"
+    title="Enlace para acceder a las validaciones de trades"
+    caption="¿Cómo validar una solicitud de trade recibida?"
+    alt="Captura de pantalla que muestra cómo acceder a la página de validación de trades"
+/>
+
+Se mostrará una página con la lista de solicitudes de trades recibidas *(las solicitudes para ceder la propiedad de un servicio
+en gestión)* y enviadas *(para solicitar ser el nuevo propietario)*.
+
+En esta página, en la parte `Solicitudes de trade recibidas`, debe hacer clic en `Aceptar o rechazar el trade`.
+
+<Image
+    src="/img/docs/espace-client/trade/validation-demande-trade-o2switch.png"
+    title="Lista de procedimientos de trades en curso"
+    caption="Lista de procedimientos de trades pendientes o por validar"
+    alt="Captura de pantalla del área de cliente o2switch que muestra la lista de procedimientos de trade"
+/>
+
+En la página que se muestra, hay un resumen de las acciones que se van a realizar, tómese el tiempo de
+leer todo bien y confirmar que todo es correcto.
+
+A continuación, basta con validar con el formulario.
+
+
+
+<Image
+    src="/img/docs/espace-client/trade/accepter-changement-proprietaire-o2switch.png"
+    title="Aceptar o rechazar una solicitud de trade"
+    caption="Cómo aceptar o rechazar una solicitud de cambio de propietario en o2switch"
+    alt="Captura de pantalla del formulario para aceptar o rechazar un trade o2switch"
+/>
+
+A partir de ahora, este servicio de alojamiento desaparecerá de la ficha de cliente del antiguo propietario y aparecerá en
+el área de cliente del nuevo propietario.
+
+:::warning[Esto no cambia nada técnicamente, incluyendo la contraseña del alojamiento]
+Técnicamente esto no cambia nada en el alojamiento, incluyendo las contraseñas de acceso para cPanel.
+
+Se recomienda cambiar todas las contraseñas después de haber realizado esta operación de transferencia de propiedad,
+para que el antiguo propietario ya no tenga acceso.
+:::

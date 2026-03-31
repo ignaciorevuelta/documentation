@@ -1,0 +1,117 @@
+---
+title: ¿Como configurar el software Webacappella?
+sidebar_label: Webacappella
+description: Este tutorial explica como configurar el software de creacion de sitios web Webacappella en un alojamiento web o2switch
+image: /img/docs/guides/configuration-logiciel/webacappella-configuracion-o2switch-2bis.png
+tags:
+  - guides
+  - ftp
+---
+
+# Configuracion del software de creacion de sitios Webacappella
+
+[Webacappella](https://www.webacappella.com/fr/download.html) es un editor de sitios web que permite crear
+sitios de manera muy sencilla y visual que no requiere conocimientos en programacion web. Se trata
+de un software de tipo **WYSIWYG**, *What You See Is What You Get (Lo que ves es lo que obtienes)*.
+
+El software existe en version gratuita y en version de pago y es totalmente compatible con las
+[ofertas de alojamiento compartido o2switch](https://www.o2switch.fr/hebergement-illimite/)
+
+Sin embargo, el software requiere algunas configuraciones detalladas en esta documentacion.
+
+## Configurar Webacappella
+
+En primer lugar, encuentre el correo `Bienvenue chez o2switch`. Este correo contiene una seccion `Acceso FTP` que
+proporciona toda la configuracion.
+
+<Image
+    src="/img/docs/guides/configuration-logiciel/mail-bienvenue-o2switch.png"
+    title="El correo Bienvenue chez O2switch proporciona la configuracion FTP"
+    caption="El correo Bienvenue chez o2switch contiene una seccion FTP con todos los elementos de configuracion"
+    alt="Captura de pantalla del correo Bienvenue chez o2switch"
+/>
+
+Luego, abra su software asi como su proyecto web y haga clic en la seccion `Avanzado`
+<Badge type="danger" text="1"/> en la parte superior derecha de la pantalla para acceder a los parametros de publicacion de sitios.
+Luego haga clic en `Abrir los ajustes` <Badge type="danger" text="2"/>.
+
+<Image
+    src="/img/docs/guides/configuration-logiciel/webacappella-configuracion-o2switch-1.png"
+    title="Apertura de los ajustes de Webacappella"
+    caption="Apertura de los parametros de publicacion de Webacappella"
+    alt="Captura de pantalla del software Webacappella al abrir los parametros de publicacion"
+/>
+
+Se abre una pantalla que muestra la pestana `Publicar en internet`. En esta pantalla de configuracion, es necesario
+configurar los parametros FTP de su alojamiento o2switch. Estos parametros se proporcionan en el correo `Bienvenue chez
+o2switch` que se envia tras la contratacion de un alojamiento.
+
+En la pantalla de configuracion FTP de Webacappella, debe rellenar:
+
+<Badge type="danger" text="1"/> `Direccion de su sitio web` : Corresponde al nombre de dominio que debio
+solicitar como oferta con su alojamiento.
+
+O bien a un nombre de dominio que haya comprado adicionalmente y configurado en su alojamiento con la herramienta
+[Dominios Configurados](/cpanel/domaines/configuration-domaine).
+
+Le recomendamos poner la direccion con `https` delante. Para no tener errores relacionados con el
+certificado SSL, primero debe generar un certificado SSL Let's Encrypt con [la herramienta Let's
+Encrypt](/cpanel/securite/lets-encrypt-ssl-gratuit) del alojamiento. Esto es lo que permite obtener el `HTTPS` en un
+navegador web sin errores de seguridad.
+
+<Badge type="danger" text="2" /> `Subcarpeta de su direccion de Internet` : En la gran mayoria de los casos, querra
+dejar esta casilla vacia.
+
+A rellenar unicamente si desea publicar su sitio en una subcarpeta. Esto significa tener una direccion de
+sitio web de la siguiente forma: `misitio.es/subcarpeta/`.
+
+<Badge type="danger" text="3"/> `Tipo de publicacion` : Elija `Sincronizacion FTP / SFTP`
+
+<Badge type="danger" text="4"/> `Parametros FTP` : Elija una publicacion `FTP`.
+
+El `SFTP` tambien es posible pero mas complicado de configurar ya que requiere el [desbloqueo de su acceso
+SSH](/guides/webmastering/connexion-ssh) y una [puesta en lista blanca](/cpanel/outils/exception-parefeu) de su
+direccion IP.
+
+<Badge type="danger" text="5"/> `Servidor FTP` : Debe retomar lo indicado en el correo `Bienvenue chez
+o2switch`, corresponde a la parte `Host de conexion` en el correo.
+
+Siempre tiene la forma `algo.o2switch.net`.
+
+Puede dejar el puerto FTP en `21` y el modo `pasivo`.
+
+<Badge type="danger" text="6"/> `Identificador` : Corresponde a su identificador de alojamiento, es el mismo identificador
+que para cPanel. Tambien se comunica en el correo `Bienvenue chez o2switch`.
+
+<Badge type="danger" text="7"/> `Contrasena` : La contrasena de su alojamiento.
+
+<Badge type="danger" text="8"/> `Carpeta FTP remota` : En la mayoria de los casos, sera la carpeta `/public_html/`.
+Cuando contrata un alojamiento con 1 nombre de dominio, este nombre de dominio esta preconfigurado para estar asociado con
+`public_html`.
+
+Si tiene varios sitios web en su alojamiento, entonces cambia. En ese caso, debe mirar en
+la herramienta [Dominios Configurados](/cpanel/domaines/configuration-domaine) con que carpeta de su alojamiento esta asociado
+un nombre de dominio. En la herramienta [Dominios Configurados](/cpanel/domaines/configuration-domaine), esto es visible en el
+cuadro resumen en la columna `Raiz del documento`.
+
+<Image
+    src="/img/docs/guides/configuration-logiciel/racine-du-document-1.png"
+    title="Encontrar la carpeta vinculada a un nombre de dominio configurado"
+    caption="Como encontrar con que carpeta de su alojamiento esta vinculado un nombre de dominio"
+    alt="Captura de pantalla de la herramienta Dominios Configurados que muestra como encontrar la carpeta vinculada a un dominio"
+/>
+
+<Badge type="danger" text="9" /> `Optimizaciones` puede ajustar el envio simultaneo a 5 conexiones para enviar
+mas rapidamente su sitio web a su alojamiento.
+
+<Badge type="danger" text="10" /> Finalmente solo queda validar haciendo clic en `Ok`.
+
+<Image
+    src="/img/docs/guides/configuration-logiciel/webacappella-configuracion-o2switch-2bis.png"
+    title="Configuracion del software Webacappella"
+    caption="Configuracion de los ajustes de publicacion de Webacappella"
+    alt="Captura de pantalla de la ventana de configuracion de Webacappella"
+/>
+
+La configuracion ha terminado, puede hacer clic en el boton `Publicar` en Webacappella para poner en linea su
+sitio web.

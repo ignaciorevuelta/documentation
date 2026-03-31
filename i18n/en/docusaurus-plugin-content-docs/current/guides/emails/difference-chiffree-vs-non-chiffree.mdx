@@ -1,0 +1,85 @@
+---
+title: Différences entre une connection SSL/TLS et non SSL/TLS
+sidebar_label: Chiffrée vs. non chiffrée
+description: Ce tutorial explique les différences entre une encrypted connection SSL/tls et non chiffrée dans le cas d'une configuration email
+image: /img/docs/guides/emails/email_non_ssl.png
+tags:
+  - guides
+  - email
+---
+
+# Différences entre une encrypted connection et non chiffrée
+
+Lorsque vous configurez un email client, sur [votre hosting sécurisé](https://www.o2switch.fr/nos-servers/)
+vous avez le choix entre une secure connection (chiffrée) et non sécurisée. 
+
+Généralement, c'est une option disponible sous forme d'une case à cocher dans votre email client (connection
+chiffrée ou activée "TLS/SSL").
+
+Les deux configurations fonctionnent avec nos offres d'hosting, mais quelle est la différence entre une connection
+chiffrée et non chiffrée ? Qu'est ce que cela implique ? 
+
+## Connection non chiffrée
+
+Lorsque vous utilisez une connection non chiffrée (sans TLS/SSL donc), votre email client se connecte au server
+distant avec les informations suivantes :
+  * Port IMAP : 143
+  * Port POP : 110
+  * Port SMTP : 25 (ou 26 si vous avez un firewall)
+  * Connection non chiffrée
+
+Une connection non chiffrée, ne veut pas dire que vous ne devez pas vous authentifier (avec un login/password). Cela
+signifie que les informations transitent en clair entre votre ordinateur et le server de messagerie. 
+
+Lorsque les informations transitent en clair, elles sont potentiellement interceptable par un individu malveillant qui
+possède le matériel et les connaissances nécessaires. 
+
+<Image
+    src="/img/docs/guides/emails/email_non_ssl.png"
+    title="Schéma d'explication d'une connection email non chiffrée"
+    caption="Avec une connection non chiffrée, un pirate peu potentiellement intercepter et le le trafic email"
+    alt="Schéma d'explication d'une connection email non chiffrée"
+/>
+
+## Connection chiffrée
+
+Lorsque vous utilisez une encrypted connection (SSL/TLS), votre email client se connecte au server distant avec
+les informations suivantes :
+  * Port IMAP : 993
+  * Port POP : 995
+  * Port SMTP : 465
+  * Connection chiffrée
+
+La connection entre votre ordinateur et le server distant est chiffrée, ce qui signifie que si une personne arrive à
+intercepter les données, elles seront illisibles, car elles nécessitent une sorte de "password" connu de votre
+ordinateur et du server pour être lues. 
+
+Cela n'empêche pas une personne d'intercepter les données, mais empêche celle-ci de pouvoir les lire et voir le contenu
+de vos messages par exemple.
+
+<Image
+    src="/img/docs/guides/emails/email_ssl.png"
+    title="Schéma d'explication d'une connection email chiffrée SSL/TLS"
+    caption="Avec une encrypted connection, le trafic intercepté n'est pas lisible"
+    alt="Schéma d'explication d'une connection email chiffrée SSL/TLS"
+/>
+
+## Que choisir ?
+
+Dans la mesure du possible, you need to toujours **privilégier une encrypted connection** et d'autant plus si vous travaillez
+souvent sur du Wifi ou si vous vous déplacez souvent.
+
+### Adresse de connection pour une encrypted connection
+
+La difficulté lors de la configuration de votre email client avec les settings pour une encrypted connection est
+que you can avoir une erreur du type "**certificat SSL invalide**". 
+
+Pour éviter d'avoir ce message d'erreur, you need to renseigner l'adresse **de base** du server sur lequel vous êtes
+hosted. Cette adresse est trouvable dans votre client area dans le détails de votre prestation d'hosting, ou dans
+l'email `Bienvenue chez o2switch`. L'adresse est de la forme `qqch.o2switch.net`.
+
+You need to préciser cette adresse `nomServer.o2switch.net`, car tous les servers possèdent un certificat SSL valide. Ce
+certificat est installé sur l'adresse en "o2switch.net".
+
+Si vous voulez utiliser votre propre domain name, cela est possible, mais you need to préalablement générer et install
+un [certificat SSL gratuit Let's Encrypt](/cpanel/securite/lets-encrypt-ssl-gratuit).

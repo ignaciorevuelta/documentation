@@ -1,0 +1,349 @@
+---
+title: ¿Cómo alojar y desplegar una aplicación Symfony en o2switch?
+sidebar_label: Aplicación Symfony
+description: Este tutorial explica cómo alojar una aplicación Symfony en un alojamiento web o2switch
+image: /img/docs/guides/php/TODO
+tags:
+  - guides
+  - php
+  - symfony
+---
+# Alojamiento de una aplicación Symfony en o2switch
+
+En esta página vamos a ver **cómo alojar una aplicación Symfony** en un **[alojamiento
+web](https://www.o2switch.fr/hebergement-illimite/)** o2switch y responder a las preguntas frecuentes.
+
+Por supuesto es posible desplegar una aplicación desarrollada con el Framework Symfony en la oferta única o2switch.
+El alojamiento es plenamente **compatible con Symfony**.
+
+Esta guía se complementa con las [recomendaciones de despliegue de
+Symfony](https://symfony.com/doc/current/deployment.html).
+
+## Configuración del nombre de dominio
+
+Una de las primeras cosas a configurar cuando despliega una aplicación Symfony es el nombre de dominio. Un error
+frecuente consiste en configurar el nombre de dominio en el **lugar equivocado**, en la carpeta incorrecta de su alojamiento.
+
+En efecto, si se sigue la estructura recomendada de una aplicación Symfony, el punto de entrada de la aplicación se sitúa
+generalmente en la carpeta `/public` de su aplicación. El dominio debe por lo tanto **apuntar a esta carpeta `/public`**
+y no a la raíz de su proyecto.
+
+Esta configuración se hace con la [herramienta dominios configurados](/cpanel/domaines/configuration-domaine) en cPanel, hay
+que prestar atención a modificar la `raíz del documento`, lo que estará pre-rellenado por defecto será incorrecto.
+
+<Image
+    src="/img/docs/guides/php/symfony-racine-domaine.png"
+    title="El dominio debe estar asociado al directorio public de la aplicación symfony"
+    caption="El dominio debe estar vinculado con la carpeta public de la aplicación symfony"
+    alt="Captura de pantalla de la configuración recomendada con la herramienta Dominios Configurados"
+/>
+
+## PHP, versión y configuración
+
+En la mayoría de los casos, la versión y la configuración por defecto del alojamiento deberían ser suficientes para el alojamiento
+de una aplicación Symfony reciente.
+
+Sin embargo, puede utilizar la [herramienta seleccionar una versión de
+PHP](/cpanel/logiciels/hebergement-php-multi-version) para:
+  * **elegir la versión de PHP** que desea utilizar,
+  * **elegir los módulos PHP** que se cargan,
+  * **modificar el php.ini**
+
+Si necesita una configuración específica, a medida, es posible hacerlo con la herramienta de
+selección de versión de PHP del alojamiento.
+
+En la primera pestaña de la herramienta de selección de PHP, es posible elegir la versión de PHP que desea
+utilizar y marcar los módulos que deben cargarse en PHP.
+
+<Image
+    src="/img/docs/guides/php/symfony-version-php.png"
+    title="Selección de la versión de PHP y de los módulos PHP cargados"
+    caption="Es posible elegir la versión de PHP utilizada y los módulos PHP cargados"
+    alt="Captura de pantalla de la herramienta de selección de versión de PHP"
+/>
+
+En la segunda pestaña del selector de versión de PHP, puede modificar la configuración PHP. La mayoría de
+los ajustes son modificables, si algo no está presente, puede pedir al soporte que lo añada
+(dentro de lo posible).
+
+<Image
+    src="/img/docs/guides/php/symfony-configuration-php.png"
+    title="Modificación de la configuración PHP del alojamiento"
+    caption="También es posible modificar la configuración del php.ini del alojamiento"
+    alt="Captura de pantalla de la herramienta de selección de versión de PHP"
+/>
+
+## Bases de datos
+
+En su espacio de alojamiento, es posible crear **bases de datos MySQL** y **bases de datos
+PostgreSQL**.
+
+En la medida de lo posible, recomendamos el uso de bases de datos MySQL que está mejor soportado
+por cPanel. La versión de PostgreSQL ofrecida es desafortunadamente bastante antigua y quizás sea eliminada en el
+futuro.
+
+En ambos casos, hay que:
+
+  * Crear una nueva base de datos, con las herramientas [bases de datos MySQL](/cpanel/bases-de-donnees/mysql) del
+    alojamiento
+  * Crear un usuario para la base de datos, siempre con las mismas herramientas
+  * Dar los permisos al usuario sobre la base de datos
+
+Este proceso se explica en detalle en [esta guía](/cpanel/bases-de-donnees/mysql).
+
+Luego hay que actualizar el archivo de configuración de su aplicación, generalmente el `.env` en la raíz de
+su proyecto:
+
+  * El nombre de la base de datos será lo que eligió previamente
+  * Lo mismo para el identificador/contraseña
+  * Para la dirección de la base de datos, es `localhost` para MySQL y `127.0.0.1` para PostgreSQL (y no localhost porque podría resolver en ipv6 y causar problemas de permisos)
+
+En cuanto a la versión de la base de datos, para MySQL utilizamos actualmente **MariaDB 10.6** y para PostgreSQL
+la **versión 9.2**. *(Puede variar ligeramente de un servidor a otro)*
+
+```yaml
+# Ejemplo de configuración para MySQL
+DATABASE_URL="mysql://NOMBRE_USUARIO:CONTRASEÑA@127.0.0.1:3306/db_name?serverVersion=mariadb-10.3.28"
+
+# Ejemplo para Postgresql. Atención a usar bien 127.0.0.1 y no localhost
+DATABASE_URL="postgresql://NOMBRE_USUARIO:CONTRASEÑA@127.0.0.1:5432/db_name?serverVersion=9&charset=utf8"
+```
+
+Atención con los caracteres especiales en las contraseñas que pueda definir en sus archivos de configuración.
+Para evitar errores que consumen mucho tiempo, genere contraseñas alfanuméricas para sus usuarios de bases de
+datos, aunque sean un poco más largas.
+
+## CLI, SSH y Terminal
+
+Es posible acceder en SSH a un alojamiento web o2switch. Incluso es posible de varias maneras diferentes:
+
+  * Con un cliente SSH como Putty o el cliente SSH nativo en Linux
+  * O desde la herramienta Terminal en cPanel, que es un cliente SSH que se utiliza en el navegador web
+
+### Mediante un cliente SSH
+
+Si desea conectarse en SSH desde un cliente SSH como Putty, el primer paso es autorizar la conexión
+SSH desde su dirección IP.
+
+Esta autorización puede hacerse directamente desde cPanel y la [herramienta Whitelist
+SSH](/cpanel/outils/exception-parefeu)
+
+<Image
+    src="/img/docs/guides/php/o2switch-ssh-liste-blanche-firewall.png"
+    title="Añadir una dirección IP en lista blanca"
+    caption="La herramienta de autorización SSH permite añadir una dirección IP en lista blanca"
+    alt="Captura de pantalla de la herramienta de autorización SSH de o2switch"
+/>
+
+Una vez realizada la solicitud de paso a lista blanca, puede conectarse en SSH utilizando el
+**mismo identificador/contraseña que cPanel**.
+
+Hay que usar el puerto por defecto (22) y utilizar el nombre del servidor en el que se encuentra su cuenta (comunicado
+en el correo `bienvenue chez o2switch`). También puede usar uno de sus nombres de dominio a condición de que apunte
+directamente al alojamiento.
+
+```bash
+ssh identificador-cPanel@nombre-servidor.o2switch.net
+```
+
+En un segundo momento, también es posible configurar una [autenticación SSH por
+claves](/guides/webmastering/connexion-ssh), como se explica en [esta guía](/guides/webmastering/connexion-ssh).
+
+### Mediante la herramienta Terminal
+
+Puede conectarse en SSH directamente desde la [herramienta Terminal](/cpanel/outils-avances/terminal-ssh-web) de cPanel. Esto
+puede ser útil, especialmente si no tiene un cliente SSH como Putty instalado, todo se hace desde un navegador
+web.
+
+<Image
+    src="/img/docs/guides/php/terminal.png"
+    title="Herramienta terminal para acceder en SSH al alojamiento desde el navegador web"
+    caption="Un acceso shell sin cliente SSH desde cPanel"
+    alt="Captura de pantalla de la herramienta Terminal para acceder en SSH desde el navegador web"
+/>
+
+### Software instalado
+
+La mayoría del software que puede utilizarse en el ecosistema Symfony está instalado de forma nativa. Algunos están
+directamente incluidos en el `PATH`, para otros a veces es necesario hacer [algunas
+modificaciones](/guides/nodejs/utiliser-binaire-nodejs-npm-yarn) (es el caso de npm, node, yarn).
+
+  * `composer` está instalado de forma nativa, en versión 2. Si necesita una versión diferente, es posible
+    [instalarlo localmente en su cuenta](/guides/php/installer-composer).
+  * `php` usado directamente sin la ruta completa utilizará la versión de PHP seleccionada mediante el [selector de
+    versión](/cpanel/logiciels/hebergement-php-multi-version)
+  * `npm` y `node` están instalados pero necesitan [una manipulación
+    adicional](/guides/nodejs/utiliser-binaire-nodejs-npm-yarn) para ser utilizados (sin tener que escribir la ruta
+    completa hacia el ejecutable)
+  * `yarn` no está instalado de forma nativa pero puede [hacerse muy rápidamente siguiendo este
+    procedimiento](/guides/nodejs/utiliser-binaire-nodejs-npm-yarn)
+  * `git` está instalado de forma nativa. Si pasa por SSH, recuerde autorizar el acceso mediante la [herramienta de lista
+    blanca](/cpanel/outils/exception-parefeu) (conexión entrante y saliente).
+
+Hay algunos casos particulares:
+
+  * `symfony` (cli) el comando Symfony no está instalado por defecto. Se puede instalar pero generalmente está
+    más orientado al desarrollo y/o al uso de Symfony Cloud por lo que no se recomienda necesariamente
+    instalar esto en producción.
+
+Hay algunas excepciones de software que no están instalados ni son instalables:
+
+  * `supervisord` no está instalado/instalable en este momento. Sin embargo, generalmente es posible [reemplazarlo
+    con un sistema basado en tareas cron](/cpanel/outils-avances/tache-planifiee-cron#éviter-quune-commande-se-lance-plusieurs-fois).
+
+## Despliegue con GIT y configuración
+
+El método de despliegue recomendado por Symfony es el método de despliegue por Git. Existen varias maneras de
+desplegar una aplicación
+
+  * manualmente, lanzando los comandos en SSH, clonando los datos de un repositorio GIT externo
+  * o de manera automatizada, en un proceso de CI/CD (fuera del alcance de este artículo)
+
+En un primer momento, vamos a ver cómo desplegar esto manualmente. El tema del CI/CD será abordado más tarde o
+en otro artículo, la documentación será actualizada en ese momento.
+
+Esta parte puede complementarse con las [recomendaciones de Symfony](https://symfony.com/doc/current/deployment.html).
+
+En resumen, para desplegar una aplicación Symfony hay que:
+
+  * Conectarse en SSH al alojamiento con uno de los métodos explicados previamente
+  * Situarse en la carpeta que va a contener la aplicación (o directamente crear la carpeta con `git clone`)
+  * Recuperar los archivos de nuestro proyecto con un `git clone`
+  * Instalar las dependencias del proyecto con Composer. Si tiene errores, entonces intente configurando primero
+    la aplicación y luego instalando las dependencias.
+  * Configurar la aplicación creando/modificando el archivo `.env` y eventualmente los archivos de la carpeta `config`.
+    Asegurarse bien de no dejar la aplicación en modo desarrollo.
+  * Si la aplicación tiene una base de datos, puede ser necesario crear las tablas de la base y cargar
+    datos
+
+### Recuperación de los datos
+
+En este primer paso, vamos a **recuperar los datos** con `git clone`. Se puede usar el protocolo HTTP o
+SSH. El protocolo HTTP es recomendado en este caso preciso ya que es menos restrictivo (no necesita lista blanca).
+
+```bash title="Recuperación de los datos con GIT"
+# En mi ejemplo, la aplicación se encuentra en /home/o2demo/mon-application
+cd /home/o2demo/mon-application
+git clone https://github.com/symfony/demo.git .
+
+# También se puede directamente crear la carpeta durante el git clone
+cd /home/o2demo/
+git clone https://github.com/symfony/demo.git mon-application
+
+# Nada impide usar el protocolo SSH de Git en lugar de HTTP
+# En este caso, recuerde las listas blancas SSH para el alojamiento
+cd /home/o2demo/
+git clone utilisateur@serveur-distant.fr:xxxxxxx/yyyyyyyyy.git
+```
+
+### Instalación de las dependencias PHP
+
+El siguiente paso consiste en instalar las **dependencias PHP** del proyecto, con la ayuda de `composer`.
+
+```bash title="Instalación de las dependencias"
+cd /home/o2demo/mon-application
+composer install
+```
+
+### Configuración de la aplicación
+
+Luego es necesario configurar la aplicación, actualizando el archivo `.env` que se sitúa en la raíz del
+proyecto.
+
+Normalmente este archivo debería ser el único a modificar, sin embargo si no se han respetado todas las buenas prácticas,
+puede ser necesario modificar archivos de configuración que se encuentran en la carpeta `config` de
+la aplicación.
+
+```bash title="Configuración de la aplicación"
+cd /home/o2demo/mon-application
+# Se puede modificar directamente esto en línea de comandos con VI
+vi .env
+```
+
+Si no se siente cómodo con `vi`, también puede usar el [gestor de
+archivos](/cpanel/fichiers/gestionnaire-fichiers-web) de cPanel.
+
+Atención con los caracteres especiales en el archivo `.env`, especialmente en las contraseñas que puedan estar definidas.
+
+Para los archivos del directorio `config`, si se trata de archivos `.yaml`, tenga cuidado con los espacios. El número de espacios
+/ indentación es importante.
+
+Algunos ejemplos de cosas a cambiar en este archivo `.env` (esto depende obviamente de su aplicación):
+
+```bash title="Ejemplo de configuración"
+# Recuerde pasar a prod, en modo dev pueden mostrarse informaciones confidenciales
+APP_ENV=prod
+
+# Si utiliza una base de datos, hay que configurarla. En el caso de MySQL y PostgreSQL, debió crearlas previamente
+
+# Ejemplo con sqlite
+DATABASE_URL=sqlite:///%kernel.project_dir%/data/database.sqlite
+# Ejemplo de configuración para MySQL
+DATABASE_URL="mysql://NOMBRE_USUARIO:CONTRASEÑA@127.0.0.1:3306/db_name?serverVersion=mariadb-10.3.28"
+# Ejemplo para Postgresql. Atención a usar bien 127.0.0.1 y no localhost
+DATABASE_URL="postgresql://NOMBRE_USUARIO:CONTRASEÑA@127.0.0.1:5432/db_name?serverVersion=9&charset=utf8"
+
+# Si utiliza emails, hay que configurar la conexión SMTP
+# Atención, caracteres especiales como el "@" o el "+" deben ser codificados
+
+# Por ejemplo con https://www.urlencoder.org/ o https://www.php.net/manual/en/function.urlencode.php
+MAILER_DSN=smtp://user:pass@smtp.example.com:port
+
+# Ejemplo concreto
+MAILER_DSN=smtp://noreply%40domain.com:mot%20de%20passe@xxxxxxxx.o2switch.net:465?verify_peer=0
+```
+
+### Bases de datos, schemas, migración
+
+Si utiliza una base de datos, seguramente necesitará crear las tablas (schema) y quizás
+necesite cargar datos.
+
+```bash title="Gestión de la base de datos y de los schemas"
+cd /home/o2tuto/mon-application
+
+# No es necesario crear la base de datos ya que se hizo en los pasos anteriores. Excepto en el caso de sqlite
+php bin/console doctrine:database:create
+
+# Creación de las tablas
+php bin/console doctrine:schema:create
+
+# Si utiliza el sistema de migración
+php bin/console doctrine:migrations:migrate
+```
+
+### Vaciar y precargar la caché
+
+Finalmente, hay que vaciar y eventualmente precargar la caché.
+
+```bash title="Vaciar la caché"
+cd /home/o2tuto/mon-application
+
+php bin/console cache:clear
+
+php bin/console cache:warmup
+```
+
+## Componentes específicos
+
+### Messenger Component
+
+El componente [Messenger](https://symfony.com/doc/current/messenger.html) puede implementarse con la ayuda de una [tarea
+cron](/cpanel/outils-avances/tache-planifiee-cron#éviter-quune-commande-se-lance-plusieurs-fois) en el alojamiento. La
+tarea cron reemplazará fácilmente a Supervisor en este caso de uso.
+
+La idea es colocar el comando `php bin/console messenger:consume` en tarea planificada en cPanel, por ejemplo cada
+5 minutos, combinado con la opción `time-limit` de messenger para evitar que el comando se lance varias veces al
+mismo tiempo. Si el comando se lanza cada 5 minutos (300 segundos), la opción `time-limit` puede establecerse en 295
+segundos por ejemplo.
+
+Así, siempre hay un proceso messenger que se ocupa de los tratamientos asíncronos y si este muere por una
+razón X o Y, será relanzado en 5 minutos por la herramienta de tarea planificada de cPanel.
+
+Aquí hay un ejemplo de comando para colocar en cron:
+
+```bash title="Ejemplo de tarea cron con Messenger"
+php /home/o2demo/mon-application-sf/bin/console messenger:consume --time-limit=295 --memory-limit=128M async > /home/o2demo/log.txt  2>&1
+```
+
+Evidentemente, las rutas deberán ajustarse en función de su alojamiento (identificador) así como la carpeta en la que
+se encuentra el proyecto. El nombre de la `queue` messenger deberá probablemente cambiarse también (`async` en el ejemplo).

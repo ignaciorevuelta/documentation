@@ -1,0 +1,62 @@
+---
+title: ¿Como configurar el software iWeb?
+sidebar_label: iWeb
+description: Este tutorial explica como configurar el software de creacion de sitios web iWeb con un alojamiento web o2switch
+image: /img/docs/guides/configuration-logiciel/iweb.png
+tags:
+  - guides
+  - ftp
+---
+
+# Configuracion del software de creacion de sitios iWeb
+
+
+iWeb era un software de la suite iLife en Mac que permite crear sitios web de forma sencilla, a partir de plantillas
+y que no requiere conocimientos especiales en programacion web. Este software es 100% compatible con
+las [ofertas de alojamiento o2switch](https://www.o2switch.fr/)
+
+Sin embargo, el software necesita ser configurado una primera vez para publicar su sitio web en su espacio
+de alojamiento.
+
+## Configurar iWeb
+
+En primer lugar, encuentre el correo `Bienvenue chez o2switch`. Este correo contiene una seccion `Acceso FTP` que
+proporciona toda la configuracion.
+
+<Image
+    src="/img/docs/guides/configuration-logiciel/mail-bienvenue-o2switch.png"
+    title="El correo Bienvenue chez O2switch proporciona la configuracion FTP"
+    caption="El correo Bienvenue chez o2switch contiene una seccion FTP con todos los elementos de configuracion"
+    alt="Captura de pantalla del correo Bienvenue chez o2switch"
+/>
+
+Lance el software y abra su proyecto web. Al hacer clic en el nombre del proyecto, accede a la configuracion de
+publicacion del sitio web.
+
+Con la ayuda del correo "Bienvenue chez o2switch" que recibio al inscribirse, introduzca los siguientes parametros
+en el software:
+  * `Publicar en` : especifique "Servidor FTP" en lugar de "MobileMe"
+  * `Nombre del sitio` : introduzca el nombre de su sitio web o su nombre de dominio
+  * `Direccion electronica` : introduzca su direccion de correo electronico
+  * `Direccion del servidor` : su nombre de dominio o si este aun no esta disponible *(en proceso de transferencia)*
+    la direccion temporal que recibio *(de la forma algo.o2switch.net)*
+  * `Nombre de usuario` : su identificador cPanel
+  * `Contrasena` : contrasena de su cuenta cPanel
+  * `Ruta / Directorio` : el directorio que contiene su sitio web. Si es su sitio principal, se trata de
+    `public_html`, si es un sitio adicional (configurado con la [herramienta Dominios
+    Configurados](/cpanel/domaines/configuration-domaine)) se trata de la ruta de la carpeta que eligio, por defecto
+    `nombre-del-sitio.es`. Si tiene dudas, esto se puede encontrar yendo a la [herramienta Dominios
+    Configurados](/cpanel/domaines/configuration-domaine) de su cuenta cPanel, es el `document root`. Tenga
+    cuidado con esta configuracion ya que podria sobrescribir datos al publicar su sitio.
+  * `Protocolo` : FTP
+  * `Puerto` : 21 (deje la opcion por defecto)
+  * `URL` : direccion de su sitio web, por ejemplo `http://susitio.es`
+
+<Image
+    src="/img/docs/guides/configuration-logiciel/iweb.png"
+    title="Configuracion del software iWeb en o2switch"
+    caption="Configuracion del software iWeb para la publicacion de su sitio en su espacio de alojamiento"
+    alt="Captura de pantalla de la configuracion del software iWeb"
+/>
+
+La configuracion del software ha terminado, puede lanzar la publicacion de su sitio web.

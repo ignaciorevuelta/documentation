@@ -1,0 +1,152 @@
+---
+title: Cambiar la dirección de un sitio WordPress en o2switch con WPTiger
+sidebar_label: Cambiar la dirección del sitio
+description: Este tutorial explica cómo cambiar la dirección de un sitio WordPress alojado en O2switch con la ayuda de WPTiger
+image: /img/docs/guides/wordpress/changer-adresse-site-wordpress-wptiger.png
+tags:
+  - guides
+  - wordpress
+  - wptiger
+---
+# ¿Cómo cambiar la dirección de un sitio WordPress?
+
+Quizás desee cambiar la dirección de su sitio WordPress, por ejemplo para adoptar un nuevo nombre de dominio.
+Sin embargo, su sitio ya contiene contenido, quizás años de artículos e imágenes, y no quiere empezar todo
+de nuevo.
+
+Esta guía le explica cómo cambiar correctamente la dirección de su sitio WordPress [alojado en su cuenta
+o2switch](https://www.o2switch.fr/), de forma sencilla y sin demasiado esfuerzo.
+
+Lo primero que debe saber es que WordPress **guarda muchas cosas en la base de datos** del sitio y
+**especialmente la dirección completa del sitio**, de forma fija, en varios lugares.
+
+Esto implica que si desea cambiar correctamente la dirección de su sitio, hay que hacer un
+**buscar/reemplazar** en la totalidad de la base de datos del sitio. Habrá que **buscar la antigua dirección del
+sitio** y **reemplazarla por la nueva dirección**.
+
+Esta operación no es sencilla pero afortunadamente todo se simplifica con la ayuda de la [herramienta WPTiger, la caja de herramientas
+para WordPress](/cpanel/o2switch/wptiger/).
+
+## Reservar el nuevo dominio
+
+El primer paso consiste en **reservar su nuevo nombre de dominio**. Puede [contratar un nuevo nombre de
+dominio](https://clients.o2switch.fr/acheter-nom-de-domaine) desde su área de cliente.
+
+Si ya lo ha hecho, puede ignorar este paso.
+
+Si tiene su dominio en otro proveedor, asegúrese de apuntarlo hacia su espacio o2switch
+[cambiando los servidores DNS](/nom-de-domaine) por `ns1.o2switch.net` y `ns2.o2switch.net`.
+
+## Configurar el dominio en el alojamiento web
+
+Luego, hay que **configurar el nuevo nombre de dominio** en el alojamiento web y **hacer que apunte a la carpeta
+que contiene los archivos del sitio** web.
+
+Si no sabe en **qué carpeta de su alojamiento** se encuentra su sitio actual, puede encontrarlo
+siguiendo este procedimiento en orden:
+  - [Conéctese a su alojamiento o2switch](/guides/cpanel/comment-se-connecter)
+  - Navegue a la [herramienta Dominios Configurados](/cpanel/domaines/configuration-domaine) de su espacio web. Si su
+    dominio está presente en la tabla resumen, puede encontrar la carpeta con la que está asociado mirando
+    la columna `raíz del documento`
+  - Si su dominio no está presente en la [herramienta Dominios Configurados](/cpanel/domaines/configuration-domaine),
+   entonces haga la misma verificación con la [herramienta subdominio](/cpanel/domaines/configuration-sous-domaine)
+  - Si no, significa que se trata de su dominio principal y en ese caso, es obligatoriamente la carpeta
+    `public_html`
+
+La configuración del nuevo dominio en el alojamiento se realiza con la [herramienta Dominios
+Configurados](/cpanel/domaines/configuration-domaine) en cPanel.
+
+<Image
+    src="/img/docs/guides/wordpress/changer-adresse-site-wordpress.png"
+    title="Configuración del nuevo dominio en la misma carpeta que el antiguo dominio"
+    caption="Configuración del nuevo dominio en la carpeta del sitio existente"
+    alt="Captura de pantalla de la herramienta Dominios Configurados explicando cómo configurar el nuevo dominio en el mismo
+    lugar que el antiguo"
+/>
+
+:::info
+En la captura de pantalla, puede parecer un poco extraño apuntar el `nuevo-dominio.com` en la carpeta del
+antiguo dominio que todavía se llama `antiguo-dominio.fr`.
+
+En realidad, no cambia nada y no es nada importante. Si esto le molesta, puede renombrar la carpeta
+para que corresponda al nuevo dominio. Lo único importante es que el nuevo nombre de dominio debe
+apuntar a la carpeta que contiene los archivos del sitio WordPress.
+:::
+
+## Cambiar la dirección del sitio WordPress
+
+El siguiente paso consiste en cambiar la dirección del sitio WordPress. Es decir, hay que buscar todas las
+ocurrencias de la antigua dirección del sitio en la base de datos y reemplazarlas por la nueva dirección.
+
+Para hacer esto, basta con ir a la [herramienta WPTiger](/cpanel/o2switch/wptiger/) que se encuentra en la parte
+`Herramientas Exclusivas` de cPanel.
+
+Luego hay que hacer clic en `Gestionar el sitio` frente al bloque correspondiente a su sitio web en WPTiger.
+
+Cuando esté en la página de gestión del sitio en WPTiger, hay que ir a la sección `Avanzado` y luego usar el
+formulario `Cambiar la dirección del sitio` y validar.
+
+Debe poner la dirección completa del sitio (con el HTTP o HTTPS delante) y tener cuidado de no **añadir
+un espacio al final** ni una **`/` adicional** al final de la dirección. Esto es muy importante.
+
+<Image
+    src="/img/docs/guides/wordpress/changer-adresse-site-wordpress-wptiger.png"
+    title="Cambiar la dirección de un sitio WordPress con WPTiger"
+    caption="WPTiger permite cambiar la dirección de un sitio WordPress muy fácilmente"
+    alt="Captura de pantalla de la herramienta WPTiger de o2switch que muestra cómo cambiar la dirección de un sitio WordPress"
+/>
+
+## Añadir una redirección
+
+Finalmente, pero no es obligatorio, puede añadir una redirección con la [herramienta redirecciones de
+cPanel](/cpanel/domaines/redirection-domaine): del antiguo dominio hacia el nuevo.
+
+Esto permitirá a sus visitantes no desorientarse, pero también es beneficioso para el SEO y evitar el contenido
+duplicado.
+
+<Image
+    src="/img/docs/guides/wordpress/changer-adresse-site-wp-redirection.png"
+    title="Redirección del antiguo dominio hacia el nuevo"
+    caption="Añadir una redirección del antiguo dominio hacia el nuevo para evitar el contenido duplicado SEO"
+    alt="Captura de pantalla de la herramienta Redirección de cPanel explicando cómo añadir una redirección del antiguo dominio
+    hacia el nuevo"
+/>
+
+## Cambio no tomado en cuenta
+
+### Verifique el wp-config.php
+
+Si utiliza una extensión de seguridad en su sitio, como SecuPress, el cambio puede no realizarse
+correctamente.
+
+En ese caso, hay que verificar el archivo `wp-config.php` de su sitio ya que algunas extensiones fuerzan la URL e
+impiden el cambio.
+
+Hay que verificar si este tipo de código está presente:
+
+```php title="Extracto del wp-config.php"
+define( 'WP_HOME', 'https://ejemplo.com' );
+define( 'WP_SITEURL', 'https://ejemplo.com' );
+```
+
+Si ve este tipo de código, puede modificarlo indicando la nueva dirección de su sitio WordPress.
+
+### Sistema de caché
+
+En WordPress, hay varios sistemas de caché que pueden estar activados y que actúan en diferentes capas:
+- los cachés HTTP que conservan páginas HTML en memoria
+- los cachés de objetos que conservan el resultado de operaciones pesadas o de consultas SQL en memoria
+
+Desafortunadamente, en el caso de un cambio de dirección del sitio, estos sistemas de caché pueden ser problemáticos.
+
+Si tiene un sistema de caché HTTP (Litespeed, WPRocket, W3 Total cache), recuerde vaciar el caché desde
+la administración de su sitio. O puede intentar eliminar manualmente la carpeta `wp-content/cache` si
+la carpeta existe.
+
+Si tiene un sistema de caché de objetos, que usa Redis, Memcached o APCu, entonces hay que vaciarlo también.
+Debería poder hacer esto desde la administración del sitio.
+
+Para Redis y Memcache, también puede vaciar el caché desde su cPanel directamente, en la gestión de
+las herramientas, hay una opción de `Purga`:
+- [Purga de Memcached en o2switch](/cpanel/o2switch/memcached#gestion-de-linstance-memcached)
+- [Purga de Redis en o2switch](/cpanel/o2switch/redis#gestion-de-linstance-redis)

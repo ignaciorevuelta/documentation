@@ -1,0 +1,86 @@
+---
+title: Change the DNS servers of a domain name at Bookmyname
+sidebar_label: BookMyName
+description: This tutorial explains how to change the DNS servers of a domain name managed at BookMyName
+image: /img/docs/nom-de-domaine/changer-dns/changer-dns-domaine-bookmyname.png
+tags:
+  - domain name
+  - dns
+  - bookmyname
+---
+# Change DNS servers at Bookmyname
+
+This tutorial explains how to change the DNS servers of a domain name managed at BookMyName.
+
+We will see how to configure the o2switch DNS servers on a domain name registered at BookMyName.
+This allows pointing a domain name to your o2switch [shared
+hosting](https://www.o2switch.fr/hebergement-illimite/).
+
+To begin, log in to your Bookmyname account, directly from the [home
+page](https://www.bookmyname.com) in the top menu.
+
+<Badge text="1" type="danger" /> Then, navigate to the `Account` section in the top menu. If you are
+logged in, you can follow [this link](https://www.bookmyname.com/manager.cgi):
+
+<Image
+    src="/img/docs/nom-de-domaine/changer-dns/gerer_bookmyname.png"
+    title="Manage the domain at Bookmyname"
+    caption="Access to BookMyName domain management"
+    alt="Screenshot of the BookMyName interface for managing domains"
+/>
+
+<Badge text="2" type="danger" /> Then click on "list of my domain names", or follow [this
+link](https://www.bookmyname.com/manager.cgi?cmd=dld) if you are logged in:
+
+
+<Image
+    src="/img/docs/nom-de-domaine/changer-dns/bookmyname_liste_domaine.png"
+    title="Access to the domain list at Bookmyname"
+    caption="Access to the list of domain names managed at BookMyName"
+    alt="Screenshot of the BookMyName interface to access managed domains"
+/>
+
+The next page should display the list of domain names you manage.
+
+<Badge text="3" type="danger" /> Click on the domain name for which you want to change the DNS servers.
+
+<Image
+    src="/img/docs/nom-de-domaine/changer-dns/bookmyname-gestion-domaine.png"
+    title="List of domains managed at Bookmyname"
+    caption="List of domain names managed at Bookmyname"
+    alt="Screenshot of the list of domains managed at Bookmyname"
+/>
+
+
+<Badge text="4" type="danger" /> Then, click on "modify" at the same location where the current DNS servers
+are specified as shown in the screenshot below:
+
+<Image
+    src="/img/docs/nom-de-domaine/changer-dns/bookmyname-modifier-dns-1.png"
+    title="Modify the DNS servers of a domain at Bookmyname"
+    caption="Modify the DNS servers of a domain name at Bookmyname"
+    alt="Screenshot of the domain information page at Bookmyname"
+/>
+
+The form to change the DNS servers of the domain name is displayed.
+
+<Badge text="5" type="danger" /> Enter the o2switch DNS servers:
+- `ns1.o2switch.net`
+- `ns2.o2switch.net`
+
+<Badge text="6" type="danger" /> Validate the DNS change
+
+<Image
+    src="/img/docs/nom-de-domaine/changer-dns/changer-dns-domaine-bookmyname.png"
+    title="Setting up o2switch DNS servers"
+    caption="Installing o2switch DNS servers on a domain managed by Bookmyname"
+    alt="Screenshot of the DNS server modification form at Bookmyname"
+/>
+
+You need to wait approximately 24 hours before this DNS change becomes effective and visible.
+
+During this time, visitors to your website will arrive either at your previous provider or at your
+o2switch space randomly.
+
+If your site is installed on "both sides", no downtime will be visible. You can track DNS propagation with
+a tool like [What's my DNS](https://www.whatsmydns.net/).

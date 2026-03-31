@@ -1,0 +1,26 @@
+---
+title: Can I use an external SMTP server?
+sidebar_label: External SMTP
+description: On an o2switch web hosting space, it is possible to send emails using an external SMTP server
+hide_table_of_contents: true
+tags:
+  - dns
+  - questions
+---
+# Is it possible to use an external SMTP server?
+
+It is entirely possible to use an external SMTP server on an [o2switch hosting
+account](https://www.o2switch.fr/hebergement-illimite/).
+
+Regardless of the SMTP server used (SendGrid, Mandrill, ElasticMail, Gmail, Mailjet, etc.).
+
+Generally, the use of an external SMTP is done in a PHP script, for sending transactional emails or
+newsletters.
+
+Simply configure the PHP script in question to set the external SMTP address as well as the username/password
+to use.
+
+The ports used by external SMTP servers are not blocked, outbound, on the hosting plans.
+
+If you use an external SMTP, remember to update your DKIM and SPF records from the
+[authentication](/cpanel/emails/delivrabilite-spf-dkim) tool in cPanel, otherwise your messages may end up in spam.

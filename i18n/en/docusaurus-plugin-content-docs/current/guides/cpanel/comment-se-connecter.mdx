@@ -1,0 +1,70 @@
+---
+title: How to connect to your o2switch hosting?
+sidebar_label: How to connect?
+description: This tutorial explains how to connect to cPanel on the o2switch shared web hosting plan
+image: /img/docs/guides/cpanel/changer-mot-de-passe-cpanel-1.png
+tags:
+  - guides
+  - cpanel
+---
+
+# How to connect to cPanel?
+
+You can connect to your [cPanel hosting](https://www.o2switch.fr/hebergement-illimite/) account in several different ways:
+
+<Badge text="A" type="danger" /> Via the main address, provided in the `Welcome to o2switch` email.
+
+It is an address in the format: `https://server-name.o2switch.net:2083`
+
+<Badge text="B" type="danger" /> Via the technical address linked to your hosting account.
+
+For example `https://your-identifier.odns.fr:2083` *(note: there will be an SSL security warning)*
+
+<Badge text="C" type="danger" /> Via any of the domains you host on your hosting account.
+
+For example: `https://your-domain.tld:2083`. Note that the domain must point directly to o2switch *(without CDN)* and you will likely get a security warning about the SSL certificate.
+
+<Badge text="D" type="danger" /> Via the backup address, which allows you to access cPanel when port 2083 is blocked.
+
+Simply add `cpanel.` in front of a domain you host *(that points to our services)*, for example: `https://cpanel.one-of-your-domains.tld` *(without :2083 at the end)*
+
+There are also non-https versions of all these addresses. They are the same addresses, using `http` with 2082 instead of 2083.
+
+In the end, you should see a login page that looks like the one below.
+
+<Image
+    src="/img/docs/guides/cpanel/o2switch-connexion-cpanel.png"
+    title="cPanel login page"
+    caption="cPanel login page, the technical interface of o2switch hosting"
+    alt="Screenshot of the cPanel login page"
+/>
+
+The `Welcome to o2switch` email should look like the one below. All access credentials are provided in this email.
+
+<Image
+    src="/img/docs/guides/cpanel/mail-bienvenue-o2switch.png"
+    title="The Welcome to o2switch email with cPanel credentials"
+    caption="The Welcome to o2switch email contains all access credentials for cPanel"
+    alt="Screenshot of the Welcome to o2switch email"
+/>
+
+If you don't have your credentials and can't find the email, you can use the [lost password procedure for cPanel](/guides/cpanel/mot-de-passe-perdu).
+
+## Video tutorial
+
+In this video tutorial, we show you how to connect to cPanel using both addresses *(the base address and the backup address)*.
+
+<YoutubeVideo id='qMB33mFXexU' title="How to connect to cPanel?"/>
+
+## Inaccessible page / Timeout
+
+If you get an inaccessible page in your web browser and you are sure of the address you entered *(the one from the welcome email for example)*, this probably means that port 2083 is blocked on your end.
+
+The block may be at the level of your firewall or your internet connection. Very often, corporate connections or public/free WiFi do not allow connections on port 2083.
+
+In this case, you can use the following backup address: **cpanel.your-main-domain.com**. If this doesn't work either, contact [technical support](https://www.o2switch.fr/support-hebergeur/).
+
+You can also unblock port 2083 on your end. To do this, you can:
+  * check if you have a firewall on your computer
+  * log into your internet router's administration interface and check if default filters are enabled
+  * directly ask your network administrator if you are using a corporate internet connection

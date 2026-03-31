@@ -1,0 +1,196 @@
+---
+title: Activar la caché LiteSpeed LsCache
+sidebar_label: Litespeed Lscache
+description: La herramienta Litespeed LsCache permite activar un sistema de caché de servidor litespeed/lscache en un sitio web alojado. Mejora el rendimiento.
+image: /img/docs/tools/o2switch-lscache.png
+tags:
+  - cpanel
+  - alojamiento compartido
+  - oferta única
+  - servidores gestionados
+  - lscache
+  - litespeed
+  - webadc
+  - cache
+---
+
+# Activar la caché LsCache de LiteSpeed en el alojamiento o2switch
+
+LiteSpeed es un servidor web alternativo, de alto rendimiento, que propone la tecnología de caché de servidor llamada
+**LsCache**.
+
+La herramienta **LiteSpeed LSCache** permite activar, de forma gratuita, **LsCache**, una **herramienta de caché** directamente integrada
+al servidor web.
+
+LsCache presenta un rendimiento similar a [XtremCache](/cpanel/o2switch/xtremcache-varnish), otra herramienta que ofrecemos, pero basada en Varnish.
+
+LsCache propone un plugin para las herramientas/CMS más conocidos: WordPress, Joomla!, Prestashop, Drupal, Magento, etc.
+
+Por esta razón, la **caché de servidor LsCache es más sencilla** de implementar gracias a las extensiones propuestas para
+los CMS. Las extensiones se encargan de optimizar/configurar los sitios para mejorar el almacenamiento en caché.
+
+La herramienta LiteSpeed en cPanel te permite disponer de un
+[alojamiento LiteSpeed LsCache](https://www.o2switch.fr/hebergement-illimite/).
+
+<PreviewToolCard tool='o2switch-lscache' />
+
+## Activar LSCache en un sitio
+
+Para activar la caché LiteSpeed LSCache en un sitio web, hay que hacer dos cosas:
+  1. Hay que activar LiteSpeed LSCache en el nombre de dominio a través de la herramienta LSCache en cPanel
+  2. Luego, hay que instalar la extensión LiteSpeed en el sitio web. La extensión se encarga de configurar el sitio para
+optimizar el funcionamiento de la caché.
+
+### Activar LiteSpeed en el nombre de dominio
+
+Para activar la caché en el nombre de dominio, basta con ir a la herramienta **Litespeed LsCache** y luego hacer clic en
+el botón **Activar Litespeed WebADC - LSCache** junto al nombre de dominio.
+
+:::info Alojamiento Scale'UP
+
+En un alojamiento Scale'UP, la herramienta no está disponible y este paso no es necesario, ya que el alojamiento
+dispone nativamente de LiteSpeed.
+:::
+
+<Image
+    src="/img/docs/cpanel/o2switch/litespeed-lscache-activation.png"
+    alt="Captura de pantalla de la herramienta LiteSpeed LsCache en el formulario de activación"
+    caption="Formulario de activación de Litespeed LsCache en un alojamiento o2switch"
+    title="Activación de Litespeed LsCache"/>
+
+Esta activación tendrá como efecto cambiar la dirección IP del sitio web, esto activa automáticamente IpXtender (es
+un prerrequisito) y activa el servidor WebADC (una versión más potente de LiteSpeed funcionando en modo clúster).
+
+La activación puede tardar unos minutos, ya que genera un cambio de dirección IP.
+
+:::info Servidores DNS
+Si utilizas los servidores DNS de o2switch, entonces el cambio en la zona DNS se realiza automáticamente.
+
+En cambio, si utilizas servidores DNS de terceros, entonces deberás replicar manualmente el cambio en
+la zona DNS del dominio, ya que o2switch no podrá hacerlo por ti.
+
+Si utilizas un servicio de CDN, como CloudFlare, entonces no debes activar la caché LiteSpeed ya que causará
+problemas, en particular de invalidación de caché, porque tendrás 2 niveles de caché diferentes: la de CloudFlare
+y la de LiteSpeed. Oficialmente, no soportamos la activación de CloudFlare y de esta herramienta.
+:::
+
+
+### Instalar la extensión LiteSpeed en el sitio
+
+Luego, hay que instalar [la extensión LiteSpeed](https://www.litespeedtech.com/products/cache-plugins) en el sitio
+web.
+
+La extensión es muy importante, ya que permite modificar el comportamiento del sitio para optimizar el almacenamiento en caché
+de los recursos.
+
+Lo más difícil en la activación de una caché de servidor es asegurarse de que el sitio responde correctamente, con las
+cabeceras HTTP correctas de control de caché. Sin embargo, la mayoría de los sitios no hacen esto correctamente. La extensión
+permite corregir esto. En resumen, es la extensión la que permite controlar el funcionamiento de la caché.
+
+Para WordPress, puedes hacer esto en 2 clics con WPTiger que dispone de una opción para
+[activar LiteSpeed rápidamente](/cpanel/o2switch/wptiger/#cache-http).
+
+O puedes instalarla manualmente desde la administración del sitio WordPress, yendo a Extensiones >
+Añadir una extensión > Buscar extensiones y luego haciendo clic en el botón de instalación.
+
+Luego hay que **activar** la extensión haciendo clic en el botón de activación.
+
+
+<Image
+    src="/img/docs/cpanel/o2switch/litespeed-installation-wordpress.png"
+    alt="Captura de pantalla de WordPress mostrando cómo instalar la extensión LiteSpeed"
+    caption="Procedimiento de instalación de la extensión LiteSpeed en WordPress"
+    title="Instalación de Litespeed LsCache en WordPress"/>
+
+### Probar el funcionamiento de la caché
+
+Después de haber realizado tus ajustes, puedes verificar que la caché está activa haciendo clic en el botón
+**Verificación** en la herramienta LiteSpeed del alojamiento.
+
+<Image
+    src="/img/docs/cpanel/o2switch/litespeed-verifier-cache.png"
+    alt="Captura de pantalla de la herramienta LiteSpeed con la lista de dominios configurados en el alojamiento"
+    caption="Enlace hacia la herramienta de verificación de la caché"
+    title="Verificación de la caché"/>
+
+La herramienta que se muestra permite realizar dos solicitudes hacia el sitio web:
+  * la primera para asegurarse de que la página tiene la oportunidad de entrar en la caché, para precargar la caché
+  * una segunda, siempre en la misma página, para verificar que la caché funciona correctamente
+
+<Image
+    src="/img/docs/cpanel/o2switch/litespeed-outil-verification.png"
+    alt="Captura de pantalla del formulario de la herramienta de verificación de la caché"
+    caption="Herramientas para verificar que la caché está activa en el sitio web"
+    title="Nos aseguramos de que la caché funciona correctamente"/>
+
+
+En el formulario de la herramienta, hay que elegir:
+
+<span className="badge badge--danger">1</span> El protocolo HTTP o HTTPS. Si tu sitio está en HTTPS, entonces deja este
+ajuste en HTTPS.
+
+<span className="badge badge--danger">2</span> La elección del subdominio. Esto es importante, si has forzado
+el uso de WWW en tu sitio entonces elige bien WWW en esta casilla.
+
+Es importante, ya que si tu sitio fuerza los WWW pero pruebas en una dirección sin WWW, entonces vas a
+interceptar una respuesta de redirección 301, esto no permitirá verificar que la caché está activa.
+
+<span className="badge badge--danger">3</span> Luego puedes completar la dirección de la página a probar. Puedes
+verificar que la caché está activa en una página precisa de tu sitio. Deja vacío si deseas probar la página
+de inicio.
+
+<span className="badge badge--danger">4</span> Luego hay que validar haciendo clic en **Verificar la caché**
+
+<Image
+    src="/img/docs/cpanel/o2switch/litespeed-resultat-verification-cache.png"
+    alt="Captura de pantalla con el resultado del test de la caché LiteSpeed"
+    caption="El resultado de la herramienta de verificación del almacenamiento en caché"
+    title="Resultado del almacenamiento en caché"/>
+
+Luego se muestra el resultado con el estado del almacenamiento en caché. Esto muestra las cabeceras HTTP importantes de la
+respuesta con los elementos que permiten ver si la respuesta viene de la caché o no.
+
+
+
+
+
+## Errores
+
+### LSCache no disponible
+
+El siguiente mensaje puede mostrarse en la extensión LiteSpeed instalada en los sitios web.
+
+> ¡Las funciones de almacenamiento en caché de LSCache en esta página están actualmente no disponibles!
+
+Esto puede deberse a dos cosas diferentes:
+  * acabas de activar la caché de servidor LiteSpeed. En este caso, hay que esperar un poco, la activación puede tardar
+tiempo ya que genera un cambio de dirección IP. El mensaje de error desaparecerá por sí mismo cuando la activación esté
+completada.
+  * la caché no está activa. En este caso, verifica que LiteSpeed ha sido activado desde la herramienta en cPanel. Si es así,
+entonces verifica que estás utilizando los servidores DNS de o2switch y que el dominio apunta a la dirección IP correcta.
+
+### Errores 503
+
+Durante la activación / desactivación de la caché a través de la herramienta en cPanel, esto conlleva una **propagación DNS** de tu
+dominio para apuntar o no hacia el servidor de caché.
+
+Esto toma generalmente **algunas horas**, durante este tiempo, puedes tener **errores 503.**
+
+Te aconsejamos entonces activar / desactivar la caché durante un período de baja actividad para limitar el impacto en
+tus visitantes.
+
+### Subdominios
+
+La herramienta Litespeed LSCache tal como se propone en cPanel no es compatible con los subdominios, no podrás
+activarlo en ellos.
+
+### CloudFlare u otros CDN
+
+No actives Cloudflare junto con LiteSpeed, esto causará errores. Al hacerlo, acumulas
+varios niveles de caché y esto puede bloquear el mecanismo interno de purga de caché.
+
+ Hay que activar una u otra de estas tecnologías pero no ambas a la vez. Prueba ambas, elige lo que
+ mejor te convenga.
+
+El soporte de o2switch no responderá a las problemáticas de caché si tienes LiteSpeed + CloudFlare activado al mismo
+tiempo, oficialmente esto no está soportado por nuestra parte.

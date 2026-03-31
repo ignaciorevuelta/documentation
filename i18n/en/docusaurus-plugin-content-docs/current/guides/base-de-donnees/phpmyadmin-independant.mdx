@@ -1,0 +1,186 @@
+---
+title: Installing phpMyAdmin with limited permissions
+sidebar_label: Independent phpMyAdmin
+description: This tutorial explains how to install a phpMyAdmin with limited permissions on an o2switch hosting account
+tags:
+  - guides
+  - base de données
+  - import
+---
+
+# Installing phpMyAdmin with Limited Access
+
+On cPanel, a phpMyAdmin is installed that allows you to manage **all databases created** on the
+**[web hosting](https://www.o2switch.fr/hebergement-illimite/)** account.
+
+However, to access this phpMyAdmin, you need to be **logged into cPanel**. In some cases, this is
+not practical.
+
+For example, if you want a third party to be able to work on your site without necessarily having access
+to the entire hosting through cPanel credentials.
+
+For security reasons, it is sometimes necessary to have a **phpMyAdmin instance independent of cPanel**
+on which it is possible to log in with a username/password that gives access only to certain
+databases of your choice on your hosting.
+
+## Installing phpMyAdmin
+
+The phpMyAdmin application is simply a PHP script. You can **install it in a folder on your hosting**
+in just a few clicks.
+
+You can install phpMyAdmin in several ways:
+  * quickly and in a few clicks with [Softaculous](/cpanel/outils/installateur-softaculous)
+  * or manually, by transferring phpMyAdmin to the hosting
+
+### Installation with Softaculous
+
+To **install phpMyAdmin with [Softaculous](/cpanel/outils/installateur-softaculous)**, simply go to
+cPanel and click on the `Softaculous Apps Installer` icon visible in the `Software` section, located
+in the lower part of the cPanel homepage.
+
+
+Then, search for `phpmyadmin` in the search bar and click on the `phpmyadmin` search result
+found in the `DB Tools` category:
+
+<Image
+    src="/img/docs/guides/base-de-donnees/recherche-phpmyadmin-softaculous-2.png"
+    title="Searching for phpMyAdmin in Softaculous"
+    caption="Search results for the term phpMyAdmin in Softaculous"
+    alt="Screenshot of the Softaculous search results"
+/>
+
+On the `phpmyadmin` presentation page, click on the installation tab and specify the following:
+  * `Protocol`: you can leave the default value; this allows you to choose between HTTP/HTTPS and www/non-www. If
+    you want to install it with HTTPS, you will need to [generate a valid SSL
+    certificate](/cpanel/securite/lets-encrypt-ssl-gratuit) on the domain
+  * `Domain`: the domain on which you want to install the application
+  * `Directory`: the directory in which phpMyAdmin will be installed. Along with the domain, this defines the phpMyAdmin address. We
+    recommend a custom value, for example `my-phpmyadmin` and not just `phpmyadmin` to avoid
+    brute force attacks.
+  * `Database host`: leave the value `localhost`
+
+<Image
+    src="/img/docs/guides/base-de-donnees/installation-phpmyadmin-softaculous-3.png"
+    title="Installing phpMyAdmin with Softaculous"
+    caption="phpMyAdmin installation page from cPanel and the Softaculous tool"
+    alt="Screenshot of the phpMyAdmin installation form with Softaculous"
+/>
+
+The phpMyAdmin installation is complete; the access address of the tool depends on the parameters you specified,
+but this is reminded at the end of the installation:
+
+<Image
+    src="/img/docs/guides/base-de-donnees/o2switch-phpmyadmin-fin-installation-4.png"
+    title="phpMyAdmin is installed"
+    caption="Confirmation message of the phpMyAdmin installation with the login link"
+    alt="Screenshot of the phpMyAdmin installation report"
+/>
+
+Now, to use it, you can refer to the authentication chapter.
+
+### Manual Installation
+
+To **manually install phpMyAdmin**, you first need to get the latest version of the tool.
+
+To do this, go to the [official website](https://www.phpmyadmin.net/) and click the `Download` button
+visible in the top right corner of the site:
+
+
+<Image
+    src="/img/docs/guides/base-de-donnees/telechargement-phpmyadmin-5.png"
+    title="Downloading phpMyAdmin from the official website"
+    caption="Download phpMyAdmin from the official website"
+    alt="Screenshot of the phpMyAdmin website"
+/>
+
+Next, you need to **upload this archive** to a folder on your hosting. There are two methods:
+  * You can extract the archive on your computer and then upload the extracted folder via FTP to the hosting, using
+    [FileZilla](/guides/configuration-logiciel/filezilla) for example
+  * Or, simpler, you can upload the archive file with the cPanel file manager and then extract it
+    directly on the hosting
+
+We will choose the second method, the [file manager](/cpanel/fichiers/gestionnaire-fichiers-web),
+which is simpler and faster.
+
+First, go to the `file manager` tool in cPanel, located in the
+`files` section.
+
+Once in the tool, navigate to the folder where you want to install it; in our case,
+`public_html` since the domain is associated with this folder.
+
+Then, upload the archive with the upload form and extract it with the file manager:
+
+<Image
+    src="/img/docs/guides/base-de-donnees/gestionnaire-fichier-phpmyadmin-6.png"
+    title="Using the file manager to extract phpMyAdmin"
+    caption="Extracting and installing phpMyAdmin with the cPanel file manager"
+    alt="Screenshot of the procedure with the file manager to extract phpMyAdmin on the hosting"
+/>
+
+The installation is complete; there is no need to go further, phpMyAdmin is functional as is.
+
+You can rename the folder if you wish; the access address will be: `your-domain.tld/folder-name`
+
+## Authentication
+
+Logging into phpMyAdmin is done with a **username and password**.
+
+The username/password must correspond to a **valid MySQL user**. You do not need to specify the
+database name you want to work on.
+
+A MySQL user has **certain permissions** on **certain databases**. phpMyAdmin will automatically
+list the databases the user has permissions on.
+
+The creation of MySQL users and permission management *(which user has access to which database(s))* is done
+from the cPanel [MySQL database](/cpanel/bases-de-donnees/mysql) tool.
+
+### Creating a MySQL User
+
+To create a MySQL user, go to the cPanel [MySQL database](/cpanel/bases-de-donnees/mysql)
+tool.
+
+In this tool, use the second form titled `Add a new user` to create a new account:
+  * you need to specify a username, which will be prefixed with the cPanel identifier
+  * then a password
+
+<Image
+    src="/img/docs/guides/base-de-donnees/phpmyadmin-creation-utilisateur-7.png"
+    title="Creating a MySQL user"
+    caption="Creating a MySQL user in cPanel"
+    alt="Screenshot of the MySQL user creation form in cPanel"
+/>
+
+### Managing User Permissions
+
+To grant permissions to a user on one or more databases, use the last two dropdown menus
+in the cPanel `MySQL database` tool:
+  * in the first menu, choose the user
+  * then in the second, the database they will have permissions on
+  * then validate
+
+<Image
+    src="/img/docs/guides/base-de-donnees/phpmyadmin-gestion-droits-utilisateurs-8.png"
+    title="Selecting the user and the database"
+    caption="Selecting the user and database for SQL permission assignment"
+    alt="Screenshot of the user and database selection form for managing SQL permissions"
+/>
+
+On the next page, check the types of permissions you want to assign to the user on the database
+in question, or check `all privileges`:
+
+<Image
+    src="/img/docs/guides/base-de-donnees/validation-droit-mysql-cpanel-9.png"
+    title="Assigning MySQL permissions to the user"
+    caption="Assigning SQL permissions to the user on the database"
+    alt="Screenshot of the MySQL permission assignment form in cPanel"
+/>
+
+Then, you can log into phpMyAdmin with the username/password of the created MySQL user, and in
+the left panel of phpMyAdmin, all the databases the user has permissions on will be listed.
+
+<Image
+    src="/img/docs/guides/base-de-donnees/phpmyadmin-independant-o2switch-10.png"
+    title="The MySQL user has permissions on the database"
+    caption="In the independent phpMyAdmin, the user only has permissions on a single database"
+    alt="Screenshot of the phpMyAdmin login"
+/>

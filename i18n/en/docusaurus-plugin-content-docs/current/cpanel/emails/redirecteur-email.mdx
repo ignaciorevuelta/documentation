@@ -1,0 +1,129 @@
+---
+title: Forwarders de mails
+sidebar_label: Forwarder
+description: The tool forwarder allows you to configure une redirection de mail d'une email address vers une autre
+image: /img/docs/tools/forwarders.png
+tags:
+  - cpanel
+  - shared hosting
+  - unique offer
+  - scale'up offer
+  - emails
+  - redirecteurs
+---
+import ToolCard from '@site/src/components/ToolCard';
+import Image from '@site/src/components/Image';
+import CpanelIcon from '@site/src/components/CpanelIcon';
+import PreviewToolCard from '@site/src/components/PreviewToolCard';
+import YoutubeVideo from "@site/src/components/YoutubeVideo";
+
+# Redirecteurs de mails
+
+Les **redirecteurs de mails** allow you to transmettre tous les emails reçus sur un email account vers une autre
+adresse interne de votre choix. Une copie du courrier est toujours présente sur l'adresse initiale.
+
+This can be useful pour rediriger tous les emails de tous les comptes vers une seule mailbox centrale,
+qui est régulièrement consultée.
+
+<PreviewToolCard tool='forwarders' />
+
+:::warning
+N'utilisez pas un redirecteur de mail pour rediriger les emails vers une adresse externe, comme for example une
+adresse Gmail. Les messages re-transférés auront une très forte chance de passer en spam.
+
+Indeed, le fait de rediriger des emails de la sorte est contraire aux SPF. Les messages transférés seront donc
+considérés comme trompeurs et seront refusés ou passeront en spam.
+:::
+
+## Tutoriel vidéo
+
+In this video tutorial, we see how to configure des **redirecteurs d'email** sur cPanel.
+
+<YoutubeVideo id='ebnV2et5I8s' title="How to create des redirections d'emails ?"/>
+
+## Configuration d'une redirection email
+
+Pour create une redirection d'email, you need to aller dans the tool **Redirection** qui se trouve dans la category
+des **Emails**. Puis, you need to cliquer sur **Add un redirecteur**.
+
+<Image
+    src="/img/docs/cpanel/emails/creer-redirecteur-email.png"
+    title="Création d'un nouveau redirecteur de mail"
+    caption="Création d'un nouveau redirecteur de mail, aussi appelé renvoi automatique"
+    alt="Screenshot de the tool de création d'un nouveau redirecteur mail "
+/>
+
+Then, you can définir plusieurs types de renvois différents. Indeed ce n'est pas limité à un renvoi vers une
+adresse courriel, you can faire des choses plus puissantes comme renvoyer le courrier vers une application
+(détaillé dans les usages avancés).
+
+<Image
+    src="/img/docs/cpanel/emails/redirection-email.png"
+    title="Création d'une redierction vers une autre email address"
+    caption="Ajout d'un redirecteur d'une email address vers une autre"
+    alt="Screenshot du formulaire de création d'une redirection email"
+/>
+
+Quelques détails à propos de la configuration d'un redirecteur de mail :
+  * L'adresse à transférer ne doit pas forcément exister :
+    * Si le compte existe (for example `alex@domaine.fr`), une copie locale du message est conservée dans le compte mail en question.
+    * Si vous ajoutez un redirecteur de mail sur une adresse qui n'existe pas, le message est simplement transféré sans copie sur une boîte locale.
+  * You can préciser l'adresse de destination que vous souhaitez, pas forcément une adresse que vous hébergez, ni une adresse du “même domaine”.\
+Cela peut être une adresse tierce, type `qqch@gmail.com`. However, you need to faire warning à ce que les messages redirigés ne passent pas en spam sur l'adresse de destination (en créant un filtre sur Gmail for example, si vous renvoyez vers une adresse Gmail).
+  * You can définir plusieurs redirections emails différentes sur une même adresse, for example create un renvoi de `alex@site.fr` vers `alexis@site.fr` et un autre renvoi vers `alexandre@site.fr`.\
+You need to simplement create deux redirecteurs de mails différents.
+
+:::warning
+Si vous ré-acheminez vos messages vers une adresse distante d'un autre prestataire, comme Gmail for example, il n'est
+pas exclu que ces messages soient bloqués chez ce prestataire, sur son filtre antispam for example.
+
+Si vous êtes sur Gmail (en adresse finale), le plus fiable serait de configure gmail pour qu'il récupère les messages
+de votre boîte en POP, sinon assurez-vous bien que le prestataire distant ne bloque pas les messages transférés.
+:::
+
+## Redirection des emails d'un domaine entier
+
+It is also possible de ré-acheminer le courrier d'un domaine entier vers un autre domain name. Pour cela, il
+faut add un **redirecteur de domaine**.
+
+<Image
+    src="/img/docs/cpanel/emails/redirection-email-domaine.png"
+    title="Ajout d'un redirecteur d'email sur un domaine entier"
+    caption="Ajout d'une redirection d'email sur un domaine"
+    alt="Screenshot du bouton d'ajout de redirecteur de mail de domaine"
+/>
+
+Dans les configurations, il suffit de préciser vers quel domaine le courrier doit être transmis.
+
+<Image
+    src="/img/docs/cpanel/emails/redirection-email-domaine.png"
+    title="Création d'un redirecteur d'email de domaine"
+    caption="Création d'une redirections d'email de domaine"
+    alt="Screenshot du formulaire de création de rédirection d'email de domaine"
+/>
+
+Concrètement, cela allows you to transmettre tous les messages d'un domaine, vers un autre.
+
+For example, si un email est envoyé sur `alexis@votre-site.fr`, avec l'ajout d'une redirection de domaine, cela sera
+transmis sur `alexis@votre-site.COM`.
+
+Ceci est pratique dans le cas de multi-domaines, si vous possédez plusieurs extensions, mais qu'une seule de ces
+extensions est réellement utilisée.
+
+## Usages avancés
+
+It is also possible de ré-acheminer le courrier d'une adresse vers une application, un compte système ou de
+renvoyer une erreur. Pour voir ces différentes possibilités, you need to cliquer sur le bouton d'**options avancées**
+lors de l'ajout d'un renvoi :
+
+<Image
+    src="/img/docs/cpanel/emails/redirection-email-avances-script.png"
+    title="Création d'une redirection email avancé vers un script"
+    caption="Exemple de création d'une redirection email avancé, les emails sont redirigés vers un script"
+    alt="Screenshot du formulaire de création d'une redirection email avancé"
+/>
+
+Si vous souhaitez rediriger vos messages vers un programme, you can consulter ce guide qui donne quelques
+explications supplémentaires : [Redirections des emails vers un script](/guides/emails/redirecteur-email-vers-script).
+
+

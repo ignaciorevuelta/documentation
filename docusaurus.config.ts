@@ -12,18 +12,35 @@ const config: Config = {
   title: 'Documentation o2switch',
   tagline: "Documentation de l'hébergeur web o2switch",
   favicon: '/img/misc/favicon-alt.ico',
-  url: 'https://faq.o2switch.fr',
-  baseUrl: '/',
+  url: 'https://ignaciorevuelta.github.io',
+  baseUrl: '/documentation/',
   trailingSlash: true,
-  organizationName: 'o2switchfr', 
-  projectName: 'documentation', 
+  organizationName: 'ignaciorevuelta',
+  projectName: 'documentation',
   onBrokenLinks: 'throw',
   onBrokenMarkdownLinks: 'throw',
   onBrokenAnchors: 'warn',
   onDuplicateRoutes: 'throw',
   i18n: {
     defaultLocale: 'fr',
-    locales: ['fr'],
+    locales: ['fr', 'es', 'en'],
+    localeConfigs: {
+      fr: {
+        label: 'Français',
+        htmlLang: 'fr-FR',
+        direction: 'ltr',
+      },
+      es: {
+        label: 'Español',
+        htmlLang: 'es-ES',
+        direction: 'ltr',
+      },
+      en: {
+        label: 'English',
+        htmlLang: 'en-US',
+        direction: 'ltr',
+      },
+    },
   },
   future: {
     experimental_faster: true,
@@ -92,8 +109,12 @@ const config: Config = {
       },
       items: [
         {
+          type: 'localeDropdown',
+          position: 'right',
+        },
+        {
           type: 'html',
-          value: '<a href="https://github.com/o2switchfr/documentation" target="_blank" rel="noopener noreferrer nofollow" class="navbar__item navbar__link">GitHub</a>',
+          value: '<a href="https://github.com/ignaciorevuelta/documentation" target="_blank" rel="noopener noreferrer nofollow" class="navbar__item navbar__link">GitHub</a>',
           position: 'right',
         },
       ],

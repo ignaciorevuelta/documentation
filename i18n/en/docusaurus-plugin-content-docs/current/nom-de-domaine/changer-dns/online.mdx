@@ -1,0 +1,58 @@
+---
+title: Change the DNS servers of a domain name at Online
+sidebar_label: Online
+description: This tutorial explains how to change the DNS servers of a domain name managed at Online.net
+image: /img/docs/nom-de-domaine/changer-dns/changement-serveur-de-noms-online.net-3.png
+tags:
+  - domain name
+  - dns
+  - online
+---
+# Change DNS servers at Online.net
+
+This guide explains how to change the **DNS servers** of a domain name registered at Online.net. This procedure
+allows pointing a domain name to a [website hosted at
+o2switch](https://www.o2switch.fr/hebergement-illimite/).
+
+First, you need to log in to the Online client interface (console) by following [this
+link](https://console.online.net/fr/login).
+
+Then, go to the domain management by clicking on the `Domain` link in the top menu:
+
+<Image
+    src="/img/docs/nom-de-domaine/changer-dns/changer-dns-online.net-1.png"
+    title="Online.net management console"
+    caption="Online.net management console. Navigate to the domains tab"
+    alt="Screenshot of the Online.net management console"
+/>
+
+Then, click on the `configure the domain name` link to access the domain management page.
+
+<Image
+    src="/img/docs/nom-de-domaine/changer-dns/changer-nameservers-online.net-2.png"
+    title="Domain name configuration at Online"
+    caption="Domain configuration at Online.net to change DNS"
+    alt="Screenshot of the Online.net management console"
+/>
+
+
+On the next page, click on the `DNS server management` tab and enter the following DNS servers:
+  * `ns1.o2switch.net`
+  * `ns2.o2switch.net`
+
+<Image
+    src="/img/docs/nom-de-domaine/changer-dns/changement-serveur-de-noms-online.net-3.png"
+    title="DNS change for a domain registered at Online"
+    caption="DNS change form for a domain name managed at Online.net"
+    alt="Screenshot of the Online.net management console"
+/>
+
+
+A message will appear indicating that the modification has been registered.
+
+You need to wait approximately 24 hours before this DNS change becomes effective and visible.
+
+During this time, visitors to your website will arrive either at your previous provider or at your
+o2switch space randomly. If your site is installed on "both sides", no downtime will be visible.
+
+You can track DNS propagation with a tool like [What's my DNS](https://www.whatsmydns.net/).

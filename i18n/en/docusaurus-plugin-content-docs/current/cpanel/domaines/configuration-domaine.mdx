@@ -1,0 +1,82 @@
+---
+title: Configure a domain name
+sidebar_label: Configured domains
+description: The configured domains tool allows you to add a new domain name to your hosting. Allows hosting multiple sites on the same account.
+image: /img/docs/tools/domains.png
+tags:
+  - cpanel
+  - shared hosting
+  - unique offer
+  - scale'up offer
+  - domains
+---
+import ToolCard from '@site/src/components/ToolCard';
+import Image from '@site/src/components/Image';
+import CpanelIcon from '@site/src/components/CpanelIcon';
+import PreviewToolCard from '@site/src/components/PreviewToolCard';
+import YoutubeVideo from "@site/src/components/YoutubeVideo";
+
+
+# Configure a domain name
+
+The **configured domains** tool in cPanel allows you to associate additional domain names on your web hosting space.
+
+The tool allows you to **associate a domain name with a directory of your choice** on your hosting space.
+
+The additional domains tool is suitable for configuring new domain names that will correspond to
+new projects, or sites that are completely different from what you currently have on your hosting.
+
+Indeed, a new folder will be created on your hosting and you will need to place the files of your new site in this folder.
+This will be completely independent from the other hosted sites.
+
+In summary, it is the tool to use to **add a new domain** to your **cPanel hosting**. This
+allows hosting multiple websites on the same account.
+
+There is no limit on the number of domains you can configure, as our [hosting plans are
+unlimited](https://www.o2switch.fr/hebergement-illimite/) in this regard.
+
+<PreviewToolCard tool='domains' />
+
+## Add a new domain
+
+To configure an additional domain name on your space, go to the **configured domains** tool
+available in the **Domains** category of your cPanel account and fill in the following elements:
+  * `New domain name`: your domain name without `www`, or `http` in front
+  * `Subdomain`: you can leave the default or specify the login you want for the FTP account that will be automatically created for this domain
+  * `Document root`: the directory that will contain the files of your website. If you plan to host multiple websites, read our recommendations for a multisite folder structure as the default configuration is not ideal.
+  * `Create an FTP account associated with this additional domain`: check this box if you wish to create a secondary FTP account, but it is not essential
+
+<Image
+    src="/img/docs/cpanel/domaines/configurer-domaine-supplementaire.png"
+    title="Adding an additional domain to the o2switch hosting"
+    caption="Configuration form for an additional domain name on o2switch hosting"
+    alt="Screenshot of the additional domain addition tool on o2switch hosting"
+/>
+
+The **configured domains** tool should only be used to configure top-level domain names,
+in the form `your-domain.com`.
+
+To configure subdomains (i.e. addresses in the form `something.your-site.com`), you need to use
+the cPanel [subdomain tool](/cpanel/domaines/configuration-sous-domaine).
+
+:::info
+For the domain to work correctly, your domain name must point to our servers. To do this, you can make a [DNS change](/nom-de-domaine)
+:::
+
+## Modify an existing domain
+
+In a second part of the tool, you will find the list of additional domains configured on your
+hosting space.
+
+You can delete these additional domains (the site will no longer respond), add a redirection to a remote
+domain (with the `manage` link) or modify the directory path containing the files of your website
+(to change its root and define another directory instead).
+
+<Image
+    src="/img/docs/cpanel/domaines/modifier-domaine.png"
+    title="Summary of domain names configured on the web hosting"
+    caption="Tool in additional domains allowing you to change a site's directory to define a new one instead"
+    alt="Screenshot of the tool presenting domain names configured on the hosting"
+/>
+
+

@@ -1,0 +1,40 @@
+---
+title: ¿Cuál es la diferencia entre el directorio public_html y WWW en un alojamiento o2switch?
+sidebar_label: public_html vs www
+description: Esta página explica la diferencia entre la carpeta public_html y www en un alojamiento web o2switch
+hide_table_of_contents: true
+tags:
+  - www
+  - public_html
+  - questions
+---
+
+# ¿Cuál es la diferencia entre la carpeta public_html y www?
+
+En el **[alojamiento web o2switch](https://www.o2switch.fr/hebergement-illimite/)**, dos carpetas tienen exactamente
+el mismo contenido: **public_html** y **www**. ¿Cuál es la diferencia entre estas dos carpetas?
+
+En realidad, estas carpetas no son muy diferentes, la carpeta `www` puede incluso olvidarse.
+
+En cPanel, la carpeta principal (la que contiene su nombre de dominio principal) es la carpeta `public_html`.
+
+El directorio `www` no es realmente un directorio sino un enlace simbólico hacia la carpeta public_html. En resumen,
+`www` es un acceso directo a la carpeta `public_html`.
+
+Por eso las carpetas muestran el mismo contenido y cualquier acción en la carpeta public_html se replica
+en www (y viceversa).
+
+<Image
+    src="/img/docs/questions/cpanel-www-public_html-difference.png"
+    title="www es un acceso directo, un enlace simbólico hacia public_html"
+    caption="Propiedades de la carpeta www que es en realidad un acceso directo"
+    alt="Ilustración de la diferencia entre public_html y www"
+/>
+
+Este acceso directo existe por razones históricas y de compatibilidad: algunos programas (antiguos) publican
+sistemáticamente en el directorio `www` en la raíz del FTP.
+
+Como el programa no acepta otras carpetas, el hecho de añadir un enlace simbólico (acceso directo) permite que el programa
+funcione correctamente.
+
+**Para simplificar**: Olvide `www` y publique sus datos en `public_html`

@@ -1,0 +1,130 @@
+---
+title: Acceder a sus correos gracias al Webmail o2switch
+sidebar_label: Webmail
+description: Este tutorial explica como conectarse al webmail del alojamiento o2switch para consultar y enviar correos directamente desde su navegador.
+image: /img/docs/guides/emails/ecran-accueil-webmail-o2switch.png
+tags:
+  - guides
+  - email
+  - webmail
+  - logiciel messagerie
+---
+
+# Consultar sus correos con el webmail en linea
+
+En su alojamiento [o2switch](https://www.o2switch.fr/notre-histoire/), el webmail permite consultar sus correos con
+la ayuda de un navegador web.
+
+Es practico para consultar sus correos en desplazamiento por ejemplo, para un uso habitual, prefiera un [cliente
+de correo](/guides/emails/).
+
+## ¿Como conectarse al webmail?
+
+Existen varias direcciones para conectarse al webmail en linea, aqui estan:
+  * `https://susitio.es:2096`
+  * `https://unoDeSusSitiosAlojados.com:2096`
+  * `https://nombreServidor.o2switch.net:2096` Esta direccion se encuentra en el correo `Bienvenue chez o2switch` o desde
+  su area de cliente en los detalles de su prestacion de alojamiento.
+  * `webmail.direccionPrincipal.es` *(direccion de emergencia a utilizar si el puerto 2096 esta bloqueado)*
+
+En resumen, puede acceder al webmail en linea desde cualquiera de sus sitios alojados anadiendo
+`:2096` al final de la direccion (en https).
+
+A veces, el puerto 2096 puede estar bloqueado de su lado, esto ocurre especialmente con la mayoria de las conexiones tipo "wifi
+publico/gratuito" o en una red de empresa. En ese caso, puede utilizar una direccion alternativa que es
+`webmail.suDominioPrincipal.tld`.
+
+Si todo esta bien, puede conectarse con su direccion de correo y su contrasena:
+
+<Image
+    src="/img/docs/guides/emails/connexion-webmail-o2switch.png"
+    title="Pagina de conexion para el webmail o2switch"
+    caption="Formulario de conexion para el webmail o2switch"
+    alt="Captura de pantalla de la pagina de conexion para acceder al webmail o2switch"
+/>
+
+:::warning[Errores HTTPS o de certificado SSL]
+Si tiene un error de certificado SSL al acceder al webmail, significa que no ha instalado
+un certificado SSL valido en su nombre de dominio.
+
+Puede instalar gratuitamente un certificado SSL con la [herramienta Let's
+Encrypt](/cpanel/securite/lets-encrypt-ssl-gratuit)
+
+O, puede utilizar la direccion `https://nombreServidor.o2switch.net:2096` que siempre dispondra de un certificado SSL
+valido.
+:::
+
+## Pagina de inicio del webmail
+
+Despues de autenticarse en el webmail, se muestra la pagina de inicio. Esta pagina da acceso a diferentes herramientas relacionadas
+con su direccion de correo y da acceso al webmail Roundcube.
+
+<Image
+    src="/img/docs/guides/emails/ecran-accueil-webmail-o2switch.png"
+    title="Pagina de inicio del webmail o2switch"
+    caption="La pagina intermedia que se muestra despues de la autenticacion y que da acceso a herramientas"
+    alt="Captura de pantalla de la pagina de inicio del webmail o2switch"
+/>
+
+En esta pagina, encontrara herramientas relacionadas con sus correos:
+- [el contestador automatico](/cpanel/emails/repondeur-automatique) - para configurar mensajes de ausencia por ejemplo
+- la [herramienta de filtro de correo](/cpanel/emails/filtre-email) - permite crear filtros para ejecutar acciones en
+  funcion del contenido de un correo recibido
+- las [redirecciones de correo](/cpanel/emails/redirecteur-email) - para transmitir una copia del correo a otra
+  direccion
+- las configuraciones de contactos y calendarios
+- una herramienta para cambiar la contrasena de su direccion de correo, sin pasar por cPanel y la cuenta de administrador
+- una herramienta para gestionar las preferencias de contactos - para recibir notificaciones
+- puede [activar o desactivar el antispam](/cpanel/emails/filtre-antispam)
+- [la herramienta BoxTrapper](/cpanel/emails/antispam-boxtrapper) - un metodo alternativo para combatir el spam, donde
+  el emisor de cada correo debe validar su correo para que sea recibido
+- [una herramienta para verificar el tamano del buzon de correo](/cpanel/emails/espace-disque-email) y eliminar masivamente
+  correos con filtros dovecot
+- una herramienta para reindexar el buzon de correo - para acelerar la busqueda
+- una herramienta para [seguir el envio de correos](/cpanel/emails/suivi-remise-log-email)
+
+Para acceder a sus correos, debe hacer clic en `Open` en el bloque `Roundcube`.
+
+## Webmail Roundcube
+
+Roundcube es un webmail facil de usar.
+
+En la pagina de inicio de Roundcube, puede consultar sus mensajes, redactar nuevos y editar sus preferencias:
+
+<Image
+    src="/img/docs/guides/emails/o2swith-roundcube.png"
+    title="Pagina de inicio de Roundcube"
+    caption="Desde la pagina de inicio de Roundcube, puede leer sus correos y responderlos"
+    alt="Captura de pantalla de la pagina de inicio de Roundcube"
+/>
+
+A continuacion una vista previa de la interfaz para redactar o responder a un correo.
+
+<Image
+    src="/img/docs/guides/emails/o2switch-roundcube-repondre.png"
+    title="Responder a un correo desde Roundcube"
+    caption="Interfaz para redactar un mensaje en Roundcube"
+    alt="Captura de pantalla de la pagina de redaccion de un correo en Roundcube"
+/>
+
+El sistema de contactos sincronizados con el servidor esta integrado en Roundcube. Puede acceder a el desde los iconos
+que se encuentran mas a la izquierda.
+
+Los contactos que estan en el grupo `cPanel CardDAV` se pueden encontrar desde sus softwares de correo si
+los ha configurado en CardDAV.
+
+<Image
+    src="/img/docs/guides/emails/o2switch-roundcube-contact-carddav.png"
+    title="Los contactos CardDAV sincronizados con el alojamiento estan presentes en Roundcube"
+    caption="Roundcube soporta los contactos CardDAV del alojamiento"
+    alt="Captura de pantalla de la pagina de gestion de contactos en Roundcube"
+/>
+
+Los calendarios CalDAV tambien son soportados en Roundcube.
+
+<Image
+    src="/img/docs/guides/emails/o2switch-roundcube-calendrier.png"
+    title="Los calendarios CalDAV sincronizados con el alojamiento estan presentes en Roundcube"
+    caption="Roundcube soporta los calendarios CalDAV del alojamiento"
+    alt="Captura de pantalla de la pagina de gestion de calendarios en Roundcube"
+/>
